@@ -146,10 +146,13 @@ body { padding-bottom: 0; }
 /* toc */
 .doc__toc {
   position: sticky; top: calc(var(--mh) + 28px);
-  max-height: calc(100vh - var(--mh) - 56px); overflow-y: auto;
+  max-height: calc(100vh - var(--mh) - 56px); overflow-y: auto; overscroll-behavior: contain;
   border-top: 1px solid var(--ink); padding-top: 16px;
-  scrollbar-width: thin;
+  scrollbar-width: thin; scrollbar-color: #c3ccd8 transparent;
 }
+.doc__toc::-webkit-scrollbar { width: 6px; }
+.doc__toc::-webkit-scrollbar-thumb { background: #c3ccd8; border-radius: 3px; }
+.doc__toc::-webkit-scrollbar-track { background: transparent; }
 .doc__toc-title {
   font: 500 11.5px/1.4 var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase;
   color: var(--slate);
@@ -196,8 +199,10 @@ body { padding-bottom: 0; }
   .docmast .logo img { height: 30px; }
   .doc__body h2 { grid-template-columns: 46px minmax(0, 1fr); }
   .rows > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .doc-table { display: block; }
+  .doc-table caption { display: block; width: 100%; padding: 0 0 10px; }
   .doc-table thead { display: none; }
-  .doc-table, .doc-table tbody, .doc-table tr, .doc-table td { display: block; width: 100%; }
+  .doc-table tbody, .doc-table tr, .doc-table td { display: block; width: 100%; }
   .doc-table tr { padding: 14px 0 15px; border-bottom: 1px solid #d3d9e2; }
   .doc-table td { border: 0; padding: 0; }
   .doc-table td + td { margin-top: 6px; }
