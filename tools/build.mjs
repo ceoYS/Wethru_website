@@ -397,6 +397,8 @@ const footer = () => `
       ${nav.map((n) => `<a href="${n.href}">${esc(n.label)}</a>`).join('\n      ')}
       <a ${ext(links.kakaoChannel)}>카카오톡 채널 ${OUT}</a>
       <a href="service-guide.html">서비스 · 계약 안내 ${ARROW}</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="terms.html">이용약관</a>
     </nav>
     <dl class="foot__info">
       <div><dt>운영사</dt><dd>${esc(company.operator)}</dd></div>
@@ -521,6 +523,14 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
   <url>
     <loc>${site.url}service-guide.html</loc>
     <lastmod>${site.checkedAt}</lastmod>
+  </url>
+  <url>
+    <loc>${site.url}privacy</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>${site.url}terms</loc>
+    <lastmod>2026-11-28</lastmod>
   </url>
 </urlset>
 `;
