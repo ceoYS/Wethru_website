@@ -1,0 +1,3 @@
+/* SIL OFL 1.1 · 원본 글꼴에서 이 화면에 쓰인 글자만 남긴 서브셋 (scripts/subset-featured-demo.py 가 만듭니다)
+   2026-11-15(10차): 이 시연은 Pretendard 하나만 씁니다. 명조(Noto Serif KR) · 영문 세리프(Instrument Serif)는 더 이상 불러오지 않습니다. */
+@font-face{font-family:'Pretendard Variable';src:url(assets/fonts/pretendard.woff2) format('woff2');font-weight:45 920;font-style:normal;font-display:swap}

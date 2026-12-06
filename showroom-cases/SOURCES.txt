@@ -1,0 +1,5 @@
+쇼룸 '고객 납품 사례' 카드의 화면 이미지.
+WeThru가 제작해 운영 중인 고객 홈페이지의 첫 화면을 PC 폭(1280px)과 모바일 폭(390px)으로 찍은 것입니다.
+화면 공개: 2026-11-15 대표 승인(PENDING_APPROVALS P2). 화면 속 사진은 업체의 작업 사진입니다.
+만드는 방법: node scripts/make-case-shots.mjs
+- ikki-pc.webp, ikki-mobile.webp: https://ikkiarchive.com/ (찍은 날 2026-11-15)

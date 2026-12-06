@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,22437,t=>{"use strict";var e=t.i(28250);t.s(["HydrationReady",0,function(){return(0,e.useEffect)(()=>{window.__wethruStopAttributeGuard?.()},[]),null}])}]);

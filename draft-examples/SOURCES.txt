@@ -1,0 +1,4 @@
+무료 1페이지 시안 구역의 예시 이미지.
+WeThru 자체 제작 시연(가상 브랜드 · /demos/atelier/index.html)의 실제 화면을 PC 폭(1280px)과 모바일 폭(390px)으로 찍은 것입니다. 고객 납품 사례가 아닙니다.
+만드는 방법: node scripts/make-draft-examples.mjs
+화면 속 사진의 출처: public/demos/atelier/assets/reference/SOURCES.md (Unsplash License)

@@ -1,0 +1,54 @@
+/*
+ * 브랜드 색상 3개 연결. data-wt-theme 이 붙었을 때만 이 사이트의 변수를 역할 토큰(--wt-*)에 잇습니다.
+ * 토큰 값은 고객이 고른 배경색 · 보조색 · 강조색에서 계산한 값이고(content/brand-themes.mjs), 색을 고르지 않으면 원래 색 그대로입니다.
+ *
+ *   배경색(약 70%) → 페이지 바탕, 머리글이 불투명해졌을 때의 바탕
+ *   보조색(약 20%) → 상담 구역의 띠 · 모바일 하단 상담 바 · (조금 섞어서) 자재 구역의 면
+ *   강조색(약 10%) → 머리글의 상담 단추 · 띠 안의 버튼과 고른 칩 · 번호 표시 · 줄 표시 · 초점 표시
+ *
+ * 고른 색을 글자에 그대로 넣지 않습니다. 글자색은 바탕마다 계산한 값입니다(본문 4.5:1 이상).
+ * 사진 위 글자(첫 화면 제목 · 머리글 · 사례 사진 위 이름)는 고른 색과 무관하게 styles.css 의 --on-photo 그대로이고,
+ * 사진과 글자 사이의 가림막(.hero__shade)도 고정입니다. 글꼴 · 굵기 · 버튼 모양 · 사진 배치는 건드리지 않습니다.
+ */
+:root[data-wt-theme] {
+  --paper: var(--wt-background);
+  --paper-2: var(--wt-surface);
+  --paper-3: var(--wt-border);
+  --ink: var(--wt-text-primary);
+  --ink-2: var(--wt-text-secondary);
+  --ink-3: var(--wt-text-tertiary);
+  --line: color-mix(in srgb, var(--wt-text-primary) 14%, transparent);
+  --line-strong: color-mix(in srgb, var(--wt-text-primary) 32%, transparent);
+  --clay: var(--wt-focus-ring);
+  --night: var(--wt-band);
+  --night-2: var(--wt-band-surface);
+  --night-ink: var(--wt-on-band);
+  --night-ink-2: var(--wt-on-band-secondary);
+  --night-line: color-mix(in srgb, var(--wt-on-band) 16%, transparent);
+  --night-field: var(--wt-band-control);
+}
+
+/* 원본에 색 값으로 직접 적혀 있던 곳 */
+:root[data-wt-theme] .site-header.is-solid { background: color-mix(in srgb, var(--wt-background) 92%, transparent); }
+:root[data-wt-theme] .field input::placeholder,
+:root[data-wt-theme] .field textarea::placeholder { color: var(--wt-on-band-secondary); }
+:root[data-wt-theme] .chips label:hover span { border-color: var(--wt-on-band); }
+:root[data-wt-theme] .chips input:focus-visible + span,
+:root[data-wt-theme] .consult :focus-visible { outline-color: var(--wt-on-band); }
+:root[data-wt-theme] .form__status.is-error { color: var(--wt-on-band); }
+:root[data-wt-theme] .was-validated .field input:invalid { border-bottom-color: var(--wt-on-band); }
+/* 모바일 하단 상담 바: 원본은 90% 불투명. 띠 색을 그대로 써서 글자 대비를 분명히 합니다. */
+:root[data-wt-theme] .quickbar { background: var(--wt-band); }
+
+/* 강조색이 쓰이는 자리. 버튼 바탕은 고른 강조색 그대로이고, 버튼 위 글자는 버튼 색에 맞춰 계산한 값입니다.
+   2026-11-15(10차): 강조색이 바탕과 비슷하면 버튼을 글자색으로 바꾸지 않고, 테두리(--wt-*-button-border)로 경계를 보이게 합니다. */
+:root[data-wt-theme] .site-header.is-solid .nav__cta { background: var(--wt-button); color: var(--wt-button-text); border-color: var(--wt-button-border); }
+:root[data-wt-theme] .site-header.is-solid .nav__cta:hover { background: var(--wt-button-hover); color: var(--wt-button-text); border-color: var(--wt-button-hover); }
+:root[data-wt-theme] .btn { background: var(--wt-band-button); color: var(--wt-band-button-text); border-color: var(--wt-band-button-border); }
+:root[data-wt-theme] .btn:hover { background: transparent; color: var(--wt-on-band); border-color: var(--wt-on-band); }
+:root[data-wt-theme] .chips input:checked + span,
+:root[data-wt-theme] .quickbar a.is-primary { background: var(--wt-band-button); color: var(--wt-band-button-text); border-color: var(--wt-band-button-border); }
+:root[data-wt-theme] .agree input { accent-color: var(--wt-band-button); }
+:root[data-wt-theme] .label .num { color: var(--wt-accent); }
+:root[data-wt-theme] .consult .label .num { color: var(--wt-accent-on-band); }
+:root[data-wt-theme] .step::after { background: var(--wt-accent-mark); }
