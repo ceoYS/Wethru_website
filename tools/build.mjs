@@ -464,6 +464,7 @@ const html = `<!doctype html>
 <link rel="canonical" href="${site.url}">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0C1A2E">
+<meta name="business-profile-verification" content="Rw4bEqh6f2cTFW60UDG-fGUnYUXWQwjse_5PiCXBqys">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="WeThru 위쓰루">
 <meta property="og:locale" content="ko_KR">
