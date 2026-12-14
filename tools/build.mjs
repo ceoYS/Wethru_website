@@ -21,6 +21,9 @@ const brackets = (s) => esc(s).replace(/\[([^\]]+)\]/g, '<mark>[$1]</mark>');
 const hash = (p) => createHash('sha1').update(readFileSync(join(root, p))).digest('hex').slice(0, 8);
 const ext = (href) => `href="${esc(href)}" target="_blank" rel="noopener noreferrer"`;
 const abs = (p) => new URL(p, site.url).href;
+// canonical·og:url·og:image가 가리킬 대표 주소. 배포 도메인이 site.url과 다르면 content/site.mjs의 seo.canonicalBase로 지정합니다.
+const canon = seo.canonicalBase || site.url;
+const absCanon = (p) => new URL(p, canon).href;
 const pad2 = (n) => String(n).padStart(2, '0');
 
 const ARROW = '<span class="arr" aria-hidden="true">→</span>';
@@ -461,24 +464,24 @@ const html = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(seo.title)}</title>
 <meta name="description" content="${esc(seo.description)}">
-<link rel="canonical" href="${site.url}">
+<link rel="canonical" href="${canon}">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0C1A2E">
 <meta name="business-profile-verification" content="Rw4bEqh6f2cTFW60UDG-fGUnYUXWQwjse_5PiCXBqys">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="WeThru 위쓰루">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:url" content="${site.url}">
+<meta property="og:url" content="${canon}">
 <meta property="og:title" content="${esc(seo.title)}">
 <meta property="og:description" content="${esc(seo.description)}">
-<meta property="og:image" content="${abs(seo.ogImage)}">
+<meta property="og:image" content="${absCanon(seo.ogImage)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${esc(seo.ogImageAlt)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(seo.title)}">
 <meta name="twitter:description" content="${esc(seo.description)}">
-<meta name="twitter:image" content="${abs(seo.ogImage)}">
+<meta name="twitter:image" content="${absCanon(seo.ogImage)}">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/brand/favicon-64.png">
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">

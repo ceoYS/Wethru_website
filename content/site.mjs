@@ -53,6 +53,9 @@ export const seo = {
     '2027년 정부지원사업 공고 전에 사업계획서의 논리부터 준비하세요. 예비창업패키지·초기창업패키지·청년창업사관학교 등 공고 양식을 기준으로 사업계획서 검토, 첨삭, 구성 지원과 발표자료 제작을 돕습니다.',
   ogImage: 'assets/og/wethru-v7-og.png',
   ogImageAlt: 'WeThru — 2027년 정부지원사업, 공고 전에 사업의 논리부터 준비하세요.',
+  // 이 브랜치(main)는 plan.wethru.com으로 배포됩니다. canonical·og:url·og:image가
+  // wethru.com을 가리키면 운영 사이트(wethru.com)의 검색·공유 캐시가 이 페이지로 오염됩니다.
+  canonicalBase: 'https://plan.wethru.com/',
 };
 
 export const nav = [
