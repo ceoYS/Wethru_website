@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>홈페이지 제작 예상 견적 확인기 | WeThru</title>
+<meta name="description" content="업종, 페이지 규모, 기본 구성, 추가 옵션을 고르면 예상 견적이 바로 계산됩니다. 코어 790,000원(VAT 별도), 페이지 수 추가금 없음, 월 호스팅 0원.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="../assets/wethru-wordmark.png">
+<link rel="preload" href="../assets/pretendard-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{
+  font-family:"Pretendard";
+  src:url("../assets/pretendard-var.woff2") format("woff2");
+  font-weight:100 900;
+  font-display:swap;
+}
+:root{
+  --ink:#111418;
+  --ink-2:#48505a;
+  --ink-3:#6f7783;
+  --line:#e4e7ec;
+  --line-strong:#cfd4dc;
+  --surface:#f6f7f9;
+  --brand:#3182f6;
+  --brand-strong:#1b64da;
+  --brand-soft:#f1f6ff;
+  --green:#0f8a52;
+  --green-soft:#eef9f2;
+  --green-line:#c7e8d4;
+  --white:#fff;
+  --radius:18px;
+  --wrap:1160px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--white);
+  color:var(--ink);
+  font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:16px;
+  line-height:1.7;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block;height:auto}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4,p,dl,dd,dt{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:#d7e6ff}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px;top:0;background:#111418;color:#fff;padding:12px 18px;z-index:200}
+.skip:focus{left:12px;top:12px}
+:focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:6px}
+
+/* ---------- header ---------- */
+.site-head{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.9);
+  backdrop-filter:saturate(150%) blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.site-head .wrap{display:flex;align-items:center;gap:32px;height:66px}
+.brand img{height:21px;width:auto}
+.site-nav{display:flex;gap:26px;margin-left:8px;font-size:15px;color:var(--ink-2)}
+.site-nav a{padding:6px 0;border-bottom:1px solid transparent}
+.site-nav a:hover{color:var(--ink);border-color:var(--line-strong)}
+.site-nav a[aria-current="page"]{color:var(--ink);font-weight:600;border-color:var(--ink)}
+.head-cta{margin-left:auto}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:48px;padding:0 22px;border-radius:12px;
+  font-size:15.5px;font-weight:600;letter-spacing:-.01em;
+  border:1px solid transparent;transition:background .16s ease,border-color .16s ease;
+}
+.btn .arw{font-weight:500}
+.btn-blue{background:var(--brand);color:#fff}
+.btn-blue:hover{background:var(--brand-strong)}
+.btn-line{background:#fff;border-color:var(--line-strong);color:var(--ink)}
+.btn-line:hover{border-color:var(--ink-3)}
+.btn-sm{height:42px;padding:0 16px;font-size:14.5px}
+.btn-block{width:100%}
+
+/* ---------- hero ---------- */
+.qhero{padding:44px 0 36px;border-bottom:1px solid var(--line)}
+.qhero .back{font-size:13.5px;color:var(--ink-3);margin-bottom:22px}
+.qhero .back a{border-bottom:1px solid transparent;padding-bottom:2px}
+.qhero .back a:hover{color:var(--ink);border-color:var(--line-strong)}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--brand-strong)}
+.qhero h1{margin-top:12px;font-size:clamp(28px,2.9vw,40px);line-height:1.3;letter-spacing:-.035em;font-weight:800}
+.qhero .desc{margin-top:16px;font-size:16.5px;line-height:1.78;color:var(--ink-2);max-width:44em}
+.qhero .desc b{color:var(--ink);font-weight:600}
+.qhero .fine{margin-top:14px;font-size:13px;color:var(--ink-3);max-width:52em;line-height:1.65}
+
+/* ---------- studio layout ---------- */
+.studio{padding:36px 0 84px}
+.studio-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:start}
+.controls{display:grid;gap:14px;min-width:0}
+.step{border:1px solid var(--line);border-radius:var(--radius);background:#fff;padding:22px 22px 24px}
+.step-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.step-head.between{justify-content:space-between}
+.step-head .left{display:flex;align-items:center;gap:10px}
+.step-no{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--brand-strong)}
+.step-head h2{font-size:18px;font-weight:700;letter-spacing:-.02em}
+.step-note{margin-top:12px;font-size:13px;line-height:1.65;color:var(--ink-3)}
+.step-note b{color:var(--ink-2);font-weight:600}
+.text-btn{display:inline-flex;align-items:center;min-height:40px;padding:0 2px;font-size:13px;color:var(--ink-3);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-strong);cursor:pointer}
+.text-btn:hover{color:var(--ink);text-decoration-color:var(--ink)}
+
+/* choice buttons */
+.choice-grid{display:grid;gap:8px}
+.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.choice{
+  display:flex;flex-direction:column;justify-content:center;gap:2px;
+  min-height:52px;padding:10px 12px;border:1px solid var(--line-strong);border-radius:12px;
+  background:#fff;text-align:left;font-size:14px;font-weight:600;letter-spacing:-.02em;color:var(--ink-2);
+  transition:border-color .14s ease,background .14s ease,color .14s ease;
+}
+.choice small{display:block;font-size:11.5px;font-weight:500;color:var(--ink-3);letter-spacing:0}
+.choice:hover{border-color:var(--ink-3)}
+.choice[aria-checked="true"]{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-strong);box-shadow:inset 0 0 0 1px var(--brand)}
+.choice[aria-checked="true"] small{color:var(--brand-strong);opacity:.82}
+.hint{margin-top:12px;font-size:13px;line-height:1.65;color:var(--ink-2);background:var(--surface);border-radius:10px;padding:10px 12px}
+.hint b{font-weight:600;color:var(--ink)}
+.hint .tag{display:inline-block;margin-right:6px;font-size:11.5px;font-weight:700;color:var(--ink-3);letter-spacing:.02em}
+
+/* plan options */
+.plan-pick{display:grid;gap:8px}
+.plan-opt{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:2px;align-items:baseline;
+  border:1px solid var(--line-strong);border-radius:12px;background:#fff;padding:14px 16px;text-align:left;
+  transition:border-color .14s ease,background .14s ease;
+}
+.plan-opt:hover{border-color:var(--ink-3)}
+.plan-opt[aria-checked="true"]{border-color:var(--brand);background:var(--brand-soft);box-shadow:inset 0 0 0 1px var(--brand)}
+.plan-opt .nm{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;letter-spacing:-.02em}
+.plan-opt .flag{font-size:11px;font-weight:700;color:var(--brand-strong);background:#fff;border:1px solid #cfe0ff;border-radius:999px;padding:2px 8px}
+.plan-opt .for{grid-column:1 / -1;font-size:12.5px;color:var(--ink-3);line-height:1.55}
+.plan-opt .amt{grid-column:1 / -1;margin-top:4px;font-size:19px;font-weight:800;letter-spacing:-.03em}
+.plan-opt .amt small{margin-left:8px;font-size:12px;font-weight:500;color:var(--ink-3);letter-spacing:0}
+
+/* option checkboxes */
+.opt-list{display:grid;gap:8px}
+.opt{
+  display:flex;gap:12px;align-items:flex-start;
+  border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;background:#fff;
+  transition:border-color .14s ease,background .14s ease;
+}
+.opt:hover{border-color:var(--line-strong)}
+.opt:has(input:checked){border-color:#bcd5ff;background:#f8fbff}
+.opt input{
+  flex:0 0 auto;appearance:none;-webkit-appearance:none;width:20px;height:20px;margin:2px 0 0;
+  border:1.5px solid var(--line-strong);border-radius:6px;background:#fff;cursor:pointer;position:relative;
+}
+.opt input:checked{border-color:var(--brand);background:var(--brand)}
+.opt input:checked::after{
+  content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;
+  border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(42deg);
+}
+.opt .body{min-width:0;flex:1 1 auto}
+.opt .t{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:14.5px;font-weight:600;letter-spacing:-.02em}
+.opt .t .p{flex:0 0 auto;font-size:14px;font-weight:700;color:var(--ink);white-space:nowrap}
+.opt .s{margin-top:2px;font-size:12.5px;line-height:1.55;color:var(--ink-3)}
+
+/* ---------- result panel ---------- */
+.result{
+  position:sticky;top:84px;min-width:0;
+  border:1px solid var(--line);border-radius:var(--radius);background:#fff;padding:22px 22px 20px;
+  box-shadow:0 24px 50px -40px rgba(17,20,24,.4);
+}
+.result__top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.result__badge{font-size:12px;font-weight:600;color:var(--ink-2);background:var(--surface);border-radius:999px;padding:4px 10px}
+.result__label{margin-top:14px;font-size:13px;color:var(--ink-3)}
+.result__total{display:flex;align-items:baseline;gap:4px;margin-top:2px}
+.result__total strong{font-size:clamp(34px,3.4vw,44px);font-weight:800;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.result__total span{font-size:20px;font-weight:700}
+.result__vat{margin-top:2px;font-size:13px;color:var(--ink-3)}
+.result__vat b{color:var(--ink-2);font-weight:600}
+
+.hosting{
+  margin-top:16px;display:flex;gap:10px;align-items:flex-start;
+  border:1px solid var(--green-line);background:var(--green-soft);border-radius:12px;padding:12px 14px;
+}
+.hosting .dot{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:var(--green);margin-top:9px;box-shadow:0 0 0 3px rgba(15,138,82,.14)}
+.hosting b{display:block;font-size:14.5px;font-weight:700;color:#0b5c38;letter-spacing:-.02em}
+.hosting small{display:block;margin-top:2px;font-size:12px;line-height:1.55;color:#3c7057}
+
+.result__table{margin-top:18px;border-top:1px solid var(--line)}
+.rr{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.rr .k{color:var(--ink-2);min-width:0}
+.rr .k small{display:block;font-size:11.5px;color:var(--ink-3)}
+.rr .v{flex:0 0 auto;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rr.total{border-bottom:0;padding-top:12px}
+.rr.total .k{color:var(--ink);font-weight:700}
+.rr.total .v{font-size:17px;font-weight:800;letter-spacing:-.02em}
+.rr.rebate .v{color:var(--green)}
+
+.specs{margin-top:16px;display:grid;gap:0;border-top:1px solid var(--line)}
+.specs div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.specs dt{color:var(--ink-3);flex:0 0 auto}
+.specs dd{color:var(--ink-2);font-weight:600;text-align:right;min-width:0}
+
+.lists{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lists h3{font-size:13px;font-weight:700;letter-spacing:-.01em;margin-bottom:8px}
+.lists .inc li,.lists .exc li{position:relative;padding-left:16px;font-size:12.5px;line-height:1.55;color:var(--ink-2);margin-top:6px}
+.lists .inc li::before{content:"";position:absolute;left:1px;top:6px;width:4px;height:8px;border-right:1.6px solid var(--brand);border-bottom:1.6px solid var(--brand);transform:rotate(40deg)}
+.lists .exc li::before{content:"";position:absolute;left:2px;top:9px;width:7px;border-top:1.5px solid #a6aeb9}
+
+.result__actions{margin-top:18px;display:grid;gap:8px}
+.result__paste{margin-top:8px;font-size:12px;color:var(--ink-3);text-align:center;line-height:1.55}
+.result__fine{margin-top:12px;font-size:11.5px;line-height:1.6;color:var(--ink-3)}
+
+/* result change flash */
+.result__total strong.is-flash{animation:flash .32s ease}
+@keyframes flash{0%{color:var(--brand-strong)}100%{color:var(--ink)}}
+
+/* ---------- footer notes ---------- */
+.notes{padding:36px 0 72px;border-top:1px solid var(--line);background:var(--surface)}
+.notes h2{font-size:16px;letter-spacing:-.02em}
+.notes-grid{margin-top:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.note-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.note-card b{display:block;font-size:13.5px;letter-spacing:-.02em}
+.note-card p{margin-top:6px;font-size:12.5px;line-height:1.65;color:var(--ink-3)}
+
+.site-foot{padding:36px 0 56px;font-size:13px;color:var(--ink-3)}
+.site-foot .row{display:flex;gap:24px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.site-foot img{height:20px}
+.site-foot nav{display:flex;gap:18px;flex-wrap:wrap}
+.site-foot nav a:hover{color:var(--ink)}
+.site-foot .copy{margin-top:16px;font-size:12px}
+
+/* ---------- mobile sticky bar ---------- */
+.qbar{display:none}
+.toast{
+  position:fixed;left:50%;bottom:96px;transform:translate(-50%,12px);z-index:120;
+  background:#111418;color:#fff;font-size:13.5px;font-weight:600;border-radius:999px;padding:10px 18px;
+  opacity:0;visibility:hidden;transition:opacity .18s ease,transform .18s ease,visibility .18s;pointer-events:none;
+}
+.toast.is-on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1000px){
+  .studio-grid{grid-template-columns:1fr}
+  .result{position:static}
+  .notes-grid{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .site-head .wrap{height:58px;gap:12px}
+  .site-nav,.head-cta{display:none}
+  .qhero{padding:30px 0 26px}
+  .qhero .back{margin-bottom:16px}
+  .qhero h1{font-size:27px}
+  .qhero .desc{font-size:15px}
+  .studio{padding:22px 0 56px}
+  .step{padding:18px 16px 18px}
+  .cols-4{grid-template-columns:1fr 1fr}
+  .cols-3{grid-template-columns:1fr}
+  .choice{min-height:48px}
+  .result{padding:18px 16px 16px}
+  .lists{grid-template-columns:1fr;gap:12px}
+  .btn{height:50px;font-size:15px}
+  .qbar{
+    display:block;position:fixed;left:0;right:0;bottom:0;z-index:80;
+    background:rgba(255,255,255,.95);backdrop-filter:saturate(150%) blur(12px);
+    border-top:1px solid var(--line);padding:9px 0 calc(9px + env(safe-area-inset-bottom));
+  }
+  .qbar .wrap{display:flex;align-items:center;gap:10px}
+  .qbar p{display:flex;flex-direction:column;line-height:1.3;min-width:0}
+  .qbar small{font-size:11px;color:var(--ink-3)}
+  .qbar b{font-size:16px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .qbar .btn{margin-left:auto;flex:0 0 auto;height:46px;padding:0 14px;font-size:13.5px}
+  .toast{bottom:150px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로가기</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="WeThru 홈">
+      <img src="../assets/wethru-wordmark.png" alt="WeThru" width="112" height="21">
+    </a>
+    <nav class="site-nav" aria-label="주 메뉴">
+      <a href="../index.html#deliverables">받으실 결과물</a>
+      <a href="../index.html#cost">비용 비교</a>
+      <a href="../index.html#plans">상품</a>
+      <a href="./" aria-current="page">예상 견적</a>
+    </nav>
+    <a class="btn btn-blue btn-sm head-cta" href="https://pf.kakao.com/_wRVBX/chat" target="_blank" rel="noopener">카카오톡 상담</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="qhero">
+    <div class="wrap">
+      <p class="back"><a href="../index.html">← 홈페이지로</a></p>
+      <p class="kicker">예상 견적 확인기</p>
+      <h1>고르는 대로 바로 바뀌는,<br>홈페이지 제작 예상 견적</h1>
+      <p class="desc">업종, 페이지 규모, 기본 구성, 추가 옵션을 고르면 예상 견적이 바로 계산됩니다. <b>페이지 수는 늘어도 추가금이 없고</b>, 기본형은 <b>월 호스팅비 0원</b>입니다.</p>
+      <p class="fine">모든 금액은 VAT 별도 기준입니다. 공개 가격표로 계산한 예상 금액이며, 최종 금액과 작업 범위는 상담 후 견적서로 확정합니다.</p>
+    </div>
+  </section>
+
+  <section class="studio" aria-label="홈페이지 제작 예상 견적 계산">
+    <div class="wrap studio-grid">
+
+      <!-- 좌측: 조건 선택 -->
+      <div class="controls">
+
+        <!-- 01 업종 -->
+        <section class="step" aria-labelledby="st-ind-title">
+          <div class="step-head"><span class="step-no">01</span><h2 id="st-ind-title">업종</h2></div>
+          <div class="choice-grid cols-4" role="radiogroup" aria-labelledby="st-ind-title" id="industryGroup">
+            <button type="button" class="choice" role="radio" aria-checked="true" data-industry="interior">인테리어·리모델링</button>
+            <button type="button" class="choice" role="radio" aria-checked="false" data-industry="cafe">카페·음식점</button>
+            <button type="button" class="choice" role="radio" aria-checked="false" data-industry="craft">공방·1인 브랜드</button>
+            <button type="button" class="choice" role="radio" aria-checked="false" data-industry="other">기타 사업장</button>
+          </div>
+          <p class="hint"><span class="tag">업종 구성 예시</span><span id="industryHint">첫 화면 · 시공 사례 · 공정 안내 · 오시는 길 · 상담 폼</span></p>
+          <p class="step-note">업종에 따라 첫 화면과 화면 구성이 달라집니다. 가격은 업종과 상관없이 같은 기준으로 계산합니다.</p>
+        </section>
+
+        <!-- 02 페이지 규모 -->
+        <section class="step" aria-labelledby="st-page-title">
+          <div class="step-head"><span class="step-no">02</span><h2 id="st-page-title">페이지 규모</h2></div>
+          <div class="choice-grid cols-3" role="radiogroup" aria-labelledby="st-page-title" id="pageGroup">
+            <button type="button" class="choice" role="radio" aria-checked="true" data-page="one"><span>1페이지</span><small>섹션 이동형</small></button>
+            <button type="button" class="choice" role="radio" aria-checked="false" data-page="mid"><span>3~5페이지</span><small>메뉴별 페이지</small></button>
+            <button type="button" class="choice" role="radio" aria-checked="false" data-page="many"><span>6페이지 이상</span><small>페이지가 많은 구성</small></button>
+          </div>
+          <p class="hint"><span class="tag">페이지 추가금</span><span id="pageHint"><b>0원</b> · 페이지 수에 따른 추가금은 없습니다.</span></p>
+        </section>
+
+        <!-- 03 기본 구성 -->
+        <section class="step" aria-labelledby="st-plan-title">
+          <div class="step-head"><span class="step-no">03</span><h2 id="st-plan-title">기본 구성</h2></div>
+          <div class="plan-pick" role="radiogroup" aria-labelledby="st-plan-title" id="planGroup">
+            <button type="button" class="plan-opt" role="radio" aria-checked="true" data-plan="core">
+              <span class="nm">코어 <span class="flag">기본 구성</span></span>
+              <span class="amt">790,000원<small>VAT 별도 · 첫 시안 10영업일</small></span>
+              <span class="for">홈페이지에서 문의를 받고 싶다면</span>
+            </button>
+            <button type="button" class="plan-opt" role="radio" aria-checked="false" data-plan="premium">
+              <span class="nm">프리미엄</span>
+              <span class="amt">1,490,000원<small>VAT 별도 · 첫 시안 15영업일</small></span>
+              <span class="for">문의에 더해 예약도 받고 싶다면 · 코어 구성 포함</span>
+            </button>
+            <button type="button" class="plan-opt" role="radio" aria-checked="false" data-plan="ai">
+              <span class="nm">AI 프리미엄</span>
+              <span class="amt">2,500,000원<small>VAT 별도 · 운영비 월 290,000원(VAT 별도)</small></span>
+              <span class="for">상담부터 예약까지 대화로 처리하고 싶다면 · 프리미엄 구성 포함</span>
+            </button>
+          </div>
+          <p class="step-note">디자인·문구 수정은 첫 검수 승인 전까지 횟수 제한이 없습니다. 공개 후 새로 요청하시는 기능은 별도 견적으로 안내합니다.</p>
+        </section>
+
+        <!-- 04 추가 옵션 -->
+        <section class="step" aria-labelledby="st-opt-title">
+          <div class="step-head between">
+            <div class="left"><span class="step-no">04</span><h2 id="st-opt-title">추가 옵션</h2></div>
+            <button type="button" class="text-btn" id="clearOptions">선택 해제</button>
+          </div>
+          <div class="opt-list" id="optionList">
+            <label class="opt">
+              <input type="checkbox" value="aeoDiag">
+              <span class="body">
+                <span class="t"><span>AEO 진단 <small style="font-weight:500;color:var(--ink-3)">· 기존 사이트</small></span><span class="p">190,000원</span></span>
+                <span class="s">질문 20개 측정 · 우선 개선 항목 5개 보고서 · 1일</span>
+              </span>
+            </label>
+            <label class="opt">
+              <input type="checkbox" value="aeoSet">
+              <span class="body">
+                <span class="t"><span>AEO 세팅 <small style="font-weight:500;color:var(--ink-3)">· 기존 사이트</small></span><span class="p">290,000원</span></span>
+                <span class="s">스키마·FAQ·페이지 제목 개선 · 1~3일</span>
+              </span>
+            </label>
+            <label class="opt">
+              <input type="checkbox" value="maint">
+              <span class="body">
+                <span class="t"><span>유지관리 라이트 <small style="font-weight:500;color:var(--ink-3)">· 월</small></span><span class="p">월 50,000원</span></span>
+                <span class="s">월 2건 콘텐츠 교체 · 오류 대응 및 운영 문의</span>
+              </span>
+            </label>
+            <label class="opt">
+              <input type="checkbox" value="reels1">
+              <span class="body">
+                <span class="t"><span>릴스 1편 체험</span><span class="p">150,000원</span></span>
+                <span class="s">제공 영상 편집 · 15~30초 · 기획안 포함 · 취합 수정 1회</span>
+              </span>
+            </label>
+            <label class="opt">
+              <input type="checkbox" value="reels8">
+              <span class="body">
+                <span class="t"><span>릴스 8편 편집</span><span class="p">1,200,000원</span></span>
+                <span class="s">편당 15~30초 · 취합 수정 1회 · 기획안·보고서 포함 · 1편 체험비 전액 차감</span>
+              </span>
+            </label>
+          </div>
+          <p class="step-note">신규 제작에는 <b>AEO 기본 세팅</b>이 포함됩니다. 위 진단·세팅 옵션은 이미 운영 중인 사이트에 적용하는 서비스입니다.</p>
+        </section>
+      </div>
+
+      <!-- 우측: 실시간 예상 견적 -->
+      <aside class="result" id="result" aria-label="예상 견적 결과">
+        <div class="result__top">
+          <p class="kicker">예상 견적</p>
+          <p class="result__badge" id="resultBadge">코어 · 1페이지</p>
+        </div>
+        <p class="result__label">예상 견적 합계 (VAT 별도)</p>
+        <p class="result__total" aria-live="polite"><strong id="totalAmount">790,000</strong><span>원</span></p>
+        <p class="result__vat">VAT 포함 <b id="totalVat">869,000원</b> (부가세 10%)</p>
+
+        <div class="hosting">
+          <span class="dot" aria-hidden="true"></span>
+          <div>
+            <b>월 호스팅비 0원</b>
+            <small id="hostingNote">기본형 · 별도 유료 서버 없이 운영</small>
+          </div>
+        </div>
+
+        <div class="result__table" id="breakdown"></div>
+
+        <dl class="specs" id="specs"></dl>
+
+        <div class="lists">
+          <div class="inc">
+            <h3>포함 내역</h3>
+            <ul id="includeList"></ul>
+          </div>
+          <div class="exc">
+            <h3>별도 (불포함)</h3>
+            <ul id="excludeList"></ul>
+          </div>
+        </div>
+
+        <div class="result__actions">
+          <a class="btn btn-blue btn-block" href="https://pf.kakao.com/_wRVBX/chat" target="_blank" rel="noopener">이 조건으로 카카오톡 상담하기 <span class="arw">↗</span></a>
+          <button type="button" class="btn btn-line btn-block" id="copyBtn">견적 요약 복사</button>
+        </div>
+        <p class="result__paste">요약을 복사해 카카오톡 채팅창에 붙여넣으시면 상담이 더 빨라집니다.</p>
+        <p class="result__fine">이 금액은 WeThru 공개 가격표 기준으로 계산한 예상 금액입니다. 최종 금액과 범위는 상담 후 견적서로 확정합니다. 도메인 이용료, 서버·DB가 필요한 기능의 운영비, 외부 서비스 비용은 별도입니다.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="notes" aria-labelledby="notes-title">
+    <div class="wrap">
+      <h2 id="notes-title">견적을 보실 때 함께 확인해 주세요</h2>
+      <div class="notes-grid">
+        <article class="note-card">
+          <b>페이지 수는 추가금이 없습니다</b>
+          <p>페이지 개수만으로 과금하지 않습니다. 새 기능이나 메뉴·이용 동선·예약 규칙을 다시 설계해야 할 때만 별도 견적으로 안내합니다.</p>
+        </article>
+        <article class="note-card">
+          <b>월 호스팅비 0원이 기본입니다</b>
+          <p>코어는 별도 유료 서버 없이 운영하도록 세팅합니다. 별도로 드는 비용은 도메인 갱신비 정도입니다.</p>
+        </article>
+        <article class="note-card">
+          <b>수정은 첫 검수 승인 전까지</b>
+          <p>처음 정한 화면 기준으로, 첫 검수 승인 전까지 디자인·문구 수정 횟수 제한이 없습니다. 공개 후 새로 요청하시는 기능은 별도입니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="row">
+      <img src="../assets/wethru-wordmark.png" alt="WeThru" width="96" height="18">
+      <nav aria-label="바닥글 메뉴">
+        <a href="https://wethru.com/showroom/">디자인 쇼룸</a>
+        <a href="https://pf.kakao.com/_wRVBX/chat" target="_blank" rel="noopener">카카오톡 상담</a>
+        <a href="https://wethru.com/support/">정부지원사업 찾기</a>
+        <a href="https://wethru.com/legacy/service-guide.html">제작·계약 안내</a>
+        <a href="mailto:ceo@nitual.com">ceo@nitual.com</a>
+      </nav>
+    </div>
+    <p class="copy">대표님과 함께(We), 사업의 어려운 길목을 뚫으며(Through) 성장하겠습니다. © WeThru</p>
+  </div>
+</footer>
+
+<!-- 모바일 하단 고정 CTA -->
+<div class="qbar" role="region" aria-label="카카오톡 상담">
+  <div class="wrap">
+    <p><small>예상 견적 · VAT 별도</small><b id="barAmount">790,000원</b></p>
+    <a class="btn btn-blue" href="https://pf.kakao.com/_wRVBX/chat" target="_blank" rel="noopener">카카오톡 상담 <span class="arw">↗</span></a>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status">견적 요약을 복사했습니다</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var INDUSTRIES = {
+    interior: { label:"인테리어·리모델링", hint:"첫 화면 · 시공 사례 · 공정 안내 · 오시는 길 · 상담 폼" },
+    cafe:     { label:"카페·음식점", hint:"첫 화면 · 메뉴 · 공간 사진 · 오시는 길 · 예약·문의" },
+    craft:    { label:"공방·1인 브랜드", hint:"첫 화면 · 작업물 · 클래스·주문 안내 · 후기 · 문의" },
+    other:    { label:"기타 사업장", hint:"첫 화면 · 서비스 소개 · 사례 · 오시는 길 · 문의" }
+  };
+
+  var PAGES = {
+    one:  { label:"1페이지", note:"첫 화면부터 상담까지 한 페이지에서 이어지는 구성입니다." },
+    mid:  { label:"3~5페이지", note:"시공 사례·메뉴·오시는 길처럼 메뉴를 나누는 구성입니다." },
+    many: { label:"6페이지 이상", note:"페이지가 많아도 추가금은 없습니다. 상담에서 메뉴 구조를 함께 정리합니다." }
+  };
+
+  var PLANS = {
+    core: {
+      name:"코어", price:790000, first:"첫 시안 10영업일",
+      forLine:"홈페이지에서 문의를 받고 싶다면",
+      items:["업종별 화면 구조와 기본 문구","기획·디자인과 모바일 최적화","카카오톡 상담 연결 · 이메일 문의 폼","검색·AEO 기본 세팅","운영 가이드"]
+    },
+    premium: {
+      name:"프리미엄", price:1490000, first:"첫 시안 15영업일",
+      forLine:"문의에 더해 예약도 받고 싶다면",
+      items:["대표 스케줄 표시","폼 기반 예약과 관리자 페이지","3개월 무료 유지보수"]
+    },
+    ai: {
+      name:"AI 프리미엄", price:2500000, first:"VAT 별도", monthly:290000, monthlyLabel:"AI 상담·예약 운영비",
+      forLine:"상담부터 예약까지 대화로 처리하고 싶다면",
+      items:["자주 묻는 질문에 답변","일정 확인 후 예약·변경·취소","AI 응답·예약 모니터링"]
+    }
+  };
+  var PLAN_ORDER = ["core","premium","ai"];
+
+  var OPTIONS = {
+    aeoDiag: { label:"AEO 진단 (기존 사이트)", short:"AEO 진단", price:190000 },
+    aeoSet:  { label:"AEO 세팅 (기존 사이트)", short:"AEO 세팅", price:290000 },
+    maint:   { label:"유지관리 라이트 (월)", short:"유지관리 라이트", price:50000, monthly:true },
+    reels1:  { label:"릴스 1편 체험", short:"릴스 1편 체험", price:150000 },
+    reels8:  { label:"릴스 8편 편집", short:"릴스 8편 편집", price:1200000 }
+  };
+  var OPTION_ORDER = ["aeoDiag","aeoSet","maint","reels1","reels8"];
+  var REELS_REBATE = 150000;
+
+  var state = { industry:"interior", page:"one", plan:"core", options:{} };
+
+  var $ = function(s, r){ return (r||document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+  var fmt = function(n){ return new Intl.NumberFormat("ko-KR").format(Math.round(n)); };
+  var won = function(n){ return fmt(n) + "원"; };
+
+  var totalAmountEl = $("#totalAmount");
+  var lastTotal = 0;
+
+  function planIncludes(planKey){
+    var idx = PLAN_ORDER.indexOf(planKey);
+    var out = [];
+    var core = PLANS.core.items.slice();
+    if (idx >= 0) out = out.concat(core);
+    if (idx >= 1) out = out.concat(PLANS.premium.items);
+    if (idx >= 2) out = out.concat(PLANS.ai.items);
+    if (planKey !== "core"){
+      out.unshift(planKey === "ai" ? "프리미엄 구성 포함" : "코어 구성 포함");
+    }
+    return out;
+  }
+
+  function excludeItems(planKey){
+    var out = [
+      "도메인 이용료",
+      "외부 서비스·AI 사용료 등 제작비 외 비용",
+      "공개 후 새로 요청하는 기능·디자인 변경",
+      "별도 촬영, 원고 대량 작성·사진 정리",
+      "유지관리 라이트 (선택 시 별도)"
+    ];
+    if (planKey === "core") out.push("예약·관리자 페이지 (프리미엄 구성부터 포함)");
+    if (planKey === "premium") {
+      out.push("AI 상담·예약 에이전트 (AI 프리미엄 구성부터 포함)");
+      out.push("예약·관리자 페이지의 서버·DB 운영비 (요건에 따라 별도)");
+    }
+    if (planKey === "ai") out.push("AI 상담·예약 운영비 월 290,000원 (제작비와 별도)");
+    return out;
+  }
+
+  function calc(){
+    var plan = PLANS[state.plan];
+    var rows = [];
+    rows.push({ key:"plan", label:plan.name, sub:"기본 구성", amount:plan.price });
+
+    var optSum = 0;
+    var monthlyItems = [];
+    if (plan.monthly) monthlyItems.push({ label:plan.monthlyLabel, amount:plan.monthly });
+
+    OPTION_ORDER.forEach(function(k){
+      if (!state.options[k]) return;
+      var o = OPTIONS[k];
+      if (o.monthly) {
+        monthlyItems.push({ label:o.short + " (월)", amount:o.price });
+      } else {
+        rows.push({ key:k, label:o.short, amount:o.price });
+        optSum += o.price;
+      }
+    });
+
+    var rebate = (state.options.reels1 && state.options.reels8) ? REELS_REBATE : 0;
+    var supply = plan.price + optSum - rebate;
+    var vat = Math.round(supply * 0.1);
+    var totalWithVat = supply + vat;
+
+    var monthlyTotal = monthlyItems.reduce(function(s, m){ return s + m.amount; }, 0);
+    var yearTotal = supply + monthlyTotal * 12;
+
+    return {
+      plan:plan, rows:rows, optSum:optSum, rebate:rebate,
+      supply:supply, vat:vat, totalWithVat:totalWithVat,
+      monthlyItems:monthlyItems, monthlyTotal:monthlyTotal, yearTotal:yearTotal
+    };
+  }
+
+  function render(){
+    var c = calc();
+    var planKey = state.plan;
+    var ind = INDUSTRIES[state.industry];
+    var pg = PAGES[state.page];
+    var optionKeys = OPTION_ORDER.filter(function(k){ return state.options[k]; });
+
+    // 선택 버튼 상태
+    $$("#industryGroup .choice").forEach(function(b){ b.setAttribute("aria-checked", String(b.dataset.industry === state.industry)); });
+    $$("#pageGroup .choice").forEach(function(b){ b.setAttribute("aria-checked", String(b.dataset.page === state.page)); });
+    $$("#planGroup .plan-opt").forEach(function(b){ b.setAttribute("aria-checked", String(b.dataset.plan === state.plan)); });
+    $("#industryHint").textContent = ind.hint;
+    $("#pageHint").innerHTML = "<b>0원</b> · " + pg.note;
+
+    // 배지
+    $("#resultBadge").textContent = c.plan.name + " · " + pg.label;
+
+    // 합계
+    totalAmountEl.textContent = fmt(c.supply);
+    $("#totalVat").textContent = won(c.totalWithVat);
+    $("#barAmount").textContent = won(c.supply) + " (VAT 별도)";
+    if (c.supply !== lastTotal) {
+      totalAmountEl.classList.remove("is-flash");
+      void totalAmountEl.offsetWidth;
+      totalAmountEl.classList.add("is-flash");
+      lastTotal = c.supply;
+    }
+
+    // 월 호스팅 안내
+    var hostNote = "기본형 · 별도 유료 서버 없이 운영";
+    if (planKey === "premium") hostNote = "예약·관리자 페이지는 서버·DB 운영비가 별도로 발생할 수 있습니다.";
+    if (planKey === "ai") hostNote = "AI 상담·예약 운영비 월 290,000원은 별도입니다. (VAT 별도)";
+    $("#hostingNote").textContent = hostNote;
+
+    // 내역
+    var html = "";
+    c.rows.forEach(function(r){
+      html += '<div class="rr"><span class="k">' + r.label + (r.sub ? ' <small>' + r.sub + '</small>' : '') + '</span><span class="v">' + won(r.amount) + '</span></div>';
+    });
+    html += '<div class="rr"><span class="k">페이지 수 추가금 <small>페이지 수에 따른 추가금 없음</small></span><span class="v">0원</span></div>';
+    if (c.rebate) {
+      html += '<div class="rr rebate"><span class="k">릴스 8편 전환 체험비 차감</span><span class="v">−' + won(c.rebate) + '</span></div>';
+    }
+    if (c.monthlyItems.length) {
+      c.monthlyItems.forEach(function(m){
+        html += '<div class="rr"><span class="k">' + m.label + ' <small>매월</small></span><span class="v">월 ' + won(m.amount) + '</span></div>';
+      });
+    }
+    html += '<div class="rr total"><span class="k">합계 (VAT 별도)</span><span class="v">' + won(c.supply) + '</span></div>';
+    $("#breakdown").innerHTML = html;
+
+    // 조건 요약
+    var specs = [
+      ["업종", ind.label],
+      ["페이지 규모", pg.label + " (추가금 0원)"],
+      ["기본 구성", c.plan.name],
+      ["추가 옵션", optionKeys.length ? optionKeys.map(function(k){ return OPTIONS[k].short; }).join(", ") : "없음"],
+      ["첫 1년 합계", won(c.yearTotal) + " (제작비" + (c.monthlyTotal ? " + 월 반복비 12개월" : "") + ")"]
+    ];
+    $("#specs").innerHTML = specs.map(function(s){
+      return "<div><dt>" + s[0] + "</dt><dd>" + s[1] + "</dd></div>";
+    }).join("");
+
+    // 포함 / 별도
+    $("#includeList").innerHTML = planIncludes(planKey).map(function(t){ return "<li>" + t + "</li>"; }).join("");
+    $("#excludeList").innerHTML = excludeItems(planKey).map(function(t){ return "<li>" + t + "</li>"; }).join("");
+
+    return c;
+  }
+
+  function summaryText(){
+    var c = calc();
+    var ind = INDUSTRIES[state.industry];
+    var pg = PAGES[state.page];
+    var optionKeys = OPTION_ORDER.filter(function(k){ return state.options[k]; });
+    var optLines = optionKeys.map(function(k){
+      var o = OPTIONS[k];
+      return "  - " + o.label + (o.monthly ? " · 월 " : " · ") + won(o.price);
+    });
+    var lines = [
+      "[WeThru 홈페이지 제작 예상 견적]",
+      "업종: " + ind.label,
+      "페이지 규모: " + pg.label + " (페이지 추가금 0원)",
+      "기본 구성: " + c.plan.name + " " + won(c.plan.price) + " (VAT 별도)",
+      "추가 옵션: " + (optLines.length ? "" : "없음")
+    ].concat(optLines);
+    if (c.rebate) lines.push("  - 릴스 8편 전환 체험비 차감 −" + won(c.rebate));
+    lines.push("————————————");
+    lines.push("예상 견적 합계: " + won(c.supply) + " (VAT 별도)");
+    lines.push("VAT 포함: " + won(c.totalWithVat));
+    lines.push("월 반복 비용: " + (c.monthlyItems.length ? c.monthlyItems.map(function(m){ return m.label + " 월 " + won(m.amount); }).join(", ") + " · " : "") + "월 호스팅비 0원");
+    lines.push("포함: " + planIncludes(state.plan).join(", "));
+    lines.push("별도: " + excludeItems(state.plan).join(", "));
+    lines.push("※ 공개 가격표 기준 예상 금액입니다. 최종 금액과 범위는 상담 후 확정됩니다.");
+    lines.push("문의: https://pf.kakao.com/_wRVBX/chat");
+    return lines.join("\n");
+  }
+
+  // 선택 이벤트
+  $("#industryGroup").addEventListener("click", function(e){
+    var b = e.target.closest("[data-industry]");
+    if (!b) return;
+    state.industry = b.dataset.industry;
+    render();
+  });
+  $("#pageGroup").addEventListener("click", function(e){
+    var b = e.target.closest("[data-page]");
+    if (!b) return;
+    state.page = b.dataset.page;
+    render();
+  });
+  $("#planGroup").addEventListener("click", function(e){
+    var b = e.target.closest("[data-plan]");
+    if (!b) return;
+    state.plan = b.dataset.plan;
+    render();
+  });
+  $("#optionList").addEventListener("change", function(e){
+    var cb = e.target;
+    if (cb.type !== "checkbox") return;
+    state.options[cb.value] = cb.checked;
+    render();
+  });
+  $("#clearOptions").addEventListener("click", function(){
+    state.options = {};
+    $$("#optionList input[type=checkbox]").forEach(function(c){ c.checked = false; });
+    render();
+  });
+
+  // 복사
+  var toast = $("#toast");
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add("is-on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("is-on"); }, 2200);
+  }
+  $("#copyBtn").addEventListener("click", function(){
+    var text = summaryText();
+    var done = function(){ showToast("견적 요약을 복사했습니다"); };
+    var fallback = function(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly","");
+      ta.style.position = "fixed"; ta.style.top = "-1000px";
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+      document.body.removeChild(ta);
+      showToast(ok ? "견적 요약을 복사했습니다" : "복사가 안 되면 화면의 내역을 직접 선택해 주세요");
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
