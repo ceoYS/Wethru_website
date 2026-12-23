@@ -1155,7 +1155,53 @@ body:has(.concept-view[open]) { overflow: hidden; }
 }
 .q-foot { margin-top: 16px; text-align: center; }
 
-/* ---------- SEC.14 diagnosis ---------- */
+/* ---------- SEC.14 working standards ---------- */
+
+.standards-table {
+  --inset: clamp(20px, 2.5vw, 36px);
+  width: 100%; table-layout: fixed; border-spacing: 0; overflow: hidden;
+  border: 1px solid var(--line); border-radius: var(--radius-lg);
+  background: var(--surface); color: var(--ink-3); text-align: left;
+  font-size: 16px; line-height: 1.6;
+}
+.standards-table th {
+  padding: 24px var(--inset); font-size: 20px; letter-spacing: -.025em;
+  text-align: left; font-weight: 600; color: var(--ink-2);
+}
+.standards-table td {
+  position: relative; vertical-align: top; border-top: 1px solid var(--line-strong);
+  padding: 20px var(--inset) 20px calc(var(--inset) + 26px); text-wrap: pretty;
+}
+.standards-table :is(th, td):last-child {
+  background: var(--ink); border-color: #ECECEC; color: var(--bg);
+}
+.standards-table td::before {
+  content: ""; position: absolute; left: var(--inset); top: calc(20px + .8em);
+  width: 12px; border-top: 1px solid var(--ink-4);
+}
+.standards-table td:last-child::before {
+  height: 6px; border: solid var(--accent-ink); border-width: 0 0 2px 2px;
+  transform: translateY(-75%) rotate(-45deg);
+}
+.standards-table code { font: inherit; }
+.standards-table :is(span, strong) { display: inline-block; }
+.standards-table strong { color: var(--accent-ink); font-weight: 600; }
+.standards-note { margin-top: 30px; text-align: center; text-wrap: balance; font-weight: 380; }
+.standards-note strong { color: var(--accent); font-weight: 500; }
+.standards-note br { display: none; }
+@media (max-width: 767px) {
+  /* Group each column under its own heading without duplicating the copy. */
+  .standards-table { --inset: 18px; display: grid; grid-template-columns: 1fr; font-size: 15px; }
+  .standards-table :is(thead, tbody, tr) { display: contents; }
+  .standards-table :is(th, td):last-child { order: 1; }
+  .standards-table th { font-size: 17px; padding-block: 16px; }
+  .standards-table td { padding-block: 12px; padding-left: calc(var(--inset) + 22px); }
+  .standards-table td::before { top: calc(12px + .8em); }
+  .standards-note { margin-top: 20px; font-size: 15px; }
+  .standards-note br { display: inline; }
+}
+
+/* ---------- SEC.15 diagnosis ---------- */
 
 .sec--diag { background: var(--bg-alt); }
 .form-assurance {
