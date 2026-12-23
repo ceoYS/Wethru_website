@@ -38,6 +38,21 @@
     });
   }
 
+  /* Keep only one copy of each moving row in the reading order. */
+  document.querySelectorAll(".motion-toggle").forEach(function (button) {
+    var strip = document.getElementById(button.getAttribute("aria-controls"));
+    strip.querySelectorAll(".wall-set, .qmset").forEach(function (set) {
+      var copy = set.cloneNode(true);
+      copy.setAttribute("aria-hidden", "true");
+      set.parentNode.appendChild(copy);
+    });
+    button.hidden = false;
+    button.addEventListener("click", function () {
+      var paused = strip.classList.toggle("is-paused");
+      button.setAttribute("aria-pressed", String(paused));
+    });
+  });
+
   /* FAQ accordion: one open at a time */
   var details = Array.prototype.slice.call(document.querySelectorAll(".faq-list details"));
   details.forEach(function (d) {
