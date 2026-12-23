@@ -54,7 +54,7 @@
   });
 
   /* Keep every example in the document. On narrow screens compare one topic at a time. */
-  function addPicker(selector, label, choices, groups) {
+  function addPicker(selector, label, choices, groups, initial = 0) {
     var grid = document.querySelector(selector);
     if (!grid) return;
     var picker = document.createElement("div");
@@ -81,10 +81,11 @@
       return button;
     });
     grid.before(picker);
-    select(0);
+    select(initial);
   }
   addPicker(".ba-grid", "상담 전후 비교 항목", ["상담 예약", "AI 답변", "지도 정보"],
     [".ba-col--before .mock", ".ba-col--after .mock"]);
+  addPicker("#setup .stage-grid", "셋업 화면", ["질문표", "정보 지도", "안내 페이지"], [".stage-card"], 1);
   addPicker("#analysis .stage-grid", "분석 화면", ["검색 조건", "인용 출처"], [".stage-card"]);
   addPicker("#execution .stage-grid", "실행 화면", ["콘텐츠", "발행 채널", "검색 설정"], [".stage-card"]);
 
@@ -110,12 +111,12 @@
   var viewer = document.querySelector(".concept-view");
   if (viewer && viewer.showModal) {
     var content = viewer.querySelector(".concept-content");
-    document.querySelectorAll(".concept, .industry-tags a").forEach(function (link) {
+    document.querySelectorAll(".concept, .scene-open").forEach(function (link) {
       link.setAttribute("aria-haspopup", "dialog");
       link.addEventListener("click", function (event) {
         if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
         event.preventDefault();
-        var card = link.classList.contains("concept") ? link : document.querySelector(link.hash);
+        var card = link.classList.contains("concept") ? link : document.getElementById(link.hash.slice(1));
         viewer.querySelector("#concept-view-title").textContent =
           "콘셉트 시안 · " + card.querySelector(".concept-label").textContent;
         viewer.querySelector(".concept-description").textContent = card.dataset.description;
@@ -130,6 +131,101 @@
     viewer.addEventListener("click", function (event) {
       if (event.target === viewer) viewer.close();
     });
+  }
+
+  /* Connect the question a visitor picks to the matching concept and quote. */
+  const scene = document.getElementById("scene");
+  if (scene) {
+    const tabs = Array.from(document.querySelectorAll(".industry-tabs button"));
+    const industry = document.getElementById("estimate-industry");
+    function showIndustry(tab) {
+      const { industry: id, question, path, photo } = tab.dataset;
+      const target = document.getElementById("concept-" + id);
+      const label = target.querySelector(".concept-label").textContent;
+      tabs.forEach(item => item.setAttribute("aria-pressed", String(item === tab)));
+      const image = scene.querySelector("img");
+      image.src = "assets/concepts/" + photo + ".jpg";
+      const [first, last] = question.split("|");
+      scene.querySelector(".scene-story p").replaceChildren(first, document.createElement("br"), last);
+      scene.querySelector(".scene-story span").textContent = path;
+      scene.querySelector(".scene-tag span").textContent = "0" + (tabs.indexOf(tab) + 1) + " / 05";
+      scene.querySelector("a").href = "#" + target.id;
+      scene.querySelector("a").setAttribute("aria-label", label + " 시안 확대");
+      document.querySelector(".scene-estimate span").textContent = label;
+      if (industry.value !== id) {
+        industry.value = id;
+        industry.dispatchEvent(new Event("change"));
+      }
+    }
+    industry.addEventListener("change", () => {
+      const tab = tabs.find(item => item.dataset.industry === industry.value);
+      if (tab.getAttribute("aria-pressed") !== "true") showIndustry(tab);
+    });
+    tabs.forEach(tab => tab.addEventListener("click", () => {
+      showIndustry(tab);
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches && scene.animate) {
+        scene.querySelector(".scene-story").animate(
+          [{ opacity: 0.4, transform: "translateY(7px)" }, { opacity: 1, transform: "none" }],
+          { duration: 320, easing: "ease-out" }
+        );
+      }
+    }));
+    showIndustry(tabs.find(tab => tab.getAttribute("aria-pressed") === "true"));
+    document.querySelector(".industry-tabs").hidden = false;
+  }
+
+  /* On mobile keep the process overview visible and open the desired stage on demand. */
+  document.querySelectorAll("#analysis, #execution, #report").forEach(section => {
+    const title = section.querySelector("h2");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "stage-expander";
+    button.setAttribute("aria-expanded", "false");
+    const wrap = section.querySelector(".wrap");
+    wrap.id = section.id + "-detail";
+    button.setAttribute("aria-controls", wrap.id);
+    button.append(section.querySelector(".kicker").cloneNode(true), title.textContent);
+    button.addEventListener("click", () => {
+      button.setAttribute("aria-expanded", String(button.getAttribute("aria-expanded") !== "true"));
+    });
+    section.prepend(button);
+    function revealHash() {
+      if (location.hash === "#" + section.id) button.setAttribute("aria-expanded", "true");
+    }
+    document.querySelector(`.proc-name[href="#${section.id}"]`)?.addEventListener("click", () => {
+      button.setAttribute("aria-expanded", "true");
+    });
+    window.addEventListener("hashchange", revealHash);
+    revealHash();
+  });
+
+  const comparison = document.querySelector(".comparison");
+  if (comparison) {
+    const button = document.createElement("button");
+    button.className = "compare-toggle";
+    button.type = "button";
+    button.setAttribute("aria-expanded", "false");
+    button.setAttribute("aria-controls", "price-comparison");
+    comparison.id = "price-comparison";
+    button.textContent = "비교 항목 4개 더 보기 ＋";
+    button.addEventListener("click", () => {
+      const show = button.getAttribute("aria-expanded") === "false";
+      button.setAttribute("aria-expanded", String(show));
+      button.textContent = show ? "추가 항목 접기 −" : "비교 항목 4개 더 보기 ＋";
+    });
+    comparison.after(button);
+  }
+
+  /* Keep content visible even when scripts or observers are unavailable. */
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const reveal = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("in-view");
+        observer.unobserve(entry.target);
+      });
+    }, { rootMargin: "0px 0px -5%" });
+    document.querySelectorAll(".client-feature, .concepts, .proc, .diag, .estimate, .gantt, .diag-copy").forEach(node => reveal.observe(node));
   }
 
   /* FAQ accordion: one open at a time */

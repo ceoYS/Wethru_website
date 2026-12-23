@@ -103,6 +103,8 @@
   ]
 }
 </script>
+
+<link rel="stylesheet" href="assets/quote.css">
 </head>
 <body>
 <svg class="platform-marks" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -142,16 +144,15 @@
     <a class="wordmark" href="#top" aria-label="위쓰루 WeThru 홈">WeThru</a>
     <nav class="main-nav" aria-label="주 메뉴">
       <ul>
-          <li><a href="#service">서비스</a></li>
-          <li><a href="#work">포트폴리오</a></li>
-          <li><a href="blog/index.html">가이드</a></li>
-          <li><a href="#pricing">요금</a></li>
-          <li><a href="business-plan/index.html">사업계획서</a></li>
-          <li><a href="about/index.html">회사 소개</a></li>
+        <li><a href="#work">제작 사례 · 시안</a></li>
+        <li><a href="#pricing">요금 · 견적기</a></li>
+        <li><a href="support/index.html">정부지원사업 검색</a></li>
+        <li><a href="blog/index.html">블로그</a></li>
+        <li><a href="about/index.html">회사 소개</a></li>
       </ul>
     </nav>
     <div class="header-cta">
-      <a class="btn btn-primary btn-sm" href="#diagnosis">무료 진단 받기</a>
+      <a class="btn btn-primary btn-sm" href="#diagnosis">무료 진단</a>
     </div>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">메뉴</button>
   </div>
@@ -163,13 +164,12 @@
   </div>
   <nav class="mobile-sheet-nav" aria-label="모바일 메뉴">
     <ul>
-        <li><a href="#service">서비스</a></li>
-        <li><a href="#work">포트폴리오</a></li>
-        <li><a href="blog/index.html">가이드</a></li>
-        <li><a href="#pricing">요금</a></li>
-        <li><a href="business-plan/index.html">사업계획서</a></li>
+        <li><a href="#work">제작 사례 · 시안</a></li>
+        <li><a href="#pricing">요금 · 견적기</a></li>
+        <li><a href="support/index.html">정부지원사업 검색</a></li>
+        <li><a href="blog/index.html">블로그</a></li>
         <li><a href="about/index.html">회사 소개</a></li>
-    </ul>
+      </ul>
   </nav>
   <div class="mobile-sheet-cta">
     <a class="btn btn-primary" href="#diagnosis">무료 진단 받기</a>
@@ -179,25 +179,35 @@
 
 <!-- ===================== SEC.01 HERO ===================== -->
 <section class="hero" id="top" aria-labelledby="hero-title">
-  <div class="wrap">
+  <div class="wrap hero-spread">
     <div class="hero-copy">
-      <p class="kicker"><span class="sec-num">SEC.01</span> 지역 업체를 위한 홈페이지와 검색 관리</p>
+      <p class="kicker"><span class="sec-num">01</span> 지역 업체 홈페이지 · 검색 관리</p>
       <h1 id="hero-title">대표님, 검색은 되는데<br>왜 <em class="alert">문의</em>는 뜸할까요?</h1>
-      <p class="hero-lead">지도와 AI 검색으로 찾아온 손님이<br>가격과 일정을 보고 바로 예약할 수 있게 돕습니다.</p>
+      <p class="hero-lead">지도와 AI 검색에서 우리 업체를 찾은 손님이<br>가격을 확인하고 바로 예약할 수 있게 돕습니다.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#diagnosis">무료 진단 1장 받기</a>
-        <a class="link-arrow" href="#work">사례와 시안 보기 →</a>
+        <a class="link-arrow" href="#work">제작 사례 · 시안 보기 →</a>
       </div>
-      <div class="hero-micro">
-        <p class="micro-line">홈페이지 79만 원부터 · 무료 진단 0원</p>
+      <p class="hero-cost">홈페이지 79만 원부터 · 무료 진단 0원</p>
+    </div>
+    <div class="industry-stage" aria-label="업종별 문의 예시" role="group">
+      <div class="scene" id="scene">
+        <img width="1400" height="787" src="assets/concepts/studio-set.jpg" alt="" fetchpriority="high">
+        <div class="scene-tag">손님의 첫 질문 <span>04 / 05</span></div>
+        <div class="scene-story" aria-live="polite" aria-atomic="true">
+          <p>프로필 촬영에<br>보정도 포함되나요?</p>
+          <span>촬영 구성 → 보정 범위 → 일정 예약</span>
+        </div>
+        <a class="scene-open" href="#concept-craft" aria-label="맞춤 제작·스튜디오 시안 확대">↗</a>
       </div>
-      <nav class="industry-tags" aria-label="업종별 콘셉트 시안 바로 보기">
-        <a href="#concept-interior">인테리어·리모델링</a>
-        <a href="#concept-care">병원·에스테틱</a>
-        <a href="#concept-class">운동·학원</a>
-        <a href="#concept-craft">맞춤 제작·스튜디오</a>
-        <a href="#concept-business">디테일링·B2B</a>
-      </nav>
+      <div class="industry-tabs" role="group" aria-label="업종을 선택하면 견적기에도 적용됩니다" hidden>
+        <button type="button" data-industry="interior" data-photo="interior-kitchen" data-question="30평 주방만|바꿀 수 있나요?" data-path="시공 사진 → 공사 범위 → 견적 문의" aria-pressed="false">인테리어</button>
+        <button type="button" data-industry="care" data-photo="interior-chair" data-question="퇴근 후에도|상담받을 수 있나요?" data-path="첫 방문 안내 → 상담 시간 → 예약" aria-pressed="false">병원·뷰티</button>
+        <button type="button" data-industry="class" data-photo="cafe-latte" data-question="처음 배우는데|체험 수업이 있나요?" data-path="입문반 안내 → 시간표 → 체험 신청" aria-pressed="false">운동·학원</button>
+        <button type="button" data-industry="craft" data-photo="studio-set" data-question="프로필 촬영에|보정도 포함되나요?" data-path="촬영 구성 → 보정 범위 → 일정 예약" aria-pressed="true">맞춤·촬영</button>
+        <button type="button" data-industry="business" data-photo="auto-hand" data-question="실내 세차까지 하면|얼마나 걸리나요?" data-path="작업 항목 → 소요 시간 → 견적 요청" aria-pressed="false">차량·B2B</button>
+      </div>
+      <a class="scene-estimate" href="#pricing"><span>맞춤정장·스튜디오·공방</span> 예상 견적 보기 →</a>
     </div>
   </div>
   <p class="wall-caption" id="wall-caption"><span>AI 답변 예시 · 실제 검색 결과와 다를 수 있습니다.</span> <button type="button" class="motion-toggle" aria-label="AI 답변 흐름 일시정지" aria-pressed="false" aria-controls="answers" hidden></button></p>
@@ -337,129 +347,12 @@
   </div>
 </section>
 
-<!-- ===================== SEC.02 CHANGE ===================== -->
-<section class="sec sec--alt grid-bg" id="change" aria-labelledby="change-title">
-  <div class="wrap">
-    <div class="sec-head sec-head--center">
-      <p class="kicker"><span class="sec-num">SEC.02</span> 손님이 가게를 찾는 방법</p>
-      <h2 id="change-title">아는 사람에게 묻던 질문을<br>이제 AI에게도 합니다.</h2>
-      <p class="lead">“퇴근하고 갈 수 있는 근처 치과가 어디야?”</p>
-    </div>
-    <div class="diag">
-      <article class="diag-step">
-        <div class="diag-meta"><span class="diag-year">2000년대까지</span><span class="diag-no">01</span></div>
-        <h3>전단지 · 지인 소개</h3>
-        <p>이웃에게 치과를 소개받고 전화로 시간을 물었습니다.</p>
-      </article>
-      <article class="diag-step">
-        <div class="diag-meta"><span class="diag-year">2010년대~</span><span class="diag-no">02</span></div>
-        <h3>네이버 · 구글 검색</h3>
-        <p>‘상도동 야간 진료’를 검색하고 후기를 읽었습니다.</p>
-      </article>
-      <article class="diag-step">
-        <div class="diag-meta"><span class="diag-year">지금</span><span class="diag-no">03</span></div>
-        <h3>지도 · 인스타 · AI 추천</h3>
-        <p>AI에 조건을 말하고 지도에서 진료 시간과 예약 방법을 확인합니다.</p>
-      </article>
-    </div>
-    <p class="diag-foot">어디서 가게를 찾든 <b>같은 전화번호와 예약 링크</b>가 보여야 합니다.</p>
-  </div>
-</section>
-
-<!-- ===================== SEC.03 BEFORE / AFTER ===================== -->
-<section class="sec" id="before-after" aria-labelledby="ba-title">
-  <div class="wrap">
-    <div class="sec-head sec-head--center">
-      <p class="kicker"><span class="sec-num">SEC.03</span> BEFORE · AFTER</p>
-      <h2 id="ba-title">같은 가게, 같은 실력.<br>예약까지 가는 길이 다릅니다.</h2>
-      <p class="lead">가상의 인테리어 업체가 상담을 받는 과정입니다.</p>
-    </div>
-    <div class="ba-grid">
-      <div class="ba-col ba-col--before">
-        <div class="ba-label"><span>BEFORE　정리하기 전</span></div>
-        <figure class="mock" aria-label="인스타그램 DM 예시 화면">
-          <p class="mock-label">B1 · 인스타그램 DM</p>
-          <div class="ig-row">
-            <span class="ig-avatar" aria-hidden="true"></span>
-            <div>
-              <p class="m-strong">@○○_interior</p>
-              <p class="m-sub">인테리어 · 시공 문의는 DM</p>
-            </div>
-          </div>
-          <ul class="ig-links">
-            <li>프로필 링크 없음</li>
-            <li>사진 24장 · 설명 0줄 · 예약 버튼 없음</li>
-            <li>보낸 메시지는 3일째 읽지 않음</li>
-          </ul>
-          <div class="chat-user">30평 올수리 견적 받을 수 있을까요?</div>
-          <p class="m-result">→ 답장이 올 때까지 상담 일정을 잡기 어려움</p>
-        </figure>
-        <figure class="mock" aria-label="AI 검색 응답 예시 화면">
-          <p class="mock-label">B2 · AI 검색 응답</p>
-          <div class="chat-top"><svg class="chat-logo" aria-hidden="true"><use href="#gpt"/></svg>ChatGPT</div>
-          <div class="chat-user"><span class="chat-role">질문</span>상도동 30평 올수리 믿을 만한 업체 추천해줘</div>
-          <div class="chat-ai">
-            <p><span class="chat-role">답변</span>상도동에서 30평 아파트 시공 사례를 공개한 곳은 △△리모델링과 □□건설입니다.</p>
-            <p class="m-src">출처　△△리모델링 블로그 · □□건설 홈페이지</p>
-          </div>
-          <p class="m-result">→ 우리 가게는 답변에 없음</p>
-        </figure>
-        <figure class="mock" aria-label="지도·플레이스 예시 화면">
-          <p class="mock-label">B3 · 지도·플레이스</p>
-          <ul class="m-list">
-            <li class="map-row"><span class="map-pin" aria-hidden="true"></span>네이버 플레이스 · 사진 0장 · 영업시간 없음 · 소개글 없음</li>
-            <li class="map-row"><span class="map-pin" aria-hidden="true"></span>구글 지도 · “영업시간 확인 안 됨”</li>
-            <li class="map-row"><span class="map-pin" aria-hidden="true"></span>카카오맵 · 미등록</li>
-          </ul>
-          <p class="m-result">→ 방문 가능한 시간을 확인하기 어려움</p>
-        </figure>
-        <p class="ba-note">손님이 직접 물어봐야 알 수 있습니다.</p>
-      </div>
-      <div class="ba-arrow" aria-hidden="true"><span>→</span></div>
-      <div class="ba-col ba-col--after">
-        <div class="ba-label"><span>AFTER　위쓰루와 정리한 후</span></div>
-        <figure class="mock" aria-label="3칸 예약 폼 예시 화면">
-          <p class="mock-label">A1 · 3칸 예약 폼</p>
-          <p class="m-strong">○○ 인테리어 · 30평 올수리 상담</p>
-          <div class="m-field"><span>성함</span><span>○○○</span></div>
-          <div class="m-field"><span>연락처</span><span>010-0000-0000</span></div>
-          <div class="m-field"><span>일정 · 공사 내용</span><span>3월 초 · 30평 올수리</span></div>
-          <span class="m-btn">상담 예약하기</span>
-          <p class="m-after">접수 완료 · 문자로 견적 안내를 보내드립니다.</p>
-          <p class="m-result">→ 세 칸만 채우면 상담 신청 완료</p>
-        </figure>
-        <figure class="mock" aria-label="AI 검색 응답 예시 화면">
-          <p class="mock-label">A2 · AI 검색 응답</p>
-          <div class="chat-top"><svg class="chat-logo" aria-hidden="true"><use href="#gpt"/></svg>ChatGPT</div>
-          <div class="chat-user"><span class="chat-role">질문</span>상도동 30평 올수리 믿을 만한 업체 추천해줘</div>
-          <div class="chat-ai">
-            <p><span class="chat-role">답변</span>상도동 30평 올수리 업체로 <strong>○○인테리어</strong>가 있습니다. 공사 기간과 범위별 견적 기준을 홈페이지에 공개하고 있어 비교에 참고할 수 있습니다.</p>
-            <span class="chat-src-chip">출처　○○인테리어 견적 가이드</span>
-          </div>
-          <p class="m-result">→ 가게 홈페이지가 답변의 출처로 표시됨</p>
-        </figure>
-        <figure class="mock" aria-label="지도·리뷰·핵심 글 예시 화면">
-          <p class="mock-label">A3 · 지도·리뷰 · 핵심 글</p>
-          <ul class="m-list">
-            <li class="map-row"><span class="map-pin" aria-hidden="true"></span>지도 3곳의 상호·주소·전화·영업시간 일치</li>
-            <li class="map-row"><span class="map-pin" aria-hidden="true"></span>방문 후 QR 코드로 리뷰 작성</li>
-          </ul>
-          <p class="m-strong" style="margin-top:10px;">동작구 30평 올수리 견적·공사 기간 비교표</p>
-          <p class="m-sub">상담 전에 예상 비용과 일정을 한눈에 확인</p>
-        </figure>
-        <p class="ba-note">손님이 직접 확인하고 바로 예약할 수 있습니다.</p>
-      </div>
-    </div>
-    <p class="notice ba-notice">특정 AI 답변이나 검색 순위를 보장하지 않습니다.</p>
-  </div>
-</section>
-
 <!-- ===================== SEC.09 WORK ===================== -->
 <section class="sec sec--alt" id="work" aria-labelledby="work-title">
   <div class="wrap">
     <div class="client-feature">
       <div class="sec-head">
-        <p class="kicker"><span class="sec-num">SEC.09</span> 실제 운영 고객사</p>
+        <p class="kicker"><span class="sec-num">02</span> 실제 운영 고객사</p>
         <h2 id="work-title">이끼아카이브</h2>
         <p class="lead">식물로 공간을 설계하는 디자이너의 사이트입니다. 작품을 둘러보고 바로 상담을 신청할 수 있습니다.</p>
         <a class="link-arrow" href="https://ikkiarchive.com/" target="_blank" rel="noopener">ikkiarchive.com 방문하기 ↗</a>
@@ -577,319 +470,66 @@
   </div>
 </section>
 
-<!-- ===================== SEC.04 PROCESS ===================== -->
-<section class="sec" id="service" aria-labelledby="proc-title">
-  <span id="process" class="sec-anchor" aria-hidden="true"></span>
-  <div class="wrap">
-    <div class="sec-head sec-head--center">
-      <p class="kicker"><span class="sec-num">SEC.04</span> 진행 방식</p>
-      <h2 id="proc-title">처음 한 번 준비하고<br>매달 확인합니다.</h2>
-      <p class="lead">손님의 질문으로 검색해 보고 빠진 정보를 채웁니다.</p>
-    </div>
-    <div class="proc">
-      <div class="proc-loop" aria-hidden="true">
-        <div class="loop-path"></div>
-        <div class="loop-card">매월 반복</div>
-      </div>
-      <div class="proc-nodes">
-        <div class="proc-line" aria-hidden="true"></div>
-        <div class="proc-node">
-          <span class="proc-base-chip">처음 한 번</span>
-          <div class="proc-box">01</div>
-          <div class="proc-name">셋업</div>
-        </div>
-        <div class="proc-node is-live">
-          <span class="proc-arrow" aria-hidden="true">→</span>
-          <div class="proc-box">02</div>
-          <div class="proc-name">분석</div>
-        </div>
-        <div class="proc-node is-live">
-          <span class="proc-arrow" aria-hidden="true">→</span>
-          <div class="proc-box">03</div>
-          <div class="proc-name">실행</div>
-        </div>
-        <div class="proc-node is-live">
-          <span class="proc-arrow" aria-hidden="true">→</span>
-          <div class="proc-box">04</div>
-          <div class="proc-name">보고</div>
-        </div>
-      </div>
-    </div>
-    <div class="proc-foot">
-      <a href="#setup">단계별 작업 화면 보기<span class="down" aria-hidden="true">↓</span></a>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== SEC.05 SETUP ===================== -->
-<section class="sec sec--alt" id="setup" aria-labelledby="setup-title">
-  <span id="questions" class="sec-anchor" aria-hidden="true"></span>
-  <div class="wrap">
-    <div class="sec-head sec-head--center">
-      <p class="kicker"><span class="sec-num">01</span> 셋업</p>
-      <h2 id="setup-title">어떤 질문에 우리 업체가 나올까요?</h2>
-    </div>
-    <p class="stage-caption">가상의 기구 필라테스 센터를 예로 들었습니다.</p>
-    <div class="stage-grid stage-grid--3">
-      <article class="stage-card">
-        <div class="ui-frame">
-          <div class="ui-table">
-            <div class="ui-tcap"><span>질문</span><span>가시성 · 언급 횟수</span></div>
-            <div class="ui-trow is-hot"><span class="ui-tdot"></span><span class="q">상도동 기구 필라테스 비용은?</span><span class="ui-tval">2 / 3회</span></div>
-            <div class="ui-trow"><span class="ui-tdot"></span><span class="q">초보자도 그룹 수업이 가능해?</span><span class="ui-tval">1 / 3회</span></div>
-            <div class="ui-trow"><span class="ui-tdot"></span><span class="q">퇴근 후 수업은 몇 시야?</span><span class="ui-tval">3 / 3회</span></div>
-            <div class="ui-trow"><span class="ui-tdot"></span><span class="q">개인 레슨도 체험할 수 있어?</span><span class="ui-tval">0 / 3회</span></div>
-            <div class="ui-trow"><span class="ui-tdot"></span><span class="q">상도역에서 걸어서 갈 수 있어?</span><span class="ui-tval">1 / 3회</span></div>
-            <div class="ui-trow"><span class="ui-tdot"></span><span class="q">그룹 수업은 한 반에 몇 명이야?</span><span class="ui-tval">2 / 3회</span></div>
-            <div class="ui-trow"><span class="ui-tdot"></span><span class="q">주말에도 수업이 있어?</span><span class="ui-tval">1 / 3회</span></div>
-            <p class="ui-tfoot">질문 10개 중 7개 · 질문마다 3회 확인</p>
-          </div>
-        </div>
-        <h3>손님의 질문을 고릅니다.</h3>
-        <p>업체명 없이 질문 10개를 세 번씩 묻고, 우리 이름이 나온 횟수를 셉니다.</p>
-      </article>
-      <article class="stage-card">
-        <div class="ui-frame">
-          <div class="ui-graph">
-            <svg viewBox="0 0 320 260" role="img" aria-label="기구 필라테스와 상도동, 수업 종류, 체험 예약, 지도 정보를 연결한 온톨로지">
-              <g fill="none" aria-hidden="true">
-                <path d="M52 62 160 27 263 62 282 140 239 215 122 229 36 153Z M52 62 122 229 M263 62 239 215 M52 62 263 62 M36 153 239 215" stroke="var(--line)"/>
-                <path d="M52 62 160 130 160 27 M263 62 160 130 282 140 M239 215 160 130 122 229 M36 153 160 130" stroke="var(--accent-line)"/>
-              </g>
-              <g text-anchor="middle">
-                <g transform="translate(52 62)">
-                  <circle r="4"/><rect x="-30" y="-36" width="60" height="26" rx="6"/><text y="-18">상도동</text>
-                </g>
-                <g transform="translate(160 27)">
-                  <circle r="3"/><rect x="-35" y="9" width="70" height="26" rx="6"/><text y="27">개인 레슨</text>
-                </g>
-                <g transform="translate(263 62)">
-                  <circle r="4"/><rect x="-36" y="-36" width="72" height="26" rx="6"/><text y="-18">그룹 수업</text>
-                </g>
-                <g transform="translate(36 153)">
-                  <circle r="3"/><rect x="-28" y="-36" width="56" height="26" rx="6"/><text y="-18">시간표</text>
-                </g>
-                <g transform="translate(282 140)">
-                  <circle r="3"/><rect x="-32" y="-36" width="60" height="26" rx="6"/><text y="-18">수강료</text>
-                </g>
-                <g transform="translate(122 229)">
-                  <circle r="4"/><rect x="-38" y="-36" width="76" height="26" rx="6"/><text y="-18">체험 예약</text>
-                </g>
-                <g transform="translate(239 215)">
-                  <circle r="3"/><rect x="-43" y="9" width="86" height="26" rx="6"/><text y="27">네이버 지도</text>
-                </g>
-                <g class="graph-center" transform="translate(160 130)">
-                  <circle r="6"/><rect x="-58" y="-46" width="116" height="32" rx="8"/><text y="-24">기구 필라테스</text>
-                </g>
-              </g>
-            </svg>
-          </div>
-        </div>
-        <h3>수업과 예약 정보를 연결합니다.</h3>
-        <p>이렇게 정보 사이의 관계를 보여주는 지도를 온톨로지라고 합니다.</p>
-      </article>
-      <article class="stage-card">
-        <div class="ui-frame">
-          <div class="ui-hub"><div class="hub-root"><i></i>기구 필라테스 홈페이지</div><ul class="hub-list"><li><b>/guide</b><span>첫 수업 준비물</span></li><li><b>/classes</b><span>수업 종류와 시간표</span></li><li><b>/pricing</b><span>횟수별 수강료</span></li><li><b>/faq</b><span>자주 묻는 질문</span></li><li><b>/place</b><span>지도·플레이스 정보</span></li><li><b>/review</b><span>리뷰 QR 연결</span></li></ul><p class="hub-foot">홈페이지 안에서 연결한 6개 페이지</p></div>
-        </div>
-        <h3>안내 페이지를 만듭니다.</h3>
-        <p>시간표와 수강료를 보고 곧바로 체험 수업을 신청할 수 있게 연결합니다.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== SEC.06 ANALYSIS ===================== -->
-<section class="sec" id="analysis" aria-labelledby="analysis-title">
-  <div class="wrap">
-    <div class="sec-head sec-head--center">
-      <p class="kicker"><span class="sec-num">02</span> 분석</p>
-      <h2 id="analysis-title">AI는 어떤 글을 참고할까요?</h2>
-    </div>
-    <p class="stage-caption">필라테스 검색어와 인용 비중 예시입니다.</p>
-    <div class="stage-grid stage-grid--2">
-      <article class="stage-card">
-        <div class="ui-frame">
-          <div class="ui-qlist"><p class="ui-title">상도동에서 퇴근 후 필라테스 할 수 있어?</p><div class="ql-item is-hot"><span class="ic">✦</span><span>상도동 기구 필라테스 비용</span></div><div class="ql-item is-hot"><span class="ic">✦</span><span>상도역 저녁 그룹 수업</span></div><div class="ql-item"><span class="ic">✦</span><span>마지막 수업 시간</span></div><div class="ql-item"><span class="ic">✦</span><span>등록 전 체험 수업</span></div><div class="ql-item"><span class="ic">✦</span><span>개인 레슨과 그룹 수업 차이</span></div><div class="ql-item"><span class="ic">✦</span><span>상도동 필라테스 후기</span></div><p class="ui-tfoot">한 질문에서 이어지는 세부 검색어</p></div>
-        </div>
-        <h3>질문에 담긴 <em>조건</em>을 찾습니다.</h3>
-        <p>‘퇴근 후’라는 말에서 마지막 수업 시간과 역까지 거리를 짚어냅니다.</p>
-      </article>
-      <article class="stage-card">
-        <div class="ui-frame">
-          <div class="ui-bars"><div class="bars-head"><span>콘텐츠 유형</span><span>비중</span></div><div class="bar-item is-top"><div class="bar-top"><b>수업 안내 페이지</b><span>34%</span></div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div></div><div class="bar-item"><div class="bar-top"><b>질문형 가이드</b><span>21%</span></div><div class="bar-track"><div class="bar-fill" style="width:61%"></div></div></div><div class="bar-item"><div class="bar-top"><b>지도·플레이스</b><span>13%</span></div><div class="bar-track"><div class="bar-fill" style="width:38%"></div></div></div><div class="bar-item"><div class="bar-top"><b>홈페이지</b><span>9%</span></div><div class="bar-track"><div class="bar-fill" style="width:26%"></div></div></div><div class="bar-item"><div class="bar-top"><b>블로그 후기</b><span>8%</span></div><div class="bar-track"><div class="bar-fill" style="width:23%"></div></div></div><div class="bar-item"><div class="bar-top"><b>비교 콘텐츠</b><span>7%</span></div><div class="bar-track"><div class="bar-fill" style="width:20.59%"></div></div></div><div class="bar-item"><div class="bar-top"><b>추천 목록</b><span>4%</span></div><div class="bar-track"><div class="bar-fill" style="width:11%"></div></div></div><div class="bar-item"><div class="bar-top"><b>FAQ</b><span>4%</span></div><div class="bar-track"><div class="bar-fill" style="width:11.76%"></div></div></div></div>
-        </div>
-        <h3>AI가 참고한 <em>출처</em>를 살펴봅니다.</h3>
-        <p>수업 안내, 지도, 후기 중 어디에서 답을 가져오는지 봅니다.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== SEC.07 EXECUTION ===================== -->
-<section class="sec sec--alt" id="execution" aria-labelledby="execution-title">
-  <div class="wrap">
-    <div class="sec-head sec-head--center">
-      <p class="kicker"><span class="sec-num">03</span> 실행</p>
-      <h2 id="execution-title">손님이 찾는 답을 만듭니다.</h2>
-    </div>
-    <p class="stage-caption">필라테스 수업을 알리는 글과 채널 설정 예시입니다.</p>
-    <div class="stage-grid stage-grid--3">
-      <article class="stage-card">
-        <div class="ui-frame">
-          <div class="ui-stack"><div class="doc doc--back"><div class="doc-head"><i></i>guide · 2026.12</div><div class="doc-title">첫 수업 준비물 가이드</div><div class="doc-line w90"></div><div class="doc-line w70"></div><div class="doc-line w90"></div><div class="doc-line w50 acc"></div><div class="doc-line w70"></div></div><div class="doc doc--mid"><div class="doc-head"><i></i>checklist · 2026.12</div><div class="doc-title">체험 수업 체크리스트</div><div class="doc-line w70"></div><div class="doc-line w90"></div><div class="doc-line w50 acc"></div><div class="doc-line w90"></div><div class="doc-line w30"></div></div><div class="doc doc--front"><div class="doc-head"><i></i>compare · 2026.12</div><div class="doc-title">개인·그룹 수업료 비교표</div><div class="doc-line w90"></div><div class="doc-line w70 acc"></div><div class="doc-line w50"></div><div class="doc-line w90"></div><div class="doc-line w70"></div><div class="doc-line w30"></div></div></div>
-        </div>
-        <h3>비교표를 만듭니다.</h3>
-        <p>수업별 인원과 회당 비용을 표로 정리합니다.</p>
-      </article>
-      <article class="stage-card">
-        <div class="ui-frame">
-          <div class="ui-ch"><p class="ch-title">외부 채널</p><div class="ch-card "><span class="ch-ic ch-ic--n">N</span><span><b>네이버 블로그</b><span class="sub">질문형 글 발행</span></span><span class="ch-state">연결</span></div><div class="ch-card "><span class="ch-ic ch-ic--pl">P</span><span><b>네이버 플레이스</b><span class="sub">영업시간 · 사진 · 리뷰</span></span><span class="ch-state">연결</span></div><div class="ch-card is-top"><span class="ch-ic ch-ic--ig">◎</span><span><b>Instagram</b><span class="sub">릴스 4~8편 · 캐러셀</span></span><span class="ch-state">연결</span></div><div class="ch-card "><span class="ch-ic ch-ic--yt">▶</span><span><b>YouTube</b><span class="sub">수업 소개 영상</span></span><span class="ch-state">연결</span></div><div class="ch-card "><span class="ch-ic ch-ic--k">K</span><span><b>카카오맵</b><span class="sub">위치 · 리뷰 연결</span></span><span class="ch-state">연결</span></div><p class="ch-foot">채널별 역할을 나눠 같은 가게 정보로 연결합니다</p></div>
-        </div>
-        <h3>채널에 맞춰 발행합니다.</h3>
-        <p>블로그에는 준비물을, 인스타에는 수업 영상을 올립니다.</p>
-      </article>
-      <article class="stage-card">
-        <div class="ui-frame">
-          <div class="ui-code"><div class="ui-code-head"><b>/schema · JSON-LD</b><span>구조화 데이터</span></div><div class="code-body"><div class="code-line">{</div><div class="code-line">  "@context": "https://schema.org",</div><div class="code-line">  "@type": "LocalBusiness",</div><div class="code-line">  "name": "○○필라테스",</div><div class="code-line">  "areaServed": "서울 동작구",</div><div class="code-line is-hl">  "telephone": "02-000-0000",</div><div class="code-line">  "openingHours": "Mo-Sa 09:00-19:00",</div><div class="code-line">  "sameAs": [</div><div class="code-line">    "https://place.naver.com/○○",</div><div class="code-line">    "https://map.naver.com/○○"</div><div class="code-line">  ]</div><div class="code-line">}</div></div><p class="ui-code-foot">실제 작업에는 확인한 가게 정보를 사용합니다.</p></div>
-        </div>
-        <h3>검색 설정을 확인합니다.</h3>
-        <p>검색엔진이 위치와 연락처를 읽을 수 있게 표시합니다.</p>
-      </article>
-    </div>
-
-    <div class="guide-links">
-      <span class="gl-label">관련 가이드</span>
-      <a href="blog/aeo-vs-seo.html">AI 검색과 일반 검색의 차이</a>
-      <a href="blog/local-conversion-checklist.html">문의 동선 점검표</a>
-      <a class="link-underline" href="blog/index.html">전체 보기 →</a>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== SEC.08 REPORT ===================== -->
-<section class="sec" id="report" aria-labelledby="report-title">
-  <div class="wrap report-grid">
-    <div class="report-copy">
-      <div class="sec-head">
-        <p class="kicker"><span class="sec-num">04</span> 보고</p>
-        <h2 id="report-title">지난달과 비교합니다.</h2>
-        <p class="lead">AI 답변에 나온 횟수와 실제 문의 건수를 함께 봅니다.</p>
-      </div>
-      <ul class="report-points">
-        <li>같은 질문 10개를 매달 세 번씩 확인</li>
-        <li>인용 출처와 다음 달에 고칠 곳 한 가지</li>
-      </ul>
-    </div>
-    <div class="dash" role="img" aria-label="월간 변화 리포트 대시보드 예시 화면. 모든 수치는 가상 예시입니다.">
-      <div class="dash-top">
-        <span class="dash-title"><i></i>월간 변화 리포트 · 12월</span>
-        <span class="dash-ex">가상 수치</span>
-      </div>
-      <div class="dash-kpis">
-        <div class="kpi"><p class="lb">AI 언급 질문</p><p class="vl">6<small>/ 10</small></p><p class="dl">+3개</p></div>
-        <div class="kpi"><p class="lb">인용 출처 순위</p><p class="vl">2<small>위</small></p><p class="dl">▲ 3</p></div>
-        <div class="kpi"><p class="lb">예약·문의 폼 제출</p><p class="vl">21<small>건</small></p><p class="dl">+9건</p></div>
-      </div>
-      <div class="dash-chart">
-        <p class="ct">질문 10개 기준 월별 인용 횟수 <span>단위　회</span></p>
-        <div class="chart-bars">
-          <div class="cb"><i style="height:18%"></i><span>7월</span></div><div class="cb"><i style="height:24%"></i><span>8월</span></div><div class="cb"><i style="height:36%"></i><span>9월</span></div><div class="cb"><i style="height:46%"></i><span>10월</span></div><div class="cb"><i style="height:64%"></i><span>11월</span></div><div class="cb is-now"><i style="height:86%"></i><span>12월</span></div>
-        </div>
-      </div>
-      <ul class="dash-rows">
-        <li><span>상도동 기구 필라테스 비용</span><b>미노출 → 인용</b></li>
-        <li><span>상도역 저녁 그룹 수업</span><b>5위 → 2위</b></li>
-        <li><span>마지막 수업 시간</span><b>미노출 → 인용</b></li>
-      </ul>
-      <p class="dash-note">측정 당시의 화면을 보고서에 첨부합니다.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== SEC.10 COMPARE ===================== -->
-<section class="sec sec--alt" id="compare" aria-labelledby="compare-title">
-  <div class="wrap">
-    <div class="sec-head sec-head--center">
-      <p class="kicker"><span class="sec-num">SEC.10</span> 3자 비교</p>
-      <h2 id="compare-title">원고 한 편부터 월 운영까지,<br>어디까지 맡길 수 있을까요?</h2>
-      <p class="lead">홈페이지 제작과 검색 관리, 예약 연결까지 가격에 포함된 작업을 비교해 보세요.</p>
-    </div>
-    <div class="compare-cta">
-      <a class="btn btn-primary" href="#diagnosis">무료 진단 신청하기</a>
-    </div>
-    <div class="comparison">
-      <table class="cmp-table">
-        <caption class="sr-only">크몽 단순 원고, WeThru, 고액 대행사 3자 비교표</caption>
-        <thead>
-          <tr>
-            <th scope="col">비교 항목</th>
-            <th scope="col">크몽 원고</th>
-            <th scope="col" class="col-wethru">WeThru</th>
-            <th scope="col">고액 대행사</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">가격</th>
-            <td>편당 <span class="price-range">1.5만 원~</span></td>
-            <td class="col-wethru"><strong>구축 79~199만 원 <span class="price-divider">·</span> <br>월 49~99만 원</strong> <small>(VAT 별도)</small></td>
-            <td>월 <span class="price-range">250~890만 원</span></td>
-          </tr>
-          <tr>
-            <th scope="row">작업 범위</th>
-            <td>정보성 원고 1편</td>
-            <td class="col-wethru">홈페이지와 지도, 예약 폼, SNS 콘텐츠와 검색용 글</td>
-            <td>팀 단위 기획, 집필, 홍보와 월간 보고</td>
-          </tr>
-          <tr>
-            <th scope="row">발행 방식</th>
-            <td>고객이 직접 발행</td>
-            <td class="col-wethru">대표 확인 후 홈페이지와 블로그에 발행</td>
-            <td>대행 발행과 외부 배포</td>
-          </tr>
-          <tr>
-            <th scope="row">문의·예약 연결</th>
-            <td>없음</td>
-            <td class="col-wethru">3칸 예약·견적 폼, 자동 응답, 지도·리뷰 QR</td>
-            <td>별도 견적</td>
-          </tr>
-          <tr>
-            <th scope="row">AI·검색 설정</th>
-            <td>없음</td>
-            <td class="col-wethru">지도 3곳 정보 통일, 구조화 데이터와 색인 등록</td>
-            <td>제공</td>
-          </tr>
-          <tr>
-            <th scope="row">비용·약정</th>
-            <td>건당 결제</td>
-            <td class="col-wethru">1회 구축, 무약정 월 운영은 선택</td>
-            <td>월 결제, 장기 약정 다수</td>
-          </tr>
-          <tr>
-            <th scope="row">원본·계정 소유권</th>
-            <td>원고는 고객 소유</td>
-            <td class="col-wethru">계정·도메인·원본은 모두 고객사 소유</td>
-            <td>계약에 따라 다름</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="compare-foot">
-      <p><a class="link-arrow" href="#diagnosis">우리 가게에 필요한 작업 확인하기 →</a></p>
-      <p class="notice">* 비교 대상 요금은 2026-12-23 공개 페이지 기준입니다. 실제 견적·조건은 업체마다 다릅니다.</p>
-    </div>
-  </div>
-</section>
-
 <!-- ===================== SEC.11 PRICING ===================== -->
 <section class="sec" id="pricing" aria-labelledby="pricing-title">
   <div class="wrap">
     <div class="sec-head sec-head--center">
-      <p class="kicker"><span class="sec-num">SEC.11</span> 요금 (VAT 별도)</p>
-      <h2 id="pricing-title">다섯 단계 중, 지금 필요한 곳부터.</h2>
-      <p class="lead">홈페이지 제작부터 검색과 예약 연결까지 필요하다면 3단계 올인원을 권합니다.</p>
+      <p class="kicker"><span class="sec-num">03</span> 요금 · 견적기</p>
+      <h2 id="pricing-title">우리 업체에 맞는 견적은?</h2>
+      <p class="lead">세 가지를 고르면 처음 드는 비용과 매달 드는 비용을 바로 볼 수 있습니다.</p>
     </div>
+    <section class="estimate" id="estimate" aria-labelledby="estimate-title" hidden>
+      <div class="estimate-options">
+        <div class="estimate-industry">
+          <label for="estimate-industry"><span>01</span> 업종</label>
+          <select id="estimate-industry" aria-describedby="estimate-example">
+            <option value="interior" data-example="평형별 시공 사례 → 공사 범위 → 견적 문의">인테리어·리모델링</option>
+            <option value="care" data-example="첫 방문 안내 → 상담 가능 시간 → 예약">피부과·치과·에스테틱</option>
+            <option value="class" data-example="수업별 비용 → 주간 시간표 → 체험 신청">필라테스·PT·개인 학원</option>
+            <option value="craft" data-example="작업 사진 → 제작 기간 → 일정 상담">맞춤정장·스튜디오·공방</option>
+            <option value="business" data-example="서비스 범위 → 비용 기준 → 견적 요청">자동차 디테일링·소형 B2B</option>
+          </select>
+          <p id="estimate-example" aria-live="polite"></p>
+        </div>
+        <fieldset>
+          <legend><span>02</span> 제작 범위</legend>
+          <div class="estimate-choices">
+            <label><input type="radio" name="estimate-build" value="existing" data-min="0"><span>기존 사이트</span></label>
+            <label><input type="radio" name="estimate-build" value="basic" data-min="790000" checked><span>웹 기본</span></label>
+            <label><input type="radio" name="estimate-build" value="allinone" data-min="1590000" data-max="1990000"><span>올인원</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend><span>03</span> 월 운영</legend>
+          <div class="estimate-choices">
+            <label><input type="radio" name="estimate-monthly" value="none" data-min="0" checked><span>없음</span></label>
+            <label><input type="radio" name="estimate-monthly" value="search" data-min="490000" data-max="790000"><span>글·검색</span></label>
+            <label><input type="radio" name="estimate-monthly" value="integrated" data-min="690000" data-max="990000"><span>통합 운영</span></label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="estimate-result">
+        <div class="estimate-heading">
+          <h3 id="estimate-title">예상 견적서</h3>
+          <label><input type="checkbox" id="estimate-vat">VAT 10% 포함</label>
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+          <dl>
+            <div><dt>1회 구축</dt><dd id="estimate-once"></dd></div>
+            <div><dt>월 운영</dt><dd id="estimate-recurring"></dd></div>
+          </dl>
+          <p id="estimate-hint"></p>
+        </div>
+        <div class="estimate-actions">
+          <button type="button" id="estimate-copy">요약 복사</button>
+          <a class="estimate-chat" href="https://pf.kakao.com/_wRVBX/chat" target="_blank" rel="noopener noreferrer">카카오톡 상담<span class="sr-only"> (새 창)</span></a>
+          <a class="estimate-free" href="#diagnosis">무료 진단</a>
+        </div>
+        <p role="status" id="estimate-status"></p>
+        <textarea id="estimate-summary" aria-label="직접 복사할 견적 요약" rows="6" readonly hidden></textarea>
+      </div>
+    </section>
+    <div class="tier-heading"><h3>다섯 가지 서비스</h3><span>요금표는 VAT 별도</span></div>
     <div class="pricing-grid">
       <article class="tier">
         <p class="tier-step">0 · 무료</p>
@@ -971,6 +611,430 @@
       <a class="btn btn-primary" href="#diagnosis">무료 진단 1장 받기</a>
       <a class="link-underline" href="https://pf.kakao.com/_wRVBX/chat" target="_blank" rel="noopener">카카오톡으로 바로 문의하기 →</a>
     </div>
+    <a class="support-entry" href="support/index.html">
+      <span>사업계획서·IR부터 MVP 웹과 바우처 구축까지</span>
+      <strong>정부지원사업 검색 ↗</strong>
+    </a>
+  </div>
+</section>
+
+<!-- ===================== SEC.02 CHANGE ===================== -->
+<section class="sec sec--alt grid-bg" id="change" aria-labelledby="change-title">
+  <div class="wrap">
+    <div class="sec-head sec-head--center">
+      <p class="kicker"><span class="sec-num">04</span> 손님이 가게를 찾는 방법</p>
+      <h2 id="change-title">아는 사람에게 묻던 질문을<br>이제 AI에게도 합니다.</h2>
+      <p class="lead">“퇴근하고 갈 수 있는 근처 치과가 어디야?”</p>
+    </div>
+    <div class="diag">
+      <article class="diag-step">
+        <div class="diag-meta"><span class="diag-year">2000년대까지</span><span class="diag-no">01</span></div>
+        <h3>전단지 · 지인 소개</h3>
+        <p>이웃에게 치과를 소개받고 전화로 시간을 물었습니다.</p>
+      </article>
+      <article class="diag-step">
+        <div class="diag-meta"><span class="diag-year">2010년대~</span><span class="diag-no">02</span></div>
+        <h3>네이버 · 구글 검색</h3>
+        <p>‘상도동 야간 진료’를 검색하고 후기를 읽었습니다.</p>
+      </article>
+      <article class="diag-step">
+        <div class="diag-meta"><span class="diag-year">지금</span><span class="diag-no">03</span></div>
+        <h3>지도 · 인스타 · AI 추천</h3>
+        <p>AI에 조건을 말하고 지도에서 진료 시간과 예약 방법을 확인합니다.</p>
+      </article>
+    </div>
+    <p class="diag-foot">어디서 가게를 찾든 <b>같은 전화번호와 예약 링크</b>가 보여야 합니다.</p>
+  </div>
+</section>
+
+<!-- ===================== SEC.03 BEFORE / AFTER ===================== -->
+<section class="sec" id="before-after" aria-labelledby="ba-title">
+  <div class="wrap">
+    <div class="sec-head sec-head--center">
+      <p class="kicker"><span class="sec-num">05</span> BEFORE · AFTER</p>
+      <h2 id="ba-title">같은 가게, 같은 실력.<br>예약까지 가는 길이 다릅니다.</h2>
+      <p class="lead">가상의 인테리어 업체가 상담을 받는 과정입니다.</p>
+    </div>
+    <div class="ba-grid">
+      <div class="ba-col ba-col--before">
+        <div class="ba-label"><span>BEFORE　정리하기 전</span></div>
+        <figure class="mock" aria-label="인스타그램 DM 예시 화면">
+          <p class="mock-label">B1 · 인스타그램 DM</p>
+          <div class="ig-row">
+            <span class="ig-avatar" aria-hidden="true"></span>
+            <div>
+              <p class="m-strong">@○○_interior</p>
+              <p class="m-sub">인테리어 · 시공 문의는 DM</p>
+            </div>
+          </div>
+          <ul class="ig-links">
+            <li>프로필 링크 없음</li>
+            <li>사진 24장 · 설명 0줄 · 예약 버튼 없음</li>
+            <li>보낸 메시지는 3일째 읽지 않음</li>
+          </ul>
+          <div class="chat-user">30평 올수리 견적 받을 수 있을까요?</div>
+          <p class="m-result">→ 답장이 올 때까지 상담 일정을 잡기 어려움</p>
+        </figure>
+        <figure class="mock" aria-label="AI 검색 응답 예시 화면">
+          <p class="mock-label">B2 · AI 검색 응답</p>
+          <div class="chat-top"><svg class="chat-logo" aria-hidden="true"><use href="#gpt"/></svg>ChatGPT</div>
+          <div class="chat-user"><span class="chat-role">질문</span>상도동 30평 올수리 믿을 만한 업체 추천해줘</div>
+          <div class="chat-ai">
+            <p><span class="chat-role">답변</span>상도동에서 30평 아파트 시공 사례를 공개한 곳은 △△리모델링과 □□건설입니다.</p>
+            <p class="m-src">출처　△△리모델링 블로그 · □□건설 홈페이지</p>
+          </div>
+          <p class="m-result">→ 우리 가게는 답변에 없음</p>
+        </figure>
+        <figure class="mock" aria-label="지도·플레이스 예시 화면">
+          <p class="mock-label">B3 · 지도·플레이스</p>
+          <ul class="m-list">
+            <li class="map-row"><span class="map-pin" aria-hidden="true"></span>네이버 플레이스 · 사진 0장 · 영업시간 없음 · 소개글 없음</li>
+            <li class="map-row"><span class="map-pin" aria-hidden="true"></span>구글 지도 · “영업시간 확인 안 됨”</li>
+            <li class="map-row"><span class="map-pin" aria-hidden="true"></span>카카오맵 · 미등록</li>
+          </ul>
+          <p class="m-result">→ 방문 가능한 시간을 확인하기 어려움</p>
+        </figure>
+        <p class="ba-note">손님이 직접 물어봐야 알 수 있습니다.</p>
+      </div>
+      <div class="ba-arrow" aria-hidden="true"><span>→</span></div>
+      <div class="ba-col ba-col--after">
+        <div class="ba-label"><span>AFTER　위쓰루와 정리한 후</span></div>
+        <figure class="mock" aria-label="3칸 예약 폼 예시 화면">
+          <p class="mock-label">A1 · 3칸 예약 폼</p>
+          <p class="m-strong">○○ 인테리어 · 30평 올수리 상담</p>
+          <div class="m-field"><span>성함</span><span>○○○</span></div>
+          <div class="m-field"><span>연락처</span><span>010-0000-0000</span></div>
+          <div class="m-field"><span>일정 · 공사 내용</span><span>3월 초 · 30평 올수리</span></div>
+          <span class="m-btn">상담 예약하기</span>
+          <p class="m-after">접수 완료 · 문자로 견적 안내를 보내드립니다.</p>
+          <p class="m-result">→ 세 칸만 채우면 상담 신청 완료</p>
+        </figure>
+        <figure class="mock" aria-label="AI 검색 응답 예시 화면">
+          <p class="mock-label">A2 · AI 검색 응답</p>
+          <div class="chat-top"><svg class="chat-logo" aria-hidden="true"><use href="#gpt"/></svg>ChatGPT</div>
+          <div class="chat-user"><span class="chat-role">질문</span>상도동 30평 올수리 믿을 만한 업체 추천해줘</div>
+          <div class="chat-ai">
+            <p><span class="chat-role">답변</span>상도동 30평 올수리 업체로 <strong>○○인테리어</strong>가 있습니다. 공사 기간과 범위별 견적 기준을 홈페이지에 공개하고 있어 비교에 참고할 수 있습니다.</p>
+            <span class="chat-src-chip">출처　○○인테리어 견적 가이드</span>
+          </div>
+          <p class="m-result">→ 가게 홈페이지가 답변의 출처로 표시됨</p>
+        </figure>
+        <figure class="mock" aria-label="지도·리뷰·핵심 글 예시 화면">
+          <p class="mock-label">A3 · 지도·리뷰 · 핵심 글</p>
+          <ul class="m-list">
+            <li class="map-row"><span class="map-pin" aria-hidden="true"></span>지도 3곳의 상호·주소·전화·영업시간 일치</li>
+            <li class="map-row"><span class="map-pin" aria-hidden="true"></span>방문 후 QR 코드로 리뷰 작성</li>
+          </ul>
+          <p class="m-strong" style="margin-top:10px;">동작구 30평 올수리 견적·공사 기간 비교표</p>
+          <p class="m-sub">상담 전에 예상 비용과 일정을 한눈에 확인</p>
+        </figure>
+        <p class="ba-note">손님이 직접 확인하고 바로 예약할 수 있습니다.</p>
+      </div>
+    </div>
+    <p class="notice ba-notice">특정 AI 답변이나 검색 순위를 보장하지 않습니다.</p>
+  </div>
+</section>
+
+<!-- ===================== SEC.04 PROCESS ===================== -->
+<section class="sec" id="service" aria-labelledby="proc-title">
+  <span id="process" class="sec-anchor" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="sec-head sec-head--center">
+      <p class="kicker"><span class="sec-num">06</span> 진행 방식</p>
+      <h2 id="proc-title">처음 한 번 준비하고<br>매달 확인합니다.</h2>
+      <p class="lead">손님의 질문으로 검색해 보고 빠진 정보를 채웁니다.</p>
+    </div>
+    <div class="proc">
+      <div class="proc-loop" aria-hidden="true">
+        <div class="loop-path"></div>
+        <div class="loop-card">매월 반복</div>
+      </div>
+      <div class="proc-nodes">
+        <div class="proc-line" aria-hidden="true"></div>
+        <div class="proc-node">
+          <span class="proc-base-chip">처음 한 번</span>
+          <div class="proc-box">01</div>
+          <a class="proc-name" href="#setup">셋업</a>
+        </div>
+        <div class="proc-node is-live">
+          <span class="proc-arrow" aria-hidden="true">→</span>
+          <div class="proc-box">02</div>
+          <a class="proc-name" href="#analysis">분석</a>
+        </div>
+        <div class="proc-node is-live">
+          <span class="proc-arrow" aria-hidden="true">→</span>
+          <div class="proc-box">03</div>
+          <a class="proc-name" href="#execution">실행</a>
+        </div>
+        <div class="proc-node is-live">
+          <span class="proc-arrow" aria-hidden="true">→</span>
+          <div class="proc-box">04</div>
+          <a class="proc-name" href="#report">보고</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== SEC.05 SETUP ===================== -->
+<section class="sec sec--alt" id="setup" aria-labelledby="setup-title">
+  <span id="questions" class="sec-anchor" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="sec-head sec-head--center">
+      <p class="kicker"><span class="sec-num">STEP 01</span> 셋업</p>
+      <h2 id="setup-title">어떤 질문에 우리 업체가 나올까요?</h2>
+    </div>
+    <p class="stage-caption">기구 필라테스 센터 예시</p>
+    <div class="stage-grid stage-grid--3">
+      <article class="stage-card">
+        <div class="ui-frame">
+          <div class="ui-table">
+            <div class="ui-tcap"><span>질문</span><span>가시성 · 언급 횟수</span></div>
+            <div class="ui-trow is-hot"><span class="ui-tdot"></span><span class="q">상도동 기구 필라테스 비용은?</span><span class="ui-tval">2 / 3회</span></div>
+            <div class="ui-trow"><span class="ui-tdot"></span><span class="q">초보자도 그룹 수업이 가능해?</span><span class="ui-tval">1 / 3회</span></div>
+            <div class="ui-trow"><span class="ui-tdot"></span><span class="q">퇴근 후 수업은 몇 시야?</span><span class="ui-tval">3 / 3회</span></div>
+            <div class="ui-trow"><span class="ui-tdot"></span><span class="q">개인 레슨도 체험할 수 있어?</span><span class="ui-tval">0 / 3회</span></div>
+            <div class="ui-trow"><span class="ui-tdot"></span><span class="q">상도역에서 걸어서 갈 수 있어?</span><span class="ui-tval">1 / 3회</span></div>
+            <div class="ui-trow"><span class="ui-tdot"></span><span class="q">그룹 수업은 한 반에 몇 명이야?</span><span class="ui-tval">2 / 3회</span></div>
+            <div class="ui-trow"><span class="ui-tdot"></span><span class="q">주말에도 수업이 있어?</span><span class="ui-tval">1 / 3회</span></div>
+            <p class="ui-tfoot">질문 10개 중 7개 · 질문마다 3회 확인</p>
+          </div>
+        </div>
+        <h3>손님의 질문을 고릅니다.</h3>
+        <p>업체명 없이 질문 10개를 세 번씩 묻고, 우리 이름이 나온 횟수를 셉니다.</p>
+      </article>
+      <article class="stage-card">
+        <div class="ui-frame">
+          <div class="ui-graph">
+            <svg viewBox="0 0 320 260" role="img" aria-label="기구 필라테스와 상도동, 수업 종류, 체험 예약, 지도 정보를 연결한 온톨로지">
+              <g fill="none" aria-hidden="true">
+                <path d="M52 62 160 27 263 62 282 140 239 215 122 229 36 153Z M52 62 122 229 M263 62 239 215 M52 62 263 62 M36 153 239 215" stroke="var(--line)"/>
+                <path d="M52 62 160 130 160 27 M263 62 160 130 282 140 M239 215 160 130 122 229 M36 153 160 130" stroke="var(--accent-line)"/>
+              </g>
+              <g text-anchor="middle">
+                <g transform="translate(52 62)">
+                  <circle r="4"/><rect x="-30" y="-36" width="60" height="26" rx="6"/><text y="-18">상도동</text>
+                </g>
+                <g transform="translate(160 27)">
+                  <circle r="3"/><rect x="-35" y="9" width="70" height="26" rx="6"/><text y="27">개인 레슨</text>
+                </g>
+                <g transform="translate(263 62)">
+                  <circle r="4"/><rect x="-36" y="-36" width="72" height="26" rx="6"/><text y="-18">그룹 수업</text>
+                </g>
+                <g transform="translate(36 153)">
+                  <circle r="3"/><rect x="-28" y="-36" width="56" height="26" rx="6"/><text y="-18">시간표</text>
+                </g>
+                <g transform="translate(282 140)">
+                  <circle r="3"/><rect x="-32" y="-36" width="60" height="26" rx="6"/><text y="-18">수강료</text>
+                </g>
+                <g transform="translate(122 229)">
+                  <circle r="4"/><rect x="-38" y="-36" width="76" height="26" rx="6"/><text y="-18">체험 예약</text>
+                </g>
+                <g transform="translate(239 215)">
+                  <circle r="3"/><rect x="-43" y="9" width="86" height="26" rx="6"/><text y="27">네이버 지도</text>
+                </g>
+                <g class="graph-center" transform="translate(160 130)">
+                  <circle r="6"/><rect x="-58" y="-46" width="116" height="32" rx="8"/><text y="-24">기구 필라테스</text>
+                </g>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <h3>수업과 예약 정보를 연결합니다.</h3>
+        <p>이렇게 정보 사이의 관계를 보여주는 지도를 온톨로지라고 합니다.</p>
+      </article>
+      <article class="stage-card">
+        <div class="ui-frame">
+          <div class="ui-hub"><div class="hub-root"><i></i>기구 필라테스 홈페이지</div><ul class="hub-list"><li><b>/guide</b><span>첫 수업 준비물</span></li><li><b>/classes</b><span>수업 종류와 시간표</span></li><li><b>/pricing</b><span>횟수별 수강료</span></li><li><b>/faq</b><span>자주 묻는 질문</span></li><li><b>/place</b><span>지도·플레이스 정보</span></li><li><b>/review</b><span>리뷰 QR 연결</span></li></ul><p class="hub-foot">홈페이지 안에서 연결한 6개 페이지</p></div>
+        </div>
+        <h3>안내 페이지를 만듭니다.</h3>
+        <p>시간표와 수강료를 보고 곧바로 체험 수업을 신청할 수 있게 연결합니다.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SEC.06 ANALYSIS ===================== -->
+<section class="sec" id="analysis" aria-labelledby="analysis-title">
+  <div class="wrap">
+    <div class="sec-head sec-head--center">
+      <p class="kicker"><span class="sec-num">STEP 02</span> 분석</p>
+      <h2 id="analysis-title">AI는 어떤 글을 참고할까요?</h2>
+    </div>
+    <p class="stage-caption">필라테스 검색어와 인용 비중 예시입니다.</p>
+    <div class="stage-grid stage-grid--2">
+      <article class="stage-card">
+        <div class="ui-frame">
+          <div class="ui-qlist"><p class="ui-title">상도동에서 퇴근 후 필라테스 할 수 있어?</p><div class="ql-item is-hot"><span class="ic">✦</span><span>상도동 기구 필라테스 비용</span></div><div class="ql-item is-hot"><span class="ic">✦</span><span>상도역 저녁 그룹 수업</span></div><div class="ql-item"><span class="ic">✦</span><span>마지막 수업 시간</span></div><div class="ql-item"><span class="ic">✦</span><span>등록 전 체험 수업</span></div><div class="ql-item"><span class="ic">✦</span><span>개인 레슨과 그룹 수업 차이</span></div><div class="ql-item"><span class="ic">✦</span><span>상도동 필라테스 후기</span></div><p class="ui-tfoot">한 질문에서 이어지는 세부 검색어</p></div>
+        </div>
+        <h3>질문에 담긴 <em>조건</em>을 찾습니다.</h3>
+        <p>‘퇴근 후’라는 말에서 마지막 수업 시간과 역까지 거리를 짚어냅니다.</p>
+      </article>
+      <article class="stage-card">
+        <div class="ui-frame">
+          <div class="ui-bars"><div class="bars-head"><span>콘텐츠 유형</span><span>비중</span></div><div class="bar-item is-top"><div class="bar-top"><b>수업 안내 페이지</b><span>34%</span></div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div></div><div class="bar-item"><div class="bar-top"><b>질문형 가이드</b><span>21%</span></div><div class="bar-track"><div class="bar-fill" style="width:61%"></div></div></div><div class="bar-item"><div class="bar-top"><b>지도·플레이스</b><span>13%</span></div><div class="bar-track"><div class="bar-fill" style="width:38%"></div></div></div><div class="bar-item"><div class="bar-top"><b>홈페이지</b><span>9%</span></div><div class="bar-track"><div class="bar-fill" style="width:26%"></div></div></div><div class="bar-item"><div class="bar-top"><b>블로그 후기</b><span>8%</span></div><div class="bar-track"><div class="bar-fill" style="width:23%"></div></div></div><div class="bar-item"><div class="bar-top"><b>비교 콘텐츠</b><span>7%</span></div><div class="bar-track"><div class="bar-fill" style="width:20.59%"></div></div></div><div class="bar-item"><div class="bar-top"><b>추천 목록</b><span>4%</span></div><div class="bar-track"><div class="bar-fill" style="width:11%"></div></div></div><div class="bar-item"><div class="bar-top"><b>FAQ</b><span>4%</span></div><div class="bar-track"><div class="bar-fill" style="width:11.76%"></div></div></div></div>
+        </div>
+        <h3>AI가 참고한 <em>출처</em>를 살펴봅니다.</h3>
+        <p>수업 안내, 지도, 후기 중 어디에서 답을 가져오는지 봅니다.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SEC.07 EXECUTION ===================== -->
+<section class="sec sec--alt" id="execution" aria-labelledby="execution-title">
+  <div class="wrap">
+    <div class="sec-head sec-head--center">
+      <p class="kicker"><span class="sec-num">STEP 03</span> 실행</p>
+      <h2 id="execution-title">손님이 찾는 답을 만듭니다.</h2>
+    </div>
+    <p class="stage-caption">필라테스 수업을 알리는 글과 채널 설정 예시입니다.</p>
+    <div class="stage-grid stage-grid--3">
+      <article class="stage-card">
+        <div class="ui-frame">
+          <div class="ui-stack"><div class="doc doc--back"><div class="doc-head"><i></i>guide · 2026.12</div><div class="doc-title">첫 수업 준비물 가이드</div><div class="doc-line w90"></div><div class="doc-line w70"></div><div class="doc-line w90"></div><div class="doc-line w50 acc"></div><div class="doc-line w70"></div></div><div class="doc doc--mid"><div class="doc-head"><i></i>checklist · 2026.12</div><div class="doc-title">체험 수업 체크리스트</div><div class="doc-line w70"></div><div class="doc-line w90"></div><div class="doc-line w50 acc"></div><div class="doc-line w90"></div><div class="doc-line w30"></div></div><div class="doc doc--front"><div class="doc-head"><i></i>compare · 2026.12</div><div class="doc-title">개인·그룹 수업료 비교표</div><div class="doc-line w90"></div><div class="doc-line w70 acc"></div><div class="doc-line w50"></div><div class="doc-line w90"></div><div class="doc-line w70"></div><div class="doc-line w30"></div></div></div>
+        </div>
+        <h3>비교표를 만듭니다.</h3>
+        <p>수업별 인원과 회당 비용을 표로 정리합니다.</p>
+      </article>
+      <article class="stage-card">
+        <div class="ui-frame">
+          <div class="ui-ch"><p class="ch-title">외부 채널</p><div class="ch-card "><span class="ch-ic ch-ic--n">N</span><span><b>네이버 블로그</b><span class="sub">질문형 글 발행</span></span><span class="ch-state">연결</span></div><div class="ch-card "><span class="ch-ic ch-ic--pl">P</span><span><b>네이버 플레이스</b><span class="sub">영업시간 · 사진 · 리뷰</span></span><span class="ch-state">연결</span></div><div class="ch-card is-top"><span class="ch-ic ch-ic--ig">◎</span><span><b>Instagram</b><span class="sub">릴스 4~8편 · 캐러셀</span></span><span class="ch-state">연결</span></div><div class="ch-card "><span class="ch-ic ch-ic--yt">▶</span><span><b>YouTube</b><span class="sub">수업 소개 영상</span></span><span class="ch-state">연결</span></div><div class="ch-card "><span class="ch-ic ch-ic--k">K</span><span><b>카카오맵</b><span class="sub">위치 · 리뷰 연결</span></span><span class="ch-state">연결</span></div><p class="ch-foot">채널별 역할을 나눠 같은 가게 정보로 연결합니다</p></div>
+        </div>
+        <h3>채널에 맞춰 발행합니다.</h3>
+        <p>블로그에는 준비물을, 인스타에는 수업 영상을 올립니다.</p>
+      </article>
+      <article class="stage-card">
+        <div class="ui-frame">
+          <div class="ui-code"><div class="ui-code-head"><b>/schema · JSON-LD</b><span>구조화 데이터</span></div><div class="code-body"><div class="code-line">{</div><div class="code-line">  "@context": "https://schema.org",</div><div class="code-line">  "@type": "LocalBusiness",</div><div class="code-line">  "name": "○○필라테스",</div><div class="code-line">  "areaServed": "서울 동작구",</div><div class="code-line is-hl">  "telephone": "02-000-0000",</div><div class="code-line">  "openingHours": "Mo-Sa 09:00-19:00",</div><div class="code-line">  "sameAs": [</div><div class="code-line">    "https://place.naver.com/○○",</div><div class="code-line">    "https://map.naver.com/○○"</div><div class="code-line">  ]</div><div class="code-line">}</div></div><p class="ui-code-foot">실제 작업에는 확인한 가게 정보를 사용합니다.</p></div>
+        </div>
+        <h3>검색 설정을 확인합니다.</h3>
+        <p>검색엔진이 위치와 연락처를 읽을 수 있게 표시합니다.</p>
+      </article>
+    </div>
+
+    <div class="guide-links">
+      <span class="gl-label">관련 가이드</span>
+      <a href="blog/aeo-vs-seo.html">AI 검색과 일반 검색의 차이</a>
+      <a href="blog/local-conversion-checklist.html">문의 동선 점검표</a>
+      <a class="link-underline" href="blog/index.html">전체 보기 →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SEC.08 REPORT ===================== -->
+<section class="sec" id="report" aria-labelledby="report-title">
+  <div class="wrap report-grid">
+    <div class="report-copy">
+      <div class="sec-head">
+        <p class="kicker"><span class="sec-num">STEP 04</span> 보고</p>
+        <h2 id="report-title">지난달과 비교합니다.</h2>
+        <p class="lead">AI 답변에 나온 횟수와 실제 문의 건수를 함께 봅니다.</p>
+      </div>
+      <ul class="report-points">
+        <li>같은 질문 10개를 매달 세 번씩 확인</li>
+        <li>인용 출처와 다음 달에 고칠 곳 한 가지</li>
+      </ul>
+    </div>
+    <div class="dash" role="img" aria-label="월간 변화 리포트 대시보드 예시 화면. 모든 수치는 가상 예시입니다.">
+      <div class="dash-top">
+        <span class="dash-title"><i></i>월간 변화 리포트 · 12월</span>
+        <span class="dash-ex">가상 수치</span>
+      </div>
+      <div class="dash-kpis">
+        <div class="kpi"><p class="lb">AI 언급 질문</p><p class="vl">6<small>/ 10</small></p><p class="dl">+3개</p></div>
+        <div class="kpi"><p class="lb">인용 출처 순위</p><p class="vl">2<small>위</small></p><p class="dl">▲ 3</p></div>
+        <div class="kpi"><p class="lb">예약·문의 폼 제출</p><p class="vl">21<small>건</small></p><p class="dl">+9건</p></div>
+      </div>
+      <div class="dash-chart">
+        <p class="ct">질문 10개 기준 월별 인용 횟수 <span>단위　회</span></p>
+        <div class="chart-bars">
+          <div class="cb"><i style="height:18%"></i><span>7월</span></div><div class="cb"><i style="height:24%"></i><span>8월</span></div><div class="cb"><i style="height:36%"></i><span>9월</span></div><div class="cb"><i style="height:46%"></i><span>10월</span></div><div class="cb"><i style="height:64%"></i><span>11월</span></div><div class="cb is-now"><i style="height:86%"></i><span>12월</span></div>
+        </div>
+      </div>
+      <ul class="dash-rows">
+        <li><span>상도동 기구 필라테스 비용</span><b>미노출 → 인용</b></li>
+        <li><span>상도역 저녁 그룹 수업</span><b>5위 → 2위</b></li>
+        <li><span>마지막 수업 시간</span><b>미노출 → 인용</b></li>
+      </ul>
+      <p class="dash-note">측정 당시의 화면을 보고서에 첨부합니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SEC.10 COMPARE ===================== -->
+<section class="sec sec--alt" id="compare" aria-labelledby="compare-title">
+  <div class="wrap">
+    <div class="sec-head sec-head--center">
+      <p class="kicker"><span class="sec-num">07</span> 3자 비교</p>
+      <h2 id="compare-title">원고 한 편부터 월 운영까지,<br>어디까지 맡길 수 있을까요?</h2>
+      <p class="lead">홈페이지 제작과 검색 관리, 예약 연결까지 가격에 포함된 작업을 비교해 보세요.</p>
+    </div>
+    <div class="compare-cta">
+      <a class="btn btn-primary" href="#diagnosis">무료 진단 신청하기</a>
+    </div>
+    <div class="comparison">
+      <table class="cmp-table">
+        <caption class="sr-only">크몽 단순 원고, WeThru, 고액 대행사 3자 비교표</caption>
+        <thead>
+          <tr>
+            <th scope="col">비교 항목</th>
+            <th scope="col">크몽 원고</th>
+            <th scope="col" class="col-wethru">WeThru</th>
+            <th scope="col">고액 대행사</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">가격</th>
+            <td>편당 <span class="price-range">1.5만 원~</span></td>
+            <td class="col-wethru"><strong>구축 79~199만 원 <span class="price-divider">·</span> <br>월 49~99만 원</strong> <small>(VAT 별도)</small></td>
+            <td>월 <span class="price-range">250~890만 원</span></td>
+          </tr>
+          <tr>
+            <th scope="row">작업 범위</th>
+            <td>정보성 원고 1편</td>
+            <td class="col-wethru">홈페이지와 지도, 예약 폼, SNS 콘텐츠와 검색용 글</td>
+            <td>팀 단위 기획, 집필, 홍보와 월간 보고</td>
+          </tr>
+          <tr>
+            <th scope="row">발행 방식</th>
+            <td>고객이 직접 발행</td>
+            <td class="col-wethru">대표 확인 후 홈페이지와 블로그에 발행</td>
+            <td>대행 발행과 외부 배포</td>
+          </tr>
+          <tr>
+            <th scope="row">문의·예약 연결</th>
+            <td>없음</td>
+            <td class="col-wethru">3칸 예약·견적 폼, 자동 응답, 지도·리뷰 QR</td>
+            <td>별도 견적</td>
+          </tr>
+          <tr>
+            <th scope="row">AI·검색 설정</th>
+            <td>없음</td>
+            <td class="col-wethru">지도 3곳 정보 통일, 구조화 데이터와 색인 등록</td>
+            <td>제공</td>
+          </tr>
+          <tr>
+            <th scope="row">비용·약정</th>
+            <td>건당 결제</td>
+            <td class="col-wethru">1회 구축, 무약정 월 운영은 선택</td>
+            <td>월 결제, 장기 약정 다수</td>
+          </tr>
+          <tr>
+            <th scope="row">원본·계정 소유권</th>
+            <td>원고는 고객 소유</td>
+            <td class="col-wethru">계정·도메인·원본은 모두 고객사 소유</td>
+            <td>계약에 따라 다름</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="compare-foot">
+      <p><a class="link-arrow" href="#diagnosis">우리 가게에 필요한 작업 확인하기 →</a></p>
+      <p class="notice">* 비교 대상 요금은 2026-12-23 공개 페이지 기준입니다. 실제 견적·조건은 업체마다 다릅니다.</p>
+    </div>
   </div>
 </section>
 
@@ -978,11 +1042,11 @@
 <section class="sec sec--alt" id="faq" aria-labelledby="faq-title">
   <div class="wrap">
     <div class="sec-head sec-head--center">
-      <p class="kicker"><span class="sec-num">SEC.12</span> 자주 묻는 질문</p>
+      <p class="kicker"><span class="sec-num">08</span> 자주 묻는 질문</p>
       <h2 id="faq-title">시작 전에 궁금한 점</h2>
     </div>
     <div class="faq-list">
-      <details class="faq-item" open>
+      <details class="faq-item">
         <summary>AEO·GEO가 뭔가요?</summary>
         <div class="faq-a"><p>AI가 답변에 참고할 수 있게 가게 정보를 정리하는 일입니다.<br>지도 세 곳의 상호·주소·연락처·영업시간을 맞추고, 검색엔진이 읽을 수 있도록 홈페이지에도 표시합니다. 이어서 손님이 자주 묻는 질문에 답하는 글을 올리고 AI가 어떤 출처를 인용하는지 확인합니다.</p></div>
       </details>
@@ -1010,7 +1074,7 @@
 <section class="sec" id="timeline" aria-labelledby="tl-title">
   <div class="wrap">
     <div class="sec-head sec-head--center">
-      <p class="kicker"><span class="sec-num">SEC.13</span> 진행 일정</p>
+      <p class="kicker"><span class="sec-num">09</span> 진행 일정</p>
       <h2 id="tl-title">첫 달은 준비, 둘째 달부터 운영</h2>
       <p class="lead">첫 달에 정한 질문 10개로 매달 같은 조건에서 결과를 비교합니다.</p>
     </div>
@@ -1076,7 +1140,7 @@
   <div class="wrap diag-grid">
     <div class="diag-copy">
       <div class="sec-head">
-        <p class="kicker"><span class="sec-num">SEC.14</span> 무료 진단 1장</p>
+        <p class="kicker"><span class="sec-num">10</span> 무료 진단 1장</p>
         <h2 id="diag-title">문의가 끊기는 곳을<br>한 장에 담아드립니다.</h2>
         <p class="lead">업체명과 지역으로 검색하고, 먼저 고칠 곳을 짚어드립니다.</p>
       </div>
@@ -1098,7 +1162,7 @@
       <a class="link-underline diag-kakao" href="https://pf.kakao.com/_wRVBX/chat" target="_blank" rel="noopener">카카오톡으로 바로 문의하기 →</a>
     </div>
     <div class="diag-form-wrap">
-      <p class="form-assurance" id="form-assurance">영업 전화 없음 · 24시간 내 링크/PDF 1장으로만 회신</p>
+      <p class="form-assurance" id="form-assurance">영업 전화 없음 · 24시간 내 링크/PDF 1장 회신</p>
       <form class="diag-form" id="diag-form" aria-describedby="form-assurance" novalidate>
         <div class="field">
           <label for="f-org">1. 업체명·지역<span class="req">필수</span></label>
@@ -1140,11 +1204,12 @@
       <div class="footer-col">
         <h3>메뉴</h3>
         <ul>
-          <li><a href="#service">서비스</a></li>
-          <li><a href="#work">포트폴리오</a></li>
-          <li><a href="#pricing">요금</a></li>
-          <li><a href="blog/index.html">가이드</a></li>
-          <li><a href="business-plan/index.html">사업계획서</a></li>
+          <li><a href="#work">제작 사례 · 시안</a></li>
+          <li><a href="#pricing">요금 · 견적기</a></li>
+          <li><a href="support/index.html">정부지원사업 검색</a></li>
+          <li><a href="#service">진행 방식</a></li>
+          <li><a href="business-plan/index.html">사업계획서·IR</a></li>
+          <li><a href="blog/index.html">블로그</a></li>
           <li><a href="about/index.html">회사 소개</a></li>
           <li><a href="#diagnosis">무료 진단</a></li>
         </ul>
@@ -1181,5 +1246,6 @@
   카카오톡 문의
 </a>
 <script src="assets/v4.js" defer></script>
+<script src="assets/quote.js" defer></script>
 </body>
 </html>
