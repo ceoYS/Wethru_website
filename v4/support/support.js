@@ -11,6 +11,7 @@
   const fullList = external.href;
   const stateButtons = filters.querySelectorAll("[data-state]");
   const pageSize = 5;
+  let refreshTimer;
   let state = "all";
   let limit = pageSize;
   const kstDay = ms => Math.floor((ms + 9 * 3600000) / 86400000);
@@ -20,7 +21,10 @@
     row,
     start: Date.parse(row.dataset.start),
     end: Date.parse(row.querySelector("time").dateTime),
-    search: normalize(row.querySelector(".notice-item").textContent)
+    search: normalize(row.querySelector(".notice-item").textContent),
+    status: row.querySelector(".program-status"),
+    day: row.querySelector(".program-day"),
+    gauge: row.querySelector(".program-gauge span")
   }));
   for (const name of ["region", "interest"]) {
     const values = new Set(rows.map(row => row.dataset[name]));
@@ -31,6 +35,7 @@
 
   function render() {
     const now = Date.now();
+    const today = kstDay(now);
     const { q, region, interest } = filters.elements;
     const words = q.value.trim().split(/\s+/).map(normalize);
     const url = new URL(fullList);
@@ -39,24 +44,32 @@
     external.textContent = q.value.trim() ? "K-Startup에서 같은 검색어로 찾기 ↗" : "K-Startup 전체 공고 마감순으로 보기 ↗";
     stateButtons.forEach(btn => btn.setAttribute("aria-pressed", String(btn.dataset.state === state)));
     let hits = 0;
+    const active = list.contains(document.activeElement) ? document.activeElement : null;
+    // Recheck Korean midnight and each opening/closing instant, even between minute ticks.
+    let next = Math.min(now + 60000, (today + 1) * 86400000 - 9 * 3600000);
     const ordered = notices.map(record => {
       const { start, end } = record;
       const phase = now >= end ? "closed" : now < start ? "future" : "open";
-      const days = kstDay(end) - kstDay(now);
+      if (phase !== "closed") next = Math.min(next, phase === "future" ? start : end);
+      const days = kstDay(end) - today;
       const soon = phase === "open" && days <= 7;
       return { ...record, phase, days, soon };
     }).sort((a, b) => {
       if (a.phase === "closed" && b.phase === "closed") return b.end - a.end;
       if (a.phase === "closed") return 1;
       if (b.phase === "closed") return -1;
+      if (a.phase !== b.phase) return a.phase === "open" ? -1 : 1;
       return a.end - b.end;
     });
-    ordered.forEach(({ row, search, phase, days, soon }, i) => {
+    ordered.forEach(({ row, search, status, day, gauge, phase, days, soon }, i) => {
       // Keep keyboard focus stable while the clock updates.
       if (list.children[i] !== row) list.insertBefore(row, list.children[i]);
-      const label = row.querySelector(".deadline");
-      label.textContent = phase === "closed" ? "기간 종료" : phase === "future" ? "접수 예정" :
-        days === 0 ? "오늘 마감" : "D−" + days;
+      const closed = phase === "closed";
+      status.textContent = closed ? "" : phase === "future" ? "접수 예정" :
+        days === 0 ? "오늘 마감" : soon ? "마감 임박" : "접수 중";
+      day.textContent = closed ? "마감" : "D-" + days;
+      gauge.style.width = Math.max(0, Math.min(1, days / 30)) * 100 + "%";
+      row.classList.toggle("is-closed", closed);
       row.classList.toggle("ending", soon);
       const match = (!region.value || row.dataset.region === region.value) &&
         (!interest.value || row.dataset.interest === interest.value) &&
@@ -65,10 +78,16 @@
       if (match) hits++;
       row.hidden = !match || hits > limit;
     });
-    count.textContent = hits + "건";
+    if (count.textContent !== hits + "건") count.textContent = hits + "건";
+    if (active) {
+      const target = active.closest("[hidden]") ? document.getElementById("notice-title") : active;
+      target.focus({ preventScroll: true });
+    }
     document.querySelector(".empty-list").hidden = hits > 0;
     more.hidden = hits <= limit;
     more.textContent = "공고 더 보기 · " + Math.min(hits, limit) + " / " + hits;
+    clearTimeout(refreshTimer);
+    refreshTimer = setTimeout(render, Math.max(100, next - Date.now()));
   }
   function search() {
     limit = pageSize;
@@ -121,13 +140,18 @@
     chosen.querySelector("p").textContent = link?.textContent || "";
     updateBrief();
     document.getElementById("prepare-title").focus({ preventScroll: true });
+    if (!link) return;
     panel.scrollIntoView({ block: panel.offsetHeight > window.innerHeight - 160 ? "start" : "nearest" });
   }
   list.addEventListener("click", event => {
     const button = event.target.closest(".prepare-notice");
     if (button) selectNotice(button.closest("li").querySelector("a"));
   });
-  document.getElementById("unselect").addEventListener("click", () => selectNotice(null));
+  document.getElementById("unselect").addEventListener("click", () => {
+    const row = selected?.closest("li");
+    selectNotice(null);
+    if (row && !row.hidden) row.querySelector(".prepare-notice").focus();
+  });
   panel.addEventListener("change", updateBrief);
   copy.addEventListener("click", async () => {
     const text = fallback.value;
@@ -147,9 +171,10 @@
   document.getElementById("total-count").textContent = rows.length;
   rows.forEach(row => { row.querySelector("button").hidden = false; });
   filters.hidden = false;
+  panel.querySelector(".need-options").hidden = false;
   copy.hidden = false;
   updateBrief();
   render();
-  window.setInterval(render, 60000);
+  window.addEventListener("pageshow", event => { if (event.persisted) render(); });
   document.addEventListener("visibilitychange", () => { if (!document.hidden) render(); });
 })();

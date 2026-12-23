@@ -28,6 +28,23 @@
       document.body.style.overflow = "";
       menuBtn.focus();
     };
+    sheet.addEventListener("keydown", event => {
+      if (event.key !== "Tab") return;
+      const last = sheet.querySelector(".mobile-sheet-cta a");
+      if (event.shiftKey && document.activeElement === sheetClose) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        sheetClose.focus();
+      }
+    });
+    window.matchMedia("(min-width: 768px)").addEventListener("change", event => {
+      if (event.matches && !sheet.hidden) {
+        closeSheet();
+        document.querySelector(".main-nav a").focus();
+      }
+    });
     menuBtn.addEventListener("click", openSheet);
     if (sheetClose) sheetClose.addEventListener("click", closeSheet);
     sheet.addEventListener("click", function (e) {
@@ -53,7 +70,7 @@
     });
   });
 
-  /* Keep every example in the document. On narrow screens compare one topic at a time. */
+  /* Switch both comparison layers together and keep the mobile previews in sync. */
   function addPicker(selector, label, choices, groups, initial = 0) {
     var grid = document.querySelector(selector);
     if (!grid) return;
@@ -84,27 +101,42 @@
     select(initial);
   }
   addPicker(".ba-grid", "상담 전후 비교 항목", ["상담 예약", "AI 답변", "지도 정보"],
-    [".ba-col--before .mock", ".ba-col--after .mock"]);
+    [".ba-col--before .mock", ".ba-col--after .mock"], 1);
   addPicker("#setup .stage-grid", "셋업 화면", ["질문표", "정보 지도", "안내 페이지"], [".stage-card"], 1);
   addPicker("#execution .stage-grid", "실행 화면", ["콘텐츠", "발행 채널", "검색 설정"], [".stage-card"]);
 
-  document.querySelectorAll(".tier:not(.tier--featured)").forEach(function (tier, i) {
-    var trigger = document.createElement("button");
-    trigger.className = "tier-toggle";
-    trigger.type = "button";
-    trigger.setAttribute("aria-label", tier.querySelector("h3").textContent + " 상세 내용");
-    trigger.setAttribute("aria-expanded", "false");
-    var details = tier.querySelectorAll(".tier-for, .tier-cond, .tier-points, .btn");
-    var ids = Array.from(details, function (item, j) {
-      item.id = "tier-detail-" + i + "-" + j;
-      return item.id;
-    });
-    trigger.setAttribute("aria-controls", ids.join(" "));
-    trigger.addEventListener("click", function () {
-      trigger.setAttribute("aria-expanded", String(trigger.getAttribute("aria-expanded") !== "true"));
-    });
-    tier.prepend(trigger);
-  });
+  // Use the actual HTML examples as matched layers so labels stay sharp at any zoom.
+  const frame = document.getElementById("comparison-frame");
+  if (frame) {
+    const slider = document.createElement("input");
+    slider.type = "range";
+    slider.min = 0;
+    slider.max = 100;
+    slider.value = 50;
+    slider.setAttribute("aria-label", "정리 전 화면의 비율");
+    slider.setAttribute("aria-describedby", "split-help");
+    const actions = document.querySelector(".split-actions");
+    const before = frame.querySelector(".ba-col--before");
+    const after = frame.querySelector(".ba-col--after");
+    const presets = actions.querySelectorAll("button");
+    const paint = () => {
+      const value = Number(slider.value);
+      before.setAttribute("aria-hidden", String(value === 0));
+      after.setAttribute("aria-hidden", String(value === 100));
+      frame.style.setProperty("--split", value + "%");
+      slider.setAttribute("aria-valuetext", "정리 전 " + value + "%, 정리 후 " + (100 - value) + "%");
+      presets.forEach(preset => preset.setAttribute("aria-pressed", String(preset.dataset.split === slider.value)));
+    };
+    presets.forEach(button => button.addEventListener("click", () => {
+      slider.value = button.dataset.split;
+      paint();
+    }));
+    actions.hidden = false;
+    frame.append(slider);
+    frame.classList.add("split");
+    slider.addEventListener("input", paint);
+    paint();
+  }
 
   /* Tags and thumbnails share the same accessible preview. Links still work without JS. */
   var viewer = document.querySelector(".concept-view");
@@ -136,7 +168,8 @@
   const scene = document.getElementById("scene");
   if (scene) {
     const tabs = Array.from(document.querySelectorAll(".industry-tabs button"));
-    const industry = document.getElementById("estimate-industry");
+    const estimate = document.querySelector(".scene-estimate");
+    const quoteLinks = document.querySelectorAll('main a[href^="quote/index.html"]:not(.scene-estimate)');
     function showIndustry(tab) {
       const { industry: id, question, path, photo } = tab.dataset;
       const target = document.getElementById("concept-" + id);
@@ -150,18 +183,17 @@
       scene.querySelector(".scene-tag span").textContent = "0" + (tabs.indexOf(tab) + 1) + " / 05";
       scene.querySelector("a").href = "#" + target.id;
       scene.querySelector("a").setAttribute("aria-label", label + " 시안 확대");
-      document.querySelector(".scene-estimate span").textContent = label;
-      if (industry.value !== id) {
-        industry.value = id;
-        industry.dispatchEvent(new Event("change"));
-      }
+      estimate.querySelector("span").textContent = label;
+      estimate.href = "quote/index.html?industry=" + encodeURIComponent(id);
     }
-    industry.addEventListener("change", () => {
-      const tab = tabs.find(item => item.dataset.industry === industry.value);
-      if (tab.getAttribute("aria-pressed") !== "true") showIndustry(tab);
-    });
     tabs.forEach(tab => tab.addEventListener("click", () => {
       showIndustry(tab);
+      // Only an explicit industry selection carries over to other package links.
+      quoteLinks.forEach(link => {
+        const url = new URL(link.href);
+        url.searchParams.set("industry", tab.dataset.industry);
+        link.setAttribute("href", "quote/index.html" + url.search + url.hash);
+      });
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches && scene.animate) {
         scene.querySelector(".scene-story").animate(
           [{ opacity: 0.4, transform: "translateY(7px)" }, { opacity: 1, transform: "none" }],
@@ -179,7 +211,7 @@
     const button = document.createElement("button");
     button.type = "button";
     button.className = "stage-expander";
-    button.setAttribute("aria-expanded", "false");
+    button.setAttribute("aria-expanded", String(section.id === "execution"));
     const wrap = section.querySelector(".wrap");
     wrap.id = section.id + "-detail";
     button.setAttribute("aria-controls", wrap.id);
@@ -253,7 +285,7 @@
         observer.unobserve(entry.target);
       });
     }, { rootMargin: "0px 0px -5%" });
-    document.querySelectorAll(".client-feature, .concepts, .proc, .diag, .estimate, .gantt, .diag-copy").forEach(node => reveal.observe(node));
+    document.querySelectorAll(".client-feature, .concepts, .proc, .diag, .gantt, .diag-copy").forEach(node => reveal.observe(node));
   }
 
   /* FAQ accordion: one open at a time */

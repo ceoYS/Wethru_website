@@ -1,0 +1,301 @@
+/* The filing date and result count share a baseline with each section rule. */
+.funding {
+  padding-block: clamp(36px, 5vw, 72px) var(--section-y);
+  font-variant-numeric: tabular-nums;
+}
+.funding [hidden] { display: none !important; }
+.funding-rule,
+.program-meta,
+.funding-steps article > span,
+#notice-filters label,
+.chosen > span {
+  font: 400 12px/1.5 var(--font);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.funding-rule { display: flex; align-items: center; gap: 18px; }
+.funding-rule::before {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: var(--line);
+}
+.funding-rule > :first-child { order: -1; }
+.funding-intro .funding-rule { flex-wrap: wrap; }
+.funding-rule h2 { font-size: 15px; color: var(--ink); }
+#notice-date, #notice-count { letter-spacing: .02em; }
+.funding-heading {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  align-items: end;
+  gap: 4%;
+  margin-block: clamp(28px, 3vw, 44px) clamp(36px, 5vw, 72px);
+}
+.funding-heading h1 {
+  font-size: clamp(30px, 4.6vw, 59px);
+  line-height: 1.18;
+  letter-spacing: -.03em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.funding-heading h1 span {
+  text-decoration: underline 1px var(--accent);
+  text-underline-offset: .15em;
+}
+.funding-heading p { max-width: 30em; line-height: 1.75; text-wrap: pretty; }
+
+.funding-heading .program-links { margin-top: 8px; }
+.funding :is(#notice-title, #prepare, #official-title, .prepare-notice) { scroll-margin-block: 100px; }
+.funding :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.funding .notice { color: var(--ink-3); margin-top: 14px; }
+:where(.funding) button {
+  font: inherit;
+  border: none;
+  background: none;
+  min-height: 44px;
+  padding: 0;
+  cursor: pointer;
+  color: var(--ink);
+}
+.funding button, .program-links a, .result-actions a, .brief-actions a {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -.015em;
+}
+
+/* Search terms, region and category combine with the active date filter. */
+.finder {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr auto auto;
+  gap: 14px;
+  align-items: end;
+}
+.finder label { min-width: 0; }
+.finder :is(input, select, button), .brief-actions > *, .result-actions button, #prepare textarea {
+  min-height: 46px;
+  padding-inline: 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-xs);
+  color: var(--ink);
+}
+.finder :is(input, select), #prepare textarea {
+  display: block;
+  background: var(--bg-alt);
+  font: 400 16px/1.4 var(--font);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.015em;
+  width: 100%;
+  min-width: 0;
+  padding-inline: 12px;
+  margin-top: 7px;
+}
+.finder input::placeholder { color: var(--ink-3); }
+.finder select { cursor: pointer; }
+.finder button[type="submit"], .brief-actions a { border-color: var(--ink); }
+.finder :is(input, select, button):hover, .result-actions button:hover, .brief-actions > *:hover { border-color: var(--ink-3); }
+.funding-status {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 28px;
+  margin-block: 14px 32px;
+}
+.funding-status button {
+  color: var(--ink-3);
+  font-weight: 400;
+  border-bottom: 1px solid transparent;
+}
+.funding-status button:hover, .funding-status [aria-pressed="true"] { color: var(--ink); }
+.funding-status [aria-pressed="true"] { border-bottom-color: var(--accent); }
+#notice-empty {
+  padding-block: 44px;
+  font-size: 16px;
+  color: var(--ink-2);
+  text-align: center;
+}
+#notice-empty p + p { font-size: 14px; margin-top: 6px; color: var(--ink-3); }
+
+/* Program details stay readable if scripts or the preview host are unavailable. */
+.notice-list {
+  display: grid;
+  gap: 16px;
+  list-style: none;
+  margin-top: 18px;
+}
+.program-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "item status" "item action" "gauge gauge";
+  gap: 12px 26px;
+  min-width: 0;
+  padding: 24px clamp(18px, 2.5vw, 34px) 4px;
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.program-card.is-selected { border-color: var(--accent); }
+.notice-item { grid-area: item; }
+.notice-meta { font-size: 13px; line-height: 1.55; color: var(--ink-3); }
+.program-category {
+  display: inline-block;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-xs);
+  padding: 2px 8px;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.notice-item h3, .funding-steps h3 {
+  font-size: clamp(20px, 1.65vw, 22px);
+  font-weight: 500;
+  line-height: 1.38;
+  color: var(--ink);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.notice-item h3 { margin-block: 10px; }
+.notice-item a { text-decoration: none; }
+.notice-item a::after { content: " ↗"; font-size: .8em; color: var(--ink-3); }
+.program-period { font-size: 14px; }
+.program-period::before { content: "접수 "; color: var(--ink-3); }
+.program-period time { white-space: nowrap; }
+.program-meta {
+  grid-area: status;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.program-status { color: var(--ink-2); }
+.program-day {
+  font: 300 32px/1.15 var(--font);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.03em;
+  color: var(--ink);
+}
+.prepare-notice { grid-area: action; place-self: end; }
+.program-gauge { grid-area: gauge; height: 1px; background: var(--line); }
+.program-gauge span { display: block; height: 100%; width: 0; background: var(--accent); }
+.program-card.is-closed { background: var(--bg); }
+.program-card.is-closed :is(.program-day, h3, .program-period, .prepare-notice) { color: var(--ink-3); }
+.program-links, .result-actions, .brief-actions, .funding-official, .chosen {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+}
+.program-links a, .result-actions a, .brief-actions a, .annual-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  color: var(--ink);
+}
+.result-actions { justify-content: space-between; margin-top: 18px; }
+.program-links a + a, .result-actions a { color: var(--ink-3); font-weight: 400; }
+.program-links a[href="../business-plan/index.html"] { text-decoration: underline; text-underline-offset: 5px; }
+.program-links a:hover, .result-actions a:hover, .notice-item a:hover,
+.annual-link:hover, .prepare-notice:hover, #unselect:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+/* Consultation brief stays local until the visitor pastes it into a chat. */
+.chosen {
+  margin-top: 20px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+}
+.chosen p { flex: 1; }
+#unselect { color: var(--ink-2); }
+.need-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+.need-options label {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  color: var(--ink);
+  font-size: 16px;
+}
+.need-options input { margin: 0; accent-color: var(--accent); }
+.need-options label:has(:checked) { border-color: var(--ink); }
+.need-options small { display: block; font-size: 14px; color: var(--ink-3); }
+.brief-actions { gap: 12px; margin-top: 18px; }
+.brief-actions a { justify-content: center; }
+#brief-status { font-size: 14px; margin-top: 12px; }
+#prepare textarea { padding-block: 12px; resize: vertical; }
+
+/* Next steps and independent, always-available official sources. */
+#prepare, .funding-next { margin-top: clamp(50px, 6vw, 88px); }
+.funding-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 20px 0 36px;
+}
+.funding-steps article {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(20px, 2.5vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.funding-steps article:first-child { border-color: var(--ink); }
+.funding-steps h3 { margin-block: 20px 12px; }
+.funding-steps p { font-size: 16px; margin-bottom: 20px; }
+.funding-steps .program-links { margin-top: auto; }
+.funding-official { padding-block: 15px; border-block: 1px solid var(--line); }
+.funding-official h2 { font-size: 18px; color: var(--ink); }
+.funding-notes { margin-top: 24px; color: var(--ink-3); font-size: 12px; }
+.funding-notes p { padding-left: 1.3em; text-indent: -1.3em; }
+.funding-notes p + p { margin-top: 4px; }
+
+
+.funding-official { justify-content: space-between; }
+.annual-link { font-size: 14px; color: var(--ink-2); flex-wrap: wrap; column-gap: 12px; margin-top: 10px; }
+
+@media (max-width: 960px) {
+  .funding-heading { grid-template-columns: 1fr; gap: 22px; }
+  .funding-heading h1 { font-size: clamp(27px, 7.85vw, 50px); }
+  .funding-heading p { max-width: 36em; }
+  .finder { gap: 10px; grid-template-columns: 1fr minmax(174px, 1fr) minmax(178px, 1fr) auto auto; }
+  .finder button { padding-inline: 12px; }
+}
+@media (max-width: 767px) {
+  .funding-rule { gap: 10px; }
+  .funding-heading p { font-size: 15px; }
+  .finder { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .finder label { display: grid; grid-column: 1 / -1; grid-template-columns: 3.5em minmax(0, 1fr); align-items: center; }
+  .finder :is(input, select) { margin-top: 0; }
+  .funding-status { column-gap: 8px; justify-content: space-between; margin-bottom: 24px; }
+  .program-card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "status" "item" "action" "gauge";
+    gap: 6px;
+    padding-top: 18px;
+  }
+  .program-meta { justify-content: space-between; margin-bottom: 6px; }
+  .program-day { font-size: 26px; }
+  .program-period { font-size: 13px; }
+  .result-actions, .brief-actions { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .result-actions a { justify-content: center; }
+  .need-options, .funding-steps { grid-template-columns: 1fr; }
+  .need-options { gap: 10px; }
+  .need-options label { padding: 12px; }
+  .chosen { gap: 4px; }
+  .chosen p { flex: 1 0 100%; order: 1; }
+  .chosen button { margin-left: auto; }
+  .funding-official { gap: 4px; }
+}
+@media (max-width: 365px) {
+  .funding-heading h1 { font-size: 7.8vw; }
+}

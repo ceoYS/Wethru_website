@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>정부지원사업 검색 — 위쓰루(WeThru)</title>
+<title>정부지원사업 찾기 — 위쓰루(WeThru)</title>
 <meta name="description" content="K-Startup에서 확인한 공고를 지역, 분야, 마감일로 찾고 사업계획서·IR과 MVP 웹, 바우처 구축을 상담하세요.">
-<meta property="og:title" content="정부지원사업 검색 — 위쓰루(WeThru)">
+<meta property="og:title" content="정부지원사업 찾기 — 위쓰루(WeThru)">
 <meta property="og:description" content="K-Startup에서 확인한 공고를 지역, 분야, 마감일로 찾고 사업계획서·IR과 MVP 웹, 바우처 구축을 상담하세요.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <link rel="icon" type="image/png" href="../assets/img/favicon-32.png">
 <link rel="preload" href="../assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/v4.css">
-<link rel="stylesheet" href="../assets/support.css">
+<link rel="stylesheet" href="support.css">
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -22,9 +22,10 @@
     <a class="wordmark" href="../index.html" aria-label="위쓰루 WeThru 홈">WeThru</a>
     <nav class="main-nav" aria-label="주 메뉴">
       <ul>
-        <li><a href="../index.html#work">제작 사례 · 시안</a></li>
-        <li><a href="../index.html#pricing">요금 · 견적기</a></li>
-        <li><a href="../support/index.html" aria-current="page">정부지원사업 검색</a></li>
+        <li><a href="../cases/index.html">제작 사례</a></li>
+        <li><a href="../index.html#service">서비스</a></li>
+        <li><a href="../quote/index.html">견적기</a></li>
+        <li><a href="../support/index.html" aria-current="page">정부지원사업</a></li>
         <li><a href="../blog/index.html">블로그</a></li>
         <li><a href="../about/index.html">회사 소개</a></li>
       </ul>
@@ -42,307 +43,449 @@
   </div>
   <nav class="mobile-sheet-nav" aria-label="모바일 메뉴">
     <ul>
-        <li><a href="../index.html#work">제작 사례 · 시안</a></li>
-        <li><a href="../index.html#pricing">요금 · 견적기</a></li>
-        <li><a href="../support/index.html" aria-current="page">정부지원사업 검색</a></li>
-        <li><a href="../blog/index.html">블로그</a></li>
-        <li><a href="../about/index.html">회사 소개</a></li>
-      </ul>
+      <li><a href="../cases/index.html">제작 사례</a></li>
+      <li><a href="../index.html#service">서비스</a></li>
+      <li><a href="../quote/index.html">견적기</a></li>
+      <li><a href="../support/index.html" aria-current="page">정부지원사업</a></li>
+      <li><a href="../blog/index.html">블로그</a></li>
+      <li><a href="../about/index.html">회사 소개</a></li>
+    </ul>
   </nav>
   <div class="mobile-sheet-cta">
-    <a class="btn btn-primary" href="../index.html#diagnosis">무료 진단 받기</a>
+    <a class="btn btn-primary" href="../index.html#diagnosis">무료 진단</a>
   </div>
 </div>
 <main id="main" class="funding wrap">
   <header class="funding-intro">
-    <div>
-      <p class="kicker"><span class="sec-num">01</span> 공고 찾기</p>
-      <h1>정부지원사업 검색</h1>
-      <p>지역과 분야로 공고를 좁히고, 접수 마감과 제출 서류를 확인하세요.</p>
+    <div class="funding-rule">
+      <p>정부지원사업 찾기</p>
+      <span id="notice-date">기준일 2026.12.24 · 확인된 공고 <span id="total-count">24</span>건</span>
     </div>
-    <div class="funding-sources">
-      <p><strong>K-Startup 수록 공고 <span id="total-count">24</span>건</strong> · 2026.12.24 확인</p>
-      <p>직접 확인한 공고만 담았습니다. 실시간으로 갱신되지 않습니다.</p>
-      <a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do" target="_blank" rel="noopener">K-Startup 최신 공고 ↗</a>
-      <a href="https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C128/AS/74/list.do" target="_blank" rel="noopener">기업마당 ↗</a>
+    <div class="funding-heading">
+      <h1>우리 사업의 다음 걸음,<br><span>공식 공고</span>에서 찾아보세요.</h1>
+      <div>
+        <p>K-Startup에서 확인한 공고를 지역과 분야로 좁혀 보세요. 실시간으로 갱신되지 않으니 신청 자격과 일정은 원문에서 확인하세요.</p>
+        <div class="program-links">
+          <a href="../business-plan/index.html">사업계획서·IR 준비 안내 →</a>
+          <a href="#official-title">공식 사이트 보기 ↓</a>
+        </div>
+      </div>
     </div>
   </header>
-  <form id="notice-filters" role="search" hidden>
+
+  <form id="notice-filters" role="search" aria-label="정부지원사업 공고 검색" hidden>
     <div class="finder">
-      <label class="keyword">
-        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-        <span class="sr-only">공고명, 주관기관 또는 키워드</span>
-        <input type="search" name="q" placeholder="공고명·기관·키워드" maxlength="80" autocomplete="off">
-      </label>
-      <label><span class="sr-only">공고 지역</span><select name="region"><option value="">모든 지역</option></select></label>
-      <label><span class="sr-only">지원 분야</span><select name="interest"><option value="">모든 분야</option></select></label>
-      <button class="btn btn-primary" type="submit">검색</button>
-    </div>
-    <div class="funding-status">
-      <div role="group" aria-label="접수 기간">
-        <button type="button" data-state="all" aria-pressed="true">전체</button>
-        <button type="button" data-state="soon" aria-pressed="false">마감 임박 <span>7일</span></button>
-        <button type="button" data-state="open" aria-pressed="false">접수 중</button>
-        <button type="button" data-state="future" aria-pressed="false">예정</button>
-        <button type="button" data-state="closed" aria-pressed="false">종료</button>
-      </div>
+      <label>검색<input type="search" name="q" placeholder="공고명·기관 검색" maxlength="80" autocomplete="off"></label>
+      <label>지역<select name="region"><option value="">모든 지역</option></select></label>
+      <label>분야<select name="interest"><option value="">모든 분야</option></select></label>
+      <button type="submit">검색</button>
       <button type="reset">초기화</button>
     </div>
+    <div class="funding-status" role="group" aria-label="접수 상태">
+      <button type="button" data-state="all" aria-pressed="true">전체</button>
+      <button type="button" data-state="soon" aria-pressed="false">마감 임박</button>
+      <button type="button" data-state="open" aria-pressed="false">접수 중</button>
+      <button type="button" data-state="future" aria-pressed="false">예정</button>
+      <button type="button" data-state="closed" aria-pressed="false">종료</button>
+    </div>
   </form>
-  <div class="funding-grid">
-    <section class="notice-results" aria-labelledby="notice-title">
-      <div class="result-line">
-        <h2 id="notice-title" tabindex="-1">공고 <span role="status" id="notice-count">24건</span></h2>
-        <span>마감일순 · 한국 시간 기준</span>
-      </div>
-      <p class="notice">마감 임박은 오늘부터 7일 이내입니다. 지역과 신청 자격, 일정은 공고 원문에서 확인하세요.</p>
-      <div class="empty-list" hidden>조건에 맞는 수록 공고가 없습니다. 조건을 바꾸거나 K-Startup에서 최신 공고를 확인하세요.</div>
-      <ol class="notice-list">
-        <li data-region="서울특별시" data-interest="시설ㆍ공간ㆍ보육" data-start="2026-12-22T12:00:00+09:00">
-          <span class="deadline">마감일</span>
-          <div class="notice-item">
-            <p class="notice-meta">서울특별시 · 시설ㆍ공간ㆍ보육 · 호서대학교산학협력단</p>
-            <a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=180022" target="_blank" rel="noopener">호서대학교 서울창업보육센터 신규입주모집 공고</a>
-            <p>2026.12.22 ~ <time datetime="2026-12-24T17:00:00+09:00">2026.12.24 17:00</time></p>
-          </div>
-          <button type="button" class="prepare-notice" hidden>준비 문의 →</button>
-        </li>
-        <li data-region="전국" data-interest="사업화" data-start="2026-12-03T09:00:00+09:00">
-          <span class="deadline">마감일</span>
-          <div class="notice-item">
-            <p class="notice-meta">전국 · 사업화 · 의정부시청</p>
-            <a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=179947" target="_blank" rel="noopener">2027 첨단산업 스케일업 참여 희망기업 수요조사</a>
-            <p>2026.12.03 ~ <time datetime="2026-12-24T18:00:00+09:00">2026.12.24 18:00</time></p>
-          </div>
-          <button type="button" class="prepare-notice" hidden>준비 문의 →</button>
-        </li>
-        <li data-region="서울특별시" data-interest="시설ㆍ공간ㆍ보육" data-start="2026-12-21T00:00:00+09:00">
-          <span class="deadline">마감일</span>
-          <div class="notice-item">
-            <p class="notice-meta">서울특별시 · 시설ㆍ공간ㆍ보육 · 서울시립대학교 창업지원단</p>
-            <a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=180017" target="_blank" rel="noopener">[서울시립대학교 캠퍼스타운] 2027년「서울 임팩트 트랙 시스템」창업경진대회 및 캠퍼스타운 입주기업 모집</a>
-            <p>2026.12.21 ~ <time datetime="2026-12-27T23:59:00+09:00">2026.12.27 23:59</time></p>
-          </div>
-          <button type="button" class="prepare-notice" hidden>준비 문의 →</button>
-        </li>
-        <li data-region="인천광역시" data-interest="사업화" data-start="2026-12-08T00:00:00+09:00">
-          <span class="deadline">마감일</span>
-          <div class="notice-item">
-            <p class="notice-meta">인천광역시 · 사업화 · 국립대학법인 인천대학교</p>
-            <a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=179935" target="_blank" rel="noopener">2026 예비창업패키지 INU 창업준비 아카데미(2기) 교육생 모집공고</a>
-            <p>2026.12.08 ~ <time datetime="2026-12-27T23:59:00+09:00">2026.12.27 23:59</time></p>
-          </div>
-          <button type="button" class="prepare-notice" hidden>준비 문의 →</button>
-        </li>
-        <li data-region="서울특별시" data-interest="멘토링ㆍ컨설팅ㆍ교육" data-start="2026-12-15T15:00:00+09:00">
-          <span class="deadline">마감일</span>
-          <div class="notice-item">
-            <p class="notice-meta">서울특별시 · 멘토링ㆍ컨설팅ㆍ교육 · 주식회사 킹고스프링</p>
-            <a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=180002" target="_blank" rel="noopener">중앙대학교 지역연계 창업역량 강화 프로그램 참가팀 모집</a>
-            <p>2026.12.15 ~ <time datetime="2026-12-28T12:00:00+09:00">2026.12.28 12:00</time></p>
-          </div>
-          <button type="button" class="prepare-notice" hidden>준비 문의 →</button>
-        </li>
-        <li data-region="전국" data-interest="글로벌" data-start="2026-11-25T09:00:00+09:00">
-          <span class="deadline">마감일</span>
-          <div class="notice-item">
-            <p class="notice-meta">전국 · 글로벌 · 창업진흥원</p>
-            <a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=179887" target="_blank" rel="noopener">2027년 글로벌 액셀러레이팅(GMEP) 지원사업 주관기관 모집 공고</a>
-            <p>2026.11.25 ~ <time datetime="2026-12-28T15:00:00+09:00">2026.12.28 15:00</time></p>
-          </div>
-          <button type="button" class="prepare-notice" hidden>준비 문의 →</button>
-        </li>
-        <li data-region="전국" data-interest="창업교육" data-start="2026-12-23T15:00:00+09:00">
-          <span class="deadline">마감일</span>
-          <div class="notice-item">
-            <p class="notice-meta">전국 · 창업교육 · (주)오픈놀</p>
-            <a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=180024" target="_blank" rel="noopener">[소담스퀘어 당산] 트렌드 코리아 2027 공동 저자 초청 소상공인 무료 온라인 특강</a>
-            <p>2026.12.23 ~ <time datetime="2026-12-28T18:00:00+09:00">2026.12.28 18:00</time></p>
-          </div>
-          <button type="button" class="prepare-notice" hidden>준비 문의 →</button>
-        </li>
-        <li data-region="경기도" data-interest="사업화" data-start="2026-12-21T00:00:00+09:00">
-          <span class="deadline">마감일</span>
-          <div class="notice-item">
-            <p class="notice-meta">경기도 · 사업화 · 야탑유스센터</p>
-            <a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=179991" target="_blank" rel="noopener">2027. 야탑유스센터 청년성장지원『이룸』카페 초기창업팀 모집</a>
-            <p>2026.12.21 ~ <time datetime="2026-12-28T23:59:00+09:00">2026.12.28 23:59</time></p>
-          </div>
-          <button type="button" class="prepare-notice" hidden>준비 문의 →</button>
-        </li>
-        <li data-region="서울특별시" data-interest="시설ㆍ공간ㆍ보육" data-start="2026-11-27T00:00:00+09:00">
-          <span class="deadline">마감일</span>
-          <div class="notice-item">
-            <p class="notice-meta">서울특별시 · 시설ㆍ공간ㆍ보육 · 동국대학교창업기술본부</p>
-            <a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=179910" target="_blank" rel="noopener">동국대학교 창업보육센터(서울) 신규 입주기업 모집 공고</a>
-            <p>2026.11.27 ~ <time datetime="2026-12-29T11:00:00+09:00">2026.12.29 11:00</time></p>
-          </div>
-          <button type="button" class="prepare-notice" hidden>준비 문의 →</button>
-        </li>
-        <li data-region="전국" data-interest="사업화" data-start="2026-12-16T16:00:00+09:00">
-          <span class="deadline">마감일</span>
-          <div class="notice-item">
-            <p class="notice-meta">전국 · 사업화 · 창업진흥원</p>
-            <a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=180000" target="_blank" rel="noopener">「2027년 초격차 스타트업 프로젝트」민간검증 트랙 대ㆍ중견기업 추천공고</a>
-            <p>2026.12.16 ~ <time datetime="2026-12-29T23:59:00+09:00">2026.12.29 23:59</time></p>
-          </div>
-          <button type="button" class="prepare-notice" hidden>준비 문의 →</button>
-        </li>
-        <li data-region="전국" data-interest="시설ㆍ공간ㆍ보육" data-start="2026-12-14T09:00:00+09:00">
-          <span class="deadline">마감일</span>
-          <div class="notice-item">
-            <p class="notice-meta">전국 · 시설ㆍ공간ㆍ보육 · 동작구청</p>
-            <a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=179997" target="_blank" rel="noopener">동작구 청석창업지원센터 공유오피스 입주기업(창업자 및 예비창업자) 모집 공고</a>
-            <p>2026.12.14 ~ <time datetime="2026-12-30T18:00:00+09:00">2026.12.30 18:00</time></p>
-          </div>
-          <button type="button" class="prepare-notice" hidden>준비 문의 →</button>
-        </li>
-        <li data-region="경상남도" data-interest="시설ㆍ공간ㆍ보육" data-start="2026-07-07T15:00:00+09:00">
-          <span class="deadline">마감일</span>
-          <div class="notice-item">
-            <p class="notice-meta">경상남도 · 시설ㆍ공간ㆍ보육 · 영산대학교산학협력단</p>
-            <a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=178453" target="_blank" rel="noopener">[영산대학교 창업보육센터] 2026년 신규입주기업 모집 공고</a>
-            <p>2026.07.07 ~ <time datetime="2026-12-30T22:00:00+09:00">2026.12.30 22:00</time></p>
-          </div>
-          <button type="button" class="prepare-notice" hidden>준비 문의 →</button>
-        </li>
-        <li data-region="전국" data-interest="행사ㆍ네트워크" data-start="2026-12-22T00:00:00+09:00">
-          <span class="deadline">마감일</span>
-          <div class="notice-item">
-            <p class="notice-meta">전국 · 행사ㆍ네트워크 · 알파브라더스</p>
-            <a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=180023" target="_blank" rel="noopener">[테스티파이] 「2026 벤처브릿지 오픈이노베이션」 2회차 &#x27;아산의 기술에 더 큰 세상을 연결하다&#x27; 참가 기업 모집의 건</a>
-            <p>2026.12.22 ~ <time datetime="2026-12-31T00:00:00+09:00">2026.12.31 00:00</time></p>
-          </div>
-          <button type="button" class="prepare-notice" hidden>준비 문의 →</button>
-        </li>
-        <li data-region="경기도" data-interest="시설ㆍ공간ㆍ보육" data-start="2026-11-23T00:00:00+09:00">
-          <span class="deadline">마감일</span>
-          <div class="notice-item">
-            <p class="notice-meta">경기도 · 시설ㆍ공간ㆍ보육 · 안양대학교 창업보육센터</p>
-            <a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=179866" target="_blank" rel="noopener">[안양대학교 창업보육센터] 2026년 하반기 신규 입주기업 모집</a>
-            <p>2026.11.23 ~ <time datetime="2026-12-31T00:00:00+09:00">2026.12.31 00:00</time></p>
-          </div>
-          <button type="button" class="prepare-notice" hidden>준비 문의 →</button>
-        </li>
-        <li data-region="충청북도" data-interest="시설ㆍ공간ㆍ보육" data-start="2026-11-04T00:00:00+09:00">
-          <span class="deadline">마감일</span>
-          <div class="notice-item">
-            <p class="notice-meta">충청북도 · 시설ㆍ공간ㆍ보육 · (사)한국산업진흥협회 청주미래누리터</p>
-            <a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=179704" target="_blank" rel="noopener">2026년 청주미래누리터(공공지식산업센터) 입주기업 모집공고</a>
-            <p>2026.11.04 ~ <time datetime="2026-12-31T00:00:00+09:00">2026.12.31 00:00</time></p>
-          </div>
-          <button type="button" class="prepare-notice" hidden>준비 문의 →</button>
-        </li>
-        <li data-region="경상남도" data-interest="시설ㆍ공간ㆍ보육" data-start="2026-12-15T18:00:00+09:00">
-          <span class="deadline">마감일</span>
-          <div class="notice-item">
-            <p class="notice-meta">경상남도 · 시설ㆍ공간ㆍ보육 · (재)창원산업진흥원</p>
-            <a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=180003" target="_blank" rel="noopener">2027년 창원시 1인창조기업지원센터 입주기업 모집 공고</a>
-            <p>2026.12.15 ~ <time datetime="2026-12-31T16:00:00+09:00">2026.12.31 16:00</time></p>
-          </div>
-          <button type="button" class="prepare-notice" hidden>준비 문의 →</button>
-        </li>
-        <li data-region="제주특별자치도" data-interest="시설ㆍ공간ㆍ보육" data-start="2026-12-18T12:30:00+09:00">
-          <span class="deadline">마감일</span>
-          <div class="notice-item">
-            <p class="notice-meta">제주특별자치도 · 시설ㆍ공간ㆍ보육 · 넥스트챌린지</p>
-            <a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=180012" target="_blank" rel="noopener">2027년 서귀포시 스타트업타운(STARTUPTOWN) 입주기업 3기 모집 ( ~ 01/03 까지)</a>
-            <p>2026.12.18 ~ <time datetime="2027-01-03T23:59:00+09:00">2027.01.03 23:59</time></p>
-          </div>
-          <button type="button" class="prepare-notice" hidden>준비 문의 →</button>
-        </li>
-        <li data-region="세종특별자치시" data-interest="멘토링ㆍ컨설팅ㆍ교육" data-start="2026-12-17T08:00:00+09:00">
-          <span class="deadline">마감일</span>
-          <div class="notice-item">
-            <p class="notice-meta">세종특별자치시 · 멘토링ㆍ컨설팅ㆍ교육 · 홍익대학교세종캠퍼스산학협력단</p>
-            <a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=180007" target="_blank" rel="noopener">홍익대학교(세종) 지역 청년&amp;학생 창업 부트캠프「HIVE : Local Value Creator」 신청자 모집</a>
-            <p>2026.12.17 ~ <time datetime="2027-01-04T23:59:00+09:00">2027.01.04 23:59</time></p>
-          </div>
-          <button type="button" class="prepare-notice" hidden>준비 문의 →</button>
-        </li>
-        <li data-region="전국" data-interest="인력" data-start="2026-12-11T10:00:00+09:00">
-          <span class="deadline">마감일</span>
-          <div class="notice-item">
-            <p class="notice-meta">전국 · 인력 · (사)한국정보산업연합회</p>
-            <a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=180011" target="_blank" rel="noopener">2027년 ICT 학점연계 프로젝트 인턴십 참여 기업 모집</a>
-            <p>2026.12.11 ~ <time datetime="2027-01-12T17:00:00+09:00">2027.01.12 17:00</time></p>
-          </div>
-          <button type="button" class="prepare-notice" hidden>준비 문의 →</button>
-        </li>
-        <li data-region="전국" data-interest="사업화" data-start="2026-12-29T00:00:00+09:00">
-          <span class="deadline">마감일</span>
-          <div class="notice-item">
-            <p class="notice-meta">전국 · 사업화 · 창업진흥원</p>
-            <a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=180018" target="_blank" rel="noopener">2027년 제조 창업 활성화 지원사업 주관기관 모집 공고</a>
-            <p>2026.12.29 ~ <time datetime="2027-01-13T16:00:00+09:00">2027.01.13 16:00</time></p>
-          </div>
-          <button type="button" class="prepare-notice" hidden>준비 문의 →</button>
-        </li>
-        <li data-region="전남광주통합특별시" data-interest="사업화" data-start="2026-12-24T00:00:00+09:00">
-          <span class="deadline">마감일</span>
-          <div class="notice-item">
-            <p class="notice-meta">전남광주통합특별시 · 사업화 · (재)광주테크노파크</p>
-            <a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=180025" target="_blank" rel="noopener">광주청년창업지원센터 입주스타트업(21기) 모집 공고</a>
-            <p>2026.12.24 ~ <time datetime="2027-01-13T17:00:00+09:00">2027.01.13 17:00</time></p>
-          </div>
-          <button type="button" class="prepare-notice" hidden>준비 문의 →</button>
-        </li>
-        <li data-region="서울특별시" data-interest="시설ㆍ공간ㆍ보육" data-start="2026-12-18T20:00:00+09:00">
-          <span class="deadline">마감일</span>
-          <div class="notice-item">
-            <p class="notice-meta">서울특별시 · 시설ㆍ공간ㆍ보육 · 스테이지나인</p>
-            <a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=180014" target="_blank" rel="noopener">2027년 상반기 광진경제허브센터 신규 입주기업 모집 공고</a>
-            <p>2026.12.18 ~ <time datetime="2027-01-17T23:59:00+09:00">2027.01.17 23:59</time></p>
-          </div>
-          <button type="button" class="prepare-notice" hidden>준비 문의 →</button>
-        </li>
-        <li data-region="전국" data-interest="창업교육" data-start="2026-12-23T10:00:00+09:00">
-          <span class="deadline">마감일</span>
-          <div class="notice-item">
-            <p class="notice-meta">전국 · 창업교육 · 서대문구청 청년정책과</p>
-            <a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=180026" target="_blank" rel="noopener">2027년 상반기 신촌 청년푸드스토어 청년창업가 모집 공고</a>
-            <p>2026.12.23 ~ <time datetime="2027-01-18T17:00:00+09:00">2027.01.18 17:00</time></p>
-          </div>
-          <button type="button" class="prepare-notice" hidden>준비 문의 →</button>
-        </li>
-        <li data-region="전국" data-interest="멘토링ㆍ컨설팅ㆍ교육" data-start="2026-12-16T00:00:00+09:00">
-          <span class="deadline">마감일</span>
-          <div class="notice-item">
-            <p class="notice-meta">전국 · 멘토링ㆍ컨설팅ㆍ교육 · 강동구 청년해냄센터</p>
-            <a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=180004" target="_blank" rel="noopener">[강동구 청년해냄센터] 취약분야 상시 컨설팅 1월 참가자 모집 공고</a>
-            <p>2026.12.16 ~ <time datetime="2027-01-29T23:59:00+09:00">2027.01.29 23:59</time></p>
-          </div>
-          <button type="button" class="prepare-notice" hidden>준비 문의 →</button>
-        </li>
-      </ol>
+
+  <section class="notice-results" aria-labelledby="notice-title">
+    <div class="funding-rule">
+      <span>SEC.01</span>
+      <h2 id="notice-title" tabindex="-1">공고 <span id="notice-count" role="status" aria-live="polite">24건</span></h2>
+    </div>
+    <p class="notice">한국 시간 기준 · ‘마감 임박’은 7일 안에 접수가 끝나는 공고입니다. 제목을 누르면 공식 원문이 열립니다.</p>
+    <div class="empty-list" id="notice-empty" hidden>
+      <p>조건에 맞는 공고가 없어요. 검색어를 줄이거나 ‘전체’로 바꿔 보세요.</p>
+      <p>K-Startup에서 최신 공고도 확인할 수 있습니다.</p>
+    </div>
+    <ol class="notice-list" id="notice-list">
+      <li class="program-card" data-region="서울특별시" data-interest="시설ㆍ공간ㆍ보육" data-start="2026-12-22T12:00:00+09:00">
+        <div class="notice-item">
+          <p class="notice-meta">서울특별시 · <span class="program-category">시설ㆍ공간ㆍ보육</span> · 호서대학교산학협력단</p>
+          <h3><a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=180022" target="_blank" rel="noopener">호서대학교 서울창업보육센터 신규입주모집 공고</a></h3>
+          <p class="program-period">2026.12.22 ~ <time datetime="2026-12-24T17:00:00+09:00">2026.12.24 17:00</time></p>
+        </div>
+        <div class="program-meta">
+          <span class="program-status"></span>
+          <span class="deadline program-day"></span>
+        </div>
+        <button type="button" class="prepare-notice" hidden>준비 문의 →</button>
+        <div class="program-gauge" aria-hidden="true"><span></span></div>
+      </li>
+      <li class="program-card" data-region="전국" data-interest="사업화" data-start="2026-12-03T09:00:00+09:00">
+        <div class="notice-item">
+          <p class="notice-meta">전국 · <span class="program-category">사업화</span> · 의정부시청</p>
+          <h3><a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=179947" target="_blank" rel="noopener">2027 첨단산업 스케일업 참여 희망기업 수요조사</a></h3>
+          <p class="program-period">2026.12.03 ~ <time datetime="2026-12-24T18:00:00+09:00">2026.12.24 18:00</time></p>
+        </div>
+        <div class="program-meta">
+          <span class="program-status"></span>
+          <span class="deadline program-day"></span>
+        </div>
+        <button type="button" class="prepare-notice" hidden>준비 문의 →</button>
+        <div class="program-gauge" aria-hidden="true"><span></span></div>
+      </li>
+      <li class="program-card" data-region="서울특별시" data-interest="시설ㆍ공간ㆍ보육" data-start="2026-12-21T00:00:00+09:00">
+        <div class="notice-item">
+          <p class="notice-meta">서울특별시 · <span class="program-category">시설ㆍ공간ㆍ보육</span> · 서울시립대학교 창업지원단</p>
+          <h3><a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=180017" target="_blank" rel="noopener">[서울시립대학교 캠퍼스타운] 2027년「서울 임팩트 트랙 시스템」창업경진대회 및 캠퍼스타운 입주기업 모집</a></h3>
+          <p class="program-period">2026.12.21 ~ <time datetime="2026-12-27T23:59:00+09:00">2026.12.27 23:59</time></p>
+        </div>
+        <div class="program-meta">
+          <span class="program-status"></span>
+          <span class="deadline program-day"></span>
+        </div>
+        <button type="button" class="prepare-notice" hidden>준비 문의 →</button>
+        <div class="program-gauge" aria-hidden="true"><span></span></div>
+      </li>
+      <li class="program-card" data-region="인천광역시" data-interest="사업화" data-start="2026-12-08T00:00:00+09:00">
+        <div class="notice-item">
+          <p class="notice-meta">인천광역시 · <span class="program-category">사업화</span> · 국립대학법인 인천대학교</p>
+          <h3><a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=179935" target="_blank" rel="noopener">2026 예비창업패키지 INU 창업준비 아카데미(2기) 교육생 모집공고</a></h3>
+          <p class="program-period">2026.12.08 ~ <time datetime="2026-12-27T23:59:00+09:00">2026.12.27 23:59</time></p>
+        </div>
+        <div class="program-meta">
+          <span class="program-status"></span>
+          <span class="deadline program-day"></span>
+        </div>
+        <button type="button" class="prepare-notice" hidden>준비 문의 →</button>
+        <div class="program-gauge" aria-hidden="true"><span></span></div>
+      </li>
+      <li class="program-card" data-region="서울특별시" data-interest="멘토링ㆍ컨설팅ㆍ교육" data-start="2026-12-15T15:00:00+09:00">
+        <div class="notice-item">
+          <p class="notice-meta">서울특별시 · <span class="program-category">멘토링ㆍ컨설팅ㆍ교육</span> · 주식회사 킹고스프링</p>
+          <h3><a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=180002" target="_blank" rel="noopener">중앙대학교 지역연계 창업역량 강화 프로그램 참가팀 모집</a></h3>
+          <p class="program-period">2026.12.15 ~ <time datetime="2026-12-28T12:00:00+09:00">2026.12.28 12:00</time></p>
+        </div>
+        <div class="program-meta">
+          <span class="program-status"></span>
+          <span class="deadline program-day"></span>
+        </div>
+        <button type="button" class="prepare-notice" hidden>준비 문의 →</button>
+        <div class="program-gauge" aria-hidden="true"><span></span></div>
+      </li>
+      <li class="program-card" data-region="전국" data-interest="글로벌" data-start="2026-11-25T09:00:00+09:00">
+        <div class="notice-item">
+          <p class="notice-meta">전국 · <span class="program-category">글로벌</span> · 창업진흥원</p>
+          <h3><a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=179887" target="_blank" rel="noopener">2027년 글로벌 액셀러레이팅(GMEP) 지원사업 주관기관 모집 공고</a></h3>
+          <p class="program-period">2026.11.25 ~ <time datetime="2026-12-28T15:00:00+09:00">2026.12.28 15:00</time></p>
+        </div>
+        <div class="program-meta">
+          <span class="program-status"></span>
+          <span class="deadline program-day"></span>
+        </div>
+        <button type="button" class="prepare-notice" hidden>준비 문의 →</button>
+        <div class="program-gauge" aria-hidden="true"><span></span></div>
+      </li>
+      <li class="program-card" data-region="전국" data-interest="창업교육" data-start="2026-12-23T15:00:00+09:00">
+        <div class="notice-item">
+          <p class="notice-meta">전국 · <span class="program-category">창업교육</span> · (주)오픈놀</p>
+          <h3><a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=180024" target="_blank" rel="noopener">[소담스퀘어 당산] 트렌드 코리아 2027 공동 저자 초청 소상공인 무료 온라인 특강</a></h3>
+          <p class="program-period">2026.12.23 ~ <time datetime="2026-12-28T18:00:00+09:00">2026.12.28 18:00</time></p>
+        </div>
+        <div class="program-meta">
+          <span class="program-status"></span>
+          <span class="deadline program-day"></span>
+        </div>
+        <button type="button" class="prepare-notice" hidden>준비 문의 →</button>
+        <div class="program-gauge" aria-hidden="true"><span></span></div>
+      </li>
+      <li class="program-card" data-region="경기도" data-interest="사업화" data-start="2026-12-21T00:00:00+09:00">
+        <div class="notice-item">
+          <p class="notice-meta">경기도 · <span class="program-category">사업화</span> · 야탑유스센터</p>
+          <h3><a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=179991" target="_blank" rel="noopener">2027. 야탑유스센터 청년성장지원『이룸』카페 초기창업팀 모집</a></h3>
+          <p class="program-period">2026.12.21 ~ <time datetime="2026-12-28T23:59:00+09:00">2026.12.28 23:59</time></p>
+        </div>
+        <div class="program-meta">
+          <span class="program-status"></span>
+          <span class="deadline program-day"></span>
+        </div>
+        <button type="button" class="prepare-notice" hidden>준비 문의 →</button>
+        <div class="program-gauge" aria-hidden="true"><span></span></div>
+      </li>
+      <li class="program-card" data-region="서울특별시" data-interest="시설ㆍ공간ㆍ보육" data-start="2026-11-27T00:00:00+09:00">
+        <div class="notice-item">
+          <p class="notice-meta">서울특별시 · <span class="program-category">시설ㆍ공간ㆍ보육</span> · 동국대학교창업기술본부</p>
+          <h3><a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=179910" target="_blank" rel="noopener">동국대학교 창업보육센터(서울) 신규 입주기업 모집 공고</a></h3>
+          <p class="program-period">2026.11.27 ~ <time datetime="2026-12-29T11:00:00+09:00">2026.12.29 11:00</time></p>
+        </div>
+        <div class="program-meta">
+          <span class="program-status"></span>
+          <span class="deadline program-day"></span>
+        </div>
+        <button type="button" class="prepare-notice" hidden>준비 문의 →</button>
+        <div class="program-gauge" aria-hidden="true"><span></span></div>
+      </li>
+      <li class="program-card" data-region="전국" data-interest="사업화" data-start="2026-12-16T16:00:00+09:00">
+        <div class="notice-item">
+          <p class="notice-meta">전국 · <span class="program-category">사업화</span> · 창업진흥원</p>
+          <h3><a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=180000" target="_blank" rel="noopener">「2027년 초격차 스타트업 프로젝트」민간검증 트랙 대ㆍ중견기업 추천공고</a></h3>
+          <p class="program-period">2026.12.16 ~ <time datetime="2026-12-29T23:59:00+09:00">2026.12.29 23:59</time></p>
+        </div>
+        <div class="program-meta">
+          <span class="program-status"></span>
+          <span class="deadline program-day"></span>
+        </div>
+        <button type="button" class="prepare-notice" hidden>준비 문의 →</button>
+        <div class="program-gauge" aria-hidden="true"><span></span></div>
+      </li>
+      <li class="program-card" data-region="전국" data-interest="시설ㆍ공간ㆍ보육" data-start="2026-12-14T09:00:00+09:00">
+        <div class="notice-item">
+          <p class="notice-meta">전국 · <span class="program-category">시설ㆍ공간ㆍ보육</span> · 동작구청</p>
+          <h3><a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=179997" target="_blank" rel="noopener">동작구 청석창업지원센터 공유오피스 입주기업(창업자 및 예비창업자) 모집 공고</a></h3>
+          <p class="program-period">2026.12.14 ~ <time datetime="2026-12-30T18:00:00+09:00">2026.12.30 18:00</time></p>
+        </div>
+        <div class="program-meta">
+          <span class="program-status"></span>
+          <span class="deadline program-day"></span>
+        </div>
+        <button type="button" class="prepare-notice" hidden>준비 문의 →</button>
+        <div class="program-gauge" aria-hidden="true"><span></span></div>
+      </li>
+      <li class="program-card" data-region="경상남도" data-interest="시설ㆍ공간ㆍ보육" data-start="2026-07-07T15:00:00+09:00">
+        <div class="notice-item">
+          <p class="notice-meta">경상남도 · <span class="program-category">시설ㆍ공간ㆍ보육</span> · 영산대학교산학협력단</p>
+          <h3><a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=178453" target="_blank" rel="noopener">[영산대학교 창업보육센터] 2026년 신규입주기업 모집 공고</a></h3>
+          <p class="program-period">2026.07.07 ~ <time datetime="2026-12-30T22:00:00+09:00">2026.12.30 22:00</time></p>
+        </div>
+        <div class="program-meta">
+          <span class="program-status"></span>
+          <span class="deadline program-day"></span>
+        </div>
+        <button type="button" class="prepare-notice" hidden>준비 문의 →</button>
+        <div class="program-gauge" aria-hidden="true"><span></span></div>
+      </li>
+      <li class="program-card" data-region="전국" data-interest="행사ㆍ네트워크" data-start="2026-12-22T00:00:00+09:00">
+        <div class="notice-item">
+          <p class="notice-meta">전국 · <span class="program-category">행사ㆍ네트워크</span> · 알파브라더스</p>
+          <h3><a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=180023" target="_blank" rel="noopener">[테스티파이] 「2026 벤처브릿지 오픈이노베이션」 2회차 &#x27;아산의 기술에 더 큰 세상을 연결하다&#x27; 참가 기업 모집의 건</a></h3>
+          <p class="program-period">2026.12.22 ~ <time datetime="2026-12-31T00:00:00+09:00">2026.12.31 00:00</time></p>
+        </div>
+        <div class="program-meta">
+          <span class="program-status"></span>
+          <span class="deadline program-day"></span>
+        </div>
+        <button type="button" class="prepare-notice" hidden>준비 문의 →</button>
+        <div class="program-gauge" aria-hidden="true"><span></span></div>
+      </li>
+      <li class="program-card" data-region="경기도" data-interest="시설ㆍ공간ㆍ보육" data-start="2026-11-23T00:00:00+09:00">
+        <div class="notice-item">
+          <p class="notice-meta">경기도 · <span class="program-category">시설ㆍ공간ㆍ보육</span> · 안양대학교 창업보육센터</p>
+          <h3><a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=179866" target="_blank" rel="noopener">[안양대학교 창업보육센터] 2026년 하반기 신규 입주기업 모집</a></h3>
+          <p class="program-period">2026.11.23 ~ <time datetime="2026-12-31T00:00:00+09:00">2026.12.31 00:00</time></p>
+        </div>
+        <div class="program-meta">
+          <span class="program-status"></span>
+          <span class="deadline program-day"></span>
+        </div>
+        <button type="button" class="prepare-notice" hidden>준비 문의 →</button>
+        <div class="program-gauge" aria-hidden="true"><span></span></div>
+      </li>
+      <li class="program-card" data-region="충청북도" data-interest="시설ㆍ공간ㆍ보육" data-start="2026-11-04T00:00:00+09:00">
+        <div class="notice-item">
+          <p class="notice-meta">충청북도 · <span class="program-category">시설ㆍ공간ㆍ보육</span> · (사)한국산업진흥협회 청주미래누리터</p>
+          <h3><a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=179704" target="_blank" rel="noopener">2026년 청주미래누리터(공공지식산업센터) 입주기업 모집공고</a></h3>
+          <p class="program-period">2026.11.04 ~ <time datetime="2026-12-31T00:00:00+09:00">2026.12.31 00:00</time></p>
+        </div>
+        <div class="program-meta">
+          <span class="program-status"></span>
+          <span class="deadline program-day"></span>
+        </div>
+        <button type="button" class="prepare-notice" hidden>준비 문의 →</button>
+        <div class="program-gauge" aria-hidden="true"><span></span></div>
+      </li>
+      <li class="program-card" data-region="경상남도" data-interest="시설ㆍ공간ㆍ보육" data-start="2026-12-15T18:00:00+09:00">
+        <div class="notice-item">
+          <p class="notice-meta">경상남도 · <span class="program-category">시설ㆍ공간ㆍ보육</span> · (재)창원산업진흥원</p>
+          <h3><a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=180003" target="_blank" rel="noopener">2027년 창원시 1인창조기업지원센터 입주기업 모집 공고</a></h3>
+          <p class="program-period">2026.12.15 ~ <time datetime="2026-12-31T16:00:00+09:00">2026.12.31 16:00</time></p>
+        </div>
+        <div class="program-meta">
+          <span class="program-status"></span>
+          <span class="deadline program-day"></span>
+        </div>
+        <button type="button" class="prepare-notice" hidden>준비 문의 →</button>
+        <div class="program-gauge" aria-hidden="true"><span></span></div>
+      </li>
+      <li class="program-card" data-region="제주특별자치도" data-interest="시설ㆍ공간ㆍ보육" data-start="2026-12-18T12:30:00+09:00">
+        <div class="notice-item">
+          <p class="notice-meta">제주특별자치도 · <span class="program-category">시설ㆍ공간ㆍ보육</span> · 넥스트챌린지</p>
+          <h3><a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=180012" target="_blank" rel="noopener">2027년 서귀포시 스타트업타운(STARTUPTOWN) 입주기업 3기 모집 ( ~ 01/03 까지)</a></h3>
+          <p class="program-period">2026.12.18 ~ <time datetime="2027-01-03T23:59:00+09:00">2027.01.03 23:59</time></p>
+        </div>
+        <div class="program-meta">
+          <span class="program-status"></span>
+          <span class="deadline program-day"></span>
+        </div>
+        <button type="button" class="prepare-notice" hidden>준비 문의 →</button>
+        <div class="program-gauge" aria-hidden="true"><span></span></div>
+      </li>
+      <li class="program-card" data-region="세종특별자치시" data-interest="멘토링ㆍ컨설팅ㆍ교육" data-start="2026-12-17T08:00:00+09:00">
+        <div class="notice-item">
+          <p class="notice-meta">세종특별자치시 · <span class="program-category">멘토링ㆍ컨설팅ㆍ교육</span> · 홍익대학교세종캠퍼스산학협력단</p>
+          <h3><a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=180007" target="_blank" rel="noopener">홍익대학교(세종) 지역 청년&amp;학생 창업 부트캠프「HIVE : Local Value Creator」 신청자 모집</a></h3>
+          <p class="program-period">2026.12.17 ~ <time datetime="2027-01-04T23:59:00+09:00">2027.01.04 23:59</time></p>
+        </div>
+        <div class="program-meta">
+          <span class="program-status"></span>
+          <span class="deadline program-day"></span>
+        </div>
+        <button type="button" class="prepare-notice" hidden>준비 문의 →</button>
+        <div class="program-gauge" aria-hidden="true"><span></span></div>
+      </li>
+      <li class="program-card" data-region="전국" data-interest="인력" data-start="2026-12-11T10:00:00+09:00">
+        <div class="notice-item">
+          <p class="notice-meta">전국 · <span class="program-category">인력</span> · (사)한국정보산업연합회</p>
+          <h3><a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=180011" target="_blank" rel="noopener">2027년 ICT 학점연계 프로젝트 인턴십 참여 기업 모집</a></h3>
+          <p class="program-period">2026.12.11 ~ <time datetime="2027-01-12T17:00:00+09:00">2027.01.12 17:00</time></p>
+        </div>
+        <div class="program-meta">
+          <span class="program-status"></span>
+          <span class="deadline program-day"></span>
+        </div>
+        <button type="button" class="prepare-notice" hidden>준비 문의 →</button>
+        <div class="program-gauge" aria-hidden="true"><span></span></div>
+      </li>
+      <li class="program-card" data-region="전국" data-interest="사업화" data-start="2026-12-29T00:00:00+09:00">
+        <div class="notice-item">
+          <p class="notice-meta">전국 · <span class="program-category">사업화</span> · 창업진흥원</p>
+          <h3><a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=180018" target="_blank" rel="noopener">2027년 제조 창업 활성화 지원사업 주관기관 모집 공고</a></h3>
+          <p class="program-period">2026.12.29 ~ <time datetime="2027-01-13T16:00:00+09:00">2027.01.13 16:00</time></p>
+        </div>
+        <div class="program-meta">
+          <span class="program-status"></span>
+          <span class="deadline program-day"></span>
+        </div>
+        <button type="button" class="prepare-notice" hidden>준비 문의 →</button>
+        <div class="program-gauge" aria-hidden="true"><span></span></div>
+      </li>
+      <li class="program-card" data-region="전남광주통합특별시" data-interest="사업화" data-start="2026-12-24T00:00:00+09:00">
+        <div class="notice-item">
+          <p class="notice-meta">전남광주통합특별시 · <span class="program-category">사업화</span> · (재)광주테크노파크</p>
+          <h3><a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=180025" target="_blank" rel="noopener">광주청년창업지원센터 입주스타트업(21기) 모집 공고</a></h3>
+          <p class="program-period">2026.12.24 ~ <time datetime="2027-01-13T17:00:00+09:00">2027.01.13 17:00</time></p>
+        </div>
+        <div class="program-meta">
+          <span class="program-status"></span>
+          <span class="deadline program-day"></span>
+        </div>
+        <button type="button" class="prepare-notice" hidden>준비 문의 →</button>
+        <div class="program-gauge" aria-hidden="true"><span></span></div>
+      </li>
+      <li class="program-card" data-region="서울특별시" data-interest="시설ㆍ공간ㆍ보육" data-start="2026-12-18T20:00:00+09:00">
+        <div class="notice-item">
+          <p class="notice-meta">서울특별시 · <span class="program-category">시설ㆍ공간ㆍ보육</span> · 스테이지나인</p>
+          <h3><a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=180014" target="_blank" rel="noopener">2027년 상반기 광진경제허브센터 신규 입주기업 모집 공고</a></h3>
+          <p class="program-period">2026.12.18 ~ <time datetime="2027-01-17T23:59:00+09:00">2027.01.17 23:59</time></p>
+        </div>
+        <div class="program-meta">
+          <span class="program-status"></span>
+          <span class="deadline program-day"></span>
+        </div>
+        <button type="button" class="prepare-notice" hidden>준비 문의 →</button>
+        <div class="program-gauge" aria-hidden="true"><span></span></div>
+      </li>
+      <li class="program-card" data-region="전국" data-interest="창업교육" data-start="2026-12-23T10:00:00+09:00">
+        <div class="notice-item">
+          <p class="notice-meta">전국 · <span class="program-category">창업교육</span> · 서대문구청 청년정책과</p>
+          <h3><a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=180026" target="_blank" rel="noopener">2027년 상반기 신촌 청년푸드스토어 청년창업가 모집 공고</a></h3>
+          <p class="program-period">2026.12.23 ~ <time datetime="2027-01-18T17:00:00+09:00">2027.01.18 17:00</time></p>
+        </div>
+        <div class="program-meta">
+          <span class="program-status"></span>
+          <span class="deadline program-day"></span>
+        </div>
+        <button type="button" class="prepare-notice" hidden>준비 문의 →</button>
+        <div class="program-gauge" aria-hidden="true"><span></span></div>
+      </li>
+      <li class="program-card" data-region="전국" data-interest="멘토링ㆍ컨설팅ㆍ교육" data-start="2026-12-16T00:00:00+09:00">
+        <div class="notice-item">
+          <p class="notice-meta">전국 · <span class="program-category">멘토링ㆍ컨설팅ㆍ교육</span> · 강동구 청년해냄센터</p>
+          <h3><a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=180004" target="_blank" rel="noopener">[강동구 청년해냄센터] 취약분야 상시 컨설팅 1월 참가자 모집 공고</a></h3>
+          <p class="program-period">2026.12.16 ~ <time datetime="2027-01-29T23:59:00+09:00">2027.01.29 23:59</time></p>
+        </div>
+        <div class="program-meta">
+          <span class="program-status"></span>
+          <span class="deadline program-day"></span>
+        </div>
+        <button type="button" class="prepare-notice" hidden>준비 문의 →</button>
+        <div class="program-gauge" aria-hidden="true"><span></span></div>
+      </li>
+    </ol>
+    <div class="result-actions">
       <button type="button" class="show-next" hidden>공고 더 보기</button>
       <a class="official-more" target="_blank" rel="noopener" href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?ordFld=deadline">K-Startup 전체 공고 마감순으로 보기 ↗</a>
-    </section>
-    <aside id="prepare" aria-labelledby="prepare-title">
-      <p class="kicker"><span class="sec-num">02</span> 신청 준비</p>
-      <h2 id="prepare-title" tabindex="-1">어떤 준비가 필요하세요?</h2>
-      <div class="chosen" hidden>
-        <span>선택한 공고</span>
-        <button type="button" id="unselect">선택 해제</button>
-        <p></p>
-      </div>
-      <div class="need-options">
-        <label><input type="radio" name="need" value="사업계획서·IR" checked>
-          <span>사업계획서·IR<small>공고 양식에 맞춘 구성과 초안 검토</small></span></label>
-        <label><input type="radio" name="need" value="MVP 웹">
-          <span>MVP 웹<small>핵심 기능을 시연할 웹사이트 범위 산정</small></span></label>
-        <label><input type="radio" name="need" value="바우처 구축">
-          <span>바우처 구축<small>허용 항목과 공급기업 요건부터 확인</small></span></label>
-      </div>
-      <button type="button" class="show-next" id="copy-brief" hidden>문의 내용 복사</button>
-      <p role="status" id="brief-status"></p>
-      <textarea readonly aria-label="직접 복사할 문의 내용" rows="6" hidden></textarea>
-      <a class="btn btn-primary btn-block" id="funding-kakao" href="https://pf.kakao.com/_wRVBX/chat" rel="noopener" target="_blank">카카오톡으로 문의하기 ↗</a>
-      <p class="notice">공고 링크와 준비한 자료를 채팅에 보내 주세요. 신청과 최종 제출은 대표님이 직접 합니다.</p>
-      <a href="../business-plan/index.html" class="link-arrow">사업계획서·IR 검토 과정 보기 →</a>
-    </aside>
-  </div>
+    </div>
+  </section>
+
+  <aside id="prepare" aria-labelledby="prepare-title">
+    <div class="funding-rule">
+      <span>SEC.02</span>
+      <h2 id="prepare-title" tabindex="-1">신청 준비 문의</h2>
+    </div>
+    <div class="chosen" hidden>
+      <span>선택한 공고</span>
+      <p></p>
+      <button type="button" id="unselect">선택 해제</button>
+    </div>
+    <div class="need-options" role="radiogroup" aria-label="준비할 항목" hidden>
+      <label><input type="radio" name="need" value="사업계획서·IR" checked>
+        <span>사업계획서·IR<small>공고 양식에 맞춘 구성과 초안 검토</small></span></label>
+      <label><input type="radio" name="need" value="MVP 웹">
+        <span>MVP 웹<small>핵심 기능을 시연할 웹사이트 범위 산정</small></span></label>
+      <label><input type="radio" name="need" value="바우처 구축">
+        <span>바우처 구축<small>허용 항목과 공급기업 요건부터 확인</small></span></label>
+    </div>
+    <p class="notice">공고 링크와 준비할 항목을 카카오톡에 보내 주세요. 신청과 최종 제출은 대표님이 직접 합니다.</p>
+    <div class="brief-actions">
+      <button type="button" id="copy-brief" hidden>문의 내용 복사</button>
+      <a id="funding-kakao" href="https://pf.kakao.com/_wRVBX/chat" rel="noopener" target="_blank">카카오톡으로 문의하기 ↗</a>
+    </div>
+    <p role="status" id="brief-status"></p>
+    <textarea readonly aria-label="직접 복사할 문의 내용" rows="6" hidden></textarea>
+  </aside>
+
+  <section class="funding-next" aria-labelledby="next-title">
+    <div class="funding-rule">
+      <span>SEC.03</span><h2 id="next-title">다음 단계</h2>
+    </div>
+    <div class="funding-steps">
+      <article>
+        <span>준비</span>
+        <h3>공고를 찾았으면, 신청서를 쓸 차례입니다.</h3>
+        <p>사업계획서 초안을 공고 평가표에 맞춰 진단하고, 항목별로 고칠 곳을 짚어 드립니다. 대리 작성은 하지 않습니다.</p>
+        <div class="program-links">
+          <a href="../business-plan/index.html">사업계획서·IR 안내 →</a>
+          <a href="../business-plan/index.html#faq">자주 묻는 질문 보기 →</a>
+        </div>
+      </article>
+      <article>
+        <span>선정 후</span>
+        <h3>선정된 뒤에, 지원금을 쓸 곳이 있다면.</h3>
+        <p>소개 사이트나 예약·견적 폼이 필요하다면, 먼저 공고에서 지원금 사용 범위와 수행기관 요건을 확인하세요.</p>
+        <div class="program-links">
+          <a href="../index.html#pricing">홈페이지·검색 세팅 안내 →</a>
+          <a href="../quote/index.html">예상 견적 계산해 보기 →</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="funding-official" aria-labelledby="official-title">
+    <h2 id="official-title">공고는 공식 사이트에서도 확인하세요.</h2>
+    <div class="program-links">
+      <a href="https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C128/AS/74/list.do" target="_blank" rel="noopener noreferrer">기업마당 ↗</a>
+      <a href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do" target="_blank" rel="noopener noreferrer">K-Startup ↗</a>
+    </div>
+  </section>
   <a class="annual-link" href="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&amp;pbancSn=180009" target="_blank" rel="noopener">2027년 중앙부처 및 지방정부 창업지원사업 통합공고 <span>원문 보기 ↗</span></a>
+  <div class="funding-notes">
+    <p>※ 이 목록은 확인된 공고만 담습니다. 수수료·자부담·제출 서류는 공고마다 다르므로, 신청 전 공식 원문과 첨부 공고문을 꼭 확인하세요.</p>
+    <p>※ 위쓰루는 신청 대행을 하지 않습니다. 신청·제출은 대표님 계정에서 직접 하세요.</p>
+    <p>※ 선정·합격·노출 순위를 보장하지 않습니다.</p>
+  </div>
 </main>
 <footer class="site-footer">
   <div class="wrap">
@@ -354,10 +497,11 @@
       <div class="footer-col">
         <h3>메뉴</h3>
         <ul>
-          <li><a href="../index.html#work">제작 사례 · 시안</a></li>
-          <li><a href="../index.html#pricing">요금 · 견적기</a></li>
-          <li><a href="../support/index.html" aria-current="page">정부지원사업 검색</a></li>
-          <li><a href="../index.html#service">진행 방식</a></li>
+          <li><a href="../cases/index.html">제작 사례</a></li>
+          <li><a href="../index.html#service">서비스</a></li>
+          <li><a href="../index.html#pricing">요금표</a></li>
+          <li><a href="../quote/index.html">견적기</a></li>
+          <li><a href="../support/index.html" aria-current="page">정부지원사업</a></li>
           <li><a href="../business-plan/index.html">사업계획서·IR</a></li>
           <li><a href="../blog/index.html">블로그</a></li>
           <li><a href="../about/index.html">회사 소개</a></li>
@@ -397,6 +541,6 @@
   카카오톡 문의
 </a>
 <script src="../assets/v4.js" defer></script>
-<script src="../assets/support.js" defer></script>
+<script src="support.js" defer></script>
 </body>
 </html>

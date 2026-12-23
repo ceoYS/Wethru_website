@@ -1,0 +1,114 @@
+/* The portfolio section is shared by the home page and the standalone case index. */
+.cases-intro {
+  max-width: 1280px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 32px;
+  padding-block: clamp(44px, 5vw, 76px);
+}
+.cases-intro h1 {
+  font-size: clamp(30px, 4vw, 54px);
+  color: var(--ink);
+  line-height: 1.18;
+  letter-spacing: -.03em;
+  margin-top: 12px;
+}
+.cases-intro .link-arrow { margin-top: 8px; }
+.cases-page #work { padding-block: clamp(44px, 5vw, 80px); }
+#work .client-feature { grid-template-columns: 1fr; gap: 28px; }
+#work .client-feature::before { content: none; }
+#work .client-feature .sec-head {
+  max-width: none;
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 8px 36px;
+  text-align: left;
+}
+#work .client-feature .lead { grid-area: 1 / 2 / 3; max-width: 32em; text-wrap: pretty; }
+#work .client-feature .link-arrow { justify-self: start; }
+#work .collage { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#work .collage a { display: flex; flex-direction: column; height: 100%; }
+#work .collage img { aspect-ratio: 4 / 5; object-fit: cover; }
+#work .collage a > span { margin-top: auto; }
+#work .concepts { scroll-margin-top: 84px; }
+#work .concepts h3, #work .case-global h3, #work .case-contact h3 {
+  color: var(--ink);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -.03em;
+}
+#work .work-links { gap: 6px 24px; }
+#work .work-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-underline-offset: 4px;
+}
+#work .work-links a:first-child { margin-right: auto; }
+#work .case-global {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: 20px 48px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  padding: clamp(22px, 3vw, 38px);
+  background: var(--bg);
+  margin-top: 34px;
+}
+#work .case-global h3, #work .case-contact h3 { font-size: clamp(21px, 2.1vw, 28px); }
+#work .case-global p { margin-top: 12px; max-width: 24em; font-size: 16px; }
+#work .case-global dl { font-size: 15px; }
+#work .case-global dl > div { display: grid; grid-template-columns: 9em 1fr; gap: 16px; }
+#work .case-global dl > div + div { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+#work .case-global dt { font-weight: 500; color: var(--ink); }
+#work .trust-grid { margin-top: 20px; }
+#work .case-contact { margin-top: 56px; text-align: center; }
+#work .case-contact p { max-width: 35em; margin: 12px auto 0; text-wrap: balance; }
+#work .case-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  margin-top: 32px;
+}
+@media (max-width: 900px) {
+  .cases-intro { grid-template-columns: 1fr; gap: 20px; }
+  .cases-intro p { max-width: 34em; }
+  #work .client-feature .sec-head { grid-template-columns: 1fr; gap: 10px; }
+  #work .client-feature .lead { grid-area: auto; }
+  #work .client-feature { gap: 18px; }
+  #work .case-global { grid-template-columns: 1fr; }
+  #work .case-global p { max-width: none; margin-top: 8px; }
+  #work .collage { gap: 12px; }
+}
+@media (max-width: 600px) {
+  .cases-intro { padding-block: 36px 22px; gap: 14px; }
+  .cases-intro .link-arrow { margin-top: 4px; }
+  .cases-page #work { padding-block: 34px; }
+  #work .collage { grid-template-columns: minmax(0, 2.28fr) minmax(0, 1fr); gap: 8px; }
+  #work .collage figure:first-child { grid-row: span 2; }
+  #work .collage a { border-radius: var(--radius-sm); }
+  #work .collage a > span { font-size: 13px; padding: 6px 8px; line-height: 1.4; }
+  #work .collage [aria-hidden] { font-size: 14px; }
+  #work .collage img { flex-grow: 1; }
+  #work .soon-note { font-size: 13px; text-align: left; margin-top: 14px; }
+  #work .concepts h3 { font-size: 22px; }
+  #work .work-links { gap: 0 16px; }
+  #work .work-links a:nth-child(3) { margin-left: auto; }
+  #work .case-global { margin-top: 16px; padding: 20px 18px; gap: 16px; }
+  #work .case-global p { font-size: 15px; }
+  #work .case-global dl > div { grid-template-columns: 1fr; gap: 2px; }
+  #work .case-global dl > div + div { margin-top: 10px; padding-top: 10px; }
+  #work .case-global dd { font-size: 14px; }
+  #work .trust-grid { margin-top: 12px; }
+  #work .case-actions { gap: 10px 16px; margin-top: 22px; }
+  #work .case-actions > * { font-size: 15px; }
+  #work .case-actions .btn { padding-inline: 16px; }
+  #work .case-contact { margin-top: 36px; }
+  #work .case-contact p { font-size: 15px; }
+  .cases-page #work .case-actions { flex-direction: column; align-items: stretch; }
+  .cases-page #work .case-actions .link-arrow { justify-content: center; }
+}

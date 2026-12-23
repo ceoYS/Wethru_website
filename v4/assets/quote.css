@@ -1,7 +1,22 @@
+/* The package calculator and the website-only reference have separate prices. */
+.quote-head { padding-block: clamp(44px, 5vw, 76px) 36px; }
+.quote-head h1 {
+  font-size: clamp(30px, 3.4vw, 46px); line-height: 1.2; color: var(--ink);
+  margin: 14px 0 12px;
+}
+.quote-head p:last-child, .website-prices h2 + p { color: var(--ink-3); }
+.quote-head .kicker::after { content: ""; width: 36px; height: 1px; background: var(--accent-line); }
+.quote-page select { min-width: 0; width: 100%; min-height: 44px; font: inherit; color: var(--ink); cursor: pointer; }
+.quote-page select:focus-visible { outline-offset: 3px; }
+.quote-page select:hover { border-color: var(--ink-4); }
+.quote-page button, .quote-page select, .quote-page input { scroll-margin-block: 100px; }
+.kakao-float.quote-chat-visible:not(:focus) { visibility: hidden; }
+.quote-noscript { padding: 20px; border: 1px solid var(--line); }
+.quote-noscript a { color: var(--accent); }
 .estimate {
   --estimate-pad: clamp(24px, 2.6vw, 36px);
-  margin: 32px auto 40px;
-  background: #111111;
+  margin: 0;
+  background: var(--bg-alt);
   border: 1px solid var(--line-strong);
   border-radius: 12px;
   text-align: left;
@@ -11,18 +26,17 @@
   letter-spacing: -.012em;
   scroll-margin-top: 92px;
 }
-.estimate:not([hidden]) { display: grid; grid-template-columns: 1.1fr 1fr; }
+.estimate:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .estimate-options, .estimate-result { min-width: 0; padding: var(--estimate-pad); }
-.estimate-options { display: grid; align-content: center; gap: 22px; }
+.estimate-options { display: grid; align-content: space-between; gap: 26px; }
 .estimate-industry { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 24px; align-items: center; }
 .estimate-industry label, .estimate legend { font-weight: 500; color: var(--ink); }
 .estimate-industry label span, .estimate legend span {
   margin-right: 6px; font-size: 13px; font-weight: 500; color: var(--accent);
 }
 .estimate select {
-  width: 100%; min-height: 44px; padding: 6px 10px; border: 1px solid var(--line-strong);
+  padding: 6px 10px; border: 1px solid var(--line-strong);
   border-radius: 8px; background: var(--surface-2); font: inherit; font-size: 16px;
-  color: var(--ink); cursor: pointer;
 }
 #estimate-example { grid-column: 1 / -1; font-size: 14px; font-weight: 380; color: var(--ink-2); }
 .estimate fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
@@ -35,27 +49,29 @@
   border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface);
   color: var(--ink-2); text-align: center; transition: border-color var(--ease), color var(--ease);
 }
-.estimate-choices input:hover + span, .estimate select:hover { border-color: var(--ink-4); }
+.estimate-choices input:hover + span { border-color: var(--ink-4); }
 .estimate-choices input:checked + span {
-  color: var(--accent); font-weight: 600; background: var(--accent-soft); border-color: currentColor;
+  color: var(--accent); font-weight: 500; background: var(--accent-soft); border-color: currentColor;
 }
 .estimate-choices input:checked + span::before {
   content: ""; width: 5px; height: 9px; margin: -3px 8px 0 0;
   border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg);
 }
 .estimate-choices input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
-.estimate-result { display: flex; flex-direction: column; justify-content: space-between; border-left: 1px solid var(--line-strong); gap: 16px; }
+.estimate-result { display: flex; flex-direction: column; justify-content: space-between; border-left: 1px solid var(--line-strong); gap: 12px; }
 .estimate-heading, .estimate dl div { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-.estimate-heading h3 { font-size: 20px; color: var(--ink); letter-spacing: -.025em; }
+.estimate-heading h2 { font-size: 22px; color: var(--ink); }
 .estimate-heading label { display: flex; align-items: center; gap: 7px; min-height: 44px; font-size: 14px; cursor: pointer; }
 #estimate-vat { margin: 0; width: 17px; height: 17px; accent-color: var(--accent); cursor: pointer; }
 .estimate dl { display: grid; gap: 8px; }
 .estimate dl div { flex-wrap: wrap; }
 .estimate dd {
-  margin-left: auto; color: var(--ink); font-size: clamp(20px, 2.2vw, 28px); font-weight: 600;
+  margin-left: auto; color: var(--ink); font-size: clamp(21px, 2.15vw, 30px); font-weight: 500;
   letter-spacing: -.025em; font-variant-numeric: tabular-nums;
 }
 #estimate-hint { color: var(--ink-2); font-weight: 380; font-size: 15px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+#estimate-social { font-size: 14px; color: var(--ink-3); margin-top: 6px; }
+.quote-copy-note { color: var(--ink-3); font-size: 14px; margin-top: 12px; }
 .estimate-actions { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 8px; }
 .estimate-actions > * {
   display: flex; align-items: center; justify-content: center; min-height: 46px; cursor: pointer;
@@ -66,24 +82,90 @@
 .estimate:not(.is-diagnosis) .estimate-chat, .estimate.is-diagnosis .estimate-free {
   background: #fff; border-color: #fff; color: #0b0b0b; font-weight: 600;
 }
-#estimate-status { font-size: 14px; color: var(--accent); }
-#estimate-status:empty { display: none; }
-#estimate-summary {
+.estimate-sharing {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-size: 14px; margin-bottom: -10px; color: var(--ink-3);
+}
+.quote-share:not([hidden]) {
+  display: inline-flex; align-items: center; gap: 7px; padding: 0; min-height: 44px;
+  cursor: pointer; border: 0; background: none; color: var(--ink-2); font: inherit;
+}
+.quote-share:hover { color: var(--accent); }
+#estimate-status, #strip-status { font-size: 14px; color: var(--accent); }
+#estimate-status:empty, #strip-status:empty { display: none; }
+#estimate-summary, #strip-summary {
   width: 100%; padding: 10px; border: 1px solid var(--line-strong); border-radius: 8px;
   font: inherit; color: var(--ink); background: var(--bg); resize: vertical;
 }
-@media (max-width: 800px) {
-  .estimate { --estimate-pad: 16px; max-width: 560px; margin: 24px auto; font-size: 14px; }
+#strip-summary { margin-top: 10px; font-size: 15px; }
+.estimate-terms, .quote-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  font-size: 14px; color: var(--ink-3); margin-top: 12px;
+}
+.quote-page .link-arrow { font-size: 15px; font-weight: 500; flex-shrink: 0; }
+.website-prices {
+  margin-top: clamp(48px, 6vw, 86px); padding-block: clamp(46px, 5vw, 72px);
+  border-top: 1px solid var(--line); scroll-margin-top: 76px;
+}
+.website-prices h2 { color: var(--ink); font-size: clamp(25px, 2.2vw, 32px); margin-bottom: 6px; line-height: 1.25; }
+.quote-strip:not([hidden]) {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid var(--line-strong); margin-top: 28px;
+}
+.quote-strip > div { padding: 22px clamp(16px, 2.5vw, 32px); }
+.quote-strip > div + div { border-left: 1px solid var(--line); }
+.quote-strip > div:first-child { padding-left: 0; }
+.quote-strip label { display: block; font-size: 14px; color: var(--ink-3); }
+.quote-strip select {
+  padding: 5px 0; background: var(--bg); border: 0; border-radius: 0;
+  border-bottom: 1px solid var(--line-strong);
+}
+.quote-strip select, .quote-strip output { margin-top: 10px; }
+.quote-strip > div:last-child { padding-right: 0; text-align: right; }
+.quote-strip output {
+  display: block; font-weight: 500; font-size: clamp(22px, 2.2vw, 30px); line-height: 44px;
+  letter-spacing: -.025em; color: var(--ink);
+}
+.quote-foot p { margin-right: auto; }
+.quote-foot button { flex-shrink: 0; }
+@media (max-width: 900px) {
+  .quote-head { padding-block: 38px 24px; }
+  .quote-page .wrap { max-width: 680px; }
+  .estimate-terms, .quote-foot { flex-wrap: wrap; gap: 2px 14px; }
+  .quote-foot p { width: 100%; }
+  .quote-strip:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
+  .quote-strip > div { display: grid; grid-template-columns: 34% minmax(0, 1fr); align-items: center; padding: 8px 0; }
+  .quote-strip > div + div { border: 0; border-top: 1px solid var(--line); }
+  .quote-strip > div:last-child { grid-template-columns: auto 1fr; }
+  .quote-strip label { text-align: left; }
+  .quote-strip select { margin: 0; border: none; padding: 0; font-size: 16px; }
+  .quote-strip output { margin: 0; }
+
+  .estimate { --estimate-pad: 16px; margin: 0; font-size: 14px; }
   .estimate:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
   .estimate-options { gap: 13px; }
   .estimate-industry { column-gap: 12px; }
   .estimate legend { margin-bottom: 5px; }
   .estimate-result { border-left: 0; border-top: 1px solid var(--line-strong); padding-top: 4px; gap: 10px; }
-  .estimate-heading h3 { font-size: 18px; }
+  .estimate-heading h2 { font-size: 18px; }
   .estimate dl { gap: 4px; }
   .estimate dd { font-size: 20px; }
   #estimate-hint { font-size: 14px; margin-top: 10px; padding-top: 10px; }
   .estimate-actions { gap: 5px; }
+  .estimate-sharing { margin-top: -4px; }
+  .quote-copy-note { margin-top: 4px; }
+}
+@media (max-width: 480px) {
+  .quote-head { padding-block: 28px 20px; }
+  .quote-head h1 { font-size: clamp(25px, 7.2vw, 32px); margin: 9px 0; }
+  .quote-head p:last-child { font-size: 15px; }
+  .quote-copy-note, #estimate-example { font-size: 13px; }
+  .estimate-terms { font-size: 13px; }
+  .website-prices { margin-top: 28px; }
+  .quote-strip:not([hidden]) { margin-top: 20px; }
+  .quote-strip > div { grid-template-columns: 26% minmax(0, 1fr); }
+  .quote-strip label { font-size: 13px; }
+  .quote-foot { justify-content: flex-start; }
 }
 @media (max-width: 360px) {
   .estimate { --estimate-pad: 11px; }
