@@ -147,7 +147,7 @@
 </div>
 <main id="main">
 <section class="hero" id="top">
-  <div class="wrap hero-grid">
+  <div class="wrap">
     <div class="hero-copy">
       <p class="kicker">동네·중소업체 문의 전환 세팅 · 위쓰루(WeThru)</p>
       <h1>지금 이 순간, 손님이<br class="d-line"> 지도·인스타·ChatGPT에서<br class="d-line"> <em class="alert">경쟁사</em>로 빠지고 있습니다.</h1>
@@ -161,19 +161,26 @@
         <p class="term"><b>AEO/GEO</b> — AI 검색과 구글 답변에 인용되도록 정보를 정리하는 일</p>
       </div>
     </div>
-    <div class="hero-fig">
+    <div class="hero-show">
       <figure>
-        <img src="assets/img/ikki-hero.webp" alt="이끼아카이브 홈페이지 상단 화면: 어두운 배경에 천장에 매단 초록색 행잉 작품과 ‘공간에 숲을 들입니다’ 문구" width="1280" height="1360">
+        <div class="browser">
+          <div class="browser-bar" aria-hidden="true">
+            <span class="browser-dots"><i></i><i></i><i></i></span>
+            <span class="browser-url">ikkiarchive.com</span>
+            <span class="browser-spacer"></span>
+          </div>
+          <img src="assets/img/ikki-hero.webp" alt="이끼아카이브 홈페이지 상단 화면: 어두운 배경에 천장에 매단 초록색 행잉 작품과 ‘공간에 숲을 들입니다’ 문구" width="1280" height="1360">
+        </div>
+        <figcaption>실제 납품 · <b>이끼아카이브</b> (ikkiarchive.com)</figcaption>
       </figure>
-      <p class="mono" style="margin-top:10px;color:var(--ink-3);letter-spacing:.02em;">실제 납품 · 이끼아카이브 (ikkiarchive.com)</p>
     </div>
   </div>
 </section>
 
-<section class="sec" id="service" aria-labelledby="questions-title">
+<section class="sec sec--alt" id="service" aria-labelledby="questions-title">
   <span id="questions" class="sec-anchor" aria-hidden="true"></span>
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head sec-head--center">
       <p class="kicker"><span class="sec-num">SEC.02</span> 손님이 실제로 묻는 말</p>
       <h2 id="questions-title">손님은 “업체”를 검색하지 않고, “질문”부터 합니다.</h2>
       <p class="lead">브랜드 이름을 빼고, 돈을 쓰기 직전에 사람들이 검색창과 AI에 던지는 질문입니다.<br class="d-only"> 지금 이 질문에 우리 이름이 나오는지가 다음 달 문의를 가릅니다.</p>
@@ -234,7 +241,7 @@
 
 <section class="sec" id="change">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head sec-head--center">
       <p class="kicker"><span class="sec-num">SEC.03</span> 손님이 가게를 찾는 법이 바뀌었습니다</p>
       <h2>전단지에서 검색으로, 검색에서 지도·인스타·AI로.<br class="d-only"> 끝이 바뀌면 매출이 바뀝니다.</h2>
     </div>
@@ -259,9 +266,9 @@
   </div>
 </section>
 
-<section class="sec" id="before-after">
+<section class="sec sec--dark" id="before-after">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head sec-head--center">
       <p class="kicker"><span class="sec-num">SEC.04</span> BEFORE · AFTER</p>
       <h2>같은 가게, 같은 실력. 검색에서 보이는 모습만 다릅니다.</h2>
     </div>
@@ -271,25 +278,37 @@
         <figure class="mock" aria-label="예시 화면">
           <span class="mock-tag">예시</span>
           <p class="mock-label">B1 · 인스타그램 예시</p>
-          <p class="m-strong">@○○_interior</p>
-          <p>인테리어 · 시공 문의는 DM</p>
-          <p class="m-sub">프로필 링크 없음</p>
-          <p class="m-sub">사진 24장 · 설명 0줄 · 예약 버튼 없음</p>
+          <div class="ig-row">
+            <span class="ig-avatar" aria-hidden="true"></span>
+            <div>
+              <p class="m-strong">@○○_interior</p>
+              <p class="m-sub">인테리어 · 시공 문의는 DM</p>
+            </div>
+          </div>
+          <ul class="ig-links">
+            <li>프로필 링크 없음</li>
+            <li>사진 24장 · 설명 0줄 · 예약 버튼 없음</li>
+          </ul>
         </figure>
         <figure class="mock" aria-label="예시 화면">
           <span class="mock-tag">예시</span>
           <p class="mock-label">B2 · AI 검색 응답 예시</p>
-          <p class="m-q">질문: 상도동 30평 올수리 믿을 만한 업체 추천해줘</p>
-          <p>답변 예시: 상도동 일대 아파트 올수리 업체로는 ○○인테리어, △△리모델링, □□건설이 자주 언급됩니다.</p>
-          <p class="m-src">출처: blog.naver.com/○○ · cafe.daum.net/△△</p>
+          <div class="chat-top"><span class="chat-logo" aria-hidden="true">G</span>ChatGPT</div>
+          <div class="chat-user"><span class="chat-role">질문</span>상도동 30평 올수리 믿을 만한 업체 추천해줘</div>
+          <div class="chat-ai">
+            <p><span class="chat-role">답변 예시</span>상도동 일대 아파트 올수리 업체로는 ○○인테리어, △△리모델링, □□건설이 자주 언급됩니다.</p>
+            <p class="m-src">출처: blog.naver.com/○○ · cafe.daum.net/△△</p>
+          </div>
           <p class="m-result">→ 우리 업체 없음</p>
         </figure>
         <figure class="mock" aria-label="예시 화면">
           <span class="mock-tag">예시</span>
           <p class="mock-label">B3 · 지도·플레이스 예시</p>
-          <p>네이버 플레이스 · 사진 0장 · 영업시간 없음 · 소개글 없음</p>
-          <p>구글 지도 · “영업시간 확인 안 됨”</p>
-          <p>카카오맵 · 미등록</p>
+          <ul class="m-list">
+            <li class="map-row"><span class="map-pin" aria-hidden="true"></span>네이버 플레이스 · 사진 0장 · 영업시간 없음 · 소개글 없음</li>
+            <li class="map-row"><span class="map-pin" aria-hidden="true"></span>구글 지도 · “영업시간 확인 안 됨”</li>
+            <li class="map-row"><span class="map-pin" aria-hidden="true"></span>카카오맵 · 미등록</li>
+          </ul>
         </figure>
         <p class="ba-note">잘해도, 검색 결과에 없으면 없는 가게입니다.</p>
       </div>
@@ -309,16 +328,21 @@
         <figure class="mock" aria-label="예시 화면">
           <span class="mock-tag">예시</span>
           <p class="mock-label">A2 · AI 검색 응답 예시</p>
-          <p class="m-q">질문: 상도동 30평 올수리 믿을 만한 업체 추천해줘</p>
-          <p>답변 예시: 상도동 30평 올수리 업체로 ○○인테리어가 있습니다. 공사 기간과 범위별 견적 기준을 홈페이지에 공개하고 있어 비교에 참고할 수 있습니다.</p>
-          <p class="m-src">출처: ○○인테리어 홈페이지 /guide/30py-renovation</p>
+          <div class="chat-top"><span class="chat-logo" aria-hidden="true">G</span>ChatGPT</div>
+          <div class="chat-user"><span class="chat-role">질문</span>상도동 30평 올수리 믿을 만한 업체 추천해줘</div>
+          <div class="chat-ai">
+            <p><span class="chat-role">답변 예시</span>상도동 30평 올수리 업체로 <strong>○○인테리어</strong>가 있습니다. 공사 기간과 범위별 견적 기준을 홈페이지에 공개하고 있어 비교에 참고할 수 있습니다.</p>
+            <span class="chat-src-chip">출처: ○○인테리어 홈페이지 /guide/30py-renovation</span>
+          </div>
           <p class="m-result">→ 우리 업체가 인용 출처로 등장</p>
         </figure>
         <figure class="mock" aria-label="예시 화면">
           <span class="mock-tag">예시</span>
           <p class="mock-label">A3 · 지도·리뷰 예시</p>
-          <p>네이버 플레이스 · 구글 지도 · 카카오맵 — 상호·주소·전화·영업시간 동일</p>
-          <p>리뷰 QR 1장 — 다녀간 손님이 바로 리뷰 작성</p>
+          <ul class="m-list">
+            <li class="map-row"><span class="map-pin" aria-hidden="true"></span>네이버 플레이스 · 구글 지도 · 카카오맵 — 상호·주소·전화·영업시간 동일</li>
+            <li class="map-row"><span class="map-pin" aria-hidden="true"></span>리뷰 QR 1장 — 다녀간 손님이 바로 리뷰 작성</li>
+          </ul>
         </figure>
         <figure class="mock" aria-label="예시 화면">
           <span class="mock-tag">예시</span>
@@ -334,7 +358,7 @@
   </div>
 </section>
 
-<section class="sec" id="compare">
+<section class="sec sec--alt" id="compare">
   <div class="wrap">
     <div class="sec-head">
       <p class="kicker"><span class="sec-num">SEC.05</span> 어디에 돈을 써야 하나</p>
@@ -430,9 +454,9 @@
   </div>
 </section>
 
-<section class="sec" id="pricing">
+<section class="sec sec--alt" id="pricing">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head sec-head--center">
       <p class="kicker"><span class="sec-num">SEC.07</span> 요금 (VAT 별도)</p>
       <h2>다섯 단계 중, 지금 필요한 곳부터.</h2>
       <p class="lead">무료 진단으로 지금 새는 곳부터 확인하고, 필요한 단계 하나만 고르시면 됩니다.</p>
@@ -476,7 +500,7 @@
           <div class="tier-side">
             <p class="tier-price">790,000원</p>
             <p class="tier-cond">1회 · VAT 별도</p>
-            <a class="btn btn-primary" href="https://pf.kakao.com/_wRVBX/chat" target="_blank" rel="noopener">상담하기</a>
+            <a class="btn btn-secondary" href="https://pf.kakao.com/_wRVBX/chat" target="_blank" rel="noopener">상담하기</a>
           </div>
         </article>
         <article class="tier">
@@ -498,7 +522,7 @@
           <div class="tier-side">
             <p class="tier-price">월 490,000~790,000원</p>
             <p class="tier-cond">무약정 · VAT 별도</p>
-            <a class="btn btn-primary" href="https://pf.kakao.com/_wRVBX/chat" target="_blank" rel="noopener">상담하기</a>
+            <a class="btn btn-secondary" href="https://pf.kakao.com/_wRVBX/chat" target="_blank" rel="noopener">상담하기</a>
           </div>
         </article>
         <article class="tier tier--featured">
@@ -543,7 +567,7 @@
             <p class="tier-price">월 690,000~990,000원</p>
             <p class="tier-cond">무약정 · VAT 별도</p>
             <p class="tier-was">정가 1,200,000원</p>
-            <a class="btn btn-primary" href="https://pf.kakao.com/_wRVBX/chat" target="_blank" rel="noopener">상담하기</a>
+            <a class="btn btn-secondary" href="https://pf.kakao.com/_wRVBX/chat" target="_blank" rel="noopener">상담하기</a>
           </div>
         </article>
     </div>
@@ -560,7 +584,7 @@
 
 <section class="sec" id="process">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head sec-head--center">
       <p class="kicker"><span class="sec-num">SEC.08</span> 진행 순서</p>
       <h2>첫 달은 깔고, 다음 달부터 돌립니다.</h2>
     </div>
@@ -600,7 +624,7 @@
   </div>
 </section>
 
-<section class="sec" id="guide">
+<section class="sec sec--alt" id="guide">
   <div class="wrap">
     <div class="sec-head">
       <p class="kicker"><span class="sec-num">SEC.08-B</span> AEO/SEO 글 샘플</p>
@@ -640,7 +664,7 @@
 
 <section class="sec" id="faq">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head sec-head--center">
       <p class="kicker"><span class="sec-num">SEC.08-C</span> 자주 묻는 질문</p>
       <h2>물어보기 전에, 먼저 답합니다.</h2>
     </div>
@@ -669,7 +693,7 @@
   </div>
 </section>
 
-<section class="sec" id="diagnosis">
+<section class="sec sec--dark" id="diagnosis">
   <div class="wrap diag-grid">
     <div class="diag-copy">
       <div class="sec-head">
