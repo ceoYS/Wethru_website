@@ -604,6 +604,7 @@
       </article>
     </div>
     <div class="pricing-foot">
+      <a class="report-link" href="#report">월 통합 운영 보고서 미리보기 ↓</a>
       <p class="notice">VAT, 광고비, 도메인, 유료 API와 서버 비용은 별도입니다.</p>
       <p class="notice">정가와 함께 표시한 금액은 초기 제작 사례에 적용하는 가격입니다.</p>
     </div>
@@ -860,25 +861,45 @@
   <div class="wrap">
     <div class="sec-head sec-head--center">
       <p class="kicker"><span class="sec-num">STEP 02</span> 분석</p>
-      <h2 id="analysis-title">AI는 어떤 글을 참고할까요?</h2>
+      <h2 id="analysis-title">질문에서 출처까지, 네 단계</h2>
     </div>
-    <p class="stage-caption">필라테스 검색어와 인용 비중 예시입니다.</p>
-    <div class="stage-grid stage-grid--2">
-      <article class="stage-card">
-        <div class="ui-frame">
-          <div class="ui-qlist"><p class="ui-title">상도동에서 퇴근 후 필라테스 할 수 있어?</p><div class="ql-item is-hot"><span class="ic">✦</span><span>상도동 기구 필라테스 비용</span></div><div class="ql-item is-hot"><span class="ic">✦</span><span>상도역 저녁 그룹 수업</span></div><div class="ql-item"><span class="ic">✦</span><span>마지막 수업 시간</span></div><div class="ql-item"><span class="ic">✦</span><span>등록 전 체험 수업</span></div><div class="ql-item"><span class="ic">✦</span><span>개인 레슨과 그룹 수업 차이</span></div><div class="ql-item"><span class="ic">✦</span><span>상도동 필라테스 후기</span></div><p class="ui-tfoot">한 질문에서 이어지는 세부 검색어</p></div>
+    <p class="stage-caption">이해를 돕는 예시 화면 · 상도동 필라테스</p>
+    <ol class="answer-path" aria-label="AI 답변을 확인하는 네 단계">
+      <li>
+        <h3>손님의 질문</h3>
+        <p>손님이 평소 쓰는 말로 묻습니다.</p>
+        <div class="answer-sample">
+          <p class="customer-query">상도역 근처에서 퇴근 후에 필라테스 할 곳 있어?</p>
         </div>
-        <h3>질문에 담긴 <em>조건</em>을 찾습니다.</h3>
-        <p>‘퇴근 후’라는 말에서 마지막 수업 시간과 역까지 거리를 짚어냅니다.</p>
-      </article>
-      <article class="stage-card">
-        <div class="ui-frame">
-          <div class="ui-bars"><div class="bars-head"><span>콘텐츠 유형</span><span>비중</span></div><div class="bar-item is-top"><div class="bar-top"><b>수업 안내 페이지</b><span>34%</span></div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div></div><div class="bar-item"><div class="bar-top"><b>질문형 가이드</b><span>21%</span></div><div class="bar-track"><div class="bar-fill" style="width:61%"></div></div></div><div class="bar-item"><div class="bar-top"><b>지도·플레이스</b><span>13%</span></div><div class="bar-track"><div class="bar-fill" style="width:38%"></div></div></div><div class="bar-item"><div class="bar-top"><b>홈페이지</b><span>9%</span></div><div class="bar-track"><div class="bar-fill" style="width:26%"></div></div></div><div class="bar-item"><div class="bar-top"><b>블로그 후기</b><span>8%</span></div><div class="bar-track"><div class="bar-fill" style="width:23%"></div></div></div><div class="bar-item"><div class="bar-top"><b>비교 콘텐츠</b><span>7%</span></div><div class="bar-track"><div class="bar-fill" style="width:20.59%"></div></div></div><div class="bar-item"><div class="bar-top"><b>추천 목록</b><span>4%</span></div><div class="bar-track"><div class="bar-fill" style="width:11%"></div></div></div><div class="bar-item"><div class="bar-top"><b>FAQ</b><span>4%</span></div><div class="bar-track"><div class="bar-fill" style="width:11.76%"></div></div></div></div>
+      </li>
+      <li>
+        <h3>세부 검색어</h3>
+        <p>거리와 시간, 체험 여부로 나눠 봅니다.</p>
+        <div class="answer-sample">
+          <ul class="query-branches">
+            <li>상도역 도보 거리</li>
+            <li>평일 마지막 수업</li>
+            <li>저녁반 체험 가능일</li>
+          </ul>
         </div>
-        <h3>AI가 참고한 <em>출처</em>를 살펴봅니다.</h3>
-        <p>수업 안내, 지도, 후기 중 어디에서 답을 가져오는지 봅니다.</p>
-      </article>
-    </div>
+      </li>
+      <li>
+        <h3>업체 이름 확인</h3>
+        <p>답변에 우리 센터가 어떤 설명과 함께 나왔는지 읽습니다.</p>
+        <div class="answer-sample">
+          <p><mark>○○필라테스</mark>는 역에서 걸어서 4분 거리예요. 평일 저녁 8시 수업이 있어요.</p>
+        </div>
+      </li>
+      <li>
+        <h3>인용한 출처 비교</h3>
+        <p>세 번의 답변에서 어떤 페이지에 링크가 걸렸는지 셉니다.</p>
+        <dl class="answer-sample source-counts">
+          <div><dt>센터 시간표</dt><dd>2회</dd></div>
+          <div><dt>지역 소식지</dt><dd>1회</dd></div>
+        </dl>
+      </li>
+    </ol>
+    <p class="answer-lesson">이름이 나와도 우리 홈페이지 링크가 없을 수 있어요. <a href="#report">언급률은 어떻게 셀까요? ↓</a></p>
   </div>
 </section>
 
@@ -929,36 +950,72 @@
     <div class="report-copy">
       <div class="sec-head">
         <p class="kicker"><span class="sec-num">STEP 04</span> 보고</p>
-        <h2 id="report-title">지난달과 비교합니다.</h2>
-        <p class="lead">AI 답변에 나온 횟수와 실제 문의 건수를 함께 봅니다.</p>
+        <h2 id="report-title">네 칸으로 보는 <span>월간 보고</span></h2>
+        <p class="lead">AI가 우리 업체를 얼마나 자주 언급했는지, 문의와 예약은 몇 건이었는지 함께 봅니다.</p>
       </div>
-      <ul class="report-points">
-        <li>같은 질문 10개를 매달 세 번씩 확인</li>
-        <li>인용 출처와 다음 달에 고칠 곳 한 가지</li>
-      </ul>
+      <div class="report-basis">
+        <p>매달 같은 질문 10개를 세 번씩 묻습니다. 한 번이라도 업체명이 나오면 그 질문은 한 개로 셉니다.</p>
+        <p>문의와 예약은 접수 내역에서 따로 확인합니다.</p>
+      </div>
     </div>
-    <div class="dash" role="img" aria-label="월간 변화 리포트 대시보드 예시 화면. 모든 수치는 가상 예시입니다.">
+    <div class="dash" role="group" aria-label="필라테스 센터 월 통합 운영 보고서" aria-describedby="report-notice">
       <div class="dash-top">
-        <span class="dash-title"><i></i>월간 변화 리포트 · 12월</span>
-        <span class="dash-ex">가상 수치</span>
-      </div>
-      <div class="dash-kpis">
-        <div class="kpi"><p class="lb">AI 언급 질문</p><p class="vl">6<small>/ 10</small></p><p class="dl">+3개</p></div>
-        <div class="kpi"><p class="lb">인용 출처 순위</p><p class="vl">2<small>위</small></p><p class="dl">▲ 3</p></div>
-        <div class="kpi"><p class="lb">예약·문의 폼 제출</p><p class="vl">21<small>건</small></p><p class="dl">+9건</p></div>
-      </div>
-      <div class="dash-chart">
-        <p class="ct">질문 10개 기준 월별 인용 횟수 <span>단위　회</span></p>
-        <div class="chart-bars">
-          <div class="cb"><i style="height:18%"></i><span>7월</span></div><div class="cb"><i style="height:24%"></i><span>8월</span></div><div class="cb"><i style="height:36%"></i><span>9월</span></div><div class="cb"><i style="height:46%"></i><span>10월</span></div><div class="cb"><i style="height:64%"></i><span>11월</span></div><div class="cb is-now"><i style="height:86%"></i><span>12월</span></div>
+        <div>
+          <h3>필라테스 센터</h3>
+          <p id="report-notice">이해를 돕는 예시 화면 · 가상 수치</p>
+        </div>
+        <div class="report-months" role="group" aria-label="2026년 보고서 선택" hidden>
+          <button type="button" aria-pressed="false" data-month="10">10월</button>
+          <button type="button" aria-pressed="true" data-month="11">11월</button>
         </div>
       </div>
-      <ul class="dash-rows">
-        <li><span>상도동 기구 필라테스 비용</span><b>미노출 → 인용</b></li>
-        <li><span>상도역 저녁 그룹 수업</span><b>5위 → 2위</b></li>
-        <li><span>마지막 수업 시간</span><b>미노출 → 인용</b></li>
-      </ul>
-      <p class="dash-note">측정 당시의 화면을 보고서에 첨부합니다.</p>
+      <div class="report-body" aria-live="polite" aria-atomic="true">
+        <div class="dash-kpis">
+          <div class="kpi">
+            <h4>질문 10개 언급률</h4>
+            <p class="kpi-value"><strong data-stat="rate">70%</strong></p>
+            <div class="question-meter" aria-hidden="true" style="--count:7"></div>
+            <p class="kpi-caption">10개 중 <span data-stat="ours">7</span>개에 등장</p>
+          </div>
+          <div class="kpi">
+            <h4>경쟁사 비교<span class="sr-only"> · 업체명이 나온 질문 수</span></h4>
+            <dl class="rival-bars">
+              <div><dt>우리 센터</dt><dd><span data-stat="ours">7</span>개</dd>
+                <dd aria-hidden="true"><i style="--count:7"></i></dd></div>
+              <div><dt>근처 A센터</dt><dd><span data-stat="rival">5</span>개</dd>
+                <dd aria-hidden="true"><i style="--count:5"></i></dd></div>
+            </dl>
+          </div>
+          <div class="kpi">
+            <h4>발행한 글·릴스</h4>
+            <dl class="kpi-pair">
+              <div><dt>글</dt><dd><span data-stat="posts">4</span>편</dd></div>
+              <div><dt>릴스</dt><dd><span data-stat="reels">3</span>편</dd></div>
+            </dl>
+            <p class="kpi-caption">월 목표 각 4편</p>
+          </div>
+          <div class="kpi">
+            <h4>실제 문의·예약</h4>
+            <dl class="kpi-pair">
+              <div><dt>문의</dt><dd><span data-stat="inquiries">17</span>건</dd></div>
+              <div><dt>예약</dt><dd><span data-stat="bookings">6</span>건</dd></div>
+            </dl>
+            <p class="kpi-caption">상담·예약 대장 기준</p>
+          </div>
+        </div>
+        <div class="work-log">
+          <h4>매주 월요일 <span>지난주 작업 기록</span></h4>
+          <ol data-log="11">
+            <li><time datetime="2026-11-30">11.30</time>저녁 체험 수업 예약 버튼을 시간표에 추가</li>
+            <li><time datetime="2026-11-23">11.23</time>상도역에서 오는 길을 릴스로 발행</li>
+          </ol>
+          <ol data-log="10" hidden>
+            <li><time datetime="2026-10-26">10.26</time>개인 수업과 그룹 수업의 비용 비교표 발행</li>
+            <li><time datetime="2026-10-19">10.19</time>지도에 평일 마지막 수업 시간 반영</li>
+          </ol>
+        </div>
+      </div>
+      <noscript>2026년 11월 기준</noscript>
     </div>
   </div>
 </section>
