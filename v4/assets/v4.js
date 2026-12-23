@@ -53,6 +53,85 @@
     });
   });
 
+  /* Keep every example in the document. On narrow screens compare one topic at a time. */
+  function addPicker(selector, label, choices, groups) {
+    var grid = document.querySelector(selector);
+    if (!grid) return;
+    var picker = document.createElement("div");
+    picker.className = "topic-picker";
+    picker.setAttribute("role", "group");
+    picker.setAttribute("aria-label", label);
+    var panels = groups.map(function (group) {
+      return grid.querySelectorAll(group);
+    });
+    function select(index) {
+      buttons.forEach(function (button, i) {
+        button.setAttribute("aria-pressed", String(i === index));
+        panels.forEach(function (set) {
+          set[i].classList.toggle("other-topic", i !== index);
+        });
+      });
+    }
+    var buttons = choices.map(function (choice, i) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.textContent = choice;
+      button.addEventListener("click", function () { select(i); });
+      picker.appendChild(button);
+      return button;
+    });
+    grid.before(picker);
+    select(0);
+  }
+  addPicker(".ba-grid", "상담 전후 비교 항목", ["상담 예약", "AI 답변", "지도 정보"],
+    [".ba-col--before .mock", ".ba-col--after .mock"]);
+  addPicker("#analysis .stage-grid", "분석 화면", ["검색 조건", "인용 출처"], [".stage-card"]);
+  addPicker("#execution .stage-grid", "실행 화면", ["콘텐츠", "발행 채널", "검색 설정"], [".stage-card"]);
+
+  document.querySelectorAll(".tier:not(.tier--featured)").forEach(function (tier, i) {
+    var trigger = document.createElement("button");
+    trigger.className = "tier-toggle";
+    trigger.type = "button";
+    trigger.setAttribute("aria-label", tier.querySelector("h3").textContent + " 상세 내용");
+    trigger.setAttribute("aria-expanded", "false");
+    var details = tier.querySelectorAll(".tier-for, .tier-cond, .tier-points, .btn");
+    var ids = Array.from(details, function (item, j) {
+      item.id = "tier-detail-" + i + "-" + j;
+      return item.id;
+    });
+    trigger.setAttribute("aria-controls", ids.join(" "));
+    trigger.addEventListener("click", function () {
+      trigger.setAttribute("aria-expanded", String(trigger.getAttribute("aria-expanded") !== "true"));
+    });
+    tier.prepend(trigger);
+  });
+
+  /* Tags and thumbnails share the same accessible preview. Links still work without JS. */
+  var viewer = document.querySelector(".concept-view");
+  if (viewer && viewer.showModal) {
+    var content = viewer.querySelector(".concept-content");
+    document.querySelectorAll(".concept, .industry-tags a").forEach(function (link) {
+      link.setAttribute("aria-haspopup", "dialog");
+      link.addEventListener("click", function (event) {
+        if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+        event.preventDefault();
+        var card = link.classList.contains("concept") ? link : document.querySelector(link.hash);
+        viewer.querySelector("#concept-view-title").textContent =
+          "콘셉트 시안 · " + card.querySelector(".concept-label").textContent;
+        viewer.querySelector(".concept-description").textContent = card.dataset.description;
+        var preview = card.classList.contains("concept--atelier")
+          ? document.getElementById("atelier-drafts").content : card.querySelector(".concept-art");
+        content.replaceChildren(preview.cloneNode(true));
+        viewer.showModal();
+        viewer.scrollTop = 0;
+      });
+    });
+    viewer.querySelector(".concept-close").addEventListener("click", function () { viewer.close(); });
+    viewer.addEventListener("click", function (event) {
+      if (event.target === viewer) viewer.close();
+    });
+  }
+
   /* FAQ accordion: one open at a time */
   var details = Array.prototype.slice.call(document.querySelectorAll(".faq-list details"));
   details.forEach(function (d) {
