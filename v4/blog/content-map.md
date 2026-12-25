@@ -76,7 +76,7 @@
 | 40 | `report-pilates-booking-friction` | 동네 필라테스·PT 10곳, 체험 예약까지 몇 번 눌러야 할까 | 필라테스 예약 전환율 | 체험 예약 단계 점검 | `#47` `local-conversion-checklist`, `#57` `glossary-mobile-first-cta` | 5주차~ | 05 | `[실측 필요]` 업종 확장(피트니스) |
 | 41 | `report-clinic-faq-ai-citation` | 피부과·치과 AI 검색 답변이 인용하는 페이지 공통점 5가지 | 병원 AEO GEO 사례 | 의료 정보 인용 출처 분석 | `#58` `glossary-faq-structure`, `#59` `glossary-e-e-a-t-small-biz` | 5주차~ | 06 | `[실측 필요]` 공개 페이지 구조 분석(의료법 주의) |
 | 42 | `report-academy-mobile-speed` | 동네 학원 홈페이지 모바일 로딩 속도·전화 버튼 위치 실측 | 학원 홈페이지 모바일 최적화 | 모바일 속도·전화 동선 진단 | `#56` `glossary-core-web-vitals-easy`, `#57` `glossary-mobile-first-cta` | 5주차~ | 07 | `[실측 필요]` |
-| 43 | `report-tailor-bilingual-trust` | 북촌·성수·한남 외국인 대상 가게가 영문 페이지에서 놓치는 4가지 | 외국인 고객 영문 홈페이지 | 영문 안내 누락 점검 | `#52` `glossary-google-business-profile`, `#59` `glossary-e-e-a-t-small-biz` | 5주차~ | 08 | `[실측 필요]` 노커스 오픈 후 일반화 원칙만 정리(비밀유지) |
+| 43 | `report-tailor-bilingual-trust` | 북촌·성수·한남 외국인 대상 가게가 영문 페이지에서 놓치는 4가지 | 외국인 고객 영문 홈페이지 | 영문 안내 누락 점검 | `#52` `glossary-google-business-profile`, `#59` `glossary-e-e-a-t-small-biz` | 5주차~ | 08 | `[실측 필요]` 맞춤정장 아틀리에(비공개) 오픈 후 일반화 원칙만 정리(비밀유지) |
 | 44 | `report-wethru-4week-aeo-log` | WeThru(위쓰루) 자사 사이트 4주간 AEO·검색 색인 실측 일지 | AEO 4주 실험 후기 | 색인·AI 언급 변화 확인 | `#18` `interior-aeo-seo-4week-plan`, `#53` `glossary-search-console-naver` | 5주차~ | 09 | `[실측 필요]` **최강 증거 콘텐츠** — 실측 완료 후 발행 |
 | 45 | `report-review-qr-30days` | 리뷰 QR 설치 전후 30일, 실제 후기 증가 방식 정리 | 리뷰 QR 효과 후기 | 리뷰 수집 전후 비교 | `#13` `interior-review-qr-playbook`, `#29` `review-agency-vs-qr-system` | 5주차~ | 10 | `[실측 필요]` 첫 적용 고객 동의 후 발행 |
 

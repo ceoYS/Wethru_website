@@ -957,7 +957,7 @@ p { text-wrap: pretty; }
 .collage a > span { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; }
 .collage [aria-hidden] { color: var(--accent); font-size: 18px; }
 .soon-note { margin: 24px auto 0; text-align: right; font-size: 14px; color: var(--ink-3); }
-.soon-note b { font-weight: 500; margin-right: 10px; color: var(--ink); }
+.soon-note b { font-weight: 500; color: var(--ink); }
 .concepts { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 48px; }
 .concepts h3 { font-size: clamp(23px, 2.3vw, 32px); color: var(--ink); letter-spacing: -0.03em; }
 .concepts > p { color: var(--ink-3); font-size: 15px; margin-top: 4px; }
@@ -1092,6 +1092,7 @@ body:has(.concept-view[open]) { overflow: hidden; }
 }
 .tier-details a:not(.btn) { text-underline-offset: 4px; display: inline-block; margin-top: 6px; }
 .tier-cond { font-size: 14px; color: var(--ink-3); margin-top: 10px; }
+.tier-cond .keep { white-space: nowrap; }
 .tier-points { list-style: none; border-left: 1px solid var(--line-strong); padding-left: 24px; }
 .tier-points li + li { margin-top: 4px; }
 @media (max-width: 900px) {
