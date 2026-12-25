@@ -940,58 +940,11 @@ p { text-wrap: pretty; }
   .kpi-caption { font-size: 12px; }
 }
 
-/* ---------- SEC.09 work collage + trust ---------- */
+/* ---------- work section: notes, links, concept dialog, trust (the showcase itself is in cases/cases.css) ---------- */
 
 #work .wrap { max-width: 1280px; }
-.client-feature {
-  display: grid; grid-template-columns: 1fr 2fr; gap: 44px; align-items: center;
-}
-.client-feature .sec-head { margin-bottom: 0; }
-.client-feature .lead { max-width: 19em; }
-.collage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.collage a {
-  display: block; color: var(--ink); font-size: 15px; font-weight: 500;
-  text-decoration: none; border: 1px solid var(--line); border-radius: 16px;
-  background: var(--surface); overflow: hidden; transition: border-color var(--ease);
-}
-.collage a:hover { border-color: var(--accent); }
-.collage img { width: 100%; height: auto; }
-.collage a > span { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; }
-.collage [aria-hidden] { color: var(--accent); font-size: 18px; }
 .soon-note { margin: 24px auto 0; text-align: right; font-size: 14px; color: var(--ink-3); }
 .soon-note b { font-weight: 500; color: var(--ink); }
-.concepts { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 48px; }
-.concepts h3 { font-size: clamp(23px, 2.3vw, 32px); color: var(--ink); letter-spacing: -0.03em; }
-.concepts > p { color: var(--ink-3); font-size: 15px; margin-top: 4px; }
-.concept-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-top: 24px; }
-.concept {
-  display: flex; flex-direction: column; text-decoration: none; color: var(--ink);
-  scroll-margin-top: 88px; cursor: zoom-in;
-}
-.concept-art {
-  position: relative; display: block; width: 100%; aspect-ratio: 1 / 1.16;
-  border-radius: 12px; overflow: hidden; background: var(--frame); color: white;
-}
-.concept:hover .concept-art, .concept:target .concept-art { outline: 2px solid var(--accent); }
-.concept-art img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
-.concept-art::before {
-  content: ""; position: absolute; z-index: 1; inset: 0;
-  background: linear-gradient(180deg, rgb(0 0 0 / .83), transparent 37%, rgb(0 0 0 / .08) 48%, rgb(0 0 0 / .69) 74%, rgb(0 0 0 / .9));
-}
-.concept-brand, .concept-line { position: absolute; z-index: 1; left: 7%; }
-.concept-brand { top: 5%; font-size: 12px; font-weight: 500; }
-.concept-line { bottom: 7%; font-size: clamp(16px, 1.45vw, 20px); line-height: 1.34; letter-spacing: -0.025em; }
-.concept--atelier .concept-art::before { display: none; }
-.concept--atelier picture { display: block; }
-.concept-grid--solo { grid-template-columns: minmax(0, 1fr); }
-.concept-grid--solo .concept-art { aspect-ratio: 16 / 9; }
-.concept-grid--solo .concept-art .phone-preview { width: 19%; height: 84%; }
-.concept-art .phone-preview {
-  inset: 8% 5% auto auto; width: 26%; height: 45%; border: 2px solid #333;
-  border-radius: 8px; object-position: top; box-shadow: 0 6px 14px #0006;
-}
-.concept-label { font-weight: 500; margin-top: 13px; font-size: 16px; line-height: 1.4; letter-spacing: -0.025em; }
-.concept-caption { color: var(--ink-3); margin-top: 4px; font-size: 14px; line-height: 1.5; }
 .work-links {
   display: flex; align-items: center; justify-content: space-between; margin-top: 22px;
   font-size: 14px; gap: 10px; flex-wrap: wrap;
@@ -1014,9 +967,6 @@ body:has(.concept-view[open]) { overflow: hidden; }
   border: 1px solid var(--line-strong); border-radius: 24px; color: var(--ink);
   padding: 0 16px; height: 44px; cursor: pointer; font-size: 14px; flex: none; background: transparent;
 }
-.concept-content .concept-art { aspect-ratio: 16 / 9; border-radius: 0; }
-.concept-content .concept-brand { font-size: clamp(15px, 2.6vw, 21px); }
-.concept-content .concept-line { font-size: clamp(26px, 5vw, 42px); bottom: 10%; }
 .concept-description { padding: 18px 22px; color: var(--ink-2); font-size: 16px; }
 .atelier-drafts { display: grid; grid-template-columns: 2.88fr 1fr; gap: 12px; padding: 0 16px; }
 .atelier-drafts a { text-decoration: none; color: var(--accent); font-size: 14px; }
@@ -1573,15 +1523,7 @@ body:has(.concept-view[open]) { overflow: hidden; }
   .proc-node .proc-arrow { top: 20px; left: -8px; }
   .stage-grid--3, .stage-grid--2 { grid-template-columns: 1fr; }
   .report-grid { grid-template-columns: 1fr; row-gap: 30px; }
-  .client-feature { grid-template-columns: 1fr; gap: 20px; }
-  .client-feature .sec-head { align-items: center; text-align: center; margin-bottom: 0; gap: 10px; }
-  .client-feature .lead { max-width: 29em; }
   .soon-note { text-align: center; margin-top: 16px; }
-  .concept-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
-  .concept--atelier { grid-column: 1 / -1; }
-  .concept--atelier .concept-art { aspect-ratio: 16 / 9; }
-  .concept-art .phone-preview { width: 21%; height: 86%; }
-  .concept-content .concept-art { aspect-ratio: 1.1; }
   .concept-description { font-size: 15px; padding: 16px; }
   .post-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .diag-grid { grid-template-columns: 1fr; row-gap: 32px; }
@@ -1631,15 +1573,6 @@ body:has(.concept-view[open]) { overflow: hidden; }
   .plat-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .plat { font-size: 12.5px; padding: 8px 4px; justify-content: center; gap: 5px; }
   .plat-ic { width: 17px; height: 17px; }
-  .collage { gap: 10px; }
-  .collage a { border-radius: 12px; font-size: 13px; }
-  .collage a > span { padding: 6px 10px; }
-  .concepts { margin-top: 24px; padding-top: 24px; }
-  .concepts > p { font-size: 14px; }
-  .concept-grid { margin-top: 16px; }
-  .concept-label { margin-top: 9px; font-size: 15px; }
-  .concept-caption { font-size: 13px; }
-  .concept-line { font-size: clamp(14px, 4.1vw, 19px); }
   .work-links .link-arrow { font-size: 15px; }
   .work-links { margin-top: 10px; }
   .trust-grid { gap: 10px; margin-top: 18px; }
@@ -1761,10 +1694,6 @@ main > .sec { border-top: 1px solid var(--line-soft); }
 .proc-name:hover, .proc-name:focus-visible { color: var(--accent); }
 .compare-toggle, .stage-expander { display: none; }
 @media (min-width: 901px) {
-  #work .client-feature { position: relative; }
-  #work .client-feature::before {
-    content: ""; position: absolute; top: 0; bottom: 0; left: 32%; width: 1px; background: var(--line);
-  }
   #change .sec-head, #pricing .sec-head {
     display: grid; grid-template-columns: 1.45fr 1fr; column-gap: 60px;
     align-items: end; max-width: none;
@@ -1777,7 +1706,6 @@ main > .sec { border-top: 1px solid var(--line-soft); }
 @media (max-width: 900px) {
   .header-inner { grid-template-columns: 1fr auto auto; gap: 12px; }
   .header-cta .btn { min-height: 42px; padding: 8px 16px; font-size: 14px; }
-  #work .client-feature .sec-head { text-align: left; align-items: flex-start; }
   #setup .topic-picker { display: none; }
   #setup .other-topic { display: flex; }
 }
@@ -1788,14 +1716,7 @@ main > .sec { border-top: 1px solid var(--line-soft); }
   .wall-card { padding-block: 10px; gap: 5px; }
   .wall-row:nth-child(2) { margin-top: 10px; }
   .plat-block { margin-top: 14px; padding-bottom: 28px; }
-  .client-feature { gap: 12px; }
-  .client-feature .lead, .client-feature .link-arrow { font-size: 15px; }
   .soon-note { margin-top: 10px; }
-  .concept-grid { gap: 16px 10px; }
-  .concept-art { aspect-ratio: 1.15; }
-  .concept-line { font-size: clamp(14px, 3.7vw, 17px); }
-  .concept-label { margin-top: 6px; }
-  .concept-caption { display: none; }
   .trust-grid { margin-top: 8px; gap: 8px; }
   .trust { padding: 11px; }
   .trust::before { display: none; }

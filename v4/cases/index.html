@@ -68,50 +68,62 @@
   </header>
 <section class="sec sec--alt" id="work" aria-labelledby="work-title">
   <div class="wrap">
-    <div class="client-feature">
-      <div class="sec-head">
-        <p class="kicker">실제 운영 고객사</p>
+    <div class="showcase showcase--live">
+      <div class="showcase-copy">
+        <p class="case-badge case-badge--live">실제 운영 고객사</p>
         <h2 id="work-title">이끼아카이브</h2>
         <p class="lead">식물로 공간을 설계하는 디자이너의 홈페이지입니다. 공간별 시공 사진을 살펴보고 첫 화면에서 바로 전화로 상담할 수 있습니다.</p>
-        <a class="link-arrow" href="https://ikkiarchive.com/" target="_blank" rel="noopener">ikkiarchive.com 방문하기 ↗</a>
+        <a class="btn btn-secondary btn-sm" href="https://ikkiarchive.com/" target="_blank" rel="noopener">ikkiarchive.com 방문하기 <span aria-hidden="true">↗</span><span class="sr-only">(새 창)</span></a>
       </div>
-      <div class="collage">
-        <figure>
-          <a href="https://ikkiarchive.com/" target="_blank" rel="noopener">
-            <img src="../assets/img/ikki-hero.webp" alt="행잉 작품 아래 전화 상담과 시공 사례 버튼이 있는 이끼아카이브 홈페이지" width="1080" height="1350" fetchpriority="high">
-            <span>첫 화면 <span aria-hidden="true">↗</span><span class="sr-only">새 창</span></span>
-          </a>
-        </figure>
-        <figure>
+      <a class="mock-stage" href="https://ikkiarchive.com/" target="_blank" rel="noopener" aria-label="이끼아카이브 홈페이지 열기 (새 창)">
+        <span class="mock-browser">
+          <span class="mock-bar" aria-hidden="true"><i></i><i></i><i></i><b>ikkiarchive.com</b></span>
+          <img src="ikki-pc.webp" width="1280" height="1360" alt="이끼아카이브 홈페이지의 PC 첫 화면" loading="lazy">
+        </span>
+        <span class="mock-phone">
+          <img src="ikki-mobile.webp" width="780" height="1688" alt="이끼아카이브 홈페이지의 모바일 첫 화면" loading="lazy">
+        </span>
+        <span class="mock-note" aria-hidden="true">첫 화면 · PC와 모바일</span>
+      </a>
+      <ul class="page-shots" aria-label="이끼아카이브의 다른 페이지">
+        <li>
           <a href="https://ikkiarchive.com/projects.html" target="_blank" rel="noopener">
             <img src="ikki-projects.webp" alt="공간에 따라 작품을 골라 보는 이끼아카이브 프로젝트 목록" width="1410" height="1763" loading="lazy">
             <span>시공 사례 <span aria-hidden="true">↗</span><span class="sr-only">새 창</span></span>
           </a>
-        </figure>
-        <figure>
+        </li>
+        <li>
           <a href="https://ikkiarchive.com/about.html" target="_blank" rel="noopener">
             <img src="../assets/img/collage-ikki.webp" alt="이끼아카이브 고동범 디자이너의 소개 페이지" width="1536" height="1920" loading="lazy">
             <span>작가 소개 <span aria-hidden="true">↗</span><span class="sr-only">새 창</span></span>
           </a>
-        </figure>
-      </div>
+        </li>
+      </ul>
     </div>
     <p class="soon-note"><b>제작 중</b> · 서울 맞춤정장 아틀리에 (비공개)</p>
 
-    <div class="concepts" id="concepts" role="group" aria-labelledby="concept-title">
-      <h3 id="concept-title">인테리어 콘셉트 시안</h3>
-      <p>가상 브랜드 ‘소온 아틀리에’로 만든 데모입니다. 눌러서 PC와 모바일 화면을 크게 보세요.</p>
-      <div class="concept-grid concept-grid--solo">
-        <a class="concept concept--atelier" id="concept-interior"
-           data-description="소온 아틀리에의 PC와 모바일 화면입니다. 작업 사진에서 소재와 시공 과정을 확인한 뒤 상담으로 이어집니다."
-           href="../assets/concepts/interior-pc.webp">
-          <span class="concept-art">
-            <img src="../assets/concepts/atelier-wide-embed.webp" width="1280" height="720" alt="소온 아틀리에 데모의 첫 화면" loading="lazy">
-            <img class="phone-preview" src="../assets/concepts/interior-mobile.webp" width="780" height="2600" alt="소온 아틀리에 모바일 시안" loading="lazy">
-          </span>
-          <span class="concept-label">인테리어·리모델링</span>
-          <span class="concept-caption">공간별 작업 사진과 상담 신청</span>
+    <div class="showcase showcase--concept" id="concepts" role="group" aria-labelledby="concept-title">
+      <div class="showcase-copy">
+        <p class="case-badge case-badge--concept">인테리어 콘셉트 시안 · 가상 브랜드</p>
+        <h3 id="concept-title">소온 아틀리에</h3>
+        <p class="lead"><span>실제 업체가 아니라 가상 브랜드로 만든 데모입니다.</span> <span>작업 사진에서 소재와 시공 과정을 확인한 뒤 상담으로 이어집니다.</span></p>
+        <div class="view-switch" role="group" aria-label="시안 화면 선택" data-target="concept-stage">
+          <button type="button" data-view="mobile" aria-pressed="true">모바일 보기</button>
+          <button type="button" data-view="pc" aria-pressed="false">PC 보기</button>
+        </div>
+      </div>
+      <div class="concept-stage" id="concept-stage" data-view="mobile"
+           data-title="콘셉트 시안 · 소온 아틀리에"
+           data-description="소온 아틀리에의 PC와 모바일 화면입니다. 작업 사진에서 소재와 시공 과정을 확인한 뒤 상담으로 이어집니다.">
+        <span class="stage-tag">가상 브랜드</span>
+        <a class="mock-phone" data-concept-open href="../assets/concepts/interior-mobile.webp">
+          <img src="../assets/concepts/interior-mobile.webp" width="780" height="2600" alt="소온 아틀리에 모바일 시안의 첫 화면" loading="lazy">
         </a>
+        <a class="mock-browser" data-concept-open href="../assets/concepts/interior-pc.webp">
+          <span class="mock-bar" aria-hidden="true"><i></i><i></i><i></i><b>소온 아틀리에 · 데모</b></span>
+          <img src="../assets/concepts/interior-pc.webp" width="1280" height="1480" alt="소온 아틀리에 PC 시안의 첫 화면" loading="lazy">
+        </a>
+        <span class="stage-hint">화면을 누르면 전체 시안이 열립니다</span>
       </div>
       <dialog class="concept-view" aria-labelledby="concept-view-title">
         <div class="concept-bar">

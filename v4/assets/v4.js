@@ -138,22 +138,20 @@
     paint();
   }
 
-  /* Tags and thumbnails share the same accessible preview. Links still work without JS. */
+  /* Concept demo: the phone and PC mock-ups open the full drafts in one dialog.
+     Without JS each mock-up is a plain link to its image. */
   var viewer = document.querySelector(".concept-view");
   if (viewer && viewer.showModal) {
     var content = viewer.querySelector(".concept-content");
-    document.querySelectorAll(".concept, .scene-open").forEach(function (link) {
+    document.querySelectorAll("[data-concept-open]").forEach(function (link) {
       link.setAttribute("aria-haspopup", "dialog");
       link.addEventListener("click", function (event) {
         if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
         event.preventDefault();
-        var card = link.classList.contains("concept") ? link : document.getElementById(link.hash.slice(1));
-        viewer.querySelector("#concept-view-title").textContent =
-          "콘셉트 시안 · " + card.querySelector(".concept-label").textContent;
-        viewer.querySelector(".concept-description").textContent = card.dataset.description;
-        var preview = card.classList.contains("concept--atelier")
-          ? document.getElementById("atelier-drafts").content : card.querySelector(".concept-art");
-        content.replaceChildren(preview.cloneNode(true));
+        var stage = link.closest("[data-title]");
+        viewer.querySelector("#concept-view-title").textContent = stage.dataset.title;
+        viewer.querySelector(".concept-description").textContent = stage.dataset.description;
+        content.replaceChildren(document.getElementById("atelier-drafts").content.cloneNode(true));
         viewer.showModal();
         viewer.scrollTop = 0;
       });
@@ -163,6 +161,20 @@
       if (event.target === viewer) viewer.close();
     });
   }
+
+  /* Concept demo: switch the stage between the phone and the PC mock-up. */
+  document.querySelectorAll(".view-switch").forEach(function (group) {
+    var stage = document.getElementById(group.dataset.target);
+    if (!stage) return;
+    group.addEventListener("click", function (event) {
+      var button = event.target.closest("button[data-view]");
+      if (!button) return;
+      stage.dataset.view = button.dataset.view;
+      group.querySelectorAll("button").forEach(function (item) {
+        item.setAttribute("aria-pressed", String(item === button));
+      });
+    });
+  });
 
   /* Hero examples: each tab shows one condition and opens the quote demo with it.
      The figures in the markup mirror the demo's sample rates in quote.js. */
@@ -273,7 +285,7 @@
         observer.unobserve(entry.target);
       });
     }, { rootMargin: "0px 0px -5%" });
-    document.querySelectorAll(".client-feature, .concepts, .proc, .diag, .gantt, .diag-copy").forEach(node => reveal.observe(node));
+    document.querySelectorAll(".showcase, .proc, .diag, .gantt, .diag-copy").forEach(node => reveal.observe(node));
   }
 
   /* FAQ accordion: one open at a time */
