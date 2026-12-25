@@ -162,6 +162,11 @@
   .quote-strip dt { font-size: 13px; }
   .quote-strip dd { font-size: 15px; }
   .quote-foot { justify-content: flex-start; }
+  /* Three buttons do not fit one row on a phone: two secondary ones, then the main one full width. */
+  .estimate-actions { grid-template-columns: 2fr 3fr; }
+  .estimate-actions > :last-child { grid-column: 1 / -1; }
+  /* Keep the amount on its own line so the row does not jump as options change. */
+  .estimate-range dt { flex-basis: 100%; }
 }
 @media (max-width: 360px) {
   .estimate { --estimate-pad: 11px; }

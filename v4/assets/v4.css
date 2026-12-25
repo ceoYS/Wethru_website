@@ -157,15 +157,23 @@ p { text-wrap: pretty; }
   gap: 24px; height: 72px;
 }
 
+/* Official wordmark, the same file the live header uses (black script on a
+   transparent background). The filter turns it white for the dark theme; if the
+   stylesheet fails to load the original black mark still shows on white. */
 .wordmark {
-  display: inline-flex; align-items: center; gap: 5px;
-  font-size: 21px; font-weight: 600; letter-spacing: -0.05em; color: var(--ink);
+  display: inline-flex; align-items: center; justify-self: start; min-height: 44px;
+  font-size: 18px; font-weight: 600; letter-spacing: -0.03em; color: var(--ink);
   text-decoration: none; line-height: 1;
 }
-.wordmark::after {
-  content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
-  transform: translateY(4px); flex: none;
+.wordmark img {
+  display: block; width: auto; max-width: none; height: 50px; flex: none;
+  filter: brightness(0) invert(1);
 }
+/* The file has a little transparent padding; pull the ink back to the content edge. */
+.site-header .wordmark, .mobile-sheet .wordmark, .footer-brand .wordmark { margin-left: -2px; }
+.mobile-sheet .wordmark img { height: 42px; }
+@media (max-width: 1199px) { .site-header .wordmark img { height: 44px; } }
+@media (max-width: 900px) { .site-header .wordmark img { height: 42px; } }
 
 .main-nav ul { list-style: none; display: flex; justify-content: center; gap: clamp(18px, 2.4vw, 34px); margin: 0; }
 .main-nav a {
@@ -1308,7 +1316,7 @@ body:has(.concept-view[open]) { overflow: hidden; }
 
 .site-footer { background: #0B0B0B; color: var(--ink-2); border-top: 1px solid #1F1F1F; padding: 56px 0 36px; }
 .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1.3fr 1fr; gap: 32px; }
-.footer-brand .wordmark { display: inline-flex; font-size: 22px; color: #FFFFFF; }
+.footer-brand .wordmark { min-height: 0; }
 .footer-brand p { margin-top: 12px; font-size: 14px; color: var(--ink-3); max-width: 22em; }
 .footer-col h3 { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; color: var(--ink-4); margin-bottom: 14px; text-transform: uppercase; }
 .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: var(--ink-2); }
@@ -1867,7 +1875,6 @@ main > .sec { border-top: 1px solid var(--line-soft); }
 .site-header .header-cta a { white-space: nowrap; }
 @media (min-width: 768px) and (max-width: 1199px) {
   .header-inner { grid-template-columns: 1fr auto 1fr; gap: 8px; padding-inline: 14px; }
-  .header-inner .wordmark { font-size: 19px; }
   .main-nav ul { gap: clamp(10px, 1.6vw, 18px); }
   .main-nav a { font-size: 13px; }
   .header-cta .btn { font-size: 13px; padding-inline: 12px; }
