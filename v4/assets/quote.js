@@ -36,7 +36,7 @@
   };
   const grades = {
     basic: "기본 · 실속형 자재로 맞춘 구성",
-    mid: "중급 · 가장 많이 고르는 구성",
+    mid: "중급 · 예시 구성",
     high: "고급 · 수입 타일과 원목 마루를 쓰는 구성"
   };
 
@@ -136,7 +136,7 @@
     });
   }
 
-  copyAction("estimate-copy", () => summaryText, "요약을 복사했습니다. 카카오톡에 붙여넣어 주세요.");
+  copyAction("estimate-copy", () => summaryText, "요약을 복사했습니다. 카카오톡에 붙여 넣어 주세요.");
   copyAction("estimate-share", shareLink, "선택한 조건의 링크를 복사했습니다.");
 
   size.addEventListener("change", render);

@@ -100,9 +100,9 @@
     grid.before(picker);
     select(initial);
   }
-  addPicker(".ba-grid", "상담 전후 비교 항목", ["상담 예약", "AI 답변", "지도 정보"],
+  addPicker(".ba-grid", "상담 전후 비교 항목", ["상담 신청", "AI 답변", "지도 정보"],
     [".ba-col--before .mock", ".ba-col--after .mock"], 1);
-  addPicker("#setup .stage-grid", "셋업 화면", ["질문표", "정보 지도", "안내 페이지"], [".stage-card"], 1);
+  addPicker("#setup .stage-grid", "준비 화면", ["질문표", "정보 지도", "안내 페이지"], [".stage-card"], 1);
   addPicker("#execution .stage-grid", "실행 화면", ["콘텐츠", "발행 채널", "검색 설정"], [".stage-card"]);
 
   // Use the actual HTML examples as matched layers so labels stay sharp at any zoom.

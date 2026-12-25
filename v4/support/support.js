@@ -129,7 +129,7 @@
     fallback.value = [
       "위쓰루 " + need + " 상담을 요청합니다.",
       selected ? selected.textContent + "\n" + selected.href : "지원사업 공고를 찾고 있습니다.",
-      "준비할 자료와 예상 비용, 일정을 알려주세요."
+      "준비할 자료와 예상 비용, 일정을 알려 주세요."
     ].join("\n");
     panel.querySelector("#funding-kakao").textContent = need + " 카카오톡 문의 ↗";
   }
@@ -158,7 +158,7 @@
     try {
       await navigator.clipboard.writeText(text);
       if (fallback.value !== text) return;
-      status.textContent = "복사했습니다. 카카오톡에 붙여넣어 주세요.";
+      status.textContent = "복사했습니다. 카카오톡에 붙여 넣어 주세요.";
     } catch {
       if (fallback.value !== text) return;
       fallback.hidden = false;

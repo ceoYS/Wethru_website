@@ -92,6 +92,11 @@
 }
 .quote-share:hover { color: var(--accent); }
 .estimate-range dd { color: var(--accent); }
+/* The amounts are fictional: say so right beside the figure, not only in the note below. */
+.sample-badge {
+  display: inline-block; margin-left: 6px; padding: 2px 8px; border: 1px solid var(--accent-line); border-radius: 999px;
+  color: var(--accent); font-size: 12px; font-weight: 500; line-height: 1.5; white-space: nowrap; vertical-align: 1px;
+}
 #estimate-status { font-size: 14px; color: var(--accent); }
 #estimate-status:empty { display: none; }
 #estimate-summary {

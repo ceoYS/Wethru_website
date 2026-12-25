@@ -7,7 +7,4 @@ interior-pc.webp, interior-mobile.webp — draft-examples/의 같은 이름 파�
 
 사진은 media/의 원본입니다. Unsplash License https://unsplash.com/license
 interior-chair.jpg: https://images.unsplash.com/photo-1586023492125-27b2c045efd7
-cafe-latte.jpg: https://images.unsplash.com/photo-1509042239860-f550ce710b93
-auto-hand.jpg: https://images.unsplash.com/photo-1607860108855-64acf2078ed9
-studio-set.jpg: https://images.unsplash.com/photo-1471341971476-ae15ff5dd4ea
 interior-kitchen.jpg: https://images.unsplash.com/photo-1484154218962-a197022b5858
