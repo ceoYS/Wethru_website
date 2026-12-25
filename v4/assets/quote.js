@@ -5,121 +5,123 @@
   const panel = byId("estimate");
   if (!panel) return;
 
-  const industry = byId("estimate-industry");
-  const group = byId("strip-industry");
-  const plan = byId("strip-plan");
+  const size = byId("estimate-size");
   const vat = byId("estimate-vat");
   const summary = byId("estimate-summary");
+  const status = byId("estimate-status");
+  const note = byId("estimate-social").textContent;
   let summaryText;
-  const social = byId("estimate-social");
-  const formatter = new Intl.NumberFormat("ko-KR");
-  const suggestions = {
-    existing: {
-      none: "새로 만들기 전에 무료 진단으로 문의가 끊기는 곳을 확인하세요.",
-      search: "기존 사이트에 손님이 자주 묻는 질문부터 올려 보세요.",
-      integrated: "기존 사이트의 글과 지도·리뷰를 함께 관리하세요."
+
+  // Fictional sample rates in 만 원 per 평, [low, high]. A delivered estimator uses the
+  // client's own recent jobs instead. The hero examples on the main page mirror these.
+  const scopes = {
+    partial: {
+      rates: { basic: [28, 35], mid: [37, 46], high: [50, 62] },
+      weeks: () => 1,
+      included: "주방 가구·상판, 욕실 철거·방수·타일·도기",
+      excluded: "도배·바닥, 샷시, 가전"
     },
-    basic: {
-      none: "온라인 예약을 처음 받는다면 웹 기본으로 시작하세요.",
-      search: "예약 폼을 열고 매달 비용과 일정에 관한 글을 쌓으세요.",
-      integrated: "예약 폼을 만든 뒤 글과 지도·리뷰 관리를 맡기세요."
+    full: {
+      rates: { basic: [82, 98], mid: [107, 127], high: [140, 168] },
+      weeks: pyeong => pyeong <= 24 ? 3 : pyeong <= 34 ? 4 : 5,
+      included: "철거·폐기물 처리, 도배·바닥, 주방, 욕실, 조명·전기",
+      excluded: "샷시, 발코니 확장, 가전·가구"
     },
-    allinone: {
-      none: "홈페이지와 예약 폼을 열고 검색용 글까지 준비하세요.",
-      search: "오픈 후에도 매달 글을 발행하고 검색 결과를 점검하세요.",
-      integrated: "오픈 후에도 글과 지도·리뷰 관리를 이어가세요."
+    fullplus: {
+      rates: { basic: [108, 128], mid: [136, 160], high: [176, 210] },
+      weeks: pyeong => pyeong <= 24 ? 4 : pyeong <= 34 ? 5 : 6,
+      included: "올수리 전 항목, 샷시 교체, 발코니 확장·단열",
+      excluded: "시스템 에어컨, 가전·가구"
     }
   };
-
-  // Restore only the choices offered by this page. Prices always come from the price list.
-  const params = new URLSearchParams(location.search);
-  for (const select of [industry, plan]) {
-    const wanted = params.get(select === industry ? "industry" : "plan");
-    if ([...select.options].some(option => option.value === wanted)) select.value = wanted;
-  }
-  group.replaceChildren(...Array.from(industry.options, option => option.cloneNode(true)));
-  group.value = industry.value;
-  for (const name of ["build", "monthly"]) {
-    const wanted = params.get(name);
-    const choices = panel.querySelectorAll('[name="estimate-' + name + '"]');
-    const match = [...choices].find(input => input.value === wanted);
-    if (match) match.checked = true;
-  }
-  vat.checked = params.get("vat") === "1";
-
-  function amount(input) {
-    const { min, max } = input.dataset;
-    const won = price => formatter.format(vat.checked ? price * 11 / 10 : price);
-    return won(min) + (max ? " ~ " + won(max) : "") + "원";
-  }
+  const grades = {
+    basic: "기본 · 실속형 자재로 맞춘 구성",
+    mid: "중급 · 가장 많이 고르는 구성",
+    high: "고급 · 수입 타일과 원목 마루를 쓰는 구성"
+  };
 
   function selected(key) {
     return panel.querySelector('[name="estimate-' + key + '"]:checked');
   }
 
-  function shareLink(website) {
+  // Restore only the choices offered by this page. Amounts always come from the rate table.
+  const params = new URLSearchParams(location.search);
+  if ([...size.options].some(option => option.value === params.get("size"))) size.value = params.get("size");
+  for (const name of ["scope", "grade"]) {
+    const match = panel.querySelector('[name="estimate-' + name + '"][value="' + CSS.escape(params.get(name) || "") + '"]');
+    if (match) match.checked = true;
+  }
+  vat.checked = params.get("vat") === "1";
+
+  // 만 원 → "3,200만" or "1억 400만".
+  function man(value) {
+    const eok = Math.floor(value / 10000);
+    const rest = value % 10000;
+    const tail = rest ? rest.toLocaleString("ko-KR") + "만" : "";
+    return eok ? eok + "억" + (tail && " " + tail) : tail;
+  }
+
+  // An estimate before the site visit is a range, rounded to the nearest 100만 원.
+  function range(pyeong, rates) {
+    const [low, high] = rates.map(rate => {
+      const total = pyeong * rate * (vat.checked ? 1.1 : 1);
+      return Math.round(total / 100) * 100;
+    });
+    return man(low) + " ~ " + man(high) + " 원";
+  }
+
+  function shareLink() {
     const url = new URL(location.href);
-    const choices = website ? { plan: plan.value } : {
-      build: selected("build").value, monthly: selected("monthly").value, vat: vat.checked ? "1" : "0"
-    };
-    url.search = new URLSearchParams({ industry: industry.value, ...choices });
-    url.hash = website ? "website" : "estimate";
+    url.search = new URLSearchParams({
+      size: size.value, scope: selected("scope").value, grade: selected("grade").value, vat: vat.checked ? "1" : "0"
+    });
+    url.hash = "estimate";
     return url.href;
   }
 
-  function renderPackage() {
-    const build = selected("build");
-    const monthly = selected("monthly");
-    const option = industry.selectedOptions[0];
-    const once = amount(build);
-    const recurring = amount(monthly);
-    const isFree = build.value === "existing" && monthly.value === "none";
+  function render() {
+    const scopeInput = selected("scope");
+    const gradeInput = selected("grade");
+    const scope = scopes[scopeInput.value];
+    const pyeong = Number(size.value);
+    const amount = range(pyeong, scope.rates[gradeInput.value]);
+    const period = scope.weeks(pyeong) + "주 안팎";
     const tax = vat.checked ? "VAT 10% 포함" : "VAT 별도";
-    panel.classList.toggle("is-diagnosis", isFree);
-    byId("estimate-example").textContent = "구성 예　" + option.dataset.example;
-    byId("estimate-once").textContent = once;
-    byId("estimate-recurring").textContent = recurring;
-    byId("estimate-hint").textContent = suggestions[build.value][monthly.value];
+    const condition = [pyeong + "평", scopeInput.labels[0].textContent, gradeInput.labels[0].textContent + " 자재"].join(" · ");
+    byId("estimate-example").textContent = grades[gradeInput.value];
+    byId("estimate-range").textContent = amount;
+    byId("estimate-period").textContent = period;
+    byId("estimate-hint").replaceChildren(
+      "포함　" + scope.included, document.createElement("br"), "별도　" + scope.excluded
+    );
     byId("estimate-tax").textContent = tax;
-    social.hidden = build.value !== "allinone" && monthly.value !== "integrated";
-    byId("estimate-status").textContent = "";
+    status.textContent = "";
     summary.hidden = true;
     summaryText = [
-      "[WeThru 예상 견적 · " + tax + "]",
-      "업종 · " + option.textContent,
-      "화면 구성 예 · " + option.dataset.example,
-      "1회 구축 · " + build.labels[0].textContent + " · " + once,
-      "월 운영 · " + monthly.labels[0].textContent + " · " + recurring,
-      ...(social.hidden ? [] : [social.textContent]),
-      isFree ? "무료 진단 1장" : "상담 후 작업 범위와 최종 금액을 확정합니다.",
-      "광고비, 도메인, 유료 API와 서버 비용은 별도입니다."
+      "[WeThru 견적 범위 시뮬레이터 데모 · " + tax + "]",
+      "조건 · " + condition,
+      "예상 금액 · " + amount,
+      "공사 기간 · " + period,
+      "포함 · " + scope.included,
+      "별도 · " + scope.excluded,
+      note,
+      "가상 단가로 만든 예시입니다. 이 견적기를 우리 업체 단가로 만들고 싶습니다."
     ].join("\n");
     summary.value = summaryText;
   }
 
-  // Website-only prices are separate from packages and always exclude VAT.
-  function renderWebsite() {
-    const option = plan.selectedOptions[0];
-    byId("strip-cost").value = formatter.format(option.dataset.cost) + "원";
-    byId("strip-note").textContent = option.dataset.note;
-    byId("strip-status").textContent = "";
-    byId("strip-summary").hidden = true;
-  }
-
-  function copyAction(id, getText, done, website = false) {
+  function copyAction(id, getText, done) {
     const button = byId(id);
-    const status = byId(website ? "strip-status" : "estimate-status");
-    const manual = byId(website ? "strip-summary" : "estimate-summary");
     button.addEventListener("click", async () => {
       const text = getText();
       try {
         await navigator.clipboard.writeText(text);
       } catch {
         if (getText() !== text) return;
-        manual.value = text;
-        manual.hidden = false;
-        manual.focus();
-        manual.select();
+        summary.value = text;
+        summary.hidden = false;
+        summary.focus();
+        summary.select();
         let copied = false;
         try { copied = document.execCommand("copy"); } catch { /* Leave the text selected. */ }
         if (!copied) {
@@ -129,28 +131,17 @@
         button.focus({ preventScroll: true });
       }
       if (getText() !== text) return;
-      manual.hidden = true;
+      summary.hidden = true;
       status.textContent = done;
     });
   }
 
   copyAction("estimate-copy", () => summaryText, "요약을 복사했습니다. 카카오톡에 붙여넣어 주세요.");
-  copyAction("estimate-share", () => shareLink(false), "선택한 패키지의 견적 링크를 복사했습니다.");
-  copyAction("strip-share", () => shareLink(true), "홈페이지 기본가 링크를 복사했습니다.", true);
+  copyAction("estimate-share", shareLink, "선택한 조건의 링크를 복사했습니다.");
 
-  for (const select of [industry, group]) {
-    select.addEventListener("change", () => {
-      group.value = industry.value = select.value;
-      renderPackage();
-      renderWebsite();
-    });
-  }
-  panel.querySelectorAll("input").forEach(control => control.addEventListener("change", renderPackage));
-  plan.addEventListener("change", renderWebsite);
-  renderPackage();
-  renderWebsite();
-  document.querySelector(".quote-strip").hidden = false;
-  byId("strip-share").hidden = false;
+  size.addEventListener("change", render);
+  panel.querySelectorAll("input").forEach(control => control.addEventListener("change", render));
+  render();
   panel.hidden = false;
 
   // The mobile shortcut would cover the in-page consultation and sharing controls.

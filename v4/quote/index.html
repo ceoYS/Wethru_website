@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>예상 견적 계산기 | 위쓰루(WeThru)</title>
-<meta name="description" content="업종과 제작 범위를 선택해 1회 구축비와 월 운영비를 확인하고 견적을 공유하세요.">
-<meta property="og:title" content="예상 견적 계산기 | 위쓰루(WeThru)">
-<meta property="og:description" content="업종과 제작 범위를 선택해 1회 구축비와 월 운영비를 확인하고 견적을 공유하세요.">
+<title>예상 견적 범위 시뮬레이터 데모 | 위쓰루(WeThru)</title>
+<meta name="description" content="평형과 공사 범위, 자재 등급을 고르면 인테리어 예상 견적을 금액 범위로 보여 주는 데모입니다. 기존 홈페이지 옆에 전환 페이지와 견적기만 부착할 수 있습니다.">
+<meta property="og:title" content="예상 견적 범위 시뮬레이터 데모 | 위쓰루(WeThru)">
+<meta property="og:description" content="평형과 공사 범위, 자재 등급을 고르면 인테리어 예상 견적을 금액 범위로 보여 주는 데모입니다. 기존 홈페이지 옆에 전환 페이지와 견적기만 부착할 수 있습니다.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <link rel="icon" type="image/png" href="../assets/img/favicon-32.png">
@@ -57,110 +57,104 @@
 </div>
 <main id="main" class="quote-page">
   <header class="quote-head wrap">
-    <p class="kicker">예상 견적 계산기</p>
-    <h1>처음에 얼마, 매달 얼마일까요?</h1>
-    <p>업종과 필요한 작업을 고르면 구축비와 월 운영비를 나눠 보여드립니다.</p>
+    <p class="kicker">예상 견적 범위 시뮬레이터 · 데모</p>
+    <h1>전화 전에, 금액을 범위로 보여 줍니다.</h1>
+    <p>인테리어 업체 홈페이지에 붙이는 견적기의 예시입니다. 손님이 평형과 공사 범위를 고르면 예상 금액이 범위로 나옵니다.</p>
   </header>
   <div class="wrap">
     <noscript>
-      <p class="quote-noscript">계산기를 사용하려면 자바스크립트를 켜 주세요. <a href="../index.html#pricing">요금표 보기 →</a></p>
+      <p class="quote-noscript">시뮬레이터를 사용하려면 자바스크립트를 켜 주세요. 예) 30평 · 올수리 · 중급 자재 = 3,200만 ~ 3,800만 원. <a href="../index.html#pricing">요금표 보기 →</a></p>
     </noscript>
-    <section class="estimate" id="estimate" aria-label="패키지 견적 계산" hidden>
+    <section class="estimate is-diagnosis" id="estimate" aria-label="인테리어 예상 견적 범위 계산" hidden>
       <div class="estimate-options">
         <div class="estimate-industry">
-          <label for="estimate-industry"><span>01</span> 업종</label>
-          <select id="estimate-industry" aria-describedby="estimate-example">
-            <option value="interior" data-example="평형별 시공 사례 → 공사 범위 → 견적 문의">인테리어·리모델링</option>
-            <option value="care" data-example="첫 방문 안내 → 상담 가능 시간 → 예약">피부과·치과·에스테틱</option>
-            <option value="class" data-example="수업별 비용 → 주간 시간표 → 체험 신청">필라테스·PT·개인 학원</option>
-            <option value="craft" data-example="작업 사진 → 제작 기간 → 일정 상담">맞춤정장·스튜디오·공방</option>
-            <option value="business" data-example="서비스 범위 → 비용 기준 → 견적 요청">자동차 디테일링·소형 B2B</option>
+          <label for="estimate-size"><span>01</span> 평형</label>
+          <select id="estimate-size" aria-describedby="estimate-example">
+            <option value="20">20평</option>
+            <option value="24">24평</option>
+            <option value="30" selected>30평</option>
+            <option value="34">34평</option>
+            <option value="40">40평</option>
+            <option value="45">45평</option>
           </select>
           <p id="estimate-example" aria-live="polite"></p>
         </div>
         <fieldset>
-          <legend><span>02</span> 1회 구축</legend>
+          <legend><span>02</span> 공사 범위</legend>
           <div class="estimate-choices">
-            <label><input type="radio" name="estimate-build" value="existing" data-min="0"><span>기존 사이트</span></label>
-            <label><input type="radio" name="estimate-build" value="basic" data-min="790000" checked><span>웹 기본</span></label>
-            <label><input type="radio" name="estimate-build" value="allinone" data-min="1590000" data-max="1990000"><span>올인원</span></label>
+            <label><input type="radio" name="estimate-scope" value="partial"><span>주방 + 욕실</span></label>
+            <label><input type="radio" name="estimate-scope" value="full" checked><span>올수리</span></label>
+            <label><input type="radio" name="estimate-scope" value="fullplus"><span>올수리 + 샷시</span></label>
           </div>
         </fieldset>
         <fieldset>
-          <legend><span>03</span> 월 운영</legend>
+          <legend><span>03</span> 자재 등급</legend>
           <div class="estimate-choices">
-            <label><input type="radio" name="estimate-monthly" value="none" data-min="0" checked><span>없음</span></label>
-            <label><input type="radio" name="estimate-monthly" value="search" data-min="490000" data-max="790000"><span>글·검색</span></label>
-            <label><input type="radio" name="estimate-monthly" value="integrated" data-min="690000" data-max="990000"><span>통합 운영</span></label>
+            <label><input type="radio" name="estimate-grade" value="basic"><span>기본</span></label>
+            <label><input type="radio" name="estimate-grade" value="mid" checked><span>중급</span></label>
+            <label><input type="radio" name="estimate-grade" value="high"><span>고급</span></label>
           </div>
         </fieldset>
       </div>
       <div class="estimate-result">
         <div class="estimate-heading">
-          <h2 id="estimate-title">예상 견적</h2>
+          <h2 id="estimate-title">예상 견적 범위</h2>
           <label><input type="checkbox" id="estimate-vat">VAT 10% 포함</label>
         </div>
         <div aria-live="polite" aria-atomic="true">
-          <dl aria-label="예상 비용">
-            <div><dt>1회 구축</dt><dd id="estimate-once"></dd></div>
-            <div><dt>월 운영</dt><dd id="estimate-recurring"></dd></div>
+          <dl aria-label="예상 견적">
+            <div class="estimate-range"><dt>예상 금액</dt><dd id="estimate-range"></dd></div>
+            <div><dt>공사 기간</dt><dd id="estimate-period"></dd></div>
           </dl>
           <p id="estimate-hint"></p>
-          <p id="estimate-social" hidden>로컬 유입 풀세트와 월 통합 운영은 초기 제작 사례 기준 요금입니다. 릴스·SNS는 두 상품에 포함된 선택 옵션입니다.</p>
+          <p id="estimate-social">실측 전에는 금액을 하나로 정하지 않습니다. 최종 금액은 실측 후 확정합니다.</p>
         </div>
-        <p class="quote-copy-note">요약을 복사한 뒤 카카오톡에 붙여 넣어 주세요.</p>
+        <p class="quote-copy-note">가상 단가로 만든 예시입니다. 우리 업체 단가로 만들고 싶다면 요약을 복사해 보내 주세요.</p>
         <div class="estimate-actions">
           <button type="button" id="estimate-copy">요약 복사</button>
           <a class="estimate-chat" href="https://pf.kakao.com/_wRVBX/chat" target="_blank" rel="noopener noreferrer">카카오톡 상담<span class="sr-only"> (새 창)</span></a>
-          <a class="estimate-free" href="../index.html#diagnosis">무료 진단</a>
+          <a class="estimate-free" href="../index.html#diagnosis">무료 진단 신청</a>
         </div>
         <div class="estimate-sharing">
           <button type="button" class="quote-share" id="estimate-share">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
               <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l2-2"/>
             </svg>
-            견적 링크 복사
+            이 조건 링크 복사
           </button>
           <span id="estimate-tax">VAT 별도</span>
         </div>
         <p role="status" id="estimate-status"></p>
-        <textarea id="estimate-summary" aria-label="직접 복사할 견적 요약" rows="6" readonly hidden></textarea>
+        <textarea id="estimate-summary" aria-label="직접 복사할 견적 요약" rows="7" readonly hidden></textarea>
       </div>
     </section>
     <div class="estimate-terms">
-      <p>작업 범위와 최종 금액은 상담 후 확정합니다. 광고비, 도메인, 유료 API와 서버 비용은 별도입니다.</p>
-      <a class="link-arrow" href="../index.html#pricing">패키지 요금표 보기 →</a>
+      <p>실제 납품 때는 대표님 업체의 최근 시공 단가와 사례로 범위를 맞춥니다.</p>
+      <a class="link-arrow" href="../index.html#pricing">요금표 보기 →</a>
     </div>
   </div>
-  <section class="website-prices" id="website" aria-labelledby="website-title">
+  <section class="website-prices" id="attach" aria-labelledby="attach-title">
     <div class="wrap">
-      <h2 id="website-title">홈페이지만 제작한다면</h2>
-      <p>홈페이지 제작 기본가는 위 패키지 견적에 더하지 않습니다.</p>
-      <div class="quote-strip" role="group" aria-label="홈페이지 제작 기본가" hidden>
+      <h2 id="attach-title">홈페이지가 이미 있다면</h2>
+      <p>기존 홈페이지 옆에 전환 페이지·견적기만 부착합니다. 새로 만들지 않습니다.</p>
+      <dl class="quote-strip">
         <div>
-          <label for="strip-industry">01　업종</label>
-          <select id="strip-industry"></select>
+          <dt>01　그대로 두는 것</dt>
+          <dd>기존 홈페이지·도메인</dd>
         </div>
         <div>
-          <label for="strip-plan">02　구성</label>
-          <select id="strip-plan">
-            <option value="core" data-cost="790000" data-note="코어는 카카오톡 상담과 이메일 문의 폼을 연결합니다.">코어</option>
-            <option value="premium" data-cost="1490000" data-note="프리미엄은 코어에 예약 폼과 관리자 페이지를 더합니다.">프리미엄</option>
-            <option value="ai" data-cost="2500000" data-note="AI 상담·예약 운영비는 월 290,000원(VAT 별도)입니다.">AI 프리미엄</option>
-          </select>
+          <dt>02　옆에 붙이는 것</dt>
+          <dd>전환 페이지 · 견적기</dd>
         </div>
         <div>
-          <label for="strip-cost">03　1회 제작비 · VAT 별도</label>
-          <output id="strip-cost" for="strip-plan" aria-live="polite"></output>
+          <dt>03　연결 방법</dt>
+          <dd>메뉴·버튼 링크 1개</dd>
         </div>
-      </div>
+      </dl>
       <div class="quote-foot">
-        <p id="strip-note" aria-live="polite"></p>
-        <button type="button" class="quote-share" id="strip-share" hidden>기본가 링크 복사</button>
-        <a class="link-arrow" href="../../quote/index.html">추가 옵션까지 계산하기 →</a>
+        <p>전환형 199만 원(VAT 별도)에 포함된 작업입니다. 조건별 시공 사례 카드와 초기 글 4편도 함께 만듭니다.</p>
+        <a class="link-arrow" href="../index.html#diagnosis">무료 진단 1장 신청 →</a>
       </div>
-      <p role="status" id="strip-status"></p>
-      <textarea id="strip-summary" aria-label="직접 복사할 기본가 링크" rows="2" readonly hidden></textarea>
     </div>
   </section>
 </main>
@@ -169,7 +163,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <span class="wordmark">WeThru</span>
-        <p>웹사이트 · 검색 · AI 답변을 하나의 문의 동선으로.</p>
+        <p>인테리어·리모델링 업체의<br>예상 견적 범위 페이지와 검색·AI 진단.</p>
       </div>
       <div class="footer-col">
         <h3>메뉴</h3>
@@ -190,7 +184,7 @@
         <ul>
           <li>위쓰루(WeThru) · 대표 선윤성</li>
           <li><a href="mailto:ceo@wethru.com">ceo@wethru.com</a></li>
-          <li>사업자등록번호 [대표 확인]</li>
+          <li>사업자등록번호 [발급 후 기입]</li>
           <li>사업장 주소 [대표 확인]</li>
         </ul>
       </div>
@@ -204,9 +198,10 @@
         </ul>
       </div>
     </div>
+    <p class="other-industry"><a href="../index.html#f-industry">인테리어가 아닌 업종이신가요? 소개로 오셨다면 업종만 남겨 주세요.</a></p>
     <div class="footer-bottom">
       <span>© 2026 WeThru</span>
-      <span>v4 미리보기 · 비공개 검토용</span>
+      <span>v5 미리보기 · 인테리어 전용 · 비공개 검토용</span>
     </div>
   </div>
 </footer>

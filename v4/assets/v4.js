@@ -164,44 +164,32 @@
     });
   }
 
-  /* Connect the question a visitor picks to the matching concept and quote. */
+  /* Hero examples: each tab shows one condition and opens the quote demo with it.
+     The figures in the markup mirror the demo's sample rates in quote.js. */
   const scene = document.getElementById("scene");
-  if (scene) {
-    const tabs = Array.from(document.querySelectorAll(".industry-tabs button"));
+  const tabs = Array.from(document.querySelectorAll(".industry-tabs button"));
+  if (scene && tabs.length) {
     const estimate = document.querySelector(".scene-estimate");
-    const quoteLinks = document.querySelectorAll('main a[href^="quote/index.html"]:not(.scene-estimate)');
-    function showIndustry(tab) {
-      const { industry: id, question, path, photo } = tab.dataset;
-      const target = document.getElementById("concept-" + id);
-      const label = target.querySelector(".concept-label").textContent;
+    const story = scene.querySelector(".scene-story");
+    function showScene(tab) {
+      const { title, range, label, query, photo } = tab.dataset;
       tabs.forEach(item => item.setAttribute("aria-pressed", String(item === tab)));
-      const image = scene.querySelector("img");
-      image.src = "assets/concepts/" + photo + ".jpg";
-      const [first, last] = question.split("|");
-      scene.querySelector(".scene-story p").replaceChildren(first, document.createElement("br"), last);
-      scene.querySelector(".scene-story span").textContent = path;
-      scene.querySelector(".scene-tag span").textContent = "0" + (tabs.indexOf(tab) + 1) + " / 05";
-      scene.querySelector("a").href = "#" + target.id;
-      scene.querySelector("a").setAttribute("aria-label", label + " 시안 확대");
+      scene.querySelector("img").src = "assets/concepts/" + photo + ".jpg";
+      story.querySelector("p").replaceChildren(title, document.createElement("br"), range);
+      scene.querySelector(".scene-tag span").textContent = "0" + (tabs.indexOf(tab) + 1) + " / 0" + tabs.length;
       estimate.querySelector("span").textContent = label;
-      estimate.href = "quote/index.html?industry=" + encodeURIComponent(id);
+      estimate.href = "quote/index.html?" + query;
     }
     tabs.forEach(tab => tab.addEventListener("click", () => {
-      showIndustry(tab);
-      // Only an explicit industry selection carries over to other package links.
-      quoteLinks.forEach(link => {
-        const url = new URL(link.href);
-        url.searchParams.set("industry", tab.dataset.industry);
-        link.setAttribute("href", "quote/index.html" + url.search + url.hash);
-      });
+      showScene(tab);
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches && scene.animate) {
-        scene.querySelector(".scene-story").animate(
+        story.animate(
           [{ opacity: 0.4, transform: "translateY(7px)" }, { opacity: 1, transform: "none" }],
           { duration: 320, easing: "ease-out" }
         );
       }
     }));
-    showIndustry(tabs.find(tab => tab.getAttribute("aria-pressed") === "true"));
+    showScene(tabs.find(tab => tab.getAttribute("aria-pressed") === "true") || tabs[0]);
     document.querySelector(".industry-tabs").hidden = false;
   }
 
@@ -237,8 +225,8 @@
     const buttons = months.querySelectorAll("button");
     const stats = dashboard.querySelectorAll("[data-stat]");
     const snapshots = {
-      10: { ours: 5, rival: 6, posts: 3, reels: 4, inquiries: 14, bookings: 5 },
-      11: { ours: 7, rival: 5, posts: 4, reels: 3, inquiries: 17, bookings: 6 }
+      10: { ours: 5, rival: 6, cases: 1, posts: 2, inquiries: 8, bookings: 2 },
+      11: { ours: 7, rival: 5, cases: 2, posts: 2, inquiries: 9, bookings: 4 }
     };
     function showMonth(month) {
       const data = snapshots[month];
@@ -358,5 +346,18 @@
       (invalid[0] || success).focus();
     });
     form.querySelector('button[type="submit"]').disabled = false;
+
+    /* Visitors from another industry land on the one field meant for them. */
+    var industryField = form.querySelector("#f-industry");
+    var focusIndustry = function () {
+      if (location.hash === "#f-industry") industryField.focus();
+    };
+    window.addEventListener("hashchange", focusIndustry);
+    document.querySelectorAll('a[href="#f-industry"]').forEach(function (link) {
+      link.addEventListener("click", function () {
+        setTimeout(function () { industryField.focus(); }, 0);
+      });
+    });
+    focusIndustry();
   }
 })();

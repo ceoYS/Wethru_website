@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>위쓰루(WeThru) — 문의·예약이 들어오는 홈페이지와 로컬 검색 세팅</title>
-<meta name="description" content="위쓰루는 지역 업체의 홈페이지, 지도, AI 검색 정보를 정리해 손님이 쉽게 상담을 신청하고 예약하도록 돕습니다. 홈페이지 제작 79만 원부터, 무료 진단 0원.">
-<meta property="og:title" content="위쓰루(WeThru) — 문의·예약이 들어오는 홈페이지와 로컬 검색 세팅">
-<meta property="og:description" content="위쓰루는 지역 업체의 홈페이지, 지도, AI 검색 정보를 정리해 손님이 쉽게 상담을 신청하고 예약하도록 돕습니다. 홈페이지 제작 79만 원부터, 무료 진단 0원.">
+<title>위쓰루(WeThru) — 전화 전에 가격부터 보고 오게 만드는 인테리어 견적 범위 페이지</title>
+<meta name="description" content="위쓰루는 인테리어·리모델링 업체의 예상 견적 범위 페이지를 만들고 검색·AI 노출을 진단합니다. 기본형 79만 원, 전환형 199만 원. 무료 진단은 주 3곳 한정.">
+<meta property="og:title" content="위쓰루(WeThru) — 전화 전에 가격부터 보고 오게 만드는 인테리어 견적 범위 페이지">
+<meta property="og:description" content="위쓰루는 인테리어·리모델링 업체의 예상 견적 범위 페이지를 만들고 검색·AI 노출을 진단합니다. 기본형 79만 원, 전환형 199만 원. 무료 진단은 주 3곳 한정.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <link rel="icon" type="image/png" href="assets/img/favicon-32.png">
@@ -70,10 +70,10 @@
         },
         {
           "@type": "Question",
-          "name": "병원·법무·세무처럼 규제가 센 업종도 맡아 주나요?",
+          "name": "견적 범위를 공개하면 가격만 보고 떠나지 않나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "가능하지만, 반드시 대표님 최종 확인을 거쳐 발행합니다. 의료·법률·세무 광고는 규정과 책임이 다르기 때문에, 초안에 적힌 사실관계와 표현을 대표님이 확인하신 뒤에만 올립니다."
+            "text": "예산이 맞지 않는 손님은 전화하기 전에 스스로 판단합니다. 그만큼 계약으로 이어지지 않는 상담이 줄어듭니다. 금액은 하나로 못박지 않고 범위와 포함·별도 항목으로 보여 주며, 최종 금액은 실측 후 확정한다고 함께 적습니다."
           }
         },
         {
@@ -81,25 +81,32 @@
           "name": "홈페이지가 이미 있는데도 필요한가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "그렇다면 2번 「글·검색 전용」이 맞습니다. 기존 홈페이지와 블로그는 그대로 두고, 질문형 글을 쓰고 인용 출처를 분석해 월 49만 원부터 진행합니다. 새로 만들 필요는 없습니다."
+            "text": "새로 만들 필요는 없습니다. 기존 홈페이지는 그대로 두고 옆에 전환 페이지와 견적기만 부착합니다. 전환형 199만 원에 포함된 작업입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "인테리어가 아닌 업종도 맡아 주나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "지금은 인테리어·리모델링 업체만 받습니다. 소개로 오셨다면 신청 폼의 업종 칸에 업종만 남겨 주세요. 가능한지 확인해 회신드립니다."
           }
         }
       ]
     },
     {
       "@type": "Service",
-      "name": "로컬 유입 풀세트",
-      "serviceType": "웹사이트·로컬 검색·AEO/GEO 세팅",
+      "name": "인테리어·리모델링 업체 예상 견적 범위 페이지",
+      "serviceType": "전환 페이지 제작·검색·AI 진단",
       "provider": {
         "@id": "https://wethru.com/#org"
       },
       "areaServed": "KR",
-      "offers": {
-        "@type": "AggregateOffer",
-        "priceCurrency": "KRW",
-        "lowPrice": "1590000",
-        "highPrice": "1990000"
-      }
+      "offers": [
+        { "@type": "Offer", "name": "기본형", "price": "790000", "priceCurrency": "KRW" },
+        { "@type": "Offer", "name": "전환형", "price": "1990000", "priceCurrency": "KRW" },
+        { "@type": "Offer", "name": "월간 운영", "price": "590000", "priceCurrency": "KRW" }
+      ]
     }
   ]
 }
@@ -183,168 +190,166 @@
 <section class="hero" id="top" aria-labelledby="hero-title">
   <div class="wrap hero-spread">
     <div class="hero-copy">
-      <p class="kicker"><span class="sec-num">01</span> 지역 업체 홈페이지 · 검색 관리</p>
-      <h1 id="hero-title">대표님, 검색은 되는데<br>왜 <em class="alert">문의</em>는 뜸할까요?</h1>
-      <p class="hero-lead">지도와 AI 검색에서 우리 업체를 찾은 손님이<br>가격을 확인하고 바로 예약할 수 있게 돕습니다.</p>
+      <p class="kicker"><span class="sec-num">01</span> 인테리어·리모델링 전용</p>
+      <h1 id="hero-title">전화 전에 <em class="alert">가격</em>부터<br>보고 오게 만듭니다</h1>
+      <p class="hero-lead">인테리어·리모델링 대표님을 위한<br>예상 견적 범위 페이지와 검색·AI 진단</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#diagnosis">무료 진단 1장 받기</a>
-        <a class="link-arrow" href="#work">제작 사례 · 시안 보기 →</a>
+        <a class="btn btn-primary" href="#diagnosis">무료 진단 1장 신청 (주 3곳 한정)</a>
       </div>
-      <p class="hero-cost">홈페이지 79만 원부터 · 무료 진단 0원</p>
+      <p class="hero-cost">검색·AI 10문항 + 문의 전환 5항목 점검</p>
+      <p class="other-industry"><a href="#f-industry">인테리어가 아닌 업종이신가요? 소개로 오셨다면 업종만 남겨 주세요.</a></p>
     </div>
-    <div class="industry-stage" aria-label="업종별 문의 예시" role="group">
+    <div class="industry-stage" aria-label="예상 견적 범위 예시" role="group">
       <div class="scene" id="scene">
-        <img width="1400" height="787" src="assets/concepts/studio-set.jpg" alt="" fetchpriority="high">
-        <div class="scene-tag">손님의 첫 질문 <span>04 / 05</span></div>
+        <img width="1400" height="930" src="assets/concepts/interior-kitchen.jpg" alt="" fetchpriority="high">
+        <div class="scene-tag">가상 단가 예시 <span>02 / 04</span></div>
         <div class="scene-story" aria-live="polite" aria-atomic="true">
-          <p>프로필 촬영에<br>보정도 포함되나요?</p>
-          <span>촬영 구성 → 보정 범위 → 일정 예약</span>
+          <p>30평 올수리<br>3,200만 ~ 3,800만 원</p>
+          <span>평형·범위 선택 → 예상 견적 범위 → 실측 상담</span>
         </div>
-        <a class="scene-open" href="#concept-craft" aria-label="맞춤 제작·스튜디오 시안 확대">↗</a>
       </div>
-      <div class="industry-tabs" role="group" aria-label="업종을 선택하면 견적기에도 적용됩니다" hidden>
-        <button type="button" data-industry="interior" data-photo="interior-kitchen" data-question="30평 주방만|바꿀 수 있나요?" data-path="시공 사진 → 공사 범위 → 견적 문의" aria-pressed="false">인테리어</button>
-        <button type="button" data-industry="care" data-photo="interior-chair" data-question="퇴근 후에도|상담받을 수 있나요?" data-path="첫 방문 안내 → 상담 시간 → 예약" aria-pressed="false">병원·뷰티</button>
-        <button type="button" data-industry="class" data-photo="cafe-latte" data-question="처음 배우는데|체험 수업이 있나요?" data-path="입문반 안내 → 시간표 → 체험 신청" aria-pressed="false">운동·학원</button>
-        <button type="button" data-industry="craft" data-photo="studio-set" data-question="프로필 촬영에|보정도 포함되나요?" data-path="촬영 구성 → 보정 범위 → 일정 예약" aria-pressed="true">맞춤·촬영</button>
-        <button type="button" data-industry="business" data-photo="auto-hand" data-question="실내 세차까지 하면|얼마나 걸리나요?" data-path="작업 항목 → 소요 시간 → 견적 요청" aria-pressed="false">차량·B2B</button>
+      <div class="industry-tabs" role="group" aria-label="조건을 고르면 견적기 데모에도 적용됩니다" hidden>
+        <button type="button" data-title="24평 올수리" data-range="2,600만 ~ 3,000만 원" data-label="24평 · 올수리 · 중급 자재" data-query="size=24&amp;scope=full&amp;grade=mid" data-photo="interior-chair" aria-pressed="false">24평 올수리</button>
+        <button type="button" data-title="30평 올수리" data-range="3,200만 ~ 3,800만 원" data-label="30평 · 올수리 · 중급 자재" data-query="size=30&amp;scope=full&amp;grade=mid" data-photo="interior-kitchen" aria-pressed="true">30평 올수리</button>
+        <button type="button" data-title="34평 올수리 + 샷시" data-range="4,600만 ~ 5,400만 원" data-label="34평 · 올수리 + 샷시·확장 · 중급 자재" data-query="size=34&amp;scope=fullplus&amp;grade=mid" data-photo="interior-chair" aria-pressed="false">34평 샷시 포함</button>
+        <button type="button" data-title="30평 주방 + 욕실" data-range="1,100만 ~ 1,400만 원" data-label="30평 · 주방 + 욕실 · 중급 자재" data-query="size=30&amp;scope=partial&amp;grade=mid" data-photo="interior-kitchen" aria-pressed="false">주방 + 욕실</button>
       </div>
-      <a class="scene-estimate" href="quote/index.html?industry=craft"><span>맞춤정장·스튜디오·공방</span> 예상 견적 보기 →</a>
+      <a class="scene-estimate" href="quote/index.html?size=30&amp;scope=full&amp;grade=mid"><span>30평 · 올수리 · 중급 자재</span> 이 조건으로 견적기 열기 →</a>
     </div>
   </div>
   <p class="wall-caption" id="wall-caption"><span>AI 답변 예시 · 실제 검색 결과와 다를 수 있습니다.</span> <button type="button" class="motion-toggle" aria-label="AI 답변 흐름 일시정지" aria-pressed="false" aria-controls="answers" hidden></button></p>
   <div class="wall" id="answers" role="group" aria-labelledby="wall-caption">
     <div class="wall-row">
       <div class="wall-set">
-        <article class="wall-card" data-industry="interior">
+        <article class="wall-card">
           <span class="wc-brand"><svg class="wc-ic" aria-hidden="true"><use href="#gpt"/></svg>ChatGPT</span>
           <p class="wc-q">상도동 30평 올수리 견적에 뭐가 들어가?</p>
           <p class="wc-a"><mark>○○인테리어</mark> 견적에는 철거와 폐기물 처리가 포함돼요. 창호 교체 비용은 따로 잡아요.</p>
           <p class="wc-src"><b>출처</b> ○○인테리어 · 견적 안내</p>
         </article>
-        <article class="wall-card" data-industry="care">
+        <article class="wall-card">
           <span class="wc-brand"><svg class="wc-ic" aria-hidden="true"><use href="#gpt"/></svg>ChatGPT</span>
-          <p class="wc-q">이수역 근처에 야간 진료하는 치과 있어?</p>
-          <p class="wc-a"><mark>○○치과</mark>는 목요일 저녁에도 진료해요. 처음 방문한다면 초진 접수 마감 시간도 확인하세요.</p>
-          <p class="wc-src"><b>출처</b> ○○치과 · 진료 시간표</p>
+          <p class="wc-q">24평 아파트 올수리하면 얼마쯤 들어?</p>
+          <p class="wc-a"><mark>○○디자인</mark>은 24평 올수리 예상 범위를 자재 등급별로 공개해요. 샷시 교체는 따로 계산해요.</p>
+          <p class="wc-src"><b>출처</b> ○○디자인 · 예상 견적 범위</p>
         </article>
-        <article class="wall-card" data-industry="class">
-          <span class="wc-brand"><svg class="wc-ic" aria-hidden="true"><use href="#gpt"/></svg>ChatGPT</span>
-          <p class="wc-q">상도역 기구 필라테스 체험할 수 있어?</p>
-          <p class="wc-a"><mark>○○필라테스</mark>에서 개인 수업을 먼저 받아 볼 수 있어요. 예약할 때 원하는 기구를 골라 보세요.</p>
-          <p class="wc-src"><b>출처</b> ○○필라테스 · 체험 수업</p>
-        </article>
-        <article class="wall-card" data-industry="business">
-          <span class="wc-brand"><svg class="wc-ic" aria-hidden="true"><use href="#gpt"/></svg>ChatGPT</span>
-          <p class="wc-q">세무 기장료에 법인 결산 비용도 포함돼?</p>
-          <p class="wc-a"><mark>○○세무사무소</mark>는 매달 내는 기장료와 결산 때 내는 세무조정료를 구분해 안내해요.</p>
-          <p class="wc-src"><b>출처</b> ○○세무사무소 · 기장료 안내</p>
-        </article>
-        <article class="wall-card" data-industry="craft">
-          <span class="wc-brand"><svg class="wc-ic" aria-hidden="true"><use href="#gpt"/></svg>ChatGPT</span>
-          <p class="wc-q">가족사진 찍을 때 의상도 빌려줘?</p>
-          <p class="wc-a"><mark>○○스튜디오</mark>는 아이 옷을 빌려줘요. 예약 전에 사이즈별로 준비된 옷을 볼 수 있어요.</p>
-          <p class="wc-src"><b>출처</b> ○○스튜디오 · 촬영 준비</p>
-        </article>
-        <article class="wall-card" data-industry="interior">
+        <article class="wall-card">
           <span class="wc-brand"><svg class="wc-ic" aria-hidden="true"><use href="#gpt"/></svg>ChatGPT</span>
           <p class="wc-q">살면서 주방만 리모델링할 수 있어?</p>
           <p class="wc-a"><mark>○○리모델링</mark>이 거주 중 주방만 고친 사례를 공개했어요. 싱크대를 쓸 수 없었던 기간도 나와요.</p>
           <p class="wc-src"><b>출처</b> ○○리모델링 · 주방 시공 사례</p>
         </article>
-        <article class="wall-card" data-industry="care">
+        <article class="wall-card">
           <span class="wc-brand"><svg class="wc-ic" aria-hidden="true"><use href="#gpt"/></svg>ChatGPT</span>
-          <p class="wc-q">피부과 첫 상담 때 뭘 챙겨 가야 해?</p>
-          <p class="wc-a"><mark>○○피부과</mark>는 첫 상담 전에 평소 쓰는 화장품과 복용 중인 약의 이름을 적어 오라고 안내해요.</p>
-          <p class="wc-src"><b>출처</b> ○○피부과 · 첫 방문 안내</p>
+          <p class="wc-q">욕실 하나만 고치면 며칠 걸려?</p>
+          <p class="wc-a"><mark>○○인테리어</mark>의 욕실 한 곳 공사는 철거부터 마감까지 나흘이 걸렸어요. 날짜별 작업이 공정표에 나와요.</p>
+          <p class="wc-src"><b>출처</b> ○○인테리어 · 욕실 공정표</p>
         </article>
-        <article class="wall-card" data-industry="business">
+        <article class="wall-card">
           <span class="wc-brand"><svg class="wc-ic" aria-hidden="true"><use href="#gpt"/></svg>ChatGPT</span>
-          <p class="wc-q">자동차 디테일링에 실내 세차도 들어가?</p>
-          <p class="wc-a"><mark>○○디테일링</mark>의 기본 코스는 외부 세차만 포함해요. 시트와 바닥 청소는 예약할 때 추가할 수 있어요.</p>
-          <p class="wc-src"><b>출처</b> ○○디테일링 · 서비스 비교표</p>
+          <p class="wc-q">샷시까지 바꾸면 견적이 얼마나 올라가?</p>
+          <p class="wc-a"><mark>○○리모델링</mark>은 샷시를 넣은 견적과 뺀 견적을 나란히 보여줘요. 평형별 차액을 비교할 수 있어요.</p>
+          <p class="wc-src"><b>출처</b> ○○리모델링 · 샷시 포함 견적</p>
         </article>
-        <article class="wall-card" data-industry="class">
+        <article class="wall-card">
           <span class="wc-brand"><svg class="wc-ic" aria-hidden="true"><use href="#gpt"/></svg>ChatGPT</span>
-          <p class="wc-q">동작구 중등 수학, 원장 직강 학원 있어?</p>
-          <p class="wc-a"><mark>○○수학학원</mark>은 원장이 직접 수업해요. 상담 전에 학년별 수업 시간과 한 반 정원을 볼 수 있어요.</p>
-          <p class="wc-src"><b>출처</b> ○○수학학원 · 수업 안내</p>
+          <p class="wc-q">인테리어 계약금은 보통 얼마야?</p>
+          <p class="wc-a"><mark>○○디자인</mark>은 계약금과 중도금, 잔금 비율을 공사 일정표와 함께 안내해요.</p>
+          <p class="wc-src"><b>출처</b> ○○디자인 · 계약 안내</p>
         </article>
-        <article class="wall-card" data-industry="craft">
+        <article class="wall-card">
           <span class="wc-brand"><svg class="wc-ic" aria-hidden="true"><use href="#gpt"/></svg>ChatGPT</span>
-          <p class="wc-q">가죽 공방에서 카드지갑에 이름 새겨 줘?</p>
-          <p class="wc-a"><mark>○○가죽공방</mark>에서는 카드지갑을 만든 뒤 이니셜을 찍을 수 있어요. 신청할 때 글자 수를 확인하세요.</p>
-          <p class="wc-src"><b>출처</b> ○○가죽공방 · 카드지갑 수업</p>
+          <p class="wc-q">구축 아파트 확장 공사하면 단열도 해 줘?</p>
+          <p class="wc-a"><mark>○○리모델링</mark>의 발코니 확장 사례에는 단열재 두께와 결로 방지 작업이 사진으로 나와요.</p>
+          <p class="wc-src"><b>출처</b> ○○리모델링 · 확장 시공 사례</p>
+        </article>
+        <article class="wall-card">
+          <span class="wc-brand"><svg class="wc-ic" aria-hidden="true"><use href="#gpt"/></svg>ChatGPT</span>
+          <p class="wc-q">도배랑 장판만 새로 하면 며칠 걸려?</p>
+          <p class="wc-a"><mark>○○인테리어</mark>는 30평 기준으로 도배 하루, 장판 하루를 잡아요. 짐이 있으면 하루가 더 걸려요.</p>
+          <p class="wc-src"><b>출처</b> ○○인테리어 · 부분 공사 안내</p>
+        </article>
+        <article class="wall-card">
+          <span class="wc-brand"><svg class="wc-ic" aria-hidden="true"><use href="#gpt"/></svg>ChatGPT</span>
+          <p class="wc-q">인테리어 공사 A/S는 몇 년까지 돼?</p>
+          <p class="wc-a"><mark>○○디자인</mark>은 공정별 무상 보수 기간을 표로 공개해요. 방수와 설비는 기간이 서로 달라요.</p>
+          <p class="wc-src"><b>출처</b> ○○디자인 · A/S 기준</p>
+        </article>
+        <article class="wall-card">
+          <span class="wc-brand"><svg class="wc-ic" aria-hidden="true"><use href="#gpt"/></svg>ChatGPT</span>
+          <p class="wc-q">30평대 올수리는 공사 기간이 얼마나 돼?</p>
+          <p class="wc-a"><mark>○○인테리어</mark>의 30평대 올수리는 4주에서 5주가 걸렸어요. 사례마다 공정표가 붙어 있어요.</p>
+          <p class="wc-src"><b>출처</b> ○○인테리어 · 시공 사례</p>
         </article>
       </div>
     </div>
     <div class="wall-row">
       <div class="wall-set">
-        <article class="wall-card" data-industry="craft">
-          <span class="wc-brand"><svg class="wc-ic" aria-hidden="true"><use href="#gpt"/></svg>ChatGPT</span>
-          <p class="wc-q">북촌 맞춤정장 가봉은 언제 잡아야 해?</p>
-          <p class="wc-a"><mark>○○맞춤정장</mark>은 예복을 입을 날짜에 맞춰 가봉 일정을 잡아요. 웨딩 촬영일도 함께 알려 주세요.</p>
-          <p class="wc-src"><b>출처</b> ○○맞춤정장 · 예복 제작 일정</p>
-        </article>
-        <article class="wall-card" data-industry="business">
-          <span class="wc-brand"><svg class="wc-ic" aria-hidden="true"><use href="#gpt"/></svg>ChatGPT</span>
-          <p class="wc-q">기업 법무 상담, 납품 계약서만 봐 줄까?</p>
-          <p class="wc-a"><mark>○○법률사무소</mark>는 납품 계약서 검토만 따로 맡아 줘요. 상담 전에 문서 분량과 회신 희망일을 알려 주세요.</p>
-          <p class="wc-src"><b>출처</b> ○○법률사무소 · 기업 법무 상담</p>
-        </article>
-        <article class="wall-card" data-industry="interior">
+        <article class="wall-card">
           <span class="wc-brand"><svg class="wc-ic" aria-hidden="true"><use href="#gpt"/></svg>ChatGPT</span>
           <p class="wc-q">욕실 리모델링할 때 방수도 다시 해?</p>
           <p class="wc-a"><mark>○○인테리어</mark>의 욕실 전체 철거 사례에는 바닥 방수와 누수 확인 과정이 사진으로 나와요.</p>
           <p class="wc-src"><b>출처</b> ○○인테리어 · 욕실 공정표</p>
         </article>
-        <article class="wall-card" data-industry="class">
+        <article class="wall-card">
           <span class="wc-brand"><svg class="wc-ic" aria-hidden="true"><use href="#gpt"/></svg>ChatGPT</span>
-          <p class="wc-q">장승배기역에 출근 전 PT 받을 곳 있어?</p>
-          <p class="wc-a"><mark>○○피트니스</mark>는 평일 아침에 개인 PT 수업을 열어요. 예약 화면에서 빈 시간을 볼 수 있어요.</p>
-          <p class="wc-src"><b>출처</b> ○○피트니스 · 개인 PT 시간표</p>
+          <p class="wc-q">인테리어 견적서 받으면 뭘 확인해야 해?</p>
+          <p class="wc-a"><mark>○○디자인</mark>은 철거, 폐기물, 창호, 추가 비용 조건을 견적서 확인 항목으로 안내해요.</p>
+          <p class="wc-src"><b>출처</b> ○○디자인 · 견적서 읽는 법</p>
         </article>
-        <article class="wall-card" data-industry="care">
-          <span class="wc-brand"><svg class="wc-ic" aria-hidden="true"><use href="#gpt"/></svg>ChatGPT</span>
-          <p class="wc-q">둘이 같이 관리받을 수 있는 에스테틱 있어?</p>
-          <p class="wc-a"><mark>○○에스테틱</mark>에서는 두 사람이 같은 시간에 관리받을 수 있어요. 예약할 때 커플룸을 선택하세요.</p>
-          <p class="wc-src"><b>출처</b> ○○에스테틱 · 예약 안내</p>
-        </article>
-        <article class="wall-card" data-industry="craft">
-          <span class="wc-brand"><svg class="wc-ic" aria-hidden="true"><use href="#gpt"/></svg>ChatGPT</span>
-          <p class="wc-q">프로필 사진 촬영에 보정도 포함돼?</p>
-          <p class="wc-a"><mark>○○사진관</mark>은 기본 촬영비에 선택한 사진의 색감 보정을 포함해요. 추가 보정 비용은 별도예요.</p>
-          <p class="wc-src"><b>출처</b> ○○사진관 · 프로필 촬영 안내</p>
-        </article>
-        <article class="wall-card" data-industry="business">
-          <span class="wc-brand"><svg class="wc-ic" aria-hidden="true"><use href="#gpt"/></svg>ChatGPT</span>
-          <p class="wc-q">금속 부품 소량 제조도 맡길 수 있어?</p>
-          <p class="wc-a"><mark>○○정밀</mark>은 시제품도 소량으로 제작해요. 견적을 요청할 때 도면과 소재, 필요한 수량을 보내세요.</p>
-          <p class="wc-src"><b>출처</b> ○○정밀 · B2B 납품 안내</p>
-        </article>
-        <article class="wall-card" data-industry="class">
-          <span class="wc-brand"><svg class="wc-ic" aria-hidden="true"><use href="#gpt"/></svg>ChatGPT</span>
-          <p class="wc-q">개인 피아노 학원에 성인 초보반 있어?</p>
-          <p class="wc-a"><mark>○○피아노</mark>에는 악보 읽기부터 배우는 성인반이 있어요. 수업 후에는 연습실도 쓸 수 있어요.</p>
-          <p class="wc-src"><b>출처</b> ○○피아노 · 성인반 안내</p>
-        </article>
-        <article class="wall-card" data-industry="interior">
+        <article class="wall-card">
           <span class="wc-brand"><svg class="wc-ic" aria-hidden="true"><use href="#gpt"/></svg>ChatGPT</span>
           <p class="wc-q">아파트 올수리 끝나면 입주 청소도 해줘?</p>
           <p class="wc-a"><mark>○○리모델링</mark>은 공사 폐기물까지 치워 줘요. 창틀과 수납장 안쪽을 닦는 입주 청소는 별도예요.</p>
           <p class="wc-src"><b>출처</b> ○○리모델링 · 공사 범위</p>
         </article>
-        <article class="wall-card" data-industry="care">
+        <article class="wall-card">
           <span class="wc-brand"><svg class="wc-ic" aria-hidden="true"><use href="#gpt"/></svg>ChatGPT</span>
-          <p class="wc-q">토요일에도 피부과 초진 예약할 수 있어?</p>
-          <p class="wc-a"><mark>○○피부과</mark>는 토요일 오전에 초진을 받아요. 예약 화면에서 ‘첫 방문’을 누르면 가능한 시간이 보여요.</p>
-          <p class="wc-src"><b>출처</b> ○○피부과 · 토요일 진료 안내</p>
+          <p class="wc-q">주방 상판만 바꿀 수 있어?</p>
+          <p class="wc-a"><mark>○○키친</mark>은 상판만 교체한 사례를 따로 모아 뒀어요. 싱크볼을 함께 바꾸면 비용이 달라져요.</p>
+          <p class="wc-src"><b>출처</b> ○○키친 · 상판 교체 사례</p>
+        </article>
+        <article class="wall-card">
+          <span class="wc-brand"><svg class="wc-ic" aria-hidden="true"><use href="#gpt"/></svg>ChatGPT</span>
+          <p class="wc-q">상가 인테리어도 평당 얼마인지 알 수 있어?</p>
+          <p class="wc-a"><mark>○○디자인</mark>은 카페와 사무실의 평당 예상 범위를 업종별로 나눠 공개해요.</p>
+          <p class="wc-src"><b>출처</b> ○○디자인 · 상가 예상 견적</p>
+        </article>
+        <article class="wall-card">
+          <span class="wc-brand"><svg class="wc-ic" aria-hidden="true"><use href="#gpt"/></svg>ChatGPT</span>
+          <p class="wc-q">실측 상담은 돈을 내야 해?</p>
+          <p class="wc-a"><mark>○○리모델링</mark>의 첫 실측은 무료예요. 방문 전에 평형과 원하는 공사 범위를 폼에 적어요.</p>
+          <p class="wc-src"><b>출처</b> ○○리모델링 · 실측 상담 안내</p>
+        </article>
+        <article class="wall-card">
+          <span class="wc-brand"><svg class="wc-ic" aria-hidden="true"><use href="#gpt"/></svg>ChatGPT</span>
+          <p class="wc-q">중문 설치하면 얼마나 들어?</p>
+          <p class="wc-a"><mark>○○인테리어</mark>는 중문 종류별 예상 범위와 설치 사진을 함께 보여줘요.</p>
+          <p class="wc-src"><b>출처</b> ○○인테리어 · 중문 시공 사례</p>
+        </article>
+        <article class="wall-card">
+          <span class="wc-brand"><svg class="wc-ic" aria-hidden="true"><use href="#gpt"/></svg>ChatGPT</span>
+          <p class="wc-q">전세집인데 부분 수리만 할 수 있어?</p>
+          <p class="wc-a"><mark>○○인테리어</mark>는 도배와 조명만 바꾼 부분 수리 사례를 예산별로 정리했어요.</p>
+          <p class="wc-src"><b>출처</b> ○○인테리어 · 부분 수리 사례</p>
+        </article>
+        <article class="wall-card">
+          <span class="wc-brand"><svg class="wc-ic" aria-hidden="true"><use href="#gpt"/></svg>ChatGPT</span>
+          <p class="wc-q">공사 전에 이웃 동의도 받아 줘?</p>
+          <p class="wc-a"><mark>○○리모델링</mark>은 관리사무소 신고와 입주민 동의서 받는 일을 공사 범위에 넣어요.</p>
+          <p class="wc-src"><b>출처</b> ○○리모델링 · 공사 전 준비</p>
+        </article>
+        <article class="wall-card">
+          <span class="wc-brand"><svg class="wc-ic" aria-hidden="true"><use href="#gpt"/></svg>ChatGPT</span>
+          <p class="wc-q">올수리 예산 4천만 원이면 어디까지 돼?</p>
+          <p class="wc-a"><mark>○○디자인</mark>은 예산별로 가능한 공사 범위를 사례 카드로 보여줘요. 4천만 원대 사례는 세 건이에요.</p>
+          <p class="wc-src"><b>출처</b> ○○디자인 · 예산별 사례</p>
         </article>
       </div>
     </div>
   </div>
   <div class="wrap plat-block">
-    <p class="plat-cap">손님이 가게를 찾는 곳</p>
+    <p class="plat-cap">손님이 업체를 찾는 곳</p>
     <div class="plat-row"><span class="plat"><svg class="plat-ic plat-ic--gpt" aria-hidden="true"><use href="#gpt"/></svg>ChatGPT</span><span class="plat"><svg class="plat-ic plat-ic--ppx" aria-hidden="true"><use href="#ppx"/></svg>Perplexity</span><span class="plat"><svg class="plat-ic plat-ic--gem" aria-hidden="true"><use href="#gem"/></svg>Gemini</span><span class="plat"><svg class="plat-ic plat-ic--g" aria-hidden="true"><use href="#g"/></svg>Google</span><span class="plat"><svg class="plat-ic plat-ic--n" aria-hidden="true"><use href="#n"/></svg>Naver</span><span class="plat"><svg class="plat-ic plat-ic--ig" aria-hidden="true"><use href="#ig"/></svg>Instagram</span></div>
   </div>
 </section>
@@ -353,25 +358,25 @@
 <section class="sec sec--alt grid-bg" id="change" aria-labelledby="change-title">
   <div class="wrap">
     <div class="sec-head sec-head--center">
-      <p class="kicker"><span class="sec-num">02</span> 손님이 가게를 찾는 방법</p>
+      <p class="kicker"><span class="sec-num">02</span> 손님이 업체를 찾는 방법</p>
       <h2 id="change-title">아는 사람에게 묻던 질문을<br>이제 AI에게도 합니다.</h2>
-      <p class="lead">“퇴근하고 갈 수 있는 근처 치과가 어디야?”</p>
+      <p class="lead">“30평 올수리, 얼마쯤 들어?”</p>
     </div>
     <div class="diag">
       <article class="diag-step">
         <div class="diag-meta"><span class="diag-year">2000년대까지</span><span class="diag-no">01</span></div>
         <h3>전단지 · 지인 소개</h3>
-        <p>이웃에게 치과를 소개받고 전화로 시간을 물었습니다.</p>
+        <p>이웃에게 업체를 소개받고 전화로 견적을 물었습니다.</p>
       </article>
       <article class="diag-step">
         <div class="diag-meta"><span class="diag-year">2010년대~</span><span class="diag-no">02</span></div>
         <h3>네이버 · 구글 검색</h3>
-        <p>‘상도동 야간 진료’를 검색하고 후기를 읽었습니다.</p>
+        <p>‘상도동 인테리어’를 검색하고 후기를 읽었습니다.</p>
       </article>
       <article class="diag-step">
         <div class="diag-meta"><span class="diag-year">지금</span><span class="diag-no">03</span></div>
         <h3>지도 · 인스타 · AI 추천</h3>
-        <p>AI에 조건을 말하고 지도에서 진료 시간과 예약 방법을 확인합니다.</p>
+        <p>AI에 평형과 예산을 말하고 지도에서 시공 사례와 상담 방법을 확인합니다.</p>
       </article>
     </div>
     <aside class="local-study" aria-labelledby="study-title">
@@ -393,7 +398,7 @@
         <span>2026-11-24 보도　<a href="https://www.venturesquare.net/1131002/" target="_blank" rel="noopener">벤처스퀘어 ↗</a>　<a href="https://zdnet.co.kr/view/?no=20261124152229" target="_blank" rel="noopener">ZDNet Korea ↗</a></span>
       </p>
     </aside>
-    <p class="diag-foot">위쓰루는 손님이 검색할 때 쓰는 <b>동네 이름과 업종</b>을 함께 넣어 확인합니다.</p>
+    <p class="diag-foot">위쓰루는 손님이 검색할 때 쓰는 <b>동네 이름과 공사 종류</b>를 함께 넣어 확인합니다.</p>
   </div>
 </section>
 
@@ -525,65 +530,18 @@
     <p class="soon-note"><b>제작 중</b> 노커스(NOCUS) · 북촌 맞춤정장</p>
 
     <div class="concepts" id="concepts" role="group" aria-labelledby="concept-title">
-      <h3 id="concept-title">업종별 콘셉트 시안</h3>
-      <p>가상 브랜드로 만든 데모입니다. 카드를 눌러 크게 보세요.</p>
-      <div class="concept-grid">
+      <h3 id="concept-title">인테리어 콘셉트 시안</h3>
+      <p>가상 브랜드 ‘소온 아틀리에’로 만든 데모입니다. 눌러서 PC와 모바일 화면을 크게 보세요.</p>
+      <div class="concept-grid concept-grid--solo">
         <a class="concept concept--atelier" id="concept-interior"
            data-description="소온 아틀리에의 PC와 모바일 화면입니다. 작업 사진에서 소재와 시공 과정을 확인한 뒤 상담으로 이어집니다."
            href="assets/concepts/interior-pc.webp">
           <span class="concept-art">
-            <picture>
-              <source media="(max-width: 900px)" srcset="assets/concepts/atelier-wide-embed.webp">
-              <img src="assets/concepts/interior-pc.webp" width="1280" height="1480" alt="소온 아틀리에 데모의 첫 화면" loading="lazy">
-            </picture>
+            <img src="assets/concepts/atelier-wide-embed.webp" width="1280" height="720" alt="소온 아틀리에 데모의 첫 화면" loading="lazy">
             <img class="phone-preview" src="assets/concepts/interior-mobile.webp" width="780" height="2600" alt="소온 아틀리에 모바일 시안" loading="lazy">
           </span>
           <span class="concept-label">인테리어·리모델링</span>
           <span class="concept-caption">공간별 작업 사진과 상담 예약</span>
-        </a>
-        <a class="concept" id="concept-care"
-           data-description="첫 상담에 필요한 준비물과 예상 소요 시간을 먼저 안내합니다. 병원이라면 요일별 진료 시간과 초진 접수 방법을 같은 자리에 둡니다."
-           href="assets/concepts/interior-chair.jpg">
-          <span class="concept-art">
-            <img src="assets/concepts/interior-chair.jpg" width="1400" height="1235" alt="에스테틱 상담 공간을 표현한 노란 의자" loading="lazy">
-            <span class="concept-brand">온결 에스테틱</span>
-            <span class="concept-line">내 피부에 맞는 관리,<br>첫 상담부터 차근차근.</span>
-          </span>
-          <span class="concept-label">피부과·치과·에스테틱</span>
-          <span class="concept-caption">첫 방문 안내와 상담 시간 선택</span>
-        </a>
-        <a class="concept" id="concept-class"
-           data-description="바리스타 입문반 수업 시간과 체험 가능일을 함께 보여줍니다. PT나 필라테스라면 개인·그룹 수업별 정원과 준비물을 안내합니다."
-           href="assets/concepts/cafe-latte.jpg">
-          <span class="concept-art">
-            <img src="assets/concepts/cafe-latte.jpg" width="1400" height="2100" alt="바리스타 개인 수업의 라테 아트" loading="lazy">
-            <span class="concept-brand">사이 커피 교실</span>
-            <span class="concept-line">한 잔씩 배우는<br>나만의 라테 아트</span>
-          </span>
-          <span class="concept-label">필라테스·PT·개인 학원</span>
-          <span class="concept-caption">입문반 시간표와 체험 신청</span>
-        </a>
-        <a class="concept" id="concept-craft"
-           data-description="촬영 시간, 의상 수, 보정 범위를 비교하고 원하는 날짜를 고릅니다. 맞춤정장과 공방은 제작부터 수령까지 필요한 기간을 표시합니다."
-           href="assets/concepts/studio-set.jpg">
-          <span class="concept-art">
-            <img src="assets/concepts/studio-set.jpg" width="1400" height="787" alt="프로필 촬영을 위한 스튜디오 조명과 세트" loading="lazy">
-            <span class="concept-brand">스튜디오 여백</span>
-            <span class="concept-line">지금의 나를 담는<br>프로필 한 장</span>
-          </span>
-          <span class="concept-label">맞춤정장·스튜디오·공방</span>
-          <span class="concept-caption">촬영 구성 비교와 일정 예약</span>
-        </a>
-        <a class="concept" id="concept-business"
-           data-description="디테일링 견적은 차종과 오염 상태부터 묻습니다. 소형 B2B는 세무·법무 상담의 업무 범위나 제조 견적에 필요한 수량과 납기를 묻습니다."
-           href="assets/concepts/auto-hand.jpg">
-          <span class="concept-art">
-            <img src="assets/concepts/auto-hand.jpg" width="1400" height="933" alt="차량 외장을 세차하는 디테일링 작업" loading="lazy">
-            <span class="concept-brand">라인 디테일링</span>
-            <span class="concept-line">차종과 상태에 맞춘<br>디테일링 견적</span>
-          </span>
-          <span class="concept-label">자동차 디테일링·소형 B2B</span>
-          <span class="concept-caption">세무·법무·제조 등 분야별 견적</span>
         </a>
       </div>
       <dialog class="concept-view" aria-labelledby="concept-view-title">
@@ -613,26 +571,6 @@
       <a class="link-arrow" href="#pricing">요금 보기 →</a>
     </div>
 
-    <aside class="case-global" aria-labelledby="case-global-title">
-      <div>
-        <h3 id="case-global-title">외국인·해외 고객 확장 트랙</h3>
-        <p>외국인 손님에게는 방문 방법을, 해외 거래처에는 견적에 필요한 정보를 영어로 안내합니다.</p>
-      </div>
-      <dl>
-        <div>
-          <dt>국·영문 정적 HTML</dt>
-          <dd>한국어와 영어로 서비스 범위와 문의 방법을 각각 안내합니다.</dd>
-        </div>
-        <div>
-          <dt>구글 지도 우선</dt>
-          <dd>영문 상호와 주소, 영업시간을 홈페이지와 맞춥니다.</dd>
-        </div>
-        <div>
-          <dt>영문 질문 측정</dt>
-          <dd>위치와 예약 방법을 영어로 물어보고 AI 답변에 나온 업체와 출처를 기록합니다.</dd>
-        </div>
-      </dl>
-    </aside>
     <div class="trust-grid">
       <div class="trust"><h3>원본은 고객사 소유</h3><p>도메인, 계정, 원본 파일을 모두 드립니다.</p></div>
       <div class="trust"><h3>무약정</h3><p>월 운영은 매달 연장 여부를 정합니다.</p></div>
@@ -640,8 +578,8 @@
       <div class="trust"><h3>대표가 직접 진행</h3><p>상담부터 제작과 발행까지 맡습니다.</p></div>
     </div>
     <div class="case-actions">
-      <a class="btn btn-primary" href="quote/index.html">예상 견적 확인하기</a>
-      <a class="link-arrow" href="#diagnosis">무료 진단 받기 →</a>
+      <a class="btn btn-primary" href="#diagnosis">무료 진단 1장 신청</a>
+      <a class="link-arrow" href="quote/index.html">견적 범위 시뮬레이터 데모 →</a>
     </div>
   </div>
 </section>
@@ -696,19 +634,19 @@
       <p class="kicker"><span class="sec-num">STEP 01</span> 셋업</p>
       <h2 id="setup-title">어떤 질문에 우리 업체가 나올까요?</h2>
     </div>
-    <p class="stage-caption">기구 필라테스 센터 예시</p>
+    <p class="stage-caption">동작구 인테리어 업체 예시</p>
     <div class="stage-grid stage-grid--3">
       <article class="stage-card">
         <div class="ui-frame">
           <div class="ui-table">
             <div class="ui-tcap"><span>질문</span><span>가시성 · 언급 횟수</span></div>
-            <div class="ui-trow is-hot"><span class="ui-tdot"></span><span class="q">상도동 기구 필라테스 비용은?</span><span class="ui-tval">2 / 3회</span></div>
-            <div class="ui-trow"><span class="ui-tdot"></span><span class="q">초보자도 그룹 수업이 가능해?</span><span class="ui-tval">1 / 3회</span></div>
-            <div class="ui-trow"><span class="ui-tdot"></span><span class="q">퇴근 후 수업은 몇 시야?</span><span class="ui-tval">3 / 3회</span></div>
-            <div class="ui-trow"><span class="ui-tdot"></span><span class="q">개인 레슨도 체험할 수 있어?</span><span class="ui-tval">0 / 3회</span></div>
-            <div class="ui-trow"><span class="ui-tdot"></span><span class="q">상도역에서 걸어서 갈 수 있어?</span><span class="ui-tval">1 / 3회</span></div>
-            <div class="ui-trow"><span class="ui-tdot"></span><span class="q">그룹 수업은 한 반에 몇 명이야?</span><span class="ui-tval">2 / 3회</span></div>
-            <div class="ui-trow"><span class="ui-tdot"></span><span class="q">주말에도 수업이 있어?</span><span class="ui-tval">1 / 3회</span></div>
+            <div class="ui-trow is-hot"><span class="ui-tdot"></span><span class="q">상도동 30평 올수리 비용은?</span><span class="ui-tval">2 / 3회</span></div>
+            <div class="ui-trow"><span class="ui-tdot"></span><span class="q">살면서 주방만 고칠 수 있어?</span><span class="ui-tval">1 / 3회</span></div>
+            <div class="ui-trow"><span class="ui-tdot"></span><span class="q">욕실 공사는 며칠 걸려?</span><span class="ui-tval">3 / 3회</span></div>
+            <div class="ui-trow"><span class="ui-tdot"></span><span class="q">샷시까지 하면 얼마나 더 들어?</span><span class="ui-tval">0 / 3회</span></div>
+            <div class="ui-trow"><span class="ui-tdot"></span><span class="q">실측 상담은 무료야?</span><span class="ui-tval">1 / 3회</span></div>
+            <div class="ui-trow"><span class="ui-tdot"></span><span class="q">올수리 공사 기간은 얼마나 돼?</span><span class="ui-tval">2 / 3회</span></div>
+            <div class="ui-trow"><span class="ui-tdot"></span><span class="q">공사 후 A/S는 몇 년이야?</span><span class="ui-tval">1 / 3회</span></div>
             <p class="ui-tfoot">질문 10개 중 7개 · 질문마다 3회 확인</p>
           </div>
         </div>
@@ -718,7 +656,7 @@
       <article class="stage-card">
         <div class="ui-frame">
           <div class="ui-graph">
-            <svg viewBox="0 0 320 260" role="img" aria-label="기구 필라테스와 상도동, 수업 종류, 체험 예약, 지도 정보를 연결한 온톨로지">
+            <svg viewBox="0 0 320 260" role="img" aria-label="아파트 올수리와 상도동, 공사 종류, 실측 상담, 지도 정보를 연결한 온톨로지">
               <g fill="none" aria-hidden="true">
                 <path d="M52 62 160 27 263 62 282 140 239 215 122 229 36 153Z M52 62 122 229 M263 62 239 215 M52 62 263 62 M36 153 239 215" stroke="var(--line)"/>
                 <path d="M52 62 160 130 160 27 M263 62 160 130 282 140 M239 215 160 130 122 229 M36 153 160 130" stroke="var(--accent-line)"/>
@@ -728,39 +666,39 @@
                   <circle r="4"/><rect x="-30" y="-36" width="60" height="26" rx="6"/><text y="-18">상도동</text>
                 </g>
                 <g transform="translate(160 27)">
-                  <circle r="3"/><rect x="-35" y="9" width="70" height="26" rx="6"/><text y="27">개인 레슨</text>
+                  <circle r="3"/><rect x="-35" y="9" width="70" height="26" rx="6"/><text y="27">주방 공사</text>
                 </g>
                 <g transform="translate(263 62)">
-                  <circle r="4"/><rect x="-36" y="-36" width="72" height="26" rx="6"/><text y="-18">그룹 수업</text>
+                  <circle r="4"/><rect x="-36" y="-36" width="72" height="26" rx="6"/><text y="-18">욕실 공사</text>
                 </g>
                 <g transform="translate(36 153)">
-                  <circle r="3"/><rect x="-28" y="-36" width="56" height="26" rx="6"/><text y="-18">시간표</text>
+                  <circle r="3"/><rect x="-28" y="-36" width="56" height="26" rx="6"/><text y="-18">공정표</text>
                 </g>
                 <g transform="translate(282 140)">
-                  <circle r="3"/><rect x="-32" y="-36" width="60" height="26" rx="6"/><text y="-18">수강료</text>
+                  <circle r="3"/><rect x="-32" y="-36" width="60" height="26" rx="6"/><text y="-18">견적가</text>
                 </g>
                 <g transform="translate(122 229)">
-                  <circle r="4"/><rect x="-38" y="-36" width="76" height="26" rx="6"/><text y="-18">체험 예약</text>
+                  <circle r="4"/><rect x="-38" y="-36" width="76" height="26" rx="6"/><text y="-18">실측 상담</text>
                 </g>
                 <g transform="translate(239 215)">
                   <circle r="3"/><rect x="-43" y="9" width="86" height="26" rx="6"/><text y="27">네이버 지도</text>
                 </g>
                 <g class="graph-center" transform="translate(160 130)">
-                  <circle r="6"/><rect x="-58" y="-46" width="116" height="32" rx="8"/><text y="-24">기구 필라테스</text>
+                  <circle r="6"/><rect x="-58" y="-46" width="116" height="32" rx="8"/><text y="-24">아파트 올수리</text>
                 </g>
               </g>
             </svg>
           </div>
         </div>
-        <h3>수업과 예약 정보를 연결합니다.</h3>
+        <h3>공사와 상담 정보를 연결합니다.</h3>
         <p>이렇게 정보 사이의 관계를 보여주는 지도를 온톨로지라고 합니다.</p>
       </article>
       <article class="stage-card">
         <div class="ui-frame">
-          <div class="ui-hub"><div class="hub-root"><i></i>기구 필라테스 홈페이지</div><ul class="hub-list"><li><b>/guide</b><span>첫 수업 준비물</span></li><li><b>/classes</b><span>수업 종류와 시간표</span></li><li><b>/pricing</b><span>횟수별 수강료</span></li><li><b>/faq</b><span>자주 묻는 질문</span></li><li><b>/place</b><span>지도·플레이스 정보</span></li><li><b>/review</b><span>리뷰 QR 연결</span></li></ul><p class="hub-foot">홈페이지 안에서 연결한 6개 페이지</p></div>
+          <div class="ui-hub"><div class="hub-root"><i></i>인테리어 업체 홈페이지</div><ul class="hub-list"><li><b>/guide</b><span>실측 전 준비 사항</span></li><li><b>/cases</b><span>조건별 시공 사례</span></li><li><b>/quote</b><span>예상 견적 범위</span></li><li><b>/faq</b><span>자주 묻는 질문</span></li><li><b>/place</b><span>지도·플레이스 정보</span></li><li><b>/process</b><span>공정표와 공사 기간</span></li></ul><p class="hub-foot">홈페이지 안에서 연결한 6개 페이지</p></div>
         </div>
         <h3>안내 페이지를 만듭니다.</h3>
-        <p>시간표와 수강료를 보고 곧바로 체험 수업을 신청할 수 있게 연결합니다.</p>
+        <p>예상 견적 범위와 시공 사례를 보고 곧바로 실측 상담을 신청할 수 있게 연결합니다.</p>
       </article>
     </div>
   </div>
@@ -773,38 +711,38 @@
       <p class="kicker"><span class="sec-num">STEP 02</span> 분석</p>
       <h2 id="analysis-title">질문에서 출처까지, 네 단계</h2>
     </div>
-    <p class="stage-caption">이해를 돕는 예시 화면 · 상도동 필라테스</p>
+    <p class="stage-caption">이해를 돕는 예시 화면 · 상도동 인테리어</p>
     <ol class="answer-path" aria-label="AI 답변을 확인하는 네 단계">
       <li>
         <h3>손님의 질문</h3>
         <p>손님이 평소 쓰는 말로 묻습니다.</p>
         <div class="answer-sample">
-          <p class="customer-query">상도역 근처에서 퇴근 후에 필라테스 할 곳 있어?</p>
+          <p class="customer-query">상도동에서 30평 올수리 잘하는 곳 있어?</p>
         </div>
       </li>
       <li>
         <h3>세부 검색어</h3>
-        <p><span lang="en">Query Fanout</span>은 한 질문을 거리, 시간, 체험 여부처럼 여러 검색어로 나누는 일입니다.</p>
+        <p><span lang="en">Query Fanout</span>은 한 질문을 지역, 평형, 비용처럼 여러 검색어로 나누는 일입니다.</p>
         <div class="answer-sample">
           <ul class="query-branches">
-            <li>상도역 도보 거리</li>
-            <li>평일 마지막 수업</li>
-            <li>저녁반 체험 가능일</li>
+            <li>상도동 인테리어 업체</li>
+            <li>30평 올수리 비용</li>
+            <li>아파트 시공 사례</li>
           </ul>
         </div>
       </li>
       <li>
         <h3>업체 이름 확인</h3>
-        <p>답변에 우리 센터가 어떤 설명과 함께 나왔는지 읽습니다.</p>
+        <p>답변에 우리 업체가 어떤 설명과 함께 나왔는지 읽습니다.</p>
         <div class="answer-sample">
-          <p><mark>○○필라테스</mark>는 역에서 걸어서 4분 거리예요. 평일 저녁 8시 수업이 있어요.</p>
+          <p><mark>○○인테리어</mark>는 30평 올수리 예상 범위를 공개해요. 상도동 아파트 사례가 세 건 있어요.</p>
         </div>
       </li>
       <li>
         <h3>인용한 출처 비교</h3>
         <p><span lang="en">Citation</span>은 AI가 답변의 근거로 연결한 원문 링크입니다.</p>
         <dl class="answer-sample source-counts">
-          <div><dt>센터 시간표</dt><dd>2회</dd></div>
+          <div><dt>업체 견적 안내</dt><dd>2회</dd></div>
           <div><dt>지역 소식지</dt><dd>1회</dd></div>
         </dl>
       </li>
@@ -820,25 +758,25 @@
       <p class="kicker"><span class="sec-num">STEP 03</span> 실행</p>
       <h2 id="execution-title">손님이 찾는 답을 만듭니다.</h2>
     </div>
-    <p class="stage-caption">필라테스 수업을 알리는 글과 채널 설정 예시입니다.</p>
+    <p class="stage-caption">인테리어 시공 사례를 알리는 글과 채널 설정 예시입니다.</p>
     <div class="stage-grid stage-grid--3">
       <article class="stage-card">
         <div class="ui-frame">
-          <div class="ui-stack"><div class="doc doc--back"><div class="doc-head"><i></i>guide · 2026.12</div><div class="doc-title">첫 수업 준비물 가이드</div><div class="doc-line w90"></div><div class="doc-line w70"></div><div class="doc-line w90"></div><div class="doc-line w50 acc"></div><div class="doc-line w70"></div></div><div class="doc doc--mid"><div class="doc-head"><i></i>checklist · 2026.12</div><div class="doc-title">체험 수업 체크리스트</div><div class="doc-line w70"></div><div class="doc-line w90"></div><div class="doc-line w50 acc"></div><div class="doc-line w90"></div><div class="doc-line w30"></div></div><div class="doc doc--front"><div class="doc-head"><i></i>compare · 2026.12</div><div class="doc-title">개인·그룹 수업료 비교표</div><div class="doc-line w90"></div><div class="doc-line w70 acc"></div><div class="doc-line w50"></div><div class="doc-line w90"></div><div class="doc-line w70"></div><div class="doc-line w30"></div></div></div>
+          <div class="ui-stack"><div class="doc doc--back"><div class="doc-head"><i></i>guide · 2026.12</div><div class="doc-title">실측 전 준비 가이드</div><div class="doc-line w90"></div><div class="doc-line w70"></div><div class="doc-line w90"></div><div class="doc-line w50 acc"></div><div class="doc-line w70"></div></div><div class="doc doc--mid"><div class="doc-head"><i></i>checklist · 2026.12</div><div class="doc-title">견적서 확인 체크리스트</div><div class="doc-line w70"></div><div class="doc-line w90"></div><div class="doc-line w50 acc"></div><div class="doc-line w90"></div><div class="doc-line w30"></div></div><div class="doc doc--front"><div class="doc-head"><i></i>compare · 2026.12</div><div class="doc-title">평형별 예상 견적 범위표</div><div class="doc-line w90"></div><div class="doc-line w70 acc"></div><div class="doc-line w50"></div><div class="doc-line w90"></div><div class="doc-line w70"></div><div class="doc-line w30"></div></div></div>
         </div>
         <h3>비교표를 만듭니다.</h3>
-        <p>수업별 인원과 회당 비용을 표로 정리합니다.</p>
+        <p>평형과 공사 범위별 예상 비용을 표로 정리합니다.</p>
       </article>
       <article class="stage-card">
         <div class="ui-frame">
-          <div class="ui-ch"><p class="ch-title">외부 채널</p><div class="ch-card "><span class="ch-ic ch-ic--n">N</span><span><b>네이버 블로그</b><span class="sub">질문형 글 발행</span></span><span class="ch-state">연결</span></div><div class="ch-card "><span class="ch-ic ch-ic--pl">P</span><span><b>네이버 플레이스</b><span class="sub">영업시간 · 사진 · 리뷰</span></span><span class="ch-state">연결</span></div><div class="ch-card is-top"><span class="ch-ic ch-ic--ig">◎</span><span><b>Instagram</b><span class="sub">선택 옵션 · 릴스와 캐러셀</span></span><span class="ch-state">연결</span></div><div class="ch-card "><span class="ch-ic ch-ic--yt">▶</span><span><b>YouTube</b><span class="sub">수업 소개 영상</span></span><span class="ch-state">연결</span></div><div class="ch-card "><span class="ch-ic ch-ic--k">K</span><span><b>카카오맵</b><span class="sub">위치 · 리뷰 연결</span></span><span class="ch-state">연결</span></div><p class="ch-foot">채널별 역할을 나눠 같은 가게 정보로 연결합니다</p></div>
+          <div class="ui-ch"><p class="ch-title">외부 채널</p><div class="ch-card "><span class="ch-ic ch-ic--n">N</span><span><b>네이버 블로그</b><span class="sub">질문형 글 발행</span></span><span class="ch-state">연결</span></div><div class="ch-card "><span class="ch-ic ch-ic--pl">P</span><span><b>네이버 플레이스</b><span class="sub">영업시간 · 사진 · 리뷰</span></span><span class="ch-state">연결</span></div><div class="ch-card is-top"><span class="ch-ic ch-ic--ig">◎</span><span><b>Instagram</b><span class="sub">선택 옵션 · 릴스와 캐러셀</span></span><span class="ch-state">연결</span></div><div class="ch-card "><span class="ch-ic ch-ic--yt">▶</span><span><b>YouTube</b><span class="sub">시공 과정 영상</span></span><span class="ch-state">연결</span></div><div class="ch-card "><span class="ch-ic ch-ic--k">K</span><span><b>카카오맵</b><span class="sub">위치 · 리뷰 연결</span></span><span class="ch-state">연결</span></div><p class="ch-foot">채널별 역할을 나눠 같은 가게 정보로 연결합니다</p></div>
         </div>
         <h3>채널에 맞춰 발행합니다.</h3>
-        <p>블로그에 준비물을 안내하고, 원하시면 수업 장면을 릴스로도 소개합니다.</p>
+        <p>블로그에 질문 답변글을 올리고, 원하시면 시공 과정을 릴스로도 소개합니다.</p>
       </article>
       <article class="stage-card">
         <div class="ui-frame">
-          <div class="ui-code"><div class="ui-code-head"><b>/schema · JSON-LD</b><span>구조화 데이터</span></div><div class="code-body"><div class="code-line">{</div><div class="code-line">  "@context": "https://schema.org",</div><div class="code-line">  "@type": "LocalBusiness",</div><div class="code-line">  "name": "○○필라테스",</div><div class="code-line">  "areaServed": "서울 동작구",</div><div class="code-line is-hl">  "telephone": "02-000-0000",</div><div class="code-line">  "openingHours": "Mo-Sa 09:00-19:00",</div><div class="code-line">  "sameAs": [</div><div class="code-line">    "https://place.naver.com/○○",</div><div class="code-line">    "https://map.naver.com/○○"</div><div class="code-line">  ]</div><div class="code-line">}</div></div><p class="ui-code-foot">실제 작업에는 확인한 가게 정보를 사용합니다.</p></div>
+          <div class="ui-code"><div class="ui-code-head"><b>/schema · JSON-LD</b><span>구조화 데이터</span></div><div class="code-body"><div class="code-line">{</div><div class="code-line">  "@context": "https://schema.org",</div><div class="code-line">  "@type": "LocalBusiness",</div><div class="code-line">  "name": "○○인테리어",</div><div class="code-line">  "areaServed": "서울 동작구",</div><div class="code-line is-hl">  "telephone": "02-000-0000",</div><div class="code-line">  "openingHours": "Mo-Sa 09:00-19:00",</div><div class="code-line">  "sameAs": [</div><div class="code-line">    "https://place.naver.com/○○",</div><div class="code-line">    "https://map.naver.com/○○"</div><div class="code-line">  ]</div><div class="code-line">}</div></div><p class="ui-code-foot">실제 작업에는 확인한 가게 정보를 사용합니다.</p></div>
         </div>
         <h3>검색 설정을 확인합니다.</h3>
         <p>정적 HTML 직독 구조는 스크립트를 실행하지 않아도 첫 문서에서 위치와 연락처를 읽을 수 있는 방식입니다.</p>
@@ -877,7 +815,7 @@
         <p><strong>글 작성 예시</strong> 공개 자료로 초안의 90%를 쓰고, 대표님은 O/X 5문항만 확인합니다.</p>
         <p><strong>운영 비중 예시</strong> 글·검색 80% · 릴스·SNS 20%</p>
       </div>
-      <p class="sample-terms">릴스·SNS는 로컬 유입 풀세트와 월 통합 운영에서만 선택할 수 있는 옵션입니다.</p>
+      <p class="sample-terms">릴스는 월간 운영에 더하는 선택 옵션입니다. 릴스 2편을 추가하면 월 99만 원입니다.</p>
     </div>
     <div class="guide-links">
       <span class="gl-label">관련 가이드</span>
@@ -895,17 +833,17 @@
       <div class="sec-head">
         <p class="kicker"><span class="sec-num">STEP 04</span> 보고</p>
         <h2 id="report-title">네 칸으로 보는 <span>월간 보고</span></h2>
-        <p class="lead">AI가 우리 업체를 얼마나 자주 언급했는지, 문의와 예약은 몇 건이었는지 함께 봅니다.</p>
+        <p class="lead">AI가 우리 업체를 얼마나 자주 언급했는지, 문의와 실측 예약은 몇 건이었는지 함께 봅니다.</p>
       </div>
       <div class="report-basis">
         <p>매달 같은 질문 10개를 세 번씩 묻습니다. 한 번이라도 업체명이 나오면 그 질문은 한 개로 셉니다.</p>
-        <p>문의와 예약은 접수 내역에서 따로 확인합니다.</p>
+        <p>문의와 실측 예약은 접수 내역에서 따로 확인합니다.</p>
       </div>
     </div>
-    <div class="dash" role="group" aria-label="필라테스 센터 월 통합 운영 보고서" aria-describedby="report-notice">
+    <div class="dash" role="group" aria-label="인테리어 업체 월간 운영 보고서" aria-describedby="report-notice">
       <div class="dash-top">
         <div>
-          <h3>필라테스 센터</h3>
+          <h3>인테리어 업체</h3>
           <p id="report-notice">이해를 돕는 예시 화면 · 가상 수치</p>
         </div>
         <div class="report-months" role="group" aria-label="2026년 보고서 선택" hidden>
@@ -924,25 +862,25 @@
           <div class="kpi">
             <h4>경쟁사 비교<span class="sr-only"> · 업체명이 나온 질문 수</span></h4>
             <dl class="rival-bars">
-              <div><dt>우리 센터</dt><dd><span data-stat="ours">7</span>개</dd>
+              <div><dt>우리 업체</dt><dd><span data-stat="ours">7</span>개</dd>
                 <dd aria-hidden="true"><i style="--count:7"></i></dd></div>
-              <div><dt>근처 A센터</dt><dd><span data-stat="rival">5</span>개</dd>
+              <div><dt>근처 A업체</dt><dd><span data-stat="rival">5</span>개</dd>
                 <dd aria-hidden="true"><i style="--count:5"></i></dd></div>
             </dl>
           </div>
           <div class="kpi">
-            <h4>발행한 글·릴스</h4>
+            <h4>발행한 사례·답변글</h4>
             <dl class="kpi-pair">
-              <div><dt>글</dt><dd><span data-stat="posts">4</span>편</dd></div>
-              <div><dt>릴스</dt><dd><span data-stat="reels">3</span>편</dd></div>
+              <div><dt>시공 사례</dt><dd><span data-stat="cases">2</span>건</dd></div>
+              <div><dt>답변글</dt><dd><span data-stat="posts">2</span>편</dd></div>
             </dl>
-            <p class="kpi-caption">월 목표 각 4편</p>
+            <p class="kpi-caption">월 목표 사례 2건 · 글 2편</p>
           </div>
           <div class="kpi">
-            <h4>실제 문의·예약</h4>
+            <h4>실제 문의·실측</h4>
             <dl class="kpi-pair">
-              <div><dt>문의</dt><dd><span data-stat="inquiries">17</span>건</dd></div>
-              <div><dt>예약</dt><dd><span data-stat="bookings">6</span>건</dd></div>
+              <div><dt>문의</dt><dd><span data-stat="inquiries">9</span>건</dd></div>
+              <div><dt>실측 예약</dt><dd><span data-stat="bookings">4</span>건</dd></div>
             </dl>
             <p class="kpi-caption">상담·예약 대장 기준</p>
           </div>
@@ -950,12 +888,12 @@
         <div class="work-log">
           <h4>매주 월요일 <span>지난주 작업 기록</span></h4>
           <ol data-log="11">
-            <li><time datetime="2026-11-30">11.30</time>저녁 체험 수업 예약 버튼을 시간표에 추가</li>
-            <li><time datetime="2026-11-23">11.23</time>상도역에서 오는 길을 릴스로 발행</li>
+            <li><time datetime="2026-11-30">11.30</time>30평 올수리 사례 카드에 실측 상담 버튼 추가</li>
+            <li><time datetime="2026-11-23">11.23</time>욕실 방수 공정을 질문 답변글로 발행</li>
           </ol>
           <ol data-log="10" hidden>
-            <li><time datetime="2026-10-26">10.26</time>개인 수업과 그룹 수업의 비용 비교표 발행</li>
-            <li><time datetime="2026-10-19">10.19</time>지도에 평일 마지막 수업 시간 반영</li>
+            <li><time datetime="2026-10-26">10.26</time>평형별 예상 견적 범위표 발행</li>
+            <li><time datetime="2026-10-19">10.19</time>지도 3곳의 영업시간과 전화번호 통일</li>
           </ol>
         </div>
       </div>
@@ -970,10 +908,10 @@
     <div class="sec-head sec-head--center">
       <p class="kicker"><span class="sec-num">06</span> 3자 비교</p>
       <h2 id="compare-title">원고 한 편부터 월 운영까지,<br>어디까지 맡길 수 있을까요?</h2>
-      <p class="lead">홈페이지 제작과 검색 관리, 예약 연결까지 가격에 포함된 작업을 비교해 보세요.</p>
+      <p class="lead">견적 범위 페이지 제작과 검색 관리, 상담 연결까지 가격에 포함된 작업을 비교해 보세요.</p>
     </div>
     <div class="compare-cta">
-      <a class="btn btn-primary" href="#diagnosis">무료 진단 신청하기</a>
+      <a class="btn btn-primary" href="#diagnosis">무료 진단 1장 신청</a>
     </div>
     <div class="comparison">
       <table class="cmp-table">
@@ -990,13 +928,13 @@
           <tr>
             <th scope="row">가격</th>
             <td>편당 <span class="price-range">1.5만 원~</span></td>
-            <td class="col-wethru"><strong>구축 79~199만 원 <span class="price-divider">·</span> <br>월 49~99만 원</strong> <small>(VAT 별도)</small></td>
+            <td class="col-wethru"><strong>제작 79만 원 · 199만 원 <span class="price-divider">·</span> <br>월 운영 59만 원</strong> <small>(VAT 별도)</small></td>
             <td>월 <span class="price-range">250~890만 원</span></td>
           </tr>
           <tr>
             <th scope="row">작업 범위</th>
             <td>정보성 원고 1편</td>
-            <td class="col-wethru">홈페이지와 지도, 예약 폼, 검색용 글, SNS 콘텐츠(선택)</td>
+            <td class="col-wethru">견적 범위 페이지, 시공 사례 카드, 질문 답변글, 지도 점검, 릴스(선택)</td>
             <td>팀 단위 기획, 집필, 홍보와 월간 보고</td>
           </tr>
           <tr>
@@ -1008,19 +946,19 @@
           <tr>
             <th scope="row">문의·예약 연결</th>
             <td>없음</td>
-            <td class="col-wethru">3칸 예약·견적 폼, 자동 응답, 지도·리뷰 QR</td>
+            <td class="col-wethru">예상 견적 범위 시뮬레이터, 네이버 예약·톡톡 연결</td>
             <td>별도 견적</td>
           </tr>
           <tr>
             <th scope="row">AI·검색 설정</th>
             <td>없음</td>
-            <td class="col-wethru">지도 3곳 정보 통일, 구조화 데이터와 색인 등록</td>
+            <td class="col-wethru">기본 검색 설정, 지도 3곳 월 1회 점검, 핵심 10문항 캡처</td>
             <td>제공</td>
           </tr>
           <tr>
             <th scope="row">비용·약정</th>
             <td>건당 결제</td>
-            <td class="col-wethru">1회 구축, 무약정 월 운영은 선택</td>
+            <td class="col-wethru">1회 제작, 무약정 월 운영은 선택</td>
             <td>월 결제, 장기 약정 다수</td>
           </tr>
           <tr>
@@ -1033,8 +971,8 @@
       </table>
     </div>
     <div class="compare-foot">
-      <a class="link-arrow" href="quote/index.html">예상 견적 직접 계산해 보기 →</a>
-      <p><a class="link-arrow" href="#diagnosis">우리 가게에 필요한 작업 확인하기 →</a></p>
+      <a class="link-arrow" href="quote/index.html">견적 범위 시뮬레이터 데모 보기 →</a>
+      <p><a class="link-arrow" href="#diagnosis">우리 업체에 필요한 작업 확인하기 →</a></p>
       <p class="notice">* 비교 대상 요금은 2026-12-23 공개 페이지 기준입니다. 실제 견적·조건은 업체마다 다릅니다.</p>
     </div>
   </div>
@@ -1048,119 +986,81 @@
       <h2 id="pricing-title">지금 필요한 작업부터 고르세요.</h2>
       <p class="lead">처음 한 번 드는 제작비와 매달 드는 운영비를 나눠서 비교하세요.</p>
     </div>
-    <div class="tier-heading"><h3>다섯 가지 서비스</h3><span>VAT 별도</span></div>
+    <div class="tier-heading"><h3>세 가지 요금</h3><span>VAT 별도</span></div>
     <div class="pricing-grid">
       <details class="tier">
         <summary>
-          <span class="tier-step">0 · 무료</span>
-          <span class="tier-name">문의·검색 진단 1장</span>
-          <span class="tier-price">0원</span>
-        </summary>
-        <div class="tier-details">
-          <div>
-            <p class="tier-for">문의가 끊기는 이유를 알고 싶다면</p>
-            <p class="tier-cond">1회 진단</p>
-          </div>
-          <ul class="tier-points">
-            <li>문의가 끊긴 곳 2개</li>
-            <li>플레이스·구글 지도 점검</li>
-            <li>업체명을 뺀 AI 검색 화면 1장</li>
-          </ul>
-          <a class="btn btn-secondary" href="#diagnosis">무료 진단 받기</a>
-        </div>
-      </details>
-      <details class="tier">
-        <summary>
-          <span class="tier-step">1 · 웹 기본</span>
-          <span class="tier-name">문의 전환 홈페이지</span>
+          <span class="tier-step">1 · 기본형</span>
+          <span class="tier-name">정적 반응형 페이지</span>
           <span class="tier-price">79만 원</span>
         </summary>
         <div class="tier-details">
           <div>
-            <p class="tier-for">예약을 받을 홈페이지가 필요하다면</p>
-            <p class="tier-cond">1회 구축</p>
+            <p class="tier-for">문의를 받을 페이지가 처음 필요하다면</p>
+            <p class="tier-cond">1회 제작 · 선착순 5곳 후 99만 원</p>
           </div>
           <ul class="tier-points">
-            <li>업종별 모바일 홈페이지</li>
-            <li>3칸 예약 폼과 자동 응답</li>
-            <li>네이버·구글·카카오 지도 정보 통일</li>
-            <li>구글·네이버·Bing 등록</li>
+            <li>정적 반응형 페이지</li>
+            <li>네이버 예약·톡톡 연결</li>
+            <li>기본 검색 설정</li>
           </ul>
-          <a class="btn btn-secondary" href="quote/index.html?build=basic#estimate">이 구성으로 견적 보기</a>
-        </div>
-      </details>
-      <details class="tier">
-        <summary>
-          <span class="tier-step">2 · 글·검색 전용</span>
-          <span class="tier-name">검색용 글 발행</span>
-          <span class="tier-price">월 49~79만 원</span>
-        </summary>
-        <div class="tier-details">
-          <div>
-            <p class="tier-for">기존 사이트의 검색 유입을 늘리려면</p>
-            <p class="tier-cond">월 운영 · 무약정</p>
-          </div>
-          <ul class="tier-points">
-            <li>홈페이지·블로그 월 4~8편</li>
-            <li>비교표·실측 자료·체크리스트</li>
-            <li>AI 답변의 출처 분석</li>
-            <li>질문 10개 × 3회 측정과 월간 보고</li>
-          </ul>
-          <a class="btn btn-secondary" href="quote/index.html?build=existing&amp;monthly=search#estimate">이 구성으로 견적 보기</a>
+          <a class="btn btn-secondary" href="#diagnosis">무료 진단부터 신청</a>
         </div>
       </details>
       <details class="tier tier--featured" open>
         <summary>
-          <span class="tier-step">3 · 올인원 <span class="badge-main">주력</span></span>
-          <span class="tier-name">로컬 유입 풀세트</span>
-          <span class="tier-price">159~199만 원</span>
+          <span class="tier-step">2 · 전환형 <span class="badge-main">주력</span></span>
+          <span class="tier-name">예상 견적 범위 페이지</span>
+          <span class="tier-price">199만 원</span>
         </summary>
         <div class="tier-details">
           <div>
-            <p class="tier-for">홈페이지와 홍보가 함께 필요하다면</p>
-            <a href="https://interior.wethru.com/quote/" target="_blank" rel="noopener">인테리어 시공 견적기 데모 ↗</a>
-            <p class="tier-cond">1회 구축　<s>정가 250만 원</s></p>
+            <p class="tier-for">가격을 먼저 보여 주고 상담을 받으려면</p>
+            <a href="quote/index.html">견적 범위 시뮬레이터 데모 →</a>
+            <p class="tier-cond">착수 50% / 납품 50% · 14일 납품 간주</p>
           </div>
           <ul class="tier-points">
-            <li>홈페이지, 예약 폼, 지도 등록</li>
-            <li>선택 옵션 · 릴스 4~8편과 캐러셀</li>
-            <li>핵심 글 3~4편 발행</li>
-            <li>지도·리뷰 QR 1장</li>
-            <li>구조화 데이터 기본 설정</li>
+            <li>예상 견적 범위 시뮬레이터</li>
+            <li>조건별 시공 사례 카드</li>
+            <li>초기 글 4편</li>
+            <li>기존 홈페이지 옆 부착 가능</li>
           </ul>
-          <a class="btn btn-primary" href="quote/index.html?build=allinone#estimate">이 구성으로 견적 보기</a>
+          <a class="btn btn-primary" href="#diagnosis">무료 진단부터 신청</a>
         </div>
       </details>
       <details class="tier">
         <summary>
-          <span class="tier-step">4 · 월 통합 운영</span>
-          <span class="tier-name">로컬 월간 관리</span>
-          <span class="tier-price">월 69~99만 원</span>
+          <span class="tier-step">3 · 월간 운영</span>
+          <span class="tier-name">시공 사례·답변글 발행과 점검</span>
+          <span class="tier-price">월 59만 원</span>
         </summary>
         <div class="tier-details">
           <div>
-            <p class="tier-for">사이트를 연 뒤 매달 운영을 맡기려면</p>
-            <p class="tier-cond">무약정　<s>정가 120만 원</s></p>
+            <p class="tier-for">페이지를 연 뒤 매달 사례와 글을 쌓으려면</p>
+            <p class="tier-cond">동시 4곳 한정 · 무약정</p>
+            <p class="tier-cond">첫 달　기초 공사 59만 원 · 핵심 3페이지 글자화</p>
+            <p class="tier-cond">다음 달부터　월 59만 원</p>
           </div>
           <ul class="tier-points">
-            <li>선택 옵션 · 릴스 4편과 캐러셀</li>
-            <li>검색·AI용 글 4편</li>
-            <li>플레이스·리뷰 관리</li>
-            <li>동네 광고 1채널 설정</li>
-            <li>월간 노출 보고서</li>
+            <li>시공 사례 2건</li>
+            <li>질문 답변글 2편</li>
+            <li>지도 3곳 월 1회 점검</li>
+            <li>월말 핵심 10문항 캡처 1장</li>
+            <li>릴스 2편 추가 시 월 99만 원</li>
           </ul>
-          <a class="btn btn-secondary" href="quote/index.html?build=existing&amp;monthly=integrated#estimate">이 구성으로 견적 보기</a>
+          <a class="btn btn-secondary" href="#diagnosis">무료 진단부터 신청</a>
         </div>
       </details>
     </div>
     <div class="pricing-foot">
-      <a class="report-link" href="#report">월 통합 운영 보고서 미리보기 ↑</a>
-      <p class="notice">VAT, 광고비, 도메인, 유료 API와 서버 비용은 별도입니다.</p>
-      <p class="notice">정가와 함께 표시한 금액은 초기 제작 사례에 적용하는 가격입니다.</p>
+      <a class="report-link" href="#report">월간 운영 보고서 미리보기 ↑</a>
+      <p class="notice">VAT와 광고비는 별도입니다.</p>
+      <p class="notice">도메인(.com)은 연 2~3만 원대로 별도입니다.</p>
+      <p class="notice">자리세 0원 · 월간 운영을 하지 않으면 매달 내는 비용이 없습니다.</p>
     </div>
     <div class="pricing-cta">
-      <a class="btn btn-primary" href="quote/index.html">견적기에서 비용 확인하기 →</a>
-      <a class="link-underline" href="quote/index.html#website">홈페이지 기본가 3종 보기</a>
+      <a class="btn btn-primary" href="#diagnosis">무료 진단 1장 신청 (주 3곳 한정)</a>
+      <a class="link-underline" href="quote/index.html#attach">기존 홈페이지 옆에 부착하는 방법</a>
     </div>
   </div>
 </section>
@@ -1189,8 +1089,8 @@
           <td><strong>업체 이름을 뺀 일반 질문</strong>으로 실제 화면 결과를 정직하게 측정해 기록</td>
         </tr>
         <tr>
-          <td><code>llms.txt</code> 같은 파일 하나 넣어주고 고액 대행료 받기</td>
-          <td>네이버·구글·카카오 지도 정보와 홈페이지 팩트를 일치시켜 <strong>AI가 읽을 근거 구축</strong></td>
+          <td>실측도 하기 전에 확정 금액부터 부르는 견적기</td>
+          <td>평형·공사 범위·자재 등급별 <strong>금액 범위</strong>와 포함·별도 항목을 함께 표시</td>
         </tr>
         <tr>
           <td>영업 전화로 계약 압박하거나 계정을 묶어 두기</td>
@@ -1223,12 +1123,16 @@
         <div class="faq-a"><p>아니요. 비밀번호는 받지 않습니다.<br>글은 원고와 사진 가이드를 드려 대표님이 직접 올리시거나,<br>필요한 경우에만 공동 편집 권한만 받습니다.<br>계정·도메인·원본 데이터는 100% 고객사 소유입니다.</p></div>
       </details>
       <details class="faq-item">
-        <summary>병원·법무·세무처럼 규제가 센 업종도 맡아 주나요?</summary>
-        <div class="faq-a"><p>가능하지만, 반드시 대표님 최종 확인을 거쳐 발행합니다.<br>의료·법률·세무 광고는 규정과 책임이 다르기 때문에,<br>초안에 적힌 사실관계와 표현을 대표님이 확인하신 뒤에만 올립니다.</p></div>
+        <summary>견적 범위를 공개하면 가격만 보고 떠나지 않나요?</summary>
+        <div class="faq-a"><p>예산이 맞지 않는 손님은 전화하기 전에 스스로 판단합니다.<br>그만큼 계약으로 이어지지 않는 상담이 줄어듭니다.<br>금액은 하나로 못박지 않고 범위와 포함·별도 항목으로 보여 주며,<br>최종 금액은 실측 후 확정한다고 함께 적습니다.</p></div>
       </details>
       <details class="faq-item">
         <summary>홈페이지가 이미 있는데도 필요한가요?</summary>
-        <div class="faq-a"><p>그렇다면 2번 「글·검색 전용」이 맞습니다.<br>기존 홈페이지와 블로그는 그대로 두고, 질문형 글을 쓰고 인용 출처를 분석해<br>월 49만 원부터 진행합니다. 새로 만들 필요는 없습니다.</p></div>
+        <div class="faq-a"><p>새로 만들 필요는 없습니다.<br>기존 홈페이지는 그대로 두고 옆에 전환 페이지와 견적기만 부착합니다.<br>전환형 199만 원에 포함된 작업입니다.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>인테리어가 아닌 업종도 맡아 주나요?</summary>
+        <div class="faq-a"><p>지금은 인테리어·리모델링 업체만 받습니다.<br>소개로 오셨다면 신청 폼의 업종 칸에 업종만 남겨 주세요.<br>가능한지 확인해 회신드립니다.</p></div>
       </details>
     </div>
   </div>
@@ -1251,51 +1155,51 @@
       <div class="gantt-cap"><span>질문 선정 → 제작·발행 → 오픈</span><span>매월 측정과 보고</span></div>
     </div>
     <ol class="steps5">
-      <li class="step5"><p class="step5-no">STEP 1</p><p class="step5-when">1일차</p><h3>무료 진단</h3><p>검색과 문의 동선을 한 장으로 정리합니다.</p></li>
+      <li class="step5"><p class="step5-no">STEP 1</p><p class="step5-when">1일차</p><h3>무료 진단</h3><p>검색·AI 10문항과 문의 전환 5항목을 한 장으로 정리합니다.</p></li>
       <li class="step5"><p class="step5-no">STEP 2</p><p class="step5-when">1주차</p><h3>질문 10개 선정</h3><p>업체명 없이 손님이 묻는 말을 고릅니다.</p></li>
-      <li class="step5"><p class="step5-no">STEP 3</p><p class="step5-when">2~3주차</p><h3>제작 · 발행</h3><p>홈페이지, 예약 폼, 지도와 핵심 글을 준비합니다.</p></li>
+      <li class="step5"><p class="step5-no">STEP 3</p><p class="step5-when">2~3주차</p><h3>제작 · 발행</h3><p>견적 범위 페이지와 시공 사례 카드, 초기 글을 준비합니다.</p></li>
       <li class="step5"><p class="step5-no">STEP 4</p><p class="step5-when">4주차</p><h3>오픈 · 첫 측정</h3><p>검색 등록 후 첫 측정 화면을 남깁니다.</p></li>
-      <li class="step5"><p class="step5-no">STEP 5</p><p class="step5-when">2개월차부터</p><h3>월간 운영</h3><p>글을 발행하고 같은 질문으로 다시 측정합니다.</p></li>
+      <li class="step5"><p class="step5-no">STEP 5</p><p class="step5-when">2개월차부터</p><h3>월간 운영</h3><p>사례와 답변글을 발행하고 같은 질문으로 다시 확인합니다.</p></li>
     </ol>
   </div>
   <div class="wrap">
     <div class="end-cta">
-      <h2>우리 가게는 어떻게 보일까요?</h2>
-      <a class="btn btn-primary" href="#diagnosis">무료 진단 신청하기</a>
+      <h2>우리 업체는 어떻게 보일까요?</h2>
+      <a class="btn btn-primary" href="#diagnosis">무료 진단 1장 신청 (주 3곳 한정)</a>
     </div>
   </div>
   <div class="qmarquee" id="questions-wall" role="group" aria-label="손님의 질문 예시">
     <div class="qmrow">
       <div class="qmset">
         <span class="qm-chip"><svg class="plat-ic plat-ic--gpt" aria-hidden="true"><use href="#gpt"/></svg>상도동 30평 올수리 견적에 뭐가 들어가?</span>
-        <span class="qm-chip"><svg class="plat-ic plat-ic--n" aria-hidden="true"><use href="#n"/></svg>이수역 근처에 야간 진료하는 치과 있어?</span>
-        <span class="qm-chip"><svg class="plat-ic plat-ic--ig" aria-hidden="true"><use href="#ig"/></svg>상도역 기구 필라테스 체험할 수 있어?</span>
-        <span class="qm-chip"><svg class="plat-ic plat-ic--g" aria-hidden="true"><use href="#g"/></svg>세무 기장료에 법인 결산 비용도 포함돼?</span>
-        <span class="qm-chip"><svg class="plat-ic plat-ic--ppx" aria-hidden="true"><use href="#ppx"/></svg>가족사진 찍을 때 의상도 빌려줘?</span>
-        <span class="qm-chip"><svg class="plat-ic plat-ic--gem" aria-hidden="true"><use href="#gem"/></svg>살면서 주방만 리모델링할 수 있어?</span>
-        <span class="qm-chip"><svg class="plat-ic plat-ic--gpt" aria-hidden="true"><use href="#gpt"/></svg>피부과 첫 상담 때 뭘 챙겨 가야 해?</span>
-        <span class="qm-chip"><svg class="plat-ic plat-ic--n" aria-hidden="true"><use href="#n"/></svg>자동차 디테일링에 실내 세차도 들어가?</span>
-        <span class="qm-chip"><svg class="plat-ic plat-ic--ig" aria-hidden="true"><use href="#ig"/></svg>동작구 중등 수학, 원장 직강 학원 있어?</span>
-        <span class="qm-chip"><svg class="plat-ic plat-ic--g" aria-hidden="true"><use href="#g"/></svg>가죽 공방에서 카드지갑에 이름 새겨 줘?</span>
+        <span class="qm-chip"><svg class="plat-ic plat-ic--n" aria-hidden="true"><use href="#n"/></svg>24평 아파트 올수리하면 얼마쯤 들어?</span>
+        <span class="qm-chip"><svg class="plat-ic plat-ic--ig" aria-hidden="true"><use href="#ig"/></svg>살면서 주방만 리모델링할 수 있어?</span>
+        <span class="qm-chip"><svg class="plat-ic plat-ic--g" aria-hidden="true"><use href="#g"/></svg>욕실 하나만 고치면 며칠 걸려?</span>
+        <span class="qm-chip"><svg class="plat-ic plat-ic--ppx" aria-hidden="true"><use href="#ppx"/></svg>샷시까지 바꾸면 견적이 얼마나 올라가?</span>
+        <span class="qm-chip"><svg class="plat-ic plat-ic--gem" aria-hidden="true"><use href="#gem"/></svg>인테리어 계약금은 보통 얼마야?</span>
+        <span class="qm-chip"><svg class="plat-ic plat-ic--gpt" aria-hidden="true"><use href="#gpt"/></svg>구축 아파트 확장 공사하면 단열도 해 줘?</span>
+        <span class="qm-chip"><svg class="plat-ic plat-ic--n" aria-hidden="true"><use href="#n"/></svg>도배랑 장판만 새로 하면 며칠 걸려?</span>
+        <span class="qm-chip"><svg class="plat-ic plat-ic--ig" aria-hidden="true"><use href="#ig"/></svg>인테리어 공사 A/S는 몇 년까지 돼?</span>
+        <span class="qm-chip"><svg class="plat-ic plat-ic--g" aria-hidden="true"><use href="#g"/></svg>30평대 올수리는 공사 기간이 얼마나 돼?</span>
       </div>
     </div>
     <div class="qmrow">
       <div class="qmset">
-        <span class="qm-chip"><svg class="plat-ic plat-ic--g" aria-hidden="true"><use href="#g"/></svg>북촌 맞춤정장 가봉은 언제 잡아야 해?</span>
-        <span class="qm-chip"><svg class="plat-ic plat-ic--ppx" aria-hidden="true"><use href="#ppx"/></svg>기업 법무 상담, 납품 계약서만 봐 줄까?</span>
-        <span class="qm-chip"><svg class="plat-ic plat-ic--gem" aria-hidden="true"><use href="#gem"/></svg>욕실 리모델링할 때 방수도 다시 해?</span>
-        <span class="qm-chip"><svg class="plat-ic plat-ic--gpt" aria-hidden="true"><use href="#gpt"/></svg>장승배기역에 출근 전 PT 받을 곳 있어?</span>
-        <span class="qm-chip"><svg class="plat-ic plat-ic--n" aria-hidden="true"><use href="#n"/></svg>둘이 같이 관리받을 수 있는 에스테틱 있어?</span>
-        <span class="qm-chip"><svg class="plat-ic plat-ic--ig" aria-hidden="true"><use href="#ig"/></svg>프로필 사진 촬영에 보정도 포함돼?</span>
-        <span class="qm-chip"><svg class="plat-ic plat-ic--g" aria-hidden="true"><use href="#g"/></svg>금속 부품 소량 제조도 맡길 수 있어?</span>
-        <span class="qm-chip"><svg class="plat-ic plat-ic--ppx" aria-hidden="true"><use href="#ppx"/></svg>개인 피아노 학원에 성인 초보반 있어?</span>
+        <span class="qm-chip"><svg class="plat-ic plat-ic--g" aria-hidden="true"><use href="#g"/></svg>욕실 리모델링할 때 방수도 다시 해?</span>
+        <span class="qm-chip"><svg class="plat-ic plat-ic--ppx" aria-hidden="true"><use href="#ppx"/></svg>인테리어 견적서 받으면 뭘 확인해야 해?</span>
         <span class="qm-chip"><svg class="plat-ic plat-ic--gem" aria-hidden="true"><use href="#gem"/></svg>아파트 올수리 끝나면 입주 청소도 해줘?</span>
-        <span class="qm-chip"><svg class="plat-ic plat-ic--gpt" aria-hidden="true"><use href="#gpt"/></svg>토요일에도 피부과 초진 예약할 수 있어?</span>
+        <span class="qm-chip"><svg class="plat-ic plat-ic--gpt" aria-hidden="true"><use href="#gpt"/></svg>주방 상판만 바꿀 수 있어?</span>
+        <span class="qm-chip"><svg class="plat-ic plat-ic--n" aria-hidden="true"><use href="#n"/></svg>상가 인테리어도 평당 얼마인지 알 수 있어?</span>
+        <span class="qm-chip"><svg class="plat-ic plat-ic--ig" aria-hidden="true"><use href="#ig"/></svg>실측 상담은 돈을 내야 해?</span>
+        <span class="qm-chip"><svg class="plat-ic plat-ic--g" aria-hidden="true"><use href="#g"/></svg>중문 설치하면 얼마나 들어?</span>
+        <span class="qm-chip"><svg class="plat-ic plat-ic--ppx" aria-hidden="true"><use href="#ppx"/></svg>전세집인데 부분 수리만 할 수 있어?</span>
+        <span class="qm-chip"><svg class="plat-ic plat-ic--gem" aria-hidden="true"><use href="#gem"/></svg>공사 전에 이웃 동의도 받아 줘?</span>
+        <span class="qm-chip"><svg class="plat-ic plat-ic--gpt" aria-hidden="true"><use href="#gpt"/></svg>올수리 예산 4천만 원이면 어디까지 돼?</span>
       </div>
     </div>
   </div>
   <div class="wrap">
-    <p class="notice q-foot"><span>업종별 질문 예시입니다. 실제 측정할 질문 10개는 지역과 업종에 맞춰 정합니다.</span> <button type="button" class="motion-toggle" aria-label="질문 흐름 일시정지" aria-pressed="false" aria-controls="questions-wall" hidden></button></p>
+    <p class="notice q-foot"><span>인테리어 질문 예시입니다. 실제로 확인할 질문 10개는 지역과 공사 종류에 맞춰 정합니다.</span> <button type="button" class="motion-toggle" aria-label="질문 흐름 일시정지" aria-pressed="false" aria-controls="questions-wall" hidden></button></p>
   </div>
 </section>
 
@@ -1306,7 +1210,7 @@
       <div class="sec-head">
         <p class="kicker"><span class="sec-num">11</span> 무료 진단 1장</p>
         <h2 id="diag-title">문의가 끊기는 곳을<br>한 장에 담아드립니다.</h2>
-        <p class="lead">업체명과 지역으로 검색하고, 먼저 고칠 곳을 짚어드립니다.</p>
+        <p class="lead">검색·AI 10문항과 문의 전환 5항목을 점검하고, 먼저 고칠 곳을 짚어드립니다. 주 3곳만 받습니다.</p>
       </div>
       <article class="diagnosis-example" aria-labelledby="sample-title">
         <header>
@@ -1316,22 +1220,22 @@
           <h3 id="sample-title">진단 1장 미리보기</h3>
           <span>가상 업체</span>
         </header>
-        <p>성수동 ○○스튜디오</p>
+        <p>상도동 ○○인테리어</p>
         <dl>
-          <div><dt>문의 동선</dt><dd>프로필 사진 아래에 예약 링크가 없습니다.</dd></div>
-          <div><dt>지도 정보</dt><dd>네이버와 구글에 적힌 토요일 영업시간이 다릅니다.</dd></div>
-          <div><dt>첫 조치</dt><dd>사진 아래에 ‘촬영 날짜 문의하기’ 버튼을 넣어 예약 폼에 연결하세요.</dd></div>
+          <div><dt>검색·AI</dt><dd>업체명 없이 물은 10문항 가운데 2문항에 나왔습니다.</dd></div>
+          <div><dt>문의 전환</dt><dd>시공 사진은 많은데 가격 범위와 상담 버튼이 없습니다.</dd></div>
+          <div><dt>첫 조치</dt><dd>30평 올수리 사례에 예상 견적 범위를 적고 실측 상담 버튼을 연결하세요.</dd></div>
         </dl>
       </article>
       <a class="link-underline diag-kakao" href="https://pf.kakao.com/_wRVBX/chat" target="_blank" rel="noopener">카카오톡으로 바로 문의하기 →</a>
     </div>
     <div class="diag-form-wrap">
       <!-- 향후 audit.wethru.com 10초 자동 진단기 연결 위치. 미리보기에서는 요청을 보내지 않습니다. -->
-      <p class="form-assurance" id="form-assurance">영업 전화 없음 · 24시간 내 링크/PDF 1장 회신</p>
+      <p class="form-assurance" id="form-assurance">영업 전화 없음 · 주 3곳 한정 · 24시간 내 링크/PDF 1장 회신</p>
       <form class="diag-form" id="diag-form" aria-describedby="form-assurance" novalidate>
         <div class="field">
           <label for="f-org">1. 업체명·지역<span class="req">필수</span></label>
-          <input type="text" id="f-org" name="org" autocomplete="organization" placeholder="예) ○○스튜디오 · 서울 성수동" aria-describedby="err-org" required>
+          <input type="text" id="f-org" name="org" autocomplete="organization" placeholder="예) ○○인테리어 · 서울 상도동" aria-describedby="err-org" required>
           <p class="error" id="err-org" role="alert" hidden></p>
         </div>
         <div class="field">
@@ -1341,8 +1245,12 @@
         </div>
         <div class="field">
           <label for="f-concern">3. 가장 답답한 점 1줄<span class="req">필수</span></label>
-          <input type="text" id="f-concern" name="concern" placeholder="예) 사진 조회는 많은데 문의가 드물어요" maxlength="180" aria-describedby="err-concern" required>
+          <input type="text" id="f-concern" name="concern" placeholder="예) 견적만 묻고 연락이 끊기는 상담이 많아요" maxlength="180" aria-describedby="err-concern" required>
           <p class="error" id="err-concern" role="alert" hidden></p>
+        </div>
+        <div class="field">
+          <label for="f-industry">업종<span class="req req--optional">인테리어가 아닐 때만</span></label>
+          <input type="text" id="f-industry" name="industry" placeholder="예) 소개로 왔습니다 · 가구 제작" maxlength="60">
         </div>
         <div class="consent-wrap">
           <div class="consent">
@@ -1352,7 +1260,7 @@
           <p class="error" id="err-consent" role="alert" hidden></p>
         </div>
         <p class="form-note">미리보기 화면입니다. 입력하신 정보는 전송되지 않습니다.</p>
-        <button class="btn btn-primary btn-block" type="submit" disabled>무료 진단 1장 받기</button>
+        <button class="btn btn-primary btn-block" type="submit" disabled>무료 진단 1장 신청 (주 3곳 한정)</button>
         <p class="form-success" role="status" tabindex="-1" hidden>입력 확인을 마쳤습니다. 미리보기에서는 신청 정보가 전송되지 않습니다. 상담은 <a href="https://pf.kakao.com/_wRVBX/chat" target="_blank" rel="noopener">카카오톡으로 문의</a>해 주세요.</p>
       </form>
     </div>
@@ -1365,7 +1273,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <span class="wordmark">WeThru</span>
-        <p>웹사이트 · 검색 · AI 답변을 하나의 문의 동선으로.</p>
+        <p>인테리어·리모델링 업체의<br>예상 견적 범위 페이지와 검색·AI 진단.</p>
       </div>
       <div class="footer-col">
         <h3>메뉴</h3>
@@ -1386,7 +1294,7 @@
         <ul>
           <li>위쓰루(WeThru) · 대표 선윤성</li>
           <li><a href="mailto:ceo@wethru.com">ceo@wethru.com</a></li>
-          <li>사업자등록번호 [대표 확인]</li>
+          <li>사업자등록번호 [발급 후 기입]</li>
           <li>사업장 주소 [대표 확인]</li>
         </ul>
       </div>
@@ -1400,9 +1308,10 @@
         </ul>
       </div>
     </div>
+    <p class="other-industry"><a href="#f-industry">인테리어가 아닌 업종이신가요? 소개로 오셨다면 업종만 남겨 주세요.</a></p>
     <div class="footer-bottom">
       <span>© 2026 WeThru</span>
-      <span>v4 미리보기 · 비공개 검토용</span>
+      <span>v5 미리보기 · 인테리어 전용 · 비공개 검토용</span>
     </div>
   </div>
 </footer>

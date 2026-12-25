@@ -1,4 +1,4 @@
-/* The package calculator and the website-only reference have separate prices. */
+/* Interior estimate-range demo, plus the note on attaching it beside an existing site. */
 .quote-head { padding-block: clamp(44px, 5vw, 76px) 36px; }
 .quote-head h1 {
   font-size: clamp(30px, 3.4vw, 46px); line-height: 1.2; color: var(--ink);
@@ -91,13 +91,13 @@
   cursor: pointer; border: 0; background: none; color: var(--ink-2); font: inherit;
 }
 .quote-share:hover { color: var(--accent); }
-#estimate-status, #strip-status { font-size: 14px; color: var(--accent); }
-#estimate-status:empty, #strip-status:empty { display: none; }
-#estimate-summary, #strip-summary {
+.estimate-range dd { color: var(--accent); }
+#estimate-status { font-size: 14px; color: var(--accent); }
+#estimate-status:empty { display: none; }
+#estimate-summary {
   width: 100%; padding: 10px; border: 1px solid var(--line-strong); border-radius: 8px;
   font: inherit; color: var(--ink); background: var(--bg); resize: vertical;
 }
-#strip-summary { margin-top: 10px; font-size: 15px; }
 .estimate-terms, .quote-foot {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   font-size: 14px; color: var(--ink-3); margin-top: 12px;
@@ -108,38 +108,29 @@
   border-top: 1px solid var(--line); scroll-margin-top: 76px;
 }
 .website-prices h2 { color: var(--ink); font-size: clamp(25px, 2.2vw, 32px); margin-bottom: 6px; line-height: 1.25; }
-.quote-strip:not([hidden]) {
+.quote-strip {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
   border-block: 1px solid var(--line-strong); margin-top: 28px;
 }
 .quote-strip > div { padding: 22px clamp(16px, 2.5vw, 32px); }
 .quote-strip > div + div { border-left: 1px solid var(--line); }
 .quote-strip > div:first-child { padding-left: 0; }
-.quote-strip label { display: block; font-size: 14px; color: var(--ink-3); }
-.quote-strip select {
-  padding: 5px 0; background: var(--bg); border: 0; border-radius: 0;
-  border-bottom: 1px solid var(--line-strong);
-}
-.quote-strip select, .quote-strip output { margin-top: 10px; }
-.quote-strip > div:last-child { padding-right: 0; text-align: right; }
-.quote-strip output {
-  display: block; font-weight: 500; font-size: clamp(22px, 2.2vw, 30px); line-height: 44px;
+.quote-strip > div:last-child { padding-right: 0; }
+.quote-strip dt { font-size: 14px; color: var(--ink-3); }
+.quote-strip dd {
+  margin-top: 10px; font-weight: 500; font-size: clamp(18px, 1.75vw, 24px); line-height: 1.4;
   letter-spacing: -.025em; color: var(--ink);
 }
 .quote-foot p { margin-right: auto; }
-.quote-foot button { flex-shrink: 0; }
 @media (max-width: 900px) {
   .quote-head { padding-block: 38px 24px; }
   .quote-page .wrap { max-width: 680px; }
   .estimate-terms, .quote-foot { flex-wrap: wrap; gap: 2px 14px; }
   .quote-foot p { width: 100%; }
-  .quote-strip:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
-  .quote-strip > div { display: grid; grid-template-columns: 34% minmax(0, 1fr); align-items: center; padding: 8px 0; }
+  .quote-strip { grid-template-columns: minmax(0, 1fr); }
+  .quote-strip > div { display: grid; grid-template-columns: 38% minmax(0, 1fr); align-items: center; padding: 12px 0; }
   .quote-strip > div + div { border: 0; border-top: 1px solid var(--line); }
-  .quote-strip > div:last-child { grid-template-columns: auto 1fr; }
-  .quote-strip label { text-align: left; }
-  .quote-strip select { margin: 0; border: none; padding: 0; font-size: 16px; }
-  .quote-strip output { margin: 0; }
+  .quote-strip dd { margin: 0; font-size: 16px; }
 
   .estimate { --estimate-pad: 16px; margin: 0; font-size: 14px; }
   .estimate:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
@@ -162,9 +153,9 @@
   .quote-copy-note, #estimate-example { font-size: 13px; }
   .estimate-terms { font-size: 13px; }
   .website-prices { margin-top: 28px; }
-  .quote-strip:not([hidden]) { margin-top: 20px; }
-  .quote-strip > div { grid-template-columns: 26% minmax(0, 1fr); }
-  .quote-strip label { font-size: 13px; }
+  .quote-strip { margin-top: 20px; }
+  .quote-strip dt { font-size: 13px; }
+  .quote-strip dd { font-size: 15px; }
   .quote-foot { justify-content: flex-start; }
 }
 @media (max-width: 360px) {
