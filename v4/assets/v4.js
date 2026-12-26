@@ -325,10 +325,22 @@
     });
   }
 
-  /* Diagnosis form (front-end demo only — no network request) */
+  /* Diagnosis form. With an empty data-endpoint it only checks the input and
+     sends nothing (preview). With an endpoint it posts the application to the
+     mail Worker in workers/diagnosis-form. */
   var form = document.querySelector("#diag-form");
   if (form) {
     var success = form.querySelector(".form-success");
+    var failure = form.querySelector(".form-fail");
+    var submitButton = form.querySelector('button[type="submit"]');
+    var endpoint = (form.getAttribute("data-endpoint") || "").trim();
+    var sending = false;
+    var sent = false;
+    var idleLabel = submitButton.textContent;
+    if (endpoint) {
+      form.querySelector(".form-note").hidden = true;
+      success.textContent = success.getAttribute("data-live");
+    }
     var fields = Array.from(form.querySelectorAll("input[required]"));
     var messages = {
       org: "업체명과 지역을 적어 주세요.",
@@ -349,15 +361,54 @@
 
     form.addEventListener("input", function (event) {
       success.hidden = true;
+      failure.hidden = true;
+      sent = false;
       if (event.target.hasAttribute("aria-invalid")) validate(event.target);
     });
     form.addEventListener("submit", function (event) {
       event.preventDefault();
+      /* A second tap right after a successful send must not wipe the confirmation. */
+      if (sending || sent) return;
       var invalid = fields.filter(function (field) { return !validate(field); });
-      success.hidden = !!invalid.length;
-      (invalid[0] || success).focus();
+      failure.hidden = true;
+      if (invalid.length || !endpoint) {
+        success.hidden = !!invalid.length;
+        (invalid[0] || success).focus();
+        return;
+      }
+      var data = { consent: form.elements.consent.checked };
+      ["org", "contact", "concern", "industry", "blank"].forEach(function (name) {
+        data[name] = form.elements[name].value;
+      });
+      sending = true;
+      submitButton.disabled = true;
+      submitButton.textContent = submitButton.getAttribute("data-sending") || idleLabel;
+      success.hidden = true;
+      /* Give up after 15 seconds so a stalled connection ends in the retry message. */
+      var abort = new AbortController();
+      var timer = setTimeout(function () { abort.abort(); }, 15000);
+      fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+        signal: abort.signal
+      }).then(function (response) {
+        return response.json().then(function (result) { return response.ok && result.ok === true; });
+      }).catch(function () {
+        return false;
+      }).then(function (accepted) {
+        clearTimeout(timer);
+        sending = false;
+        sent = accepted;
+        submitButton.disabled = false;
+        submitButton.textContent = idleLabel;
+        if (accepted) form.reset();
+        var message = accepted ? success : failure;
+        message.hidden = false;
+        message.focus();
+      });
     });
-    form.querySelector('button[type="submit"]').disabled = false;
+    submitButton.disabled = false;
 
     /* Visitors from another industry land on the one field meant for them. */
     var industryField = form.querySelector("#f-industry");

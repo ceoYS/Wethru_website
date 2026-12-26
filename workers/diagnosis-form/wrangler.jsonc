@@ -1,0 +1,32 @@
+{
+  // 무료 진단 신청 폼 → 접수 알림 메일. 연결 순서는 같은 폴더의 README.md 를 보세요.
+  "name": "wethru-diagnosis-form",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+
+  // 요청 기록(Workers Logs)을 Cloudflare에 쌓지 않습니다. 신청자의 접속 정보가 남지 않게 꺼 둡니다.
+  "observability": { "enabled": false },
+
+  // Cloudflare 메일 전송. 무료 요금제에서는 인증해 둔 받는 주소로만 보낼 수 있습니다.
+  "send_email": [{ "name": "EMAIL" }],
+
+  // 같은 곳에서 1분에 5번 넘게 보내면 잠시 막습니다.
+  "ratelimits": [
+    {
+      "name": "RATE_LIMITER",
+      "namespace_id": "1001",
+      "simple": { "limit": 5, "period": 60 }
+    }
+  ],
+
+  "vars": {
+    // 보내는 주소. wethru.com 주소여야 합니다.
+    "MAIL_FROM": "diagnosis@wethru.com",
+    // 폼을 둔 사이트 주소. "*."는 Pages 미리보기 주소(배포마다 앞 이름이 바뀜)를 허용합니다.
+    "ALLOWED_ORIGINS": "https://wethru-v5-preview.pages.dev,https://*.wethru-v5-preview.pages.dev,https://wethru.com,https://www.wethru.com"
+  }
+
+  // 받는 주소(MAIL_TO)는 공개 저장소에 적지 않습니다. 아래 명령으로 따로 넣습니다.
+  //   npx wrangler secret put MAIL_TO
+}

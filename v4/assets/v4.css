@@ -1239,7 +1239,10 @@ body:has(.concept-view[open]) { overflow: hidden; }
   border-top: 1px solid var(--line-strong); margin-top: 20px; padding-top: 16px;
   font-size: 15px; color: var(--ink-2);
 }
-.form-success a { color: var(--accent); text-underline-offset: 3px; }
+.form-success a, .form-fail a { color: var(--accent); text-underline-offset: 3px; }
+.form-fail { margin-top: 16px; font-size: 14px; font-weight: 600; color: var(--accent); }
+/* A field people never see; automated senders fill it in and are ignored. */
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 .kakao-float { display: none; }
 @media (max-width: 767px) {
@@ -1401,35 +1404,11 @@ body:has(.concept-view[open]) { overflow: hidden; }
   .about-links .link-underline { display: none; }
 }
 
-/* The study and its limits are read together at every width. */
-.local-study {
-  --inset: clamp(18px, 3vw, 42px);
-  display: grid; grid-template-columns: 5fr 7fr; align-items: center;
-  margin-top: clamp(24px, 4vw, 56px); padding: var(--inset);
-  border-radius: var(--radius-lg); border: 1px solid var(--line-strong); background: var(--bg);
-}
-.study-intro { padding-right: var(--inset); }
-.study-intro h3, .sample-heading h3 {
+.sample-heading h3 {
   color: var(--ink); font-weight: 500; font-size: clamp(21px, 2.05vw, 28px);
   line-height: 1.38; letter-spacing: -.03em;
 }
-.study-intro p, .sample-heading p { margin-top: 10px; font-size: 15px; color: var(--ink-3); }
-.study-results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.study-results > div { padding-inline: var(--inset) 14px; border-left: 1px solid var(--line-strong); }
-.study-results dt { color: var(--ink); font-size: 15px; font-weight: 500; }
-.study-results dd { color: var(--ink-3); font-size: 15px; line-height: 1.55; text-wrap: pretty; }
-.study-results strong {
-  display: block; margin: 6px 0 12px; color: var(--accent); font-weight: 400;
-  font-size: clamp(36px, 4vw, 54px); letter-spacing: -.045em; line-height: 1.12;
-}
-.study-source {
-  grid-column: 1 / -1; margin-top: var(--inset); border-top: 1px solid var(--line);
-  padding-top: 16px; font-size: 13px; color: var(--ink-3);
-}
-.study-source span { display: block; margin-top: 4px; }
-.study-source a { text-decoration: none; border-bottom: 1px solid var(--line-strong); }
-.study-source a:hover { color: var(--accent); }
-.local-study + .diag-foot { margin-top: 24px; border: none; padding-top: 0; }
+.sample-heading p { margin-top: 10px; font-size: 15px; color: var(--ink-3); }
 
 /* Two treatments of the same customer question, in print and on a timeline. */
 .deliverables { margin-top: clamp(32px, 5vw, 68px); }
@@ -1469,18 +1448,11 @@ body:has(.concept-view[open]) { overflow: hidden; }
 #dongjak-sample .kicker { color: var(--accent); }
 #dongjak-sample .btn { color: var(--bg); white-space: normal; }
 @media (max-width: 900px) {
-  .local-study { grid-template-columns: 1fr; }
-  .study-intro { padding: 0; margin-bottom: 20px; }
-  .study-intro h3 { text-wrap: balance; }
-  .study-intro h3 br { display: none; }
-  .study-results > div:first-child { border: 0; padding-left: 0; }
-  .study-results > div:last-child { padding-right: 0; }
   .sample-pair, .sample-scope { grid-template-columns: 1fr; }
   .sample-scope { gap: 6px; }
 }
 @media (max-width: 620px) {
-  .study-results dd, .study-intro p, .sample-heading p { font-size: 14px; }
-  .study-source span { font-size: 12px; }
+  .sample-heading p { font-size: 14px; }
   .sample-pair { gap: 12px; margin-top: 16px; }
   .sample-pair article { padding: 18px; font-size: 14px; }
   .sample-pair h4 { margin: 12px 0 16px; }
