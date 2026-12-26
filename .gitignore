@@ -1,0 +1,2 @@
+# Cloudflare wrangler local cache (account id, deploy temp files)
+.wrangler/
