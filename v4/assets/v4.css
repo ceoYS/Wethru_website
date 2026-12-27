@@ -1065,6 +1065,7 @@ body:has(.concept-view[open]) { overflow: hidden; }
   .tier-cond { margin-top: 4px; }
 }
 .pricing-foot { margin-top: 24px; display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center; }
+.pricing-foot .notice { max-width: 62em; text-wrap: balance; }
 .pricing-cta { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 26px; }
 
 /* ---------- SEC.12 FAQ ---------- */
@@ -1196,6 +1197,7 @@ body:has(.concept-view[open]) { overflow: hidden; }
   .diag-aside { grid-column: 1; grid-row: 2; }
 }
 .diag-copy .sec-head { margin-bottom: 0; }
+.diag-wait { margin-top: 14px; max-width: 42em; }
 .diag-kakao { margin-top: 28px; display: inline-block; }
 
 .diagnosis-example {
