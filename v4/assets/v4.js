@@ -409,9 +409,9 @@
       submitButton.disabled = true;
       submitButton.textContent = submitButton.getAttribute("data-sending") || idleLabel;
       success.hidden = true;
-      /* Give up after 15 seconds so a stalled connection ends in the retry message. */
+      /* Give up after 30 seconds (a send usually takes about 7) so a stalled connection ends in the retry message. */
       var abort = new AbortController();
-      var timer = setTimeout(function () { abort.abort(); }, 15000);
+      var timer = setTimeout(function () { abort.abort(); }, 30000);
       fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
