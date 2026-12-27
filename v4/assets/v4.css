@@ -1876,3 +1876,24 @@ main > .sec { border-top: 1px solid var(--line-soft); }
   .split .ig-row { flex-wrap: wrap; }
   .split .m-result { font-size: 13px; }
 }
+
+/* ---------- Guide posts: three-line summary, question list, FAQ ---------- */
+
+.prose .key-box { padding: 22px 24px; border: 1px solid var(--accent-line); border-radius: var(--radius); background: var(--accent-soft); }
+.prose .toc { padding: 20px 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.prose .key-title { font-size: 14px; font-weight: 600; color: var(--accent); }
+.prose .toc .key-title { color: var(--ink-3); }
+.prose .key-box ol, .prose .toc ol { margin-top: 10px; }
+.prose .key-box li { color: var(--ink); line-height: 1.65; }
+.prose .toc ol { font-size: 16px; line-height: 1.55; }
+.prose .toc a { display: block; padding: 3px 0; color: var(--ink-2); text-decoration: none; }
+.prose .toc a:hover { color: var(--accent); text-decoration: underline; }
+.prose .faq-list { max-width: none; margin: 18px 0 0; }
+.prose .faq-a p { color: var(--ink-3); }
+.prose .note a { color: inherit; }
+@media (max-width: 767px) {
+  .prose .key-box, .prose .toc { padding: 18px 16px; }
+  .prose .table-guide th:first-child { width: 27%; }
+  .prose .table-guide th:nth-child(2):nth-last-child(3),
+  .prose .table-guide th:nth-child(3):nth-last-child(2) { width: auto; }
+}
