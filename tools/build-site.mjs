@@ -5,6 +5,7 @@
 //
 // 사업자등록번호·주소·처리방침 값·폼 주소는 tools/site.config.json 한 곳에서만 바꿉니다.
 // 처리방침에 빈칸이 있으면 미리보기에서도 폼을 연결하지 않습니다.
+// 방문 분석(GA4)과 검색엔진 소유확인 태그는 값이 있어도 실배포 빌드에만 넣습니다.
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, extname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -48,6 +49,9 @@ const BLANKS = {
   privacyStart: "[대표 확인: 시행일]",
 };
 
+// 처리방침에 이 문장이 있는 동안에는 GA4를 켤 수 없습니다. 켜는 순간 사실과 달라집니다.
+const NO_ANALYTICS = "이 사이트는 방문 기록을 모으는 쿠키나 분석 도구를 쓰지 않습니다.";
+
 const errors = [];
 const fail = (message) => errors.push(message);
 
@@ -88,6 +92,10 @@ console.log(`${LIVE ? "실배포(index, follow)" : "미리보기(noindex)"} 빌�
 function checkConfig() {
   if (config.bizNo && !validBizNo(config.bizNo)) fail(`사업자등록번호를 다시 확인하세요(000-00-00000, 검증번호 불일치): ${config.bizNo}`);
   if (config.formEndpoint && !/^https:\/\/[^\s"<>]+$/.test(config.formEndpoint)) fail("formEndpoint는 https:// 주소여야 합니다.");
+  if (config.gaMeasurementId && !/^G-[A-Z0-9]+$/.test(config.gaMeasurementId)) fail(`gaMeasurementId는 G-로 시작하는 측정 ID여야 합니다: ${config.gaMeasurementId}`);
+  for (const key of ["googleSiteVerification", "naverSiteVerification"]) {
+    if (config[key] && !/^[\w-]+$/.test(config[key])) fail(`${key}에는 태그 전체가 아니라 content="…" 안의 값만 넣습니다: ${config[key]}`);
+  }
   if (!LIVE) return;
   if (!config.bizNo) fail("사업자등록번호(bizNo)가 비어 있습니다.");
   if (!config.address) fail("사업장 주소(address)가 비어 있습니다.");
@@ -135,6 +143,11 @@ function renderPage(file, source) {
   if (LIVE || config.formEndpoint) {
     for (const [blank] of html.matchAll(/\[대표 확인[^\]]*\]/g)) fail(`v4/${file}: ${blank}`);
   }
+  if (LIVE && file !== "404.html") {
+    const tags = headTags(file);
+    if (tags) swap("</head>", `${tags}</head>`);
+    if (config.gaMeasurementId && html.includes(NO_ANALYTICS)) fail(`v4/${file}: GA4를 켜려면 이 문장을 먼저 바꿔야 합니다 — ${NO_ANALYTICS}`);
+  }
   if (LIVE) {
     swap("<span>v5 미리보기 · 인테리어 전용 · 비공개 검토용</span>", "<span>인테리어·리모델링 업체 전용</span>");
     if (file === "business-plan/index.html") {
@@ -144,6 +157,22 @@ function renderPage(file, source) {
 
   // 내부 링크를 canonical과 같은 주소로 맞춥니다. blog/index.html → blog/, index.html#faq → ./#faq
   return html.replace(/href="((?:\.\.\/)*(?:[a-z-]+\/)*)index\.html(?=["?#])/g, (_, path) => `href="${path || "./"}`);
+}
+
+/** 소유확인 태그는 검색엔진이 확인하는 첫 화면에만, GA4는 39쪽 모두에 넣습니다. */
+function headTags(file) {
+  const { gaMeasurementId: ga, googleSiteVerification: google, naverSiteVerification: naver } = config;
+  let tags = "";
+  if (file === "index.html") {
+    if (google) tags += `<meta name="google-site-verification" content="${google}">\n`;
+    if (naver) tags += `<meta name="naver-site-verification" content="${naver}">\n`;
+  }
+  if (ga) {
+    tags +=
+      `<script async src="https://www.googletagmanager.com/gtag/js?id=${ga}"></script>\n` +
+      `<script>window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag("js", new Date()); gtag("config", "${ga}");</script>\n`;
+  }
+  return tags;
 }
 
 function pageUrl(file) {

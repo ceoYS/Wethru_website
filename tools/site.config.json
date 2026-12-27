@@ -5,5 +5,8 @@
   "keepUnsent": "30일",
   "mailViewer": "대표 본인",
   "privacyStart": "2026년 12월 27일",
-  "formEndpoint": "https://wethru-diagnosis-form.sinabroysun.workers.dev"
+  "formEndpoint": "https://wethru-diagnosis-form.sinabroysun.workers.dev",
+  "gaMeasurementId": "",
+  "googleSiteVerification": "",
+  "naverSiteVerification": ""
 }

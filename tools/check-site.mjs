@@ -59,6 +59,11 @@ for (const [file, text] of pages) {
 if (robots.has("index, follow")) {
   for (const [file, text] of html) if (/\[(?:발급|대표 확인)/.test(text)) errors.push(`${file}: 빈칸 표시가 남아 있음`);
 }
+const tracked = pages.filter(([, text]) => text.includes("googletagmanager.com/gtag/js")).length;
+if (robots.has("noindex, nofollow")) {
+  for (const [file, text] of html) if (/googletagmanager|(?:google|naver)-site-verification/.test(text)) errors.push(`${file}: 미리보기에 분석·소유확인 태그가 들어감`);
+} else if (tracked && tracked !== pages.length) errors.push(`GA4가 ${pages.length}쪽 중 ${tracked}쪽에만 있음`);
+if (!html.get("index.html").includes('<meta name="business-profile-verification"')) errors.push("index.html: 구글 비즈니스 프로필 태그가 없음");
 if (robots.size !== 1) errors.push(`robots 값이 섞여 있음: ${[...robots].join(" / ")}`);
 
 for (const [file, text] of html) {
@@ -86,7 +91,7 @@ function checkLink(from, raw, base) {
   if (id && html.has(path) && !html.get(path).includes(`id="${id}"`)) errors.push(`${from}: 없는 위치 ${raw}`);
 }
 
-console.log(`페이지 ${pages.length} · robots "${[...robots].join(" / ")}" · JSON-LD ${schemas} · 내부 링크 ${links} · sitemap ${locs.length}(블로그 ${posts}) · 이동 페이지 ${html.size - pages.length - 1}`);
+console.log(`페이지 ${pages.length} · robots "${[...robots].join(" / ")}" · JSON-LD ${schemas} · 내부 링크 ${links} · sitemap ${locs.length}(블로그 ${posts}) · 이동 페이지 ${html.size - pages.length - 1} · GA4 ${tracked}쪽`);
 if (errors.length) {
   console.error(`문제 ${errors.length}건:\n- ${errors.join("\n- ")}`);
   process.exit(1);

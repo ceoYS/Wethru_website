@@ -428,6 +428,9 @@
         submitButton.disabled = false;
         submitButton.textContent = idleLabel;
         if (accepted) form.reset();
+        /* Only the live build loads gtag. The Worker also answers 200 to bots that
+           fill the hidden field, so those are not counted. No form content is sent. */
+        if (accepted && !data.blank.trim() && typeof window.gtag === "function") window.gtag("event", "generate_lead");
         var message = accepted ? success : failure;
         message.hidden = false;
         message.focus();
