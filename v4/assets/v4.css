@@ -172,11 +172,6 @@ p { text-wrap: pretty; }
 /* The file has a little transparent padding; pull the ink back to the content edge. */
 .site-header .wordmark, .mobile-sheet .wordmark, .footer-brand .wordmark { margin-left: -2px; }
 .mobile-sheet .wordmark img { height: 42px; }
-/* The script strokes are hairlines at header size and read as grey on the dark bar;
-   three unblurred offsets thicken them so the mark stays solid white. */
-.site-header .wordmark img, .mobile-sheet .wordmark img {
-  filter: brightness(0) invert(1) drop-shadow(0.35px 0 0 #fff) drop-shadow(-0.35px 0 0 #fff) drop-shadow(0 0.35px 0 #fff);
-}
 @media (max-width: 1199px) { .site-header .wordmark img { height: 44px; } }
 @media (max-width: 900px) { .site-header .wordmark img { height: 42px; } }
 
@@ -304,7 +299,7 @@ p { text-wrap: pretty; }
 }
 .hero-spread::after { right: 0; }
 .hero-copy { padding-bottom: 24px; }
-/* Three fixed lines. The longest one is about 10.4em wide, so the size follows the column width
+/* Four fixed lines. The longest one is about 10.4em wide, so the size follows the column width
    (roughly 46% of the viewport here, the full width on phones) with room left for fallback fonts. */
 .hero h1 {
   font-size: clamp(36px, 4.05vw, 49px); line-height: 1.2; color: var(--ink);
