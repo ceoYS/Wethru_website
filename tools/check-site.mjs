@@ -2,10 +2,13 @@
 //   node tools/check-site.mjs
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { DIST, NOT_FOUND, Problems, ROBOTS, SITE, listFiles, pageUrl } from "./lib/site.mjs";
+import { DIST, NOT_FOUND, Problems, ROBOTS, SITE, config, listFiles, pageUrl } from "./lib/site.mjs";
 
-// 옛 법인·옛 업종 안내가 있는 주소와 문구. 사이트 어디에도 나오면 안 됩니다.
-const BANNED = ["interior.wethru.com", "plan.wethru.com", "profile.wethru.com", "나이츄얼", "일반과세", "간이과세", "content-map", "클로드", "Claude"];
+// 사이트에 나오면 안 되는 주소와 문구
+const BANNED = [
+  ...["interior.wethru.com", "plan.wethru.com", "profile.wethru.com", "pages.dev", "nitual", "나이츄얼"],
+  ...["일반과세", "간이과세", "content-map", "클로드", "Claude"],
+];
 // 로고에 넣었다가 안드로이드에서 지글거려 뺀 스타일입니다.
 const BANNED_STYLES = ["drop-shadow"];
 const BLANK = /\[(?:발급|대표 확인)/;
@@ -42,7 +45,10 @@ function checkFiles() {
   for (const [file, text] of texts) {
     for (const word of BANNED) if (text.includes(word)) problems.add(file, `금지 문구 "${word}"`);
     for (const style of BANNED_STYLES) if (text.includes(style)) problems.add(file, `쓰지 않기로 한 스타일 "${style}"`);
-    if (file.endsWith(".html") && /\{\{|\}\}/.test(text)) problems.add(file, "채우지 못한 표시 {{…}}가 남아 있습니다.");
+    for (const [number] of text.matchAll(/(?<!\d)\d{3}-\d{2}-\d{5}(?!\d)/g)) if (number !== config.bizNo) problems.add(file, `설정과 다른 사업자등록번호: ${number}`);
+    if (!file.endsWith(".html")) continue;
+    if (/\{\{|\}\}/.test(text)) problems.add(file, "채우지 못한 표시 {{…}}가 남아 있습니다.");
+    if (text.includes("<!--")) problems.add(file, "작업 메모(<!-- -->)가 남아 있습니다.");
   }
 }
 
@@ -57,7 +63,7 @@ function checkPage(file, text) {
   if (!text.includes('<meta name="twitter:card" content="summary_large_image">')) fail("twitter:card가 없습니다.");
   const headings = text.match(/<h1[\s>]/g)?.length ?? 0;
   if (headings !== 1) fail(`h1이 ${headings}개입니다.`);
-  if (file === "index.html" && !text.includes('<meta name="business-profile-verification"')) fail("구글 비즈니스 프로필 태그가 없습니다.");
+  if (file === "index.html" && !text.includes('<meta name="business-profile-verification"')) fail("business-profile-verification 태그가 없습니다.");
 
   const blocks = [...text.matchAll(LD_JSON)];
   if (!blocks.length) fail("JSON-LD가 없습니다.");

@@ -15,8 +15,8 @@ const MOVED = [
 ];
 // 예전 홈페이지의 /support.html. 폴더 주소(/support/)는 새 사이트에서도 그대로 씁니다.
 const SUPPORT = ["support.html", "/support/"];
-// 잘못 공개됐던 내부 문서. 옛 링크로 들어와도 문서가 열리지 않게 보냅니다.
-const BLOCKED = [
+// 더 이상 두지 않는 파일의 주소
+const REMOVED = [
   ["blog/content-map.md", "/blog/"],
   ["support/SOURCES.md", "/support/"],
   ["assets/concepts/SOURCES.txt", "/cases/"],
@@ -30,7 +30,7 @@ export function sitemap(pages) {
 
 /** Cloudflare Pages용 301. GitHub Pages는 이 파일을 읽지 않습니다. */
 export function redirects() {
-  const rules = [...BLOCKED, SUPPORT, ...MOVED.flatMap(([from, to]) => [[from, to], [`${from}/`, to], [`${from}.html`, to]])];
+  const rules = [...REMOVED, SUPPORT, ...MOVED.flatMap(([from, to]) => [[from, to], [`${from}/`, to], [`${from}.html`, to]])];
   return rules.map(([from, to]) => `/${from} ${to} 301\n`).join("");
 }
 

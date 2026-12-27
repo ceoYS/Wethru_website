@@ -115,7 +115,7 @@ function renderPage(file, { meta, body: source }) {
   const fail = (message) => problems.add(`v4/${file}`, message);
   const body = fill(source, { ...values, toc: contents(source) }, flags, fail);
   const isPost = posts.includes(file);
-  const content = cleanLinks(isPost ? renderPost({ meta, body }) : body);
+  const content = withoutNotes(cleanLinks(isPost ? renderPost({ meta, body }) : body));
 
   if (file !== NOT_FOUND && !meta.description) fail("페이지 정보에 description이 없습니다.");
   const plain = { ...meta, title: plainText(meta.title ?? ""), description: plainText(meta.description ?? "") };
@@ -137,4 +137,9 @@ function renderPage(file, { meta, body: source }) {
   );
   if (LIVE || flags.form) for (const [blank] of html.matchAll(/\[대표 확인[^\]]*\]/g)) fail(`빈칸이 남아 있습니다: ${blank}`);
   return html;
+}
+
+/** 원본에 적은 <!-- 작업 메모 -->는 공개 페이지에 넣지 않습니다. */
+function withoutNotes(html) {
+  return html.replace(/[ \t]*<!--[\s\S]*?-->\n?/g, "");
 }
