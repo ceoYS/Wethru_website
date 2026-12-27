@@ -68,7 +68,8 @@ ${["assets/v4.js"].map(link).concat(meta.script).map((src) => `<script src="${sr
 function head({ file, meta, jsonLd }, live, link) {
   const isPage = file !== NOT_FOUND;
   const isHome = file === "index.html";
-  const { title, description } = meta;
+  const title = meta.title.replaceAll('"', "&quot;");
+  const description = meta.description?.replaceAll('"', "&quot;");
   const url = pageUrl(file);
   const image = SHARE_IMAGE[file.startsWith("blog/") ? "blog" : "site"];
   const lines = [

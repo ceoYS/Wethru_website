@@ -2,7 +2,7 @@
 //   node tools/check-site.mjs
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { DIST, NOT_FOUND, Problems, ROBOTS, SITE, config, listFiles, pageUrl } from "./lib/site.mjs";
+import { DIST, NOT_FOUND, Problems, ROBOTS, SITE, config, escapeHtml, listFiles, pageUrl } from "./lib/site.mjs";
 
 // 사이트에 나오면 안 되는 주소와 문구
 const BANNED = [
@@ -64,6 +64,7 @@ function checkPage(file, text) {
   const headings = text.match(/<h1[\s>]/g)?.length ?? 0;
   if (headings !== 1) fail(`h1이 ${headings}개입니다.`);
   if (file === "index.html" && !text.includes('<meta name="business-profile-verification"')) fail("business-profile-verification 태그가 없습니다.");
+  if (file === "index.html" && text.split(`data-endpoint="${escapeHtml(config.formEndpoint)}"`).length !== 2) fail("진단 폼의 data-endpoint가 설정(formEndpoint)과 다릅니다. 신청이 전송되지 않습니다.");
 
   const blocks = [...text.matchAll(LD_JSON)];
   if (!blocks.length) fail("JSON-LD가 없습니다.");
@@ -71,6 +72,8 @@ function checkPage(file, text) {
     try {
       if (JSON.parse(body)["@context"] !== "https://schema.org") fail("JSON-LD @context가 다릅니다.");
       if (BLANK.test(body)) fail("JSON-LD에 빈칸 표시가 있습니다.");
+      const entity = body.match(/&#?\w+;/)?.[0];
+      if (entity) fail(`JSON-LD에 풀지 못한 문자가 있습니다: ${entity}`);
       count.schemas++;
     } catch (error) {
       fail(`JSON-LD 문법 오류: ${error.message}`);

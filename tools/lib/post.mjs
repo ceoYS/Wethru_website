@@ -19,7 +19,7 @@ const CTA = {
 };
 
 export function checkPost(meta, fail) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.date ?? "")) fail(`date는 2026-12-27처럼 적습니다: ${meta.date ?? "없음"}`);
+  if (!meta.date) fail("date(쓴 날짜)가 없습니다.");
   if (!/^\d+$/.test(meta.minutes ?? "")) fail(`minutes는 숫자로 적습니다: ${meta.minutes ?? "없음"}`);
   for (const name of (meta.category ?? "").split(" ")) {
     if (!(name in CATEGORIES)) fail(`category는 ${Object.keys(CATEGORIES).join(", ")} 중에서 적습니다: ${name || "없음"}`);
@@ -73,8 +73,10 @@ ${related.map(([href, text]) => `        <li><a href="${href}">${text}</a></li>`
 }
 
 /** 목차. 본문의 <h2 id="…">에서 만듭니다. */
-export function contents(body) {
-  const items = [...body.matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/g)].map(([, id, text]) => `<li><a href="#${id}">${text}</a></li>`);
+export function contents(body, fail) {
+  const items = [...body.matchAll(/<h2\b[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g)].map(([, id, text]) => `<li><a href="#${id}">${text.replace(/\s+/g, " ").trim()}</a></li>`);
+  const written = body.match(/<h2\b/g)?.length ?? 0;
+  if (items.length !== written) fail(`소제목 ${written}개 중 ${items.length}개만 목차에 들어갑니다. <h2 id="…">처럼 id를 붙이세요.`);
   return `<nav class="toc" aria-label="목차">
 <p class="key-title">이 글에서 답하는 질문</p>
 <ol>
