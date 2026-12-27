@@ -194,7 +194,6 @@
 }
 .result-actions { justify-content: space-between; margin-top: 18px; }
 .program-links a + a, .result-actions a { color: var(--ink-3); font-weight: 400; }
-.program-links a[href="../business-plan/index.html"] { text-decoration: underline; text-underline-offset: 5px; }
 .program-links a:hover, .result-actions a:hover, .notice-item a:hover,
 .annual-link:hover, .prepare-notice:hover, #unselect:hover {
   text-decoration: underline;
@@ -253,14 +252,13 @@
 .funding-steps h3 { margin-block: 20px 12px; }
 .funding-steps p { font-size: 16px; margin-bottom: 20px; }
 .funding-steps .program-links { margin-top: auto; }
-.funding-official { padding-block: 15px; border-block: 1px solid var(--line); }
 .funding-official h2 { font-size: 18px; color: var(--ink); }
 .funding-notes { margin-top: 24px; color: var(--ink-3); font-size: 12px; }
 .funding-notes p { padding-left: 1.3em; text-indent: -1.3em; }
 .funding-notes p + p { margin-top: 4px; }
 
 
-.funding-official { justify-content: space-between; }
+.funding-official { padding-block: 15px; border-block: 1px solid var(--line); justify-content: space-between; }
 .annual-link { font-size: 14px; color: var(--ink-2); flex-wrap: wrap; column-gap: 12px; margin-top: 10px; }
 
 @media (max-width: 960px) {

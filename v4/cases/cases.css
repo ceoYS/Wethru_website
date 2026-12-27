@@ -17,12 +17,6 @@
 .cases-intro .link-arrow { margin-top: 8px; }
 .cases-page #work { padding-block: clamp(44px, 5vw, 80px); }
 #concepts { scroll-margin-top: 84px; }
-#work .case-contact h3 {
-  color: var(--ink);
-  font-weight: 500;
-  line-height: 1.35;
-  letter-spacing: -.03em;
-}
 #work .work-links { gap: 6px 24px; }
 #work .work-links a {
   display: inline-flex;
@@ -31,7 +25,13 @@
   text-underline-offset: 4px;
 }
 #work .work-links a:first-child { margin-right: auto; }
-#work .case-contact h3 { font-size: clamp(21px, 2.1vw, 28px); }
+#work .case-contact h3 {
+  color: var(--ink);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -.03em;
+  font-size: clamp(21px, 2.1vw, 28px);
+}
 #work .trust-grid { margin-top: 20px; }
 #work .case-contact { margin-top: 56px; text-align: center; }
 #work .case-contact p { max-width: 35em; margin: 12px auto 0; text-wrap: balance; }
@@ -53,7 +53,6 @@
   .cases-page #work { padding-block: 34px; }
   #work .soon-note { font-size: 13px; text-align: left; margin-top: 14px; }
   #work .work-links { gap: 0 16px; }
-  #work .work-links a:nth-child(3) { margin-left: auto; }
   #work .trust-grid { margin-top: 12px; }
   #work .case-actions { gap: 10px 16px; margin-top: 22px; }
   #work .case-actions > * { font-size: 15px; }
@@ -100,7 +99,7 @@
 }
 .mock-stage:hover { border-color: var(--accent); }
 .mock-browser {
-  display: block; overflow: hidden; background: #0F0F0F;
+  display: block; overflow: hidden; background: var(--frame);
   border: 1px solid var(--line-strong); border-radius: clamp(8px, 1.1vw, 14px);
   box-shadow: 0 22px 60px rgb(0 0 0 / .5);
 }
@@ -110,7 +109,7 @@
 }
 .mock-bar i { flex: none; width: 7px; height: 7px; border-radius: 50%; background: #3D3D3D; }
 .mock-bar b {
-  margin-left: 8px; padding: 2px 10px; border-radius: 999px; background: #0F0F0F; color: var(--ink-4);
+  margin-left: 8px; padding: 2px 10px; border-radius: 999px; background: var(--frame); color: var(--ink-4);
   font-size: clamp(10px, .85vw, 12px); font-weight: 500; line-height: 1.5; letter-spacing: 0;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
