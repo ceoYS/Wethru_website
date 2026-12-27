@@ -1897,3 +1897,6 @@ main > .sec { border-top: 1px solid var(--line-soft); }
   .prose .table-guide th:nth-child(2):nth-last-child(3),
   .prose .table-guide th:nth-child(3):nth-last-child(2) { width: auto; }
 }
+
+/* What the applicant agrees to, shown next to the consent checkbox. */
+.consent-note { list-style: none; margin: 0 0 8px; padding: 0 0 0 28px; font-size: 13px; line-height: 1.65; color: var(--ink-4); word-break: keep-all; }

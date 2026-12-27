@@ -3,7 +3,8 @@
 //   node tools/build-site.mjs                미리보기: noindex 유지
 //   ALLOW_INDEX=1 node tools/build-site.mjs  실배포: index, follow. 빈칸이 남아 있으면 멈춥니다.
 //
-// 사업자등록번호·주소·폼 주소는 tools/site.config.json 한 곳에서만 바꿉니다.
+// 사업자등록번호·주소·처리방침 값·폼 주소는 tools/site.config.json 한 곳에서만 바꿉니다.
+// 처리방침에 빈칸이 있으면 미리보기에서도 폼을 연결하지 않습니다.
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, extname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -36,6 +37,16 @@ const BLOCKED = [
   ["/support/SOURCES.md", "/support/"],
   ["/assets/concepts/SOURCES.txt", "/cases/"],
 ];
+
+// 설정 값 → 화면의 빈칸 표시
+const BLANKS = {
+  bizNo: "[발급 후 입력]",
+  address: "[발급본 주소 입력]",
+  keepPeriod: "[대표 확인: 보관 기간]",
+  keepUnsent: "[대표 확인: 못 보낸 신청 보관 기간]",
+  mailViewer: "[대표 확인: 메일함을 여는 사람]",
+  privacyStart: "[대표 확인: 시행일]",
+};
 
 const errors = [];
 const fail = (message) => errors.push(message);
@@ -102,8 +113,9 @@ function renderPage(file, source) {
     if (LIVE) swap('<meta name="robots" content="noindex, nofollow">', '<meta name="robots" content="index, follow">');
     if (!html.includes(`<link rel="canonical" href="${pageUrl(file)}">`)) fail(`v4/${file}: canonical이 ${pageUrl(file)}이 아닙니다.`);
   }
-  if (config.bizNo) html = html.replaceAll("[발급 후 입력]", config.bizNo);
-  if (config.address) html = html.replaceAll("[발급본 주소 입력]", () => escapeHtml(config.address));
+  for (const [key, blank] of Object.entries(BLANKS)) {
+    if (config[key]) html = html.replaceAll(blank, () => escapeHtml(config[key]));
+  }
 
   if (file === "index.html") {
     if (config.formEndpoint) swap('data-endpoint=""', `data-endpoint="${escapeHtml(config.formEndpoint)}"`);
@@ -120,14 +132,14 @@ function renderPage(file, source) {
       "무료 진단을 신청하실 때 남기신 정보를 어디에 쓰고 언제 지우는지 적었습니다.",
     );
   }
+  if (LIVE || config.formEndpoint) {
+    for (const [blank] of html.matchAll(/\[대표 확인[^\]]*\]/g)) fail(`v4/${file}: ${blank}`);
+  }
   if (LIVE) {
     swap("<span>v5 미리보기 · 인테리어 전용 · 비공개 검토용</span>", "<span>인테리어·리모델링 업체 전용</span>");
     if (file === "business-plan/index.html") {
       swap("위쓰루(WeThru)는 사업자등록 발급을 진행하고 있습니다. 세금계산서는 등록을 마친 뒤 발행합니다. 모든 금액은", "모든 금액은");
     }
-    // 설정이 비어서 남은 칸은 checkConfig가 한 번만 알립니다.
-    const blanks = config.bizNo && config.address ? /\[(?:대표 확인|발급)[^\]]*\]/g : /\[대표 확인[^\]]*\]/g;
-    for (const [blank] of html.matchAll(blanks)) fail(`v4/${file}: ${blank}`);
   }
 
   // 내부 링크를 canonical과 같은 주소로 맞춥니다. blog/index.html → blog/, index.html#faq → ./#faq

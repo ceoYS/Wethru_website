@@ -1343,9 +1343,15 @@
         </div>
         <div class="consent-wrap">
           <div class="consent">
-            <input type="checkbox" id="f-consent" name="consent" aria-describedby="err-consent" required>
+            <input type="checkbox" id="f-consent" name="consent" aria-describedby="consent-note err-consent" required>
             <span><label for="f-consent">개인정보 수집·이용 동의 (필수)</label> · <a href="privacy.html">처리방침 보기</a></span>
           </div>
+          <ul class="consent-note" id="consent-note">
+            <li>받는 정보: 업체명·지역, 연락처, 가장 답답한 점 (업종은 선택)</li>
+            <li>쓰는 곳: 무료 진단 1장 작성과 회신</li>
+            <li>보관 기간: 신청일부터 [대표 확인: 보관 기간]</li>
+            <li>동의하지 않으셔도 됩니다. 다만 무료 진단은 신청하실 수 없습니다.</li>
+          </ul>
           <p class="error" id="err-consent" role="alert" hidden></p>
         </div>
         <p class="form-note">미리보기 화면입니다. 입력하신 정보는 전송되지 않습니다.</p>

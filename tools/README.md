@@ -22,7 +22,8 @@ npx wrangler pages deploy dist --project-name wethru-v5-preview --branch preview
 ## 실배포
 
 1. `tools/site.config.json`에 `bizNo`(000-00-00000), `address`를 넣습니다. 푸터·약관·JSON-LD에 함께 들어갑니다.
-2. `v4/privacy.html`의 `[대표 확인]` 칸을 채웁니다.
+2. 같은 파일에 `keepPeriod`, `keepUnsent`, `mailViewer`, `privacyStart`를 넣습니다. 처리방침과 폼 동의란에 함께 들어갑니다.
+   `v4/privacy.html` 이용약관의 `[대표 확인]`은 문안을 정한 뒤 직접 지웁니다.
 3. `workers/diagnosis-form/README.md` 순서대로 폼을 연결하고, 나온 주소를 `formEndpoint`에 넣습니다.
 4. 미리보기에 먼저 올려 신청 1건을 보내 봅니다. 메일이 와야 다음으로 갑니다.
 5. `tools/promote-release.sh`를 실행합니다. release 작업 폴더를 만들고 멈춥니다. 커밋·푸시는 따로 합니다.

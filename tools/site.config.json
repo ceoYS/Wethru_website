@@ -1,5 +1,9 @@
 {
   "bizNo": "",
   "address": "",
+  "keepPeriod": "",
+  "keepUnsent": "",
+  "mailViewer": "",
+  "privacyStart": "",
   "formEndpoint": ""
 }

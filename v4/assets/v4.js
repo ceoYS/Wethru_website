@@ -376,7 +376,7 @@
 
     function validate(input) {
       var valid = input.type === "checkbox" ? input.checked : !!input.value.trim();
-      var error = document.getElementById(input.getAttribute("aria-describedby"));
+      var error = document.getElementById("err-" + input.name);
       error.textContent = valid ? "" : messages[input.name];
       error.hidden = valid;
       if (valid) input.removeAttribute("aria-invalid");

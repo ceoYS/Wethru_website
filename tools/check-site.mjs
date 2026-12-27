@@ -56,6 +56,9 @@ for (const [file, text] of pages) {
     }
   }
 }
+if (robots.has("index, follow")) {
+  for (const [file, text] of html) if (/\[(?:발급|대표 확인)/.test(text)) errors.push(`${file}: 빈칸 표시가 남아 있음`);
+}
 if (robots.size !== 1) errors.push(`robots 값이 섞여 있음: ${[...robots].join(" / ")}`);
 
 for (const [file, text] of html) {
