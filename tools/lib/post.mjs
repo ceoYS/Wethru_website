@@ -1,0 +1,101 @@
+// 블로그 글의 틀과 글 목록. 글 제목·설명·날짜는 각 글의 맨 위 정보 한 곳에만 적습니다.
+
+/** 목록의 분류 버튼. 글의 category에는 왼쪽 이름을 띄어쓰기로 나눠 적습니다. */
+export const CATEGORIES = { interior: "인테리어", cost: "전환·비용", guide: "가이드" };
+
+const CTA = {
+  diagnosis: {
+    title: "손님은 어디서 문의를 멈췄을까요?",
+    text: "업체명·지역, 연락처, 고민 한 줄이면 됩니다.",
+    href: "../index.html#diagnosis",
+    button: "무료 진단 1장 신청",
+  },
+  pricing: {
+    title: "얼마에 어디까지 해 주는지 먼저 보세요.",
+    text: "기본형 79만&nbsp;원, 전환형 199만&nbsp;원, 월간 운영 59만&nbsp;원의 작업 범위를 나란히 적었습니다. VAT 별도입니다.",
+    href: "../index.html#pricing",
+    button: "요금표 보기",
+  },
+};
+
+export function checkPost(meta, fail) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.date ?? "")) fail(`date는 2026-12-27처럼 적습니다: ${meta.date ?? "없음"}`);
+  if (!/^\d+$/.test(meta.minutes ?? "")) fail(`minutes는 숫자로 적습니다: ${meta.minutes ?? "없음"}`);
+  for (const name of (meta.category ?? "").split(" ")) {
+    if (!(name in CATEGORIES)) fail(`category는 ${Object.keys(CATEGORIES).join(", ")} 중에서 적습니다: ${name || "없음"}`);
+  }
+  if (!(meta.cta in CTA)) fail(`cta는 ${Object.keys(CTA).join(" 또는 ")}로 적습니다: ${meta.cta ?? "없음"}`);
+  if (!meta.related.length) fail("related(함께 읽을 글)가 없습니다.");
+  for (const line of meta.related) if (!line.includes(" | ")) fail(`related는 "주소 | 보일 문구"로 적습니다: ${line}`);
+}
+
+const labels = ({ category }) => category.split(" ").map((name) => CATEGORIES[name]).join(" · ");
+
+export function renderPost({ meta, body }) {
+  const { title, date, minutes } = meta;
+  const kicker = meta.kicker ?? labels(meta);
+  // 첫 글 3편은 머리말에 목록 링크와 <time>이 없습니다.
+  const [guide, day, by] =
+    meta.head === "plain"
+      ? ["가이드", `<span>${date}</span>`, "위쓰루(WeThru) 가이드"]
+      : ['<a href="index.html">가이드</a>', `<time datetime="${date}">${date}</time>`, "위쓰루(WeThru)"];
+  const cta = CTA[meta.cta];
+  const related = [...meta.related.map((line) => line.split(" | ")), ["index.html", "가이드 전체 보기 →"]];
+  return `<main id="main">
+<div class="wrap">
+  <div class="article-layout">
+    <article>
+      <header class="article-head">
+        <p class="kicker">${guide} · ${kicker}</p>
+        <h1>${title}</h1>
+        <p class="meta">${day}<span>읽기 ${minutes}분</span><span>${by}</span></p>
+      </header>
+      <div class="prose">
+${body}      </div>
+      <div class="cta-banner">
+        <div>
+          <p>${cta.title}</p>
+          <p class="cta-sub">${cta.text}</p>
+        </div>
+        <a class="btn btn-primary" href="${cta.href}">${cta.button}</a>
+      </div>
+    </article>
+    <aside class="article-aside" aria-label="함께 읽을 글">
+      <h2>함께 읽을 글</h2>
+      <ul>
+${related.map(([href, text]) => `        <li><a href="${href}">${text}</a></li>`).join("\n")}
+      </ul>
+    </aside>
+  </div>
+</div>
+</main>
+`;
+}
+
+/** 목차. 본문의 <h2 id="…">에서 만듭니다. */
+export function contents(body) {
+  const items = [...body.matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/g)].map(([, id, text]) => `<li><a href="#${id}">${text}</a></li>`);
+  return `<nav class="toc" aria-label="목차">
+<p class="key-title">이 글에서 답하는 질문</p>
+<ol>
+${items.join("\n")}
+</ol>
+</nav>`;
+}
+
+/** 블로그 첫 화면의 카드 하나 */
+export function postCard(name, meta) {
+  const { title, date, minutes, category, summary = meta.description } = meta;
+  return `    <a class="post-card" href="${name}" data-cat="${category}">
+      <span class="post-cat">${labels(meta)}</span>
+      <h2>${title}</h2>
+      <p>${summary}</p>
+      <span class="post-meta"><time datetime="${date}">${date}</time><span>읽기 ${minutes}분</span></span>
+    </a>`;
+}
+
+export function filterButtons() {
+  return Object.entries({ all: "전체", ...CATEGORIES })
+    .map(([name, label]) => `      <button type="button" class="filter-btn" data-filter="${name}" aria-pressed="${name === "all"}" aria-controls="articles">${label}</button>`)
+    .join("\n");
+}

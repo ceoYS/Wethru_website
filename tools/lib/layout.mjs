@@ -1,0 +1,213 @@
+// 모든 페이지의 공통 틀. <head>, 상단 메뉴, 모바일 메뉴, 푸터, 채팅 버튼을 여기서만 고칩니다.
+import { BLANKS, BRAND, KAKAO_CHAT, NOT_FOUND, ROBOTS, SITE, config, escapeHtml, pageUrl, site } from "./site.mjs";
+
+const MENU = [
+  ["cases/index.html", "제작 사례"],
+  ["index.html#service", "서비스"],
+  ["quote/index.html", "견적기"],
+  ["blog/index.html", "블로그"],
+  ["about/index.html", "회사 소개"],
+];
+const FOOTER_MENU = [
+  ["cases/index.html", "제작 사례"],
+  ["index.html#service", "서비스"],
+  ["index.html#pricing", "요금표"],
+  ["quote/index.html", "견적기"],
+  ["support/index.html", "정부지원사업"],
+  ["business-plan/index.html", "사업계획서·IR"],
+  ["blog/index.html", "블로그"],
+  ["about/index.html", "회사 소개"],
+  ["index.html#diagnosis", "무료 진단"],
+];
+const DIAGNOSIS = "index.html#diagnosis";
+
+const SHARE_IMAGE = {
+  site: { file: "og-wethru.jpg", alt: `시공 사례와 예상 견적 범위를 홈페이지 한곳에 — ${BRAND}` },
+  blog: { file: "og-blog.jpg", alt: `인테리어 업체 홈페이지·검색 실무 가이드 — ${BRAND}` },
+};
+
+/** 페이지에서 사이트 안의 다른 파일로 가는 상대 주소를 만듭니다. 404는 어느 주소에서나 뜨므로 /로 시작합니다. */
+function linksFrom(file) {
+  const up = file === NOT_FOUND ? "/" : "../".repeat(file.split("/").length - 1);
+  return (target) => {
+    if (file === "index.html" && target.startsWith("index.html#")) return target.slice("index.html".length);
+    const path = up + target.replace(/(^|\/)index\.html(?=#|$)/, "$1");
+    return /^(#|$)/.test(path) ? `./${path}` : path;
+  };
+}
+
+/** 본문에 적힌 내부 링크를 canonical과 같은 주소로 맞춥니다. blog/index.html → blog/, index.html#faq → ./#faq */
+export function cleanLinks(html) {
+  return html.replace(/href="((?:\.\.\/)*(?:[a-z-]+\/)*)index\.html(?=["?#])/g, (_, path) => `href="${path || "./"}`);
+}
+
+/**
+ * @param {{ file: string, meta: object, content: string, jsonLd?: string }} page content에서 <main> 앞에 적은 것(아이콘 모음)은 body 맨 앞에 넣습니다.
+ * @param {boolean} live 실배포 빌드인지
+ */
+export function renderLayout({ file, meta, content, jsonLd }, live) {
+  const link = linksFrom(file);
+  const main = content.indexOf("<main");
+  return `<!DOCTYPE html>
+<html lang="ko">
+<head>
+${head({ file, meta, jsonLd }, live, link)}
+</head>
+<body>
+${content.slice(0, main)}<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+${header(file, link)}
+${mobileMenu(file, link)}
+${content.slice(main)}${footer(file, link, live)}
+${chatButton()}
+${["assets/v4.js"].map(link).concat(meta.script).map((src) => `<script src="${src}" defer></script>`).join("\n")}
+</body>
+</html>
+`;
+}
+
+function head({ file, meta, jsonLd }, live, link) {
+  const isPage = file !== NOT_FOUND;
+  const isHome = file === "index.html";
+  const { title, description } = meta;
+  const url = pageUrl(file);
+  const image = SHARE_IMAGE[file.startsWith("blog/") ? "blog" : "site"];
+  const lines = [
+    '<meta charset="utf-8">',
+    '<meta name="viewport" content="width=device-width, initial-scale=1">',
+    `<meta name="robots" content="${isPage ? ROBOTS[live ? "live" : "preview"] : "noindex"}">`,
+    isHome && `<meta name="business-profile-verification" content="${site.businessProfileVerification}">`,
+    `<title>${title}</title>`,
+    isPage && `<meta name="description" content="${description}">
+<link rel="canonical" href="${url}">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${description}">
+<meta property="og:type" content="${meta.date ? "article" : "website"}">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="${BRAND}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${SITE}assets/brand/${image.file}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${image.alt}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${SITE}assets/brand/${image.file}">`,
+    `<link rel="icon" type="image/png" sizes="32x32" href="${link("assets/brand/favicon-32.png")}">
+<link rel="icon" type="image/png" sizes="64x64" href="${link("assets/brand/favicon-64.png")}">
+<link rel="apple-touch-icon" href="${link("assets/brand/apple-touch-icon.png")}">
+<link rel="preload" href="${link("assets/fonts/PretendardVariable.woff2")}" as="font" type="font/woff2" crossorigin>`,
+    ...["assets/v4.css"].map(link).concat(meta.style).map((href) => `<link rel="stylesheet" href="${href}">`),
+    jsonLd,
+    ...(live && isPage ? liveTags(isHome) : []),
+  ];
+  return lines.filter(Boolean).join("\n");
+}
+
+/** 실배포에만 넣는 태그. 소유확인은 검색엔진이 확인하는 첫 화면에만, GA4는 39쪽 모두에 넣습니다. */
+function liveTags(isHome) {
+  const { gaMeasurementId: ga, googleSiteVerification: google, naverSiteVerification: naver } = config;
+  return [
+    isHome && google && `<meta name="google-site-verification" content="${google}">`,
+    isHome && naver && `<meta name="naver-site-verification" content="${naver}">`,
+    ga && `<script async src="https://www.googletagmanager.com/gtag/js?id=${ga}"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag("js", new Date()); gtag("config", "${ga}");</script>`,
+  ];
+}
+
+function menuItems(items, file, link, indent) {
+  return items
+    .map(([target, label]) => {
+      const folder = target.match(/^(.+\/)index\.html$/)?.[1];
+      const current = folder && file.startsWith(folder) ? ' aria-current="page"' : "";
+      return `${indent}<li><a href="${link(target)}"${current}>${label}</a></li>`;
+    })
+    .join("\n");
+}
+
+function logo(link, extra = "") {
+  return `<img src="${link("assets/brand/wethru-wordmark.png")}" width="998" height="454" alt="${site.alternateName}"${extra}>`;
+}
+
+function header(file, link) {
+  return `<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="${file === "index.html" ? "#top" : link("index.html")}" aria-label="${site.name} ${site.alternateName} 홈">${logo(link)}</a>
+    <nav class="main-nav" aria-label="주 메뉴">
+      <ul>
+${menuItems(MENU, file, link, "        ")}
+      </ul>
+    </nav>
+    <div class="header-cta">
+      <a class="btn btn-primary btn-sm" href="${link(DIAGNOSIS)}">무료 진단</a>
+    </div>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">메뉴</button>
+  </div>
+</header>`;
+}
+
+function mobileMenu(file, link) {
+  return `<div class="mobile-sheet" id="mobile-menu" role="dialog" aria-modal="true" aria-label="모바일 메뉴" hidden>
+  <div class="mobile-sheet-top">
+    <span class="wordmark">${logo(link)}</span>
+    <button class="menu-toggle sheet-close" type="button">닫기</button>
+  </div>
+  <nav class="mobile-sheet-nav" aria-label="모바일 메뉴">
+    <ul>
+${menuItems(MENU, file, link, "      ")}
+    </ul>
+  </nav>
+  <div class="mobile-sheet-cta">
+    <a class="btn btn-primary" href="${link(DIAGNOSIS)}">무료 진단</a>
+  </div>
+</div>`;
+}
+
+function footer(file, link, live) {
+  return `<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="wordmark">${logo(link, ' loading="lazy"')}</span>
+        <p>인테리어·리모델링 업체의<br>예상 견적 범위 페이지와 검색·AI 진단.</p>
+      </div>
+      <div class="footer-col">
+        <h3>메뉴</h3>
+        <ul>
+${menuItems(FOOTER_MENU, file, link, "          ")}
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>사업자 정보</h3>
+        <ul>
+          <li>${BRAND} · 대표 ${site.owner}</li>
+          <li><a href="mailto:${site.email}">${site.email}</a></li>
+          <li>사업자등록번호 ${escapeHtml(config.bizNo || BLANKS.bizNo)}</li>
+          <li>사업장 주소 ${escapeHtml(config.address || BLANKS.address)}</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>사이트</h3>
+        <ul>
+          <li><a href="${SITE}" target="_blank" rel="noopener">${new URL(SITE).host}</a></li>
+          <li><a href="${link("privacy.html")}">개인정보 처리방침</a></li>
+          <li><a href="${link("privacy.html#terms")}">이용약관</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="other-industry"><a href="${link("index.html#f-industry")}">인테리어가 아닌 업종이신가요? 소개로 오셨다면 업종만 남겨 주세요.</a></p>
+    <div class="footer-bottom">
+      <span>© 2026 ${site.alternateName}</span>
+      <span>${live ? "인테리어·리모델링 업체 전용" : "v5 미리보기 · 인테리어 전용 · 비공개 검토용"}</span>
+    </div>
+  </div>
+</footer>`;
+}
+
+function chatButton() {
+  return `<a class="kakao-float" href="${KAKAO_CHAT}" target="_blank" rel="noopener" aria-label="카카오톡 바로 문의 (새 창)">
+  <svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+    <path d="M20 10c0 4.1-4 7.5-9 7.5l-1.8-.1L4.5 20l1-4A7.3 7.3 0 0 1 2 10c0-4.1 4-7.5 9-7.5s9 3.4 9 7.5Z"/>
+    <path d="M7 10h.1m3.9 0h.1m3.9 0h.1" stroke-width="2.3" stroke-linecap="round"/>
+  </svg>
+  카카오톡 문의
+</a>`;
+}

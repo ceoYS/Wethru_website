@@ -2,7 +2,7 @@
 
 > 인테리어·리모델링 업체 전용 홈페이지 제작. 시공 사례와 예상 견적 범위를 홈페이지 한곳에 정리해, 예산이 맞는 문의로 이어지게 합니다.
 
-- 대표: 선윤성 / 문의: ceo@wethru.com
+- 대표: 선윤성 / 문의: {{email}}
 - 맡는 업종: 인테리어·리모델링 업체
 - 검색 순위나 AI 답변 노출은 보장하지 않습니다.
 
@@ -32,7 +32,7 @@
 - [1인·소형 인테리어 업체를 위한 SEO·AEO 4주 실행 체크리스트](https://wethru.com/blog/interior-aeo-seo-4week-plan.html)
 - [홈페이지 제작 후 도메인·계정 소유권을 못 돌려받는 이유](https://wethru.com/blog/website-agency-trap-ownership.html)
 - [AEO·GEO와 SEO는 무엇이 다를까요?](https://wethru.com/blog/aeo-vs-seo.html)
-- [가이드 31편 전체](https://wethru.com/blog/)
+- [가이드 {{postCount}}편 전체](https://wethru.com/blog/)
 
 ## 더 보기
 

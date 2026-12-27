@@ -8,5 +8,19 @@
   "formEndpoint": "https://wethru-diagnosis-form.sinabroysun.workers.dev",
   "gaMeasurementId": "",
   "googleSiteVerification": "",
-  "naverSiteVerification": ""
+  "naverSiteVerification": "",
+  "site": {
+    "url": "https://wethru.com/",
+    "name": "위쓰루",
+    "alternateName": "WeThru",
+    "owner": "선윤성",
+    "email": "ceo@wethru.com",
+    "kakaoChannel": "https://pf.kakao.com/_wRVBX",
+    "businessProfileVerification": "Rw4bEqh6f2cTFW60UDG-fGUnYUXWQwjse_5PiCXBqys",
+    "offers": [
+      { "name": "기본형", "price": 790000 },
+      { "name": "전환형", "price": 1990000 },
+      { "name": "월간 운영", "price": 590000 }
+    ]
+  }
 }
