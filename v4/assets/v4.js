@@ -11,6 +11,31 @@
     window.addEventListener("scroll", onScroll, { passive: true });
   }
 
+  /* On phones the floating chat button steps aside while it would cover a call-to-action button. */
+  var chat = document.querySelector(".kakao-float");
+  if (chat) {
+    var ctas = Array.prototype.slice.call(document.querySelectorAll("main .btn"));
+    var chatQueued = false;
+    var placeChat = function () {
+      chatQueued = false;
+      if (getComputedStyle(chat).display === "none") return;
+      var box = chat.getBoundingClientRect();
+      chat.classList.toggle("is-aside", ctas.some(function (el) {
+        var r = el.getBoundingClientRect();
+        return r.width > 0 && r.bottom > box.top - 8 && r.top < box.bottom + 8 &&
+          r.right > box.left - 8 && r.left < box.right + 8;
+      }));
+    };
+    var queueChat = function () {
+      if (chatQueued) return;
+      chatQueued = true;
+      requestAnimationFrame(placeChat);
+    };
+    window.addEventListener("scroll", queueChat, { passive: true });
+    window.addEventListener("resize", queueChat);
+    queueChat();
+  }
+
   /* Mobile menu sheet */
   var menuBtn = document.querySelector(".menu-toggle");
   var sheet = document.querySelector(".mobile-sheet");

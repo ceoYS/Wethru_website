@@ -172,6 +172,11 @@ p { text-wrap: pretty; }
 /* The file has a little transparent padding; pull the ink back to the content edge. */
 .site-header .wordmark, .mobile-sheet .wordmark, .footer-brand .wordmark { margin-left: -2px; }
 .mobile-sheet .wordmark img { height: 42px; }
+/* The script strokes are hairlines at header size and read as grey on the dark bar;
+   three unblurred offsets thicken them so the mark stays solid white. */
+.site-header .wordmark img, .mobile-sheet .wordmark img {
+  filter: brightness(0) invert(1) drop-shadow(0.35px 0 0 #fff) drop-shadow(-0.35px 0 0 #fff) drop-shadow(0 0.35px 0 #fff);
+}
 @media (max-width: 1199px) { .site-header .wordmark img { height: 44px; } }
 @media (max-width: 900px) { .site-header .wordmark img { height: 42px; } }
 
@@ -1020,6 +1025,13 @@ body:has(.concept-view[open]) { overflow: hidden; }
   .price-divider { display: none; }
 }
 .cmp-table tbody tr:last-child .col-wethru { border-bottom: 1.5px solid var(--accent); border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+/* Phones get a shorter wording of the three longest WeThru cells; wider screens keep the full text. */
+.cmp-short { display: none; }
+@media (max-width: 620px) {
+  .cmp-full { display: none; }
+  .cmp-short, .cmp-short > span { display: block; }
+  .cmp-short > span { white-space: nowrap; }
+}
 .compare-foot { margin-top: 22px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
 
 /* ---------- SEC.11 pricing (5 dark cards) ---------- */
@@ -1064,8 +1076,23 @@ body:has(.concept-view[open]) { overflow: hidden; }
   .tier-points { padding-left: 14px; }
   .tier-cond { margin-top: 4px; }
 }
-.pricing-foot { margin-top: 24px; display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center; }
-.pricing-foot .notice { max-width: 62em; text-wrap: balance; }
+.pricing-foot { margin-top: 24px; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+/* Three key terms stay visible; the full conditions sit in the accordion below them. */
+.pricing-key, .pricing-terms { width: min(100%, 700px); text-align: left; }
+.pricing-key { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 14px; line-height: 1.6; color: var(--ink-3); }
+.pricing-key li { position: relative; padding-left: 14px; }
+.pricing-key li::before { content: ""; position: absolute; left: 1px; top: 0.72em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+.pricing-key .keep { white-space: nowrap; }
+.pricing-terms { border-top: 1px solid var(--line); }
+.pricing-terms summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 6px; min-height: 48px;
+  font-size: 14px; font-weight: 500; color: var(--accent);
+}
+.pricing-terms summary::-webkit-details-marker { display: none; }
+.pricing-terms summary::after { content: "+"; font-size: 17px; line-height: 1; }
+.pricing-terms[open] summary::after { content: "−"; }
+.pricing-terms-body { display: grid; gap: 8px; padding: 0 0 12px; }
+.pricing-terms .notice { text-wrap: pretty; }
 .pricing-cta { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 26px; }
 
 /* ---------- SEC.12 FAQ ---------- */
@@ -1259,6 +1286,8 @@ body:has(.concept-view[open]) { overflow: hidden; }
     font-size: 14px; font-weight: 600; text-decoration: none;
   }
   .kakao-float svg { color: currentColor; }
+  .kakao-float { transition: opacity 160ms ease; }
+  .kakao-float.is-aside:not(:focus-visible) { opacity: 0; pointer-events: none; }
   .kakao-float:focus-visible { outline-color: var(--ink); }
   body:has(.diag-form input[type="text"]:focus, .mobile-sheet:not([hidden]), .concept-view[open]) .kakao-float { visibility: hidden; }
   .diag-kakao, .pricing-cta .link-underline { display: none; }
