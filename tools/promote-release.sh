@@ -9,11 +9,14 @@ cd "$(dirname "$0")/.."
 
 BRANCH=release/wethru-v2-20261206
 TARGET=${1:-../wethru-release}
+stop() { printf '멈췄습니다: %s\n' "$1" >&2; exit 1; }
+
+[ -e "$TARGET" ] && stop "작업 폴더가 이미 있습니다($TARGET). 지난번 작업이면 확인한 뒤 git worktree remove로 치우세요."
 
 ALLOW_INDEX=1 node tools/build-site.mjs
 node tools/check-site.mjs
 
-git fetch origin "$BRANCH"
+git fetch origin "$BRANCH" || stop "release 브랜치를 가져오지 못했습니다. 네트워크와 GitHub 로그인을 확인하세요."
 git worktree add -B "$BRANCH" "$TARGET" "origin/$BRANCH"
 
 # 도메인 연결(CNAME)과 .nojekyll만 남기고 옛 사이트를 걷어 냅니다. 옛 파일은 git 기록에 남습니다.

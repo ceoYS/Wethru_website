@@ -7,16 +7,51 @@
 | `node tools/build-site.mjs` | 미리보기용. 39쪽 모두 `noindex, nofollow` |
 | `ALLOW_INDEX=1 node tools/build-site.mjs` | 실배포용. 39쪽 모두 `index, follow`. 빈칸이 하나라도 있으면 목록을 보여 주고 멈춤 |
 | `node tools/check-site.mjs` | `dist/` 검사. JSON-LD, 내부 링크, sitemap, 금지 문구 |
+| `tools/deploy-preview.sh` | 미리보기 빌드·검사를 통과하면 wethru-v5-preview에 배포 |
 
-빌드가 하는 일: 사업자 정보 채우기, 색인 전환, 폼 주소 연결, 내부 링크를 canonical 주소로 맞추기,
-`sitemap.xml`·`_redirects` 만들기. 정해 둔 형식이 아닌 파일(메모, 출처 목록)이 `v4/`에 있으면 멈춥니다.
-내부 문서는 `docs/internal/`에 둡니다.
+빌드나 검사에서 걸리면 파일별로 원인을 모아 보여 주고 멈춥니다. 정해 둔 형식이 아닌 파일(메모, 출처 목록)이
+`v4/`에 있어도 멈춥니다. 공개해도 되는 출처 기록만 `docs/internal/`에 둡니다.
+
+## 어디를 고치나
+
+| 고칠 것 | 파일 |
+| --- | --- |
+| 사업자 정보, 문의 메일, 카카오톡 주소, JSON-LD 가격 | `tools/site.config.json` |
+| `<head>` 메타, 상단 메뉴, 모바일 메뉴, 푸터, 채팅 버튼 | `tools/lib/layout.mjs` |
+| 블로그 글의 틀, 글 끝 CTA, 분류 이름, 목록 카드 | `tools/lib/post.mjs` |
+| JSON-LD | `tools/lib/schema.mjs` |
+| 옛 주소 이동, sitemap | `tools/lib/routes.mjs` |
+| 페이지 본문 | `v4/` |
+
+`v4/`의 페이지는 맨 위 `---` 사이의 정보와 본문으로 되어 있습니다. 머리말과 푸터는 빌드할 때 붙습니다.
+
+### 블로그 글 추가
+
+`v4/blog/새-글.html`을 만들고, `v4/blog/index.html` 맨 위에 `post: 새-글.html`을 원하는 순서에 넣습니다.
+목록 카드, 글 수, 목차, JSON-LD(본문 FAQ 포함), sitemap은 빌드가 만듭니다.
+
+```
+---
+title: 글 제목
+description: 검색 결과와 목록 카드에 나오는 설명
+date: 2026-12-27
+minutes: 4
+category: interior cost
+cta: diagnosis
+related: interior-quote-compare.html | 함께 읽을 글에 보일 문구
+---
+<section class="key-box" aria-label="3줄 요약">…</section>
+{{toc}}
+<h2 id="first">첫 소제목</h2>
+```
+
+`category`는 `interior`, `cost`, `guide`, `cta`는 `diagnosis`, `pricing` 중에서 고릅니다. 더 넣을 수 있는 항목은
+`kicker`(글 위 분류 문구), `summary`(목록 카드 문구가 설명과 다를 때), `updated`(고친 날짜)입니다.
 
 ## 미리보기 배포
 
 ```bash
-node tools/build-site.mjs && node tools/check-site.mjs && \
-npx wrangler pages deploy dist --project-name wethru-v5-preview --branch preview-v5-20261225
+tools/deploy-preview.sh
 ```
 
 ## 실배포
@@ -28,7 +63,7 @@ npx wrangler pages deploy dist --project-name wethru-v5-preview --branch preview
 4. 미리보기에 먼저 올려 신청 1건을 보내 봅니다. 메일이 와야 다음으로 갑니다.
 5. 방문 분석과 소유확인은 선택입니다. 빈칸이면 아무것도 넣지 않고, 값이 있어도 미리보기에는 넣지 않습니다.
    - `gaMeasurementId`: GA4 측정 ID(`G-XXXXXXXXXX`). 39쪽에 들어가고, 진단 신청이 접수되면 `generate_lead`를 1번 보냅니다.
-     처리방침 1번 문장과 5번 해외 전송 안내도 함께 바뀝니다. 문안은 `tools/build-site.mjs`의 `GA_PRIVACY`에 있습니다.
+     처리방침 1번 문장과 5번 해외 전송 안내도 함께 바뀝니다. 두 문안 모두 `v4/privacy.html`의 `{{#if analytics}}`에 있습니다.
      GA4 관리 화면의 이벤트 데이터 보관 기간이 2개월인지 확인하고, `privacyStart`를 GA4를 켜는 날짜로 고칩니다.
    - `googleSiteVerification`, `naverSiteVerification`: 태그 전체가 아니라 `content="…"` 안의 값만 넣습니다. 첫 화면에만 들어갑니다.
 6. `tools/promote-release.sh`를 실행합니다. release 작업 폴더를 만들고 멈춥니다. 커밋·푸시는 따로 합니다.
@@ -40,4 +75,4 @@ release 브랜치에 이 브랜치를 그대로 머지하지 않습니다. GitHu
 ## 옛 주소
 
 GitHub Pages에서는 서버 301을 쓸 수 없습니다. 실배포 빌드가 옛 주소마다 열자마자 새 주소로 보내는 페이지를 만듭니다.
-Cloudflare Pages에서는 `_redirects`가 301로 처리합니다. 목록은 `tools/build-site.mjs`의 `MOVED`에 있습니다.
+Cloudflare Pages에서는 `_redirects`가 301로 처리합니다. 목록은 `tools/lib/routes.mjs`의 `MOVED`에 있습니다.
