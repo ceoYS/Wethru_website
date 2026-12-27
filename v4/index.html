@@ -257,7 +257,7 @@
       <div class="hero-actions">
         <a class="btn btn-primary" href="#diagnosis">무료 진단 1장 신청</a>
       </div>
-      <p class="hero-assure">주 3곳까지 24시간 내 1장 회신 · 영업 전화 없음</p>
+      <p class="hero-assure">주 3곳까지 영업일 기준 24시간 내 1장 회신 · 영업 전화 없음</p>
       <p class="hero-cost">검색·AI 10문항 + 문의 전환 5항목 점검</p>
       <p class="other-industry"><a href="#f-industry">인테리어가 아닌 업종이신가요? 소개로 오셨다면 업종만 남겨 주세요.</a></p>
     </div>
@@ -1316,7 +1316,7 @@
     <div class="diag-form-wrap">
       <!-- data-endpoint 가 비어 있으면 입력만 확인하고 요청을 보내지 않습니다(미리보기).
            전송 연결 방법은 저장소의 workers/diagnosis-form/README.md 를 보세요. -->
-      <p class="form-assurance" id="form-assurance">영업 전화 없음 · 주 3곳까지 24시간 내 링크/PDF 1장 회신</p>
+      <p class="form-assurance" id="form-assurance">영업 전화 없음 · 주 3곳까지 영업일 기준 24시간 내 링크/PDF 1장 회신(주말·공휴일 제외)</p>
       <form class="diag-form" id="diag-form" data-endpoint="" aria-describedby="form-assurance" novalidate>
         <div class="field">
           <label for="f-org">1. 업체명·지역<span class="req">필수</span></label>
@@ -1357,7 +1357,7 @@
         <p class="form-note">미리보기 화면입니다. 입력하신 정보는 전송되지 않습니다.</p>
         <button class="btn btn-primary btn-block" type="submit" data-sending="보내는 중입니다…" disabled>무료 진단 1장 신청</button>
         <p class="form-fail" role="alert" tabindex="-1" hidden>전송하지 못했습니다. 잠시 뒤 다시 눌러 주세요. 계속 안 되면 <a href="https://pf.kakao.com/_wRVBX/chat" target="_blank" rel="noopener">카카오톡으로 문의</a>해 주세요.</p>
-        <p class="form-success" role="status" tabindex="-1" data-live="신청을 받았습니다. 24시간 안에 진단 1장을 보내 드립니다. 다만 이번 주 3곳이 이미 찼다면 보내 드릴 날짜를 먼저 알려 드립니다." hidden>입력 확인을 마쳤습니다. 미리보기에서는 신청 정보가 전송되지 않습니다. 상담은 <a href="https://pf.kakao.com/_wRVBX/chat" target="_blank" rel="noopener">카카오톡으로 문의</a>해 주세요.</p>
+        <p class="form-success" role="status" tabindex="-1" data-live="신청을 받았습니다. 진단 1장은 영업일 기준 24시간 안에 보내 드립니다(주말·공휴일 제외). 다만 이번 주 3곳이 이미 찼다면 보내 드릴 날짜를 먼저 알려 드립니다." hidden>입력 확인을 마쳤습니다. 미리보기에서는 신청 정보가 전송되지 않습니다. 상담은 <a href="https://pf.kakao.com/_wRVBX/chat" target="_blank" rel="noopener">카카오톡으로 문의</a>해 주세요.</p>
       </form>
     </div>
     <div class="diag-aside">
