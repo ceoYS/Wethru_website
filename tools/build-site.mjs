@@ -49,8 +49,22 @@ const BLANKS = {
   privacyStart: "[대표 확인: 시행일]",
 };
 
-// 처리방침에 이 문장이 있는 동안에는 GA4를 켤 수 없습니다. 켜는 순간 사실과 달라집니다.
-const NO_ANALYTICS = "이 사이트는 방문 기록을 모으는 쿠키나 분석 도구를 쓰지 않습니다.";
+// GA4를 켠 실배포 빌드에서만 처리방침 1번 문장을 바꾸고 5번에 한 줄을 더합니다. [원래 문장, 바꿀 문장]
+// 그 밖의 빌드는 분석 도구를 쓰지 않으므로 원래 문장이 맞습니다. 2개월은 GA4 관리 화면의 보관 기간과 같아야 합니다.
+const KAKAO_LINE = '<a href="https://pf.kakao.com/_wRVBX/chat" target="_blank" rel="noopener">카카오톡 채널</a>로 문의해 주세요.</p>';
+const GA_PRIVACY = [
+  [
+    "이 사이트는 방문 기록을 모으는 쿠키나 분석 도구를 쓰지 않습니다.",
+    "방문 통계를 보려고 Google Analytics(Google LLC, 미국)를 쓰며, 쿠키로 본 페이지·들어온 경로·기기 종류·대략적인 지역·진단 신청 여부를 모아 방문자별 기록을 마지막 방문부터 2개월 보관합니다. " +
+      '신청서에 적으신 내용은 보내지 않으며, 원하지 않으시면 Google의 차단 프로그램(<a href="https://tools.google.com/dlpage/gaoptout?hl=ko" target="_blank" rel="noopener">tools.google.com/dlpage/gaoptout</a>)을 설치하시면 됩니다.',
+  ],
+  [
+    KAKAO_LINE,
+    `${KAKAO_LINE}\n    <p>방문 통계를 내는 일은 Google LLC(미국 · 문의 googlekrsupport@google.com)에 맡깁니다. ` +
+      "페이지를 보거나 진단을 신청하실 때 1번에 적은 방문 기록과 접속 IP 주소가 암호화된 통신(HTTPS)으로 미국을 비롯해 Google 서버가 있는 나라에 전송됩니다. " +
+      "방문자별 기록은 마지막 방문부터 2개월 보관합니다. 이 전송을 원하지 않으시면 1번에 적은 차단 프로그램을 설치하시면 됩니다.</p>",
+  ],
+];
 
 const errors = [];
 const fail = (message) => errors.push(message);
@@ -146,7 +160,7 @@ function renderPage(file, source) {
   if (LIVE && file !== "404.html") {
     const tags = headTags(file);
     if (tags) swap("</head>", `${tags}</head>`);
-    if (config.gaMeasurementId && html.includes(NO_ANALYTICS)) fail(`v4/${file}: GA4를 켜려면 이 문장을 먼저 바꿔야 합니다 — ${NO_ANALYTICS}`);
+    if (config.gaMeasurementId && file === "privacy.html") for (const [from, to] of GA_PRIVACY) swap(from, to);
   }
   if (LIVE) {
     swap("<span>v5 미리보기 · 인테리어 전용 · 비공개 검토용</span>", "<span>인테리어·리모델링 업체 전용</span>");

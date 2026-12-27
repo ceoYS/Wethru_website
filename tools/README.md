@@ -28,7 +28,8 @@ npx wrangler pages deploy dist --project-name wethru-v5-preview --branch preview
 4. 미리보기에 먼저 올려 신청 1건을 보내 봅니다. 메일이 와야 다음으로 갑니다.
 5. 방문 분석과 소유확인은 선택입니다. 빈칸이면 아무것도 넣지 않고, 값이 있어도 미리보기에는 넣지 않습니다.
    - `gaMeasurementId`: GA4 측정 ID(`G-XXXXXXXXXX`). 39쪽에 들어가고, 진단 신청이 접수되면 `generate_lead`를 1번 보냅니다.
-     `v4/privacy.html`의 "분석 도구를 쓰지 않습니다" 문장을 먼저 바꾸지 않으면 빌드가 멈춥니다.
+     처리방침 1번 문장과 5번 해외 전송 안내도 함께 바뀝니다. 문안은 `tools/build-site.mjs`의 `GA_PRIVACY`에 있습니다.
+     GA4 관리 화면의 이벤트 데이터 보관 기간이 2개월인지 확인하고, `privacyStart`를 GA4를 켜는 날짜로 고칩니다.
    - `googleSiteVerification`, `naverSiteVerification`: 태그 전체가 아니라 `content="…"` 안의 값만 넣습니다. 첫 화면에만 들어갑니다.
 6. `tools/promote-release.sh`를 실행합니다. release 작업 폴더를 만들고 멈춥니다. 커밋·푸시는 따로 합니다.
 7. 공개한 뒤 Search Console과 네이버 서치어드바이저에 `https://wethru.com/sitemap.xml`을 제출합니다.

@@ -63,6 +63,7 @@ const tracked = pages.filter(([, text]) => text.includes("googletagmanager.com/g
 if (robots.has("noindex, nofollow")) {
   for (const [file, text] of html) if (/googletagmanager|(?:google|naver)-site-verification/.test(text)) errors.push(`${file}: 미리보기에 분석·소유확인 태그가 들어감`);
 } else if (tracked && tracked !== pages.length) errors.push(`GA4가 ${pages.length}쪽 중 ${tracked}쪽에만 있음`);
+if (html.get("privacy.html").includes("Google Analytics") !== tracked > 0) errors.push("privacy.html: 방문 분석 안내가 실제 GA4 사용 여부와 다름");
 if (!html.get("index.html").includes('<meta name="business-profile-verification"')) errors.push("index.html: 구글 비즈니스 프로필 태그가 없음");
 if (robots.size !== 1) errors.push(`robots 값이 섞여 있음: ${[...robots].join(" / ")}`);
 
