@@ -4,8 +4,8 @@
 
 | 명령 | 결과 |
 | --- | --- |
-| `node tools/build-site.mjs` | 미리보기용. 42쪽 모두 `noindex, nofollow` |
-| `ALLOW_INDEX=1 node tools/build-site.mjs` | 실배포용. 42쪽 모두 `index, follow`. 빈칸이 하나라도 있으면 목록을 보여 주고 멈춤 |
+| `node tools/build-site.mjs` | 미리보기용. 43쪽 모두 `noindex, nofollow` |
+| `ALLOW_INDEX=1 node tools/build-site.mjs` | 실배포용. 43쪽 모두 `index, follow`. 빈칸이 하나라도 있으면 목록을 보여 주고 멈춤 |
 | `node tools/check-site.mjs` | `dist/` 검사. JSON-LD, 내부 링크, sitemap, 금지 문구 |
 | `tools/deploy-preview.sh` | 미리보기 빌드·검사를 통과하면 wethru-v5-preview에 배포 |
 
@@ -19,6 +19,7 @@
 | 사업자 정보, 문의 메일, 카카오톡 주소, JSON-LD 가격 | `tools/site.config.json` |
 | `<head>` 메타, 상단 메뉴, 모바일 메뉴, 푸터, 채팅 버튼 | `tools/lib/layout.mjs` |
 | 기본형 가격·한정 조건 | `tools/site.config.json`의 기본형 `price`, `initialClients`, `regularPrice` (홈·견적기·약관·블로그·JSON-LD에 공통 사용) |
+| 3년 유지비 계산기 | `site.offers`의 초기 요금, 한정 수량, 이후 요금을 사용합니다. 비교할 견적 예시는 `v4/calculator/index.html`에서 수정합니다. |
 | 예상 견적 확인기 | `v4/estimate/index.html`의 옵션별 금액과 초기 합계, 부가세 및 분할 결제 금액 |
 | 영문 첫 화면 | `v4/en/` 본문과 스타일, `tools/lib/layout.mjs`의 메뉴 및 공유 이미지. 한국어 홈을 기본 언어로 사용 |
 | 블로그 글의 틀, 글 끝 CTA, 분류 이름, 목록 카드 | `tools/lib/post.mjs` |

@@ -13,7 +13,7 @@
   var form = document.querySelector("#diag-form");
   var chat = document.querySelector(".kakao-float");
   if (chat) {
-    var clearAreas = Array.from(document.querySelectorAll("main .btn, .industry-stage, .pricing-grid, .estimate, .site-footer"));
+    var clearAreas = Array.from(document.querySelectorAll("main .btn, main [data-avoid-chat], .industry-stage, .pricing-grid, .estimate, .site-footer"));
     var chatQueued = false;
     var placeChat = function () {
       chatQueued = false;
@@ -39,6 +39,7 @@
     };
     window.addEventListener("scroll", queueChat, { passive: true });
     window.addEventListener("resize", queueChat);
+    window.addEventListener("load", queueChat);
     if (form && "IntersectionObserver" in window) new IntersectionObserver(queueChat).observe(form);
     queueChat();
   }
@@ -369,11 +370,11 @@
     const INTERNATIONAL_PHONE = /^\+(?!82)[1-9](?:[ -]?\d){7,14}$/;
     const contactError = "휴대폰 번호(예: 010-0000-0000) 또는 영문을 포함한 카카오톡 ID 4~20자를 적어 주세요.";
     const autoFillError = "자동 입력된 항목을 비웠습니다. 아직 접수되지 않았습니다. 입력 내용을 확인하고 다시 신청해 주세요.";
-    const timeoutError = "응답 시간이 초과되어 접수 여부를 확인하지 못했습니다. 잠시 뒤 다시 시도해 주세요.";
+    const timeoutError = "응답 시간이 지나 접수 여부를 확인하지 못했습니다. 중복 신청을 피하려면 카카오톡으로 먼저 확인해 주세요.";
     var emailField = form.elements.email;
     var optIns = [form.elements.promotion, form.elements.marketing];
     var more = form.querySelector(".form-more");
-    var emailShape = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@(?:[a-z0-9-]+\.)+[a-z]{2,}$/i;
+    var emailShape = /^(?=.{1,64}@)[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i;
     fields.splice(3, 0, emailField);
 
     function problem(input) {
@@ -448,6 +449,7 @@
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(data),
+          credentials: "omit",
           signal: abort.signal
         });
         if (response.status === 429) {
@@ -469,7 +471,7 @@
         }
       } catch (err) {
         error = err?.name === "AbortError" || err?.name === "TimeoutError"
-          ? timeoutError : "접수 여부를 확인하지 못했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.";
+          ? timeoutError : "접수 여부를 확인하지 못했습니다. 인터넷 연결을 확인한 뒤 카카오톡으로 접수 여부를 문의해 주세요.";
       } finally {
         clearTimeout(timer);
         sending = false;

@@ -63,7 +63,13 @@ function checkBusinessInfo() {
     for (const term of [BASIC_OFFER, REVIEW]) if (!text.includes(term)) problems.add(file, `상품 조건 누락: ${term}`);
     if (file !== "privacy.html" && !text.includes(HOSTING)) problems.add(file, "기본 호스팅과 도메인 갱신비 안내가 없습니다.");
   }
+  const calculator = texts.get("calculator/index.html") ?? "";
+  for (const term of [BASIC_OFFER, HOSTING, `name="fee" value="${BASIC.price}" checked`,
+                      `name="fee" value="${BASIC.regularPrice}"`, 'href="/#diagnosis"']) {
+    if (!calculator.includes(term)) problems.add("calculator/index.html", `유지비 계산기 요금·조건·링크 확인: ${term}`);
+  }
   const llms = texts.get("llms.txt") ?? "";
+  if (!llms.includes(pageUrl("calculator/index.html"))) problems.add("llms.txt", "유지비 계산기 주소가 없습니다.");
   for (const term of [config.openingDate, config.address, config.taxType, pageUrl(ENGLISH)]) {
     if (term && !llms.includes(term)) problems.add("llms.txt", `사업자 정보 또는 영문 주소 누락: ${term}`);
   }

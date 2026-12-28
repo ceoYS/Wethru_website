@@ -753,20 +753,20 @@ style: cases/cases.css
     <div class="sec-head sec-head--center">
       <p class="kicker"><span class="sec-num">06</span> 3자 비교</p>
       <h2 id="compare-title">매달 내는 돈이 있다면<br>무엇을 받고 계신가요?</h2>
-      <p class="lead">가격에 포함된 작업부터 약정, 원본 소유권까지 세 가지 방식을 나란히 비교해 보세요.</p>
+      <p class="lead">원고 한 편, 홈페이지 제작, 매달 맡기는 운영은 비용을 매기는 기준이 다릅니다. 견적서에서 어떤 일을 어디까지 맡길 수 있는지 확인해 보세요.</p>
     </div>
     <div class="compare-cta">
       <a class="btn btn-primary" href="#diagnosis">무료 진단 1장 신청</a>
     </div>
     <div class="comparison">
       <table class="cmp-table">
-        <caption class="sr-only">원고 단건 마켓, WeThru, 고액 대행사 3자 비교표</caption>
+        <caption class="sr-only">원고 단건 예시, WeThru, 월 대행 예시 3자 비교표</caption>
         <thead>
           <tr>
             <th scope="col">비교 항목</th>
-            <th scope="col">원고 단건 마켓</th>
+            <th scope="col">원고 단건 예시</th>
             <th scope="col" class="col-wethru">WeThru</th>
-            <th scope="col">고액 대행사</th>
+            <th scope="col">월 대행 예시</th>
           </tr>
         </thead>
         <tbody>
@@ -791,24 +791,24 @@ style: cases/cases.css
           <tr>
             <th scope="row">문의·상담 연결</th>
             <td>포함되지 않음</td>
-            <td class="col-wethru">예상 견적 범위 시뮬레이터, 네이버 예약·톡톡 연결</td>
+            <td class="col-wethru">기본형부터 네이버 예약·톡톡 연결, 전환형은 예상 견적 범위 시뮬레이터 포함</td>
             <td>별도 견적</td>
           </tr>
           <tr>
             <th scope="row">AI·검색 설정</th>
             <td>포함되지 않음</td>
-            <td class="col-wethru">검색엔진용 메타태그·사이트맵 설정, 지도 3곳 월 1회 점검, 월말 핵심 10문항 캡처 1장</td>
+            <td class="col-wethru">제작 시 메타태그·사이트맵 설정. 월간 운영을 선택하면 지도 3곳 월 1회 점검과 월말 핵심 10문항 캡처 1장 포함</td>
             <td>제공</td>
           </tr>
           <tr>
             <th scope="row">비용·약정</th>
             <td>건당 결제</td>
             <td class="col-wethru">1회 제작, 월간 운영은 선택 · 무약정(다음 결제일 전 언제든 해지)</td>
-            <td>월 결제, 장기 약정 다수</td>
+            <td>월 결제, 최소 계약 기간 확인</td>
           </tr>
           <tr>
             <th scope="row">원본·계정 소유권</th>
-            <td>원고는 고객 소유</td>
+            <td>저작권 양도 범위 확인</td>
             <td class="col-wethru">계정·도메인·원본은 모두 대표님 소유</td>
             <td>계약에 따라 다름</td>
           </tr>
@@ -818,7 +818,7 @@ style: cases/cases.css
     <div class="compare-foot">
       <a class="link-arrow" href="quote/index.html">견적 범위 시뮬레이터 데모 보기 →</a>
       <p><a class="link-arrow" href="#diagnosis">무료 진단 1장으로 필요한 작업 확인하기 →</a></p>
-      <p class="notice">* 비교 대상 요금은 2026-12-23 공개 페이지 기준입니다. 실제 견적·조건은 업체마다 다릅니다.</p>
+      <p class="notice">원고·월 대행 요금은 2026년 12월 23일에 확인한 공개 요금 예시입니다. 실제 견적과 조건은 업체마다 다릅니다. <a class="link-underline" href="blog/kmong-vs-agency-aeo-content.html">원고와 월 대행의 차이 읽기</a></p>
     </div>
   </div>
 </section>
@@ -903,7 +903,10 @@ style: cases/cases.css
         </div>
       </details>
     </div>
-    <div class="pricing-calc"><a class="btn btn-secondary" href="estimate/index.html">내 조건으로 예상 견적 확인하기 →</a></div>
+    <div class="pricing-calc">
+      <a class="btn btn-secondary" href="estimate/index.html">내 조건으로 예상 견적 확인하기 →</a>
+      <a class="btn btn-secondary" href="calculator/index.html">홈페이지 3년 유지비 비교하기 →</a>
+    </div>
     <div class="pricing-foot">
       <a class="report-link" href="#report">월간 운영 보고서 미리보기 ↑</a>
       <ul class="pricing-key">
@@ -1169,7 +1172,7 @@ style: cases/cases.css
         </div>
 {{#if form}}{{else}}        <p class="form-note">미리보기 화면입니다. 입력하신 정보는 전송되지 않습니다.</p>
 {{/if}}        <button class="btn btn-primary btn-block" type="submit" data-sending="보내는 중입니다…" disabled>무료 진단 1장 신청</button>
-        <p class="form-fail" role="alert" tabindex="-1" hidden><span data-failure>전송하지 못했습니다. 잠시 뒤 다시 눌러 주세요.</span> 계속 안 되면 <a href="{{kakaoChat}}" target="_blank" rel="noopener">카카오톡으로 문의</a>해 주세요.</p>
+        <p class="form-fail" role="alert" tabindex="-1" hidden><span data-failure>전송하지 못했습니다. 잠시 뒤 다시 눌러 주세요.</span> <a href="{{kakaoChat}}" target="_blank" rel="noopener">카카오톡으로 문의하기 →</a></p>
         <p class="form-success" role="status" tabindex="-1" data-live="신청을 받았습니다. 접수 확인 메일이 오지 않아도 다시 신청할 필요는 없습니다. 진단 1장은 영업일 기준 24시간 안에 보내 드립니다(주말·공휴일 제외). 다만 이번 주 3곳이 이미 찼거나 인테리어가 아닌 업종이면, 보내 드릴 날짜나 가능 여부를 먼저 알려 드립니다." hidden>{{#if form}}{{else}}입력 확인을 마쳤습니다. 미리보기에서는 신청 정보가 전송되지 않습니다. 상담은 <a href="{{kakaoChat}}" target="_blank" rel="noopener">카카오톡으로 문의</a>해 주세요.{{/if}}</p>
         <p class="form-more" hidden>기다리시는 동안 직접 확인해 보실 수 있는 <a href="blog/local-conversion-checklist.html">점검표</a>도 있습니다.</p>
       </form>

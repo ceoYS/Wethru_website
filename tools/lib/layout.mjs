@@ -15,6 +15,7 @@ const FOOTER_MENU = [
   ["index.html#pricing", "요금표"],
   ["quote/index.html", "견적기"],
   ["support/index.html", "정부지원사업 찾기"],
+  ["calculator/index.html", "유지비 계산기"],
   ["business-plan/index.html", "사업계획서·IR"],
   ["blog/index.html", "블로그"],
   ["about/index.html", "회사 소개"],

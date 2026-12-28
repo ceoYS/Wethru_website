@@ -315,6 +315,17 @@ test("IPv6는 주소 뒤쪽을 바꿔도 같은 곳으로 센다", async () => {
   assert.deepEqual(keys, ["2001:db8:1:2", "2001:db8:1:2", "2001:db8:1:3"]);
 });
 
+test("IPv6의 0이 앞부분부터 생략된 경우도 /64 기준으로 묶는다", async () => {
+  const keys = [];
+  const env = makeEnv({ RATE_LIMITER: { limit: async ({ key }) => { keys.push(key); return { success: true }; } } });
+  for (const ip of ["2001:db8::1", "2001:0DB8:0000:0:1::2", "2001:db8:0:1::1"]) {
+    const request = post(VALID);
+    request.headers.set("CF-Connecting-IP", ip);
+    await worker.fetch(request, env);
+  }
+  assert.deepEqual(keys, ["2001:db8:0:0", "2001:db8:0:0", "2001:db8:0:1"]);
+});
+
 test("허용 목록에 주소 끝 빗금이 붙어 있어도 같은 사이트로 본다", async () => {
   const env = makeEnv({ ALLOWED_ORIGINS: "https://wethru.com/ , https://www.wethru.com//" });
   const response = await worker.fetch(post(VALID, { origin: "https://wethru.com" }), env);
@@ -648,4 +659,19 @@ test("영문 문의도 출처, 요청 제한 및 운영자 발송 실패에 따�
   const response = await quiet(() => worker.fetch(post(INQUIRY), broken), []);
   assert.equal(response.status, 502);
   assert.equal((await response.json()).ok, false);
+});
+
+test("두 폼 모두 회신 불가능한 이메일은 거절하고 하위 도메인과 + 태그는 허용한다", async () => {
+  for (const form of [VALID, INQUIRY]) {
+    const env = makeEnv();
+    for (const email of [".name@example.com", "name.@example.com", "a..b@example.com",
+      "a@-host.example", "a@host-.example", "a".repeat(65) + "@example.com", "a@" + "x".repeat(64) + ".com"]) {
+      const { response } = await send(env, { ...form, email });
+      assert.equal(response.status, 400, email);
+      assert.equal((await response.json()).field, "email");
+    }
+    assert.equal(env.sent.length + env.replies.length, 0);
+    const { response } = await send(env, { ...form, email: "a.b+quote@my-brand.example.org" });
+    assert.equal(response.status, 200);
+  }
 });

@@ -31,7 +31,7 @@ const SERVICES = new Map([
 const KAKAO_ID = /^(?=.*[a-z])[a-z0-9._-]{4,20}$/i;
 const KOREAN_MOBILE = /^(?:0|\+82[ -]?(?:\(0\)[ -]?)?)1(?:0[ -]?\d{4}|[16789][ -]?\d{3,4})[ -]?\d{4}$/;
 const INTERNATIONAL_PHONE = /^\+(?!82)[1-9](?:[ -]?\d){7,14}$/;
-const EMAIL_SHAPE = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@(?:[a-z0-9-]+\.)+[a-z]{2,}$/i;
+const EMAIL_SHAPE = /^(?=.{1,64}@)[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i;
 
 export default {
   async fetch(request, env, ctx) {
@@ -182,7 +182,13 @@ function matchOrigin(origin, allowed) {
 /** 같은 곳에서 연달아 보내는지 셀 때 쓰는 값. IPv6는 주소 뒤쪽을 바꿔 가며 보낼 수 있어 앞 64비트만 씁니다. */
 function rateKey(ip) {
   if (!ip) return "unknown";
-  return ip.includes(":") ? ip.split(":").slice(0, 4).join(":") : ip;
+  if (!ip.includes(":")) return ip;
+  // 생략된 0을 먼저 채워야 같은 /64에 속한 축약 주소도 같은 키를 씁니다.
+  const [start, end] = ip.split("::");
+  const left = start ? start.split(":") : [];
+  const right = end ? end.split(":") : [];
+  const groups = left.concat(Array(Math.max(0, 8 - left.length - right.length)).fill("0"), right);
+  return groups.slice(0, 4).map(group => parseInt(group, 16).toString(16)).join(":");
 }
 
 function corsHeaders(origin) {

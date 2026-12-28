@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 360 188" width="360" height="188" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <radialGradient id="guides">
+      <stop stop-color="#74afff" stop-opacity=".33"/>
+      <stop offset="1" stop-color="#74afff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="case" x2=".8" y2="1">
+      <stop stop-color="#254066"/>
+      <stop offset="1" stop-color="#101d30"/>
+    </linearGradient>
+    <linearGradient id="columns" x2="0" y2="1">
+      <stop stop-color="#4c8ae1"/>
+      <stop offset="1" stop-color="#182b49"/>
+    </linearGradient>
+    <g id="key" stroke="#7497c5" stroke-width=".9">
+      <rect x="2" y="2" width="18" height="12" rx="3" fill="#101d30"/>
+      <rect width="18" height="12" rx="3" fill="#2e496d"/>
+    </g>
+    <g id="row">
+      <use xlink:href="#key"/>
+      <use xlink:href="#key" x="21.5"/>
+      <use xlink:href="#key" x="43"/>
+    </g>
+    <g id="operator" stroke="#94c4ff">
+      <rect x="2" y="2" width="18" height="12" rx="3" fill="#3062a2"/>
+      <rect width="18" height="12" rx="3" fill="#74afff"/>
+    </g>
+  </defs>
+
+  <path stroke="url(#guides)" stroke-width=".8" d="M-34 70 237 217 M-34 48 255 205 M-34 26 281 197 M-34 4 306 189 M-12-6 345 188 M28-6 385 188 M68-6 425 188 M108-6 425 166 M148-6 425 145 M188-6 425 123 M228-6 425 101 M-32 120 221-17 M-32 142 261-17 M-32 164 301-17 M-32 186 341-17 M-32 208 381-17 M8 208 381 5 M48 208 381 27 M88 208 381 49 M128 208 381 71 M168 208 381 93"/>
+  <g stroke="#5082bf" stroke-width=".8">
+    <path opacity=".4" d="m12 105 161-87m-71 149 169-92m-103 82 171-93M13 81l176 96"/>
+    <path stroke-dasharray="2 4" d="M218 113V80m41-10V37m41-14V9M65 74V32l38-21m88 128v28"/>
+    <path d="M59 32h12m-6-6v12m265 25h10m-5-5v10M181 162h10m-5-5v10"/>
+  </g>
+
+  <g transform="translate(10 5)" stroke="#74afff">
+    <path fill="url(#columns)" d="M190 109v23l18 10 18-10v-23zM231 66v44l18 10 18-10V66zM272 26v62l18 10 18-10V26z"/>
+    <path fill="#11223c" opacity=".73" d="M208 119v23l18-10v-23zM249 76v44l18-10V66zM290 36v62l18-10V26z"/>
+    <path fill="#76b2ff" stroke="#b2d5ff" d="m190 109 18-10 18 10-18 10zm41-43 18-10 18 10-18 10zm41-40 18-10 18 10-18 10z"/>
+  </g>
+
+  <g transform="matrix(.92 .5 -.92 .5 141 32)">
+    <path fill="#0e192b" stroke="#6693c9" d="m98 2 11 11q2 2 2 6v104q0 8-8 8H19q-4 0-6-2L2 118Z"/>
+    <path stroke="#4a72a0" d="m98 118 11 11M107 92V75m-5 14V72"/>
+    <rect width="100" height="120" rx="8" fill="url(#case)" stroke="#93bbef" stroke-width="1.4"/>
+    <rect x="8" y="8" width="84" height="28" rx="4" fill="#081323" stroke="#628fc4"/>
+    <path stroke="#345475" stroke-width="2" d="M13 11h73q3 0 3 3v18"/>
+    <path stroke="#8fc2ff" stroke-width="2.4" d="M75 15h7m2 2v10m-2 2h-7m-2-2V17"/>
+    <path stroke="#5684c1" d="M15 16h4m2 0h4m2 0h4"/>
+    <use xlink:href="#row" x="8" y="43"/>
+    <use xlink:href="#row" x="8" y="61"/>
+    <use xlink:href="#row" x="8" y="79"/>
+    <use xlink:href="#row" x="8" y="97"/>
+    <use xlink:href="#key" x="72.5" y="43"/>
+    <use xlink:href="#key" x="72.5" y="61"/>
+    <use xlink:href="#operator" x="72.5" y="79"/>
+    <use xlink:href="#operator" x="72.5" y="97"/>
+    <path stroke="#c4dfff" stroke-width="1.8" d="m79 46.5 5 5m0-5-5 5m-1 15.5h7"/>
+    <path stroke="#0a2749" stroke-width="2" d="M78 85h7m-3.5-3.5v7M78 101h7m-7 4h7"/>
+  </g>
+</svg>

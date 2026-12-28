@@ -16,7 +16,7 @@
   if (!form || !form.dataset.endpoint) return;
   const { org, email, service, concern, consent, blank } = form.elements;
   const fields = [org, email, service, concern, consent];
-  const emailFormat = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@(?:[a-z0-9-]+\.)+[a-z]{2,}$/i;
+  const emailFormat = /^(?=.{1,64}@)[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i;
   const required = {
     org: "Enter your brand or company name.",
     email: "Enter an email address where we can reach you.",

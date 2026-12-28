@@ -1036,7 +1036,7 @@ body:has(.concept-view[open]) { overflow: hidden; }
   .tier-points { padding-left: 14px; }
   .tier-cond { margin-top: 4px; }
 }
-.pricing-calc { margin-top: 24px; text-align: center; }
+.pricing-calc { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
 .pricing-foot { margin-top: 24px; display: flex; flex-direction: column; gap: 10px; align-items: center; }
 /* Three key terms stay visible; the full conditions sit in the accordion below them. */
 .pricing-key, .pricing-terms { width: min(100%, 700px); text-align: left; }
