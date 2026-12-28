@@ -9,6 +9,7 @@ const BANNED = [
   ...["interior.wethru.com", "plan.wethru.com", "profile.wethru.com", "pages.dev", "nitual", "나이츄얼"],
   ...["일반과세", "간이과세", "content-map", "클로드", "Claude"],
   "준비 작업", // 상품 이름은 "기초 공사"로 통일
+  "VAT", // 화면 표기는 "부가세"로 통일
 ];
 // 로고에 넣었다가 안드로이드에서 지글거려 뺀 스타일입니다.
 const BANNED_STYLES = ["drop-shadow"];

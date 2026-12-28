@@ -12,7 +12,7 @@ const CTA = {
   },
   pricing: {
     title: "얼마에 어디까지 해 주는지 먼저 보세요.",
-    text: "기본형 79만&nbsp;원, 전환형 199만&nbsp;원, 월간 운영 59만&nbsp;원의 작업 범위를 나란히 적었습니다. VAT 별도입니다.",
+    text: "기본형 79만&nbsp;원, 전환형 199만&nbsp;원, 월간 운영 59만&nbsp;원의 작업 범위를 나란히 적었습니다. 부가세 별도입니다.",
     href: "../index.html#pricing",
     button: "요금표 보기",
   },

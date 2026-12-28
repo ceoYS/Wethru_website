@@ -86,7 +86,7 @@
     const pyeong = Number(size.value);
     const amount = range(pyeong, scope.rates[gradeInput.value]);
     const period = scope.weeks(pyeong) + "주 안팎";
-    const tax = vat.checked ? "VAT 10% 포함" : "VAT 별도";
+    const tax = vat.checked ? "부가세 10% 포함" : "부가세 별도";
     const condition = [pyeong + "평", scopeInput.labels[0].textContent, gradeInput.labels[0].textContent + " 자재"].join(" · ");
     byId("estimate-example").textContent = grades[gradeInput.value];
     byId("estimate-range").textContent = amount;
