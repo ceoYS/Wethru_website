@@ -248,8 +248,11 @@ p { text-wrap: pretty; }
 .sec { padding: var(--section-y) 0; position: relative; background: var(--bg); }
 .sec--alt { background: var(--bg-alt); }
 
-.sec, .hero, .sec-anchor, .article-head { scroll-margin-top: 88px; }
+.sec, .hero, .sec-anchor, .article-head, #terms { scroll-margin-top: 88px; }
 .sec-anchor { display: block; height: 0; }
+
+/* A smooth scroll would keep the old destination when the webfont reflows the policy above the terms. */
+html:has(#terms:target) { scroll-behavior: auto; }
 
 /* A fine grid marks out the 88px steps on the timeline. */
 .grid-bg { position: relative; isolation: isolate; overflow: hidden; }
