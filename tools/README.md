@@ -4,8 +4,8 @@
 
 | 명령 | 결과 |
 | --- | --- |
-| `node tools/build-site.mjs` | 미리보기용. 40쪽 모두 `noindex, nofollow` |
-| `ALLOW_INDEX=1 node tools/build-site.mjs` | 실배포용. 40쪽 모두 `index, follow`. 빈칸이 하나라도 있으면 목록을 보여 주고 멈춤 |
+| `node tools/build-site.mjs` | 미리보기용. 41쪽 모두 `noindex, nofollow` |
+| `ALLOW_INDEX=1 node tools/build-site.mjs` | 실배포용. 41쪽 모두 `index, follow`. 빈칸이 하나라도 있으면 목록을 보여 주고 멈춤 |
 | `node tools/check-site.mjs` | `dist/` 검사. JSON-LD, 내부 링크, sitemap, 금지 문구 |
 | `tools/deploy-preview.sh` | 미리보기 빌드·검사를 통과하면 wethru-v5-preview에 배포 |
 
