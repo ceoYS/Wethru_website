@@ -47,7 +47,8 @@ related: interior-quote-compare.html | 함께 읽을 글에 보일 문구
 ```
 
 `category`는 `interior`, `cost`, `guide`, `cta`는 `diagnosis`, `pricing` 중에서 고릅니다. 더 넣을 수 있는 항목은
-`kicker`(글 위 분류 문구), `summary`(목록 카드 문구가 설명과 다를 때), `updated`(고친 날짜)입니다.
+`kicker`(글 위 분류 문구), `summary`(목록 카드 문구가 설명과 다를 때), `updated`(고친 날짜),
+`schema`(JSON-LD 글 종류. `BlogPosting` 또는 `Article`, 비우면 `Article`)입니다.
 
 ## 미리보기 배포
 

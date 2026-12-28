@@ -41,11 +41,11 @@ export function pageGraph(file, { schema, title, description, crumb }) {
   ];
 }
 
-export function postGraph(file, { title, description, date, updated = date }, faq) {
+export function postGraph(file, { schema = "Article", title, description, date, updated = date }, faq) {
   const url = pageUrl(file);
   return [
     {
-      "@type": "Article",
+      "@type": schema,
       "@id": `${url}#article`,
       headline: title,
       description,

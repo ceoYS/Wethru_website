@@ -25,6 +25,7 @@ export function checkPost(meta, fail) {
     if (!(name in CATEGORIES)) fail(`category는 ${Object.keys(CATEGORIES).join(", ")} 중에서 적습니다: ${name || "없음"}`);
   }
   if (!(meta.cta in CTA)) fail(`cta는 ${Object.keys(CTA).join(" 또는 ")}로 적습니다: ${meta.cta ?? "없음"}`);
+  if (!["Article", "BlogPosting"].includes(meta.schema ?? "Article")) fail(`schema는 Article 또는 BlogPosting으로 적습니다: ${meta.schema}`);
   if (!meta.related.length) fail("related(함께 읽을 글)가 없습니다.");
   for (const line of meta.related) if (!line.includes(" | ")) fail(`related는 "주소 | 보일 문구"로 적습니다: ${line}`);
 }
