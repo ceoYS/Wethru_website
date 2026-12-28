@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import worker from "../src/index.js";
+import worker, { ReplyGuard } from "../src/index.js";
+import { displayName } from "../src/auto-reply.js";
 
 const URL_ = "https://wethru-diagnosis-form.example.workers.dev/";
 const SITE = "https://wethru-v5-preview.pages.dev";
@@ -13,10 +14,42 @@ const VALID = {
   consent: true,
 };
 
-function makeEnv(overrides = {}) {
+/** Durable Object 저장소를 흉내 냅니다. 잠금 코드는 실제 ReplyGuard를 씁니다. */
+function makeGuards() {
+  const guards = new Map();
+  return {
+    guards,
+    REPLY_GUARD: {
+      idFromName: (name) => name,
+      get: (name) => {
+        if (!guards.has(name)) {
+          const map = new Map();
+          guards.set(name, {
+            map,
+            alarm: null,
+            get: async (key) => map.get(key),
+            put: async (key, value) => { map.set(key, value); },
+            setAlarm: async function (time) { this.alarm = time; },
+            deleteAlarm: async function () { this.alarm = null; },
+            deleteAll: async () => { map.clear(); },
+          });
+        }
+        const guard = new ReplyGuard({ storage: guards.get(name) });
+        return { fetch: (url, init) => guard.fetch(new Request(url, init)) };
+      },
+    },
+  };
+}
+
+function makeEnv({ resend = () => Response.json({ id: "test" }), ...overrides } = {}) {
   const sent = [];
   return {
     sent,
+    replies: [],
+    resend,
+    ...makeGuards(),
+    RESEND_API_KEY: "re_test",
+    REPLY_TO: "ceo@wethru.com",
     EMAIL: { send: async (message) => { sent.push(message); return { messageId: "test" }; } },
     MAIL_TO: "owner@example.com",
     MAIL_FROM: "diagnosis@wethru.com",
@@ -30,6 +63,34 @@ function post(body, { origin = SITE, type = "application/json", raw } = {}) {
   if (origin) headers.Origin = origin;
   if (type) headers["Content-Type"] = type;
   return new Request(URL_, { method: "POST", headers, body: raw ?? JSON.stringify(body) });
+}
+
+/** 신청 한 건을 보내고, 응답 뒤에 이어지는 자동 회신까지 기다립니다. Resend로 나가는 요청은 가로챕니다. */
+async function send(env, body) {
+  const pending = [];
+  const original = globalThis.fetch;
+  globalThis.fetch = async (url, init) => {
+    env.replies.push({ url, headers: init.headers, body: JSON.parse(init.body) });
+    return env.resend();
+  };
+  try {
+    const response = await worker.fetch(post(body), env, { waitUntil: (promise) => pending.push(promise) });
+    await Promise.all(pending);
+    return { response };
+  } finally {
+    globalThis.fetch = original;
+  }
+}
+
+/** 일부러 실패시키는 동안 콘솔에 찍히는 기록을 모읍니다. */
+async function quiet(run, logged = []) {
+  const { error, warn } = console;
+  console.error = console.warn = (...args) => logged.push(args.join(" "));
+  try {
+    return await run();
+  } finally {
+    Object.assign(console, { error, warn });
+  }
 }
 
 test("올바른 신청은 받는 주소 한 곳으로 메일을 보낸다", async () => {
@@ -139,7 +200,7 @@ test("줄바꿈을 넣어도 메일 제목과 본문 줄이 깨지지 않는다"
   const mail = env.sent[0];
   assert.doesNotMatch(mail.subject, /[\r\n\u2028]|Bcc/);
   assert.match(mail.text, /업체명·지역: 가게 Bcc: someone@example.com 끝\n/);
-  assert.equal(mail.text.split("\n").length, 10);
+  assert.equal(mail.text.split("\n").length, 13);
   assert.match(mail.text, /연락처: a b c/);
   assert.deepEqual(Object.keys(mail).sort(), ["from", "subject", "text", "to"]);
 });
@@ -281,4 +342,227 @@ test("답에 신청 내용을 되돌려 보내지 않는다", async () => {
   const response = await worker.fetch(post({ ...VALID, org: "<script>alert(1)</script>" }), env);
   const text = await response.text();
   assert.equal(text, '{"ok":true}');
+});
+
+/* ---------- 광고성 정보 수신 동의 ---------- */
+
+test("광고성 정보 수신 동의 여부와 시각을 접수 알림 메일에 적는다", async () => {
+  const before = Math.floor(Date.now() / 1000) * 1000;
+  const yes = makeEnv();
+  const agreed = await send(yes, { ...VALID, email: "guest@example.com", marketing: true });
+  assert.equal(agreed.response.status, 200);
+  assert.deepEqual(await agreed.response.json(), { ok: true, marketing: true });
+  assert.match(yes.sent[0].text, /이메일: guest@example\.com\n/);
+  assert.match(yes.sent[0].text, /광고성 정보 수신 동의\(선택, 새 점검 글·운영 안내 메일\): true\n/);
+  const stamp = yes.sent[0].text.match(/광고성 정보 동의 시각: (\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\+09:00)\n/)[1];
+  assert.ok(Date.parse(stamp) >= before && Date.parse(stamp) <= Date.now(), stamp);
+
+  // 체크하지 않았거나, 값이 없거나, true가 아닌 값이면 동의로 적지 않는다
+  for (const marketing of [false, undefined, "true", 1, null]) {
+    const no = makeEnv();
+    const { response } = await send(no, { ...VALID, email: "guest@example.com", marketing });
+    assert.deepEqual(await response.json(), { ok: true }, String(marketing));
+    assert.match(no.sent[0].text, /운영 안내 메일\): false\n광고성 정보 동의 시각: \(동의하지 않음\)\n/);
+  }
+});
+
+test("이메일은 없어도 접수하고, 잘못 적었거나 안내 메일에 동의했는데 비었으면 알려 준다", async () => {
+  const none = makeEnv();
+  assert.equal((await send(none, VALID)).response.status, 200);
+  assert.match(none.sent[0].text, /이메일: \(적지 않음\)/);
+
+  for (const email of ["guest", "guest@", "guest@naver", "a@b.com, c@d.com", "A <a@b.com>", "a@b.com;c@d.com", "가게@naver.com", "a b@naver.com"]) {
+    const env = makeEnv();
+    const { response } = await send(env, { ...VALID, email });
+    assert.equal(response.status, 400, email);
+    assert.deepEqual(await response.json(), { ok: false, error: "invalid", field: "email" });
+    assert.equal(env.sent.length + env.replies.length, 0);
+  }
+
+  const env = makeEnv();
+  const { response } = await send(env, { ...VALID, marketing: true });
+  assert.deepEqual(await response.json(), { ok: false, error: "required", field: "email" });
+  assert.equal(env.sent.length, 0);
+});
+
+/* ---------- 접수 확인 메일 (자동 회신) ---------- */
+
+test("신청자에게 접수 확인 메일을 한 통 보낸다", async () => {
+  const env = makeEnv();
+  const { response } = await send(env, { ...VALID, email: "guest@example.com" });
+  assert.equal(response.status, 200);
+  assert.equal(env.sent.length, 1);
+  assert.equal(env.replies.length, 1);
+  const { url, headers, body } = env.replies[0];
+  assert.equal(url, "https://api.resend.com/emails");
+  assert.equal(headers.Authorization, "Bearer re_test");
+  assert.ok(headers["User-Agent"]);
+  assert.equal(body.from, "위쓰루 <diagnosis@wethru.com>");
+  assert.deepEqual(body.to, ["guest@example.com"]);
+  assert.equal(body.reply_to, "ceo@wethru.com");
+  assert.equal(body.subject, "[위쓰루] 무료 진단 1장 접수 확인 (○○인테리어)");
+  assert.deepEqual(body.text.split("\n").filter(Boolean), [
+    "○○인테리어 무료 진단 1장 신청이 정상 접수되었습니다.",
+    "영업일 기준 24시간 안에 ceo@wethru.com에서 보내드립니다.",
+    "기다리시는 동안 직접 먼저 확인해 보실 수 있는 점검표입니다: https://wethru.com/blog/local-conversion-checklist.html",
+    "영업 전화는 드리지 않습니다. 신청 내용 수정이 필요하면 이 메일에 바로 답장해 주세요.",
+    "보내는 곳: 위쓰루 / ceo@wethru.com",
+  ]);
+  assert.equal(body.html, undefined);
+  assert.equal(body.cc ?? body.bcc, undefined);
+  // 접수 사실만 알리는 메일이어야 한다. 가격·할인·상품 문구가 들어가면 광고가 된다
+  assert.doesNotMatch(body.text + body.subject, /\d+만|원|할인|가격|요금|견적|이벤트|기본형|전환형|월간|혜택|마감/);
+  // 신청자가 적은 연락처와 고민은 싣지 않는다
+  for (const value of [VALID.contact, VALID.concern]) assert.ok(!body.text.includes(value));
+});
+
+test("숨긴 칸이 채워진 요청에는 자동 회신도 보내지 않는다", async () => {
+  const env = makeEnv();
+  for (const blank of ["x", 1, 0, true, false, ["x"], { a: 1 }]) {
+    const { response } = await quiet(() => send(env, { ...VALID, email: "guest@example.com", marketing: true, blank }));
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), { ok: true });
+    assert.equal(env.sent.length, 0, JSON.stringify(blank));
+    assert.equal(env.replies.length, 0, JSON.stringify(blank));
+  }
+});
+
+test("같은 이메일에는 1시간 안에 한 번만 보내고, 접수 알림은 매번 보낸다", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-12-28T05:00:00Z") });
+  const env = makeEnv();
+  await send(env, { ...VALID, email: "guest@example.com" });
+  await send(env, { ...VALID, email: "Guest@Example.com" });
+  t.mock.timers.tick(59 * 60 * 1000);
+  await send(env, { ...VALID, email: "guest@example.com" });
+  assert.equal(env.replies.length, 1);
+  assert.equal(env.sent.length, 3);
+  await send(env, { ...VALID, email: "other@example.com" });
+  assert.equal(env.replies.length, 2);
+  t.mock.timers.tick(60 * 1000);
+  await send(env, { ...VALID, email: "guest@example.com" });
+  assert.equal(env.replies.length, 3);
+  // 잠금에는 메일 주소가 남지 않는다
+  assert.deepEqual([...env.guards.get("total").map.keys()], ["sent"]);
+  env.guards.delete("total");
+  for (const [name, storage] of env.guards) {
+    assert.match(name, /^[0-9a-f]{64}$/);
+    assert.deepEqual([...storage.map.keys()], ["until"]);
+  }
+});
+
+test("1시간이 지나면 잠금 기록을 지운다", async () => {
+  const env = makeEnv();
+  await send(env, { ...VALID, email: "guest@example.com" });
+  const [storage] = env.guards.values();
+  assert.ok(storage.alarm > Date.now() + 59 * 60 * 1000 && storage.alarm <= Date.now() + 60 * 60 * 1000);
+  await new ReplyGuard({ storage }).alarm();
+  assert.equal(storage.map.size, 0);
+});
+
+test("거절당한 메일은 다시 신청하면 보내고, 응답을 못 받은 메일은 다시 보내지 않는다", async () => {
+  const refused = makeEnv({ resend: () => new Response("{}", { status: 429 }) });
+  const logged = [];
+  await quiet(async () => {
+    const { response } = await send(refused, { ...VALID, email: "guest@example.com" });
+    assert.equal(response.status, 200);
+    await send(refused, { ...VALID, email: "guest@example.com" });
+  }, logged);
+  assert.equal(refused.replies.length, 2);
+  assert.equal(refused.sent.length, 2);
+
+  const lost = makeEnv({ resend: () => { throw new DOMException("guest@example.com", "TimeoutError"); } });
+  await quiet(async () => {
+    const { response } = await send(lost, { ...VALID, email: "guest@example.com" });
+    assert.equal(response.status, 200);
+    await send(lost, { ...VALID, email: "guest@example.com" });
+  }, logged);
+  assert.equal(lost.replies.length, 1);
+
+  const broken = makeEnv({ resend: () => new Response("", { status: 504 }) });
+  await quiet(async () => {
+    await send(broken, { ...VALID, email: "guest@example.com" });
+    await send(broken, { ...VALID, email: "guest@example.com" });
+  }, logged);
+  assert.equal(broken.replies.length, 1);
+  assert.match(logged.join("\n"), /429/);
+  assert.match(logged.join("\n"), /TimeoutError/);
+  for (const value of ["guest@example.com", VALID.org, VALID.contact]) assert.ok(!logged.join("\n").includes(value));
+});
+
+test("자동 회신은 하루 30통까지만 보내고, 넘어도 접수는 받는다", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-12-28T05:00:00Z") });
+  const env = makeEnv();
+  await quiet(async () => {
+    for (let i = 0; i < 35; i += 1) {
+      const { response } = await send(env, { ...VALID, email: `guest${i}@example.com` });
+      assert.equal(response.status, 200);
+    }
+    assert.equal(env.replies.length, 30);
+    assert.equal(env.sent.length, 35);
+    // 다음 날에는 다시 보내고, 한도 때문에 못 받은 주소도 막혀 있지 않다
+    t.mock.timers.tick(24 * 60 * 60 * 1000);
+    await send(env, { ...VALID, email: "guest34@example.com" });
+  });
+  assert.equal(env.replies.length, 31);
+});
+
+test("접수 알림이 실패하면 자동 회신도 보내지 않는다", async () => {
+  const env = makeEnv({ EMAIL: { send: async () => { throw new Error("down"); } } });
+  const { response } = await quiet(() => send(env, { ...VALID, email: "guest@example.com" }));
+  assert.equal(response.status, 502);
+  assert.equal(env.replies.length, 0);
+});
+
+test("자동 회신 설정이 빠졌으면 회신만 건너뛰고 접수는 그대로 된다", async () => {
+  for (const missing of ["RESEND_API_KEY", "REPLY_GUARD", "REPLY_TO"]) {
+    const env = makeEnv({ [missing]: undefined });
+    const { response } = await quiet(() => send(env, { ...VALID, email: "guest@example.com" }));
+    assert.equal(response.status, 200, missing);
+    assert.equal(env.sent.length, 1);
+    assert.equal(env.replies.length, 0);
+  }
+});
+
+test("상호만 꺼내고, 링크나 전화번호가 섞였으면 상호 없이 보낸다", async () => {
+  assert.equal(displayName("○○인테리어 · 서울 상도동"), "○○인테리어");
+  assert.equal(displayName("한결인테리어/상도동"), "한결인테리어");
+  assert.equal(displayName("한결 인테리어 - 상도동"), "한결 인테리어");
+  assert.equal(displayName("A-1 디자인, 부산"), "A-1 디자인");
+  assert.equal(displayName("한결인테리어 상도동"), "한결인테리어 상도동");
+  assert.equal(displayName("24시 설비 · 서울"), "24시 설비");
+  assert.equal(displayName("한결인테리어ㆍ상도동"), "한결인테리어");
+  assert.equal(displayName("㈜한결 · 서울"), "㈜한결");
+  assert.equal(displayName("ㅎ디자인 · 서울"), "ㅎ디자인");
+  assert.equal(displayName("A.C.E 인테리어"), "A.C.E 인테리어");
+  assert.equal(displayName("서울 상도동 · 한빛인테리어"), "한빛인테리어");
+  assert.equal(displayName("서울 가구 · 부산"), "서울 가구");
+  assert.equal(displayName("한빛가구 · 서울"), "한빛가구");
+  assert.equal(displayName("공간·집 · 서울 상도동"), "공간·집");
+  assert.equal(displayName("집/꾸밈 · 부산"), "집/꾸밈");
+  assert.equal(displayName("서울 상도동"), "");
+  for (const org of [
+    "당첨 https://spam.example · 서울",
+    "spam.example 확인",
+    "가게 · www.spam",
+    "문의 010-1234-5678",
+    "문의 01012345678 · 서울",
+    "me@spam.example",
+    "무료코인 카지노.com",
+    "카지노.한국 접속",
+    "대출문의 010)1234)5678",
+    "대출 010–1234–5678",
+    "대출 ０１０-１２３４-５６７８",
+    "spam。com 확인",
+    "bit．ly／abc",
+    "t\u200b.me",
+    "t.\ufe0fme",
+    "가".repeat(31),
+    "· /",
+  ]) assert.equal(displayName(org), "", org);
+
+  const env = makeEnv();
+  await send(env, { ...VALID, org: "http://spam.example", email: "guest@example.com" });
+  assert.equal(env.replies[0].body.subject, "[위쓰루] 무료 진단 1장 접수 확인");
+  assert.match(env.replies[0].body.text, /^무료 진단 1장 신청이 정상 접수되었습니다\.\n/);
+  assert.doesNotMatch(env.replies[0].body.text, /spam/);
 });

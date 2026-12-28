@@ -9,6 +9,7 @@
   "observability": { "enabled": false },
 
   // Cloudflare 메일 전송. 무료 요금제에서는 인증해 둔 받는 주소로만 보낼 수 있습니다.
+  // 신청자에게 가는 접수 확인 메일은 그래서 Resend로 보냅니다(src/auto-reply.js).
   "send_email": [{ "name": "EMAIL" }],
 
   // 같은 곳에서 1분에 5번 넘게 보내면 잠시 막습니다.
@@ -20,13 +21,21 @@
     }
   ],
 
+  // 같은 이메일로 접수 확인 메일을 1시간 안에 두 번 보내지 않게 막습니다.
+  "durable_objects": { "bindings": [{ "name": "REPLY_GUARD", "class_name": "ReplyGuard" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ReplyGuard"] }],
+
   "vars": {
     // 보내는 주소. wethru.com 주소여야 합니다.
     "MAIL_FROM": "diagnosis@wethru.com",
+    // 신청자가 접수 확인 메일에 답장하면 받을 주소.
+    "REPLY_TO": "ceo@wethru.com",
     // 폼을 둔 사이트 주소. "*."는 Pages 미리보기 주소(배포마다 앞 이름이 바뀜)를 허용합니다.
     "ALLOWED_ORIGINS": "https://wethru-v5-preview.pages.dev,https://*.wethru-v5-preview.pages.dev,https://wethru.com,https://www.wethru.com"
   }
 
   // 받는 주소(MAIL_TO)는 공개 저장소에 적지 않습니다. 아래 명령으로 따로 넣습니다.
   //   npx wrangler secret put MAIL_TO
+  // Resend 발송 키도 같은 방법으로 넣습니다. 넣기 전에는 자동 회신만 나가지 않습니다.
+  //   npx wrangler secret put RESEND_API_KEY
 }

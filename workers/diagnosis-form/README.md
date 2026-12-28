@@ -1,9 +1,13 @@
-# 무료 진단 신청 폼 → 접수 알림 메일
+# 무료 진단 신청 폼 → 접수 알림 메일 · 접수 확인 메일
 
-`v4/index.html`의 무료 진단 폼(`#diagnosis`)에서 보낸 신청을 메일 한 통으로 받는 Cloudflare Worker입니다.
-Worker는 신청 내용을 저장하지 않고, 인증해 둔 받는 주소 한 곳으로만 보냅니다. 월 고정비는 0원입니다(Workers 무료 요금제).
+`v4/index.html`의 무료 진단 폼(`#diagnosis`)에서 보낸 신청을 메일로 받는 Cloudflare Worker입니다. 메일은 두 가지입니다.
 
-2026-12-27에 1~7번을 마치고 **미리보기 사이트의 폼을 연결**했습니다. 미리보기 폼으로 보낸 시험 신청은 접수까지 약 7초 걸렸습니다(화면 제한 시간 30초).
+- **접수 알림** — 신청 내용을 인증해 둔 받는 주소 한 곳으로 보냅니다(Cloudflare 메일). 광고성 정보 수신 동의 여부(true/false)와 동의 시각도 여기에 적힙니다.
+- **접수 확인(자동 회신)** — 신청자가 이메일을 적었을 때만 신청자에게 한 통 보냅니다(Resend). 문안은 `src/auto-reply.js`에 있습니다.
+
+Worker는 신청 내용을 저장하지 않습니다. 월 고정비는 0원입니다(Workers·Resend 무료 요금제).
+
+2026-12-27에 아래 "연결 순서" 1~7번을 마치고 **미리보기 사이트의 폼을 연결**했습니다. 미리보기 폼으로 보낸 시험 신청은 접수까지 약 7초 걸렸습니다(화면 제한 시간 30초).
 지금부터 미리보기에서 신청하면 실제로 메일이 갑니다. wethru.com에는 아직 올리지 않았습니다.
 
 ## 연결 순서
@@ -33,6 +37,34 @@ Worker는 신청 내용을 저장하지 않고, 인증해 둔 받는 주소 한 
 6. **폼 연결** — `tools/site.config.json`의 `formEndpoint`에 3번 주소를 넣습니다. 빌드할 때 폼에 들어갑니다.
    주소가 들어가면 "미리보기 화면입니다" 문구가 사라지고 실제 접수·실패 안내가 나옵니다.
 7. **사이트 다시 올리기** — 1번과 6번이 모두 끝난 뒤에만 사이트를 다시 배포합니다.
+   폼의 칸이 바뀌었으면 **Worker를 먼저 다시 배포합니다**(`npx wrangler deploy`). Resend 키가 아직 없어도 그렇게 합니다.
+   예전 Worker는 이메일과 수신 동의를 메일에 적지 않고 접수됐다고만 답합니다. 2026-12-28에 이 두 칸이 생겼습니다.
+
+## 접수 확인 메일 켜기 (Resend)
+
+Cloudflare 무료 요금제는 인증한 주소로만 메일을 보낼 수 있어, 신청자에게 가는 메일은 Resend로 보냅니다(무료: 하루 100통, 월 3,000통).
+`RESEND_API_KEY`를 넣기 전에는 이 메일만 나가지 않고 접수는 그대로 됩니다.
+다만 새 폼에는 "접수 확인 메일과 진단 1장을 보내 드립니다"라고 적혀 있으니, **새 폼이 든 사이트를 올리기 전에 아래를 끝냅니다**(미리보기도 같습니다).
+
+1. **처리방침 반영** — 이메일 칸, 수신 동의, Resend를 `v4/privacy.html`에 먼저 적습니다. 시행일(`tools/site.config.json`의 `privacyStart`)도 새 폼을 올리는 날짜로 바꿉니다.
+2. **도메인 확인** — [resend.com/domains](https://resend.com/domains)에서 wethru.com이 "Verified"인지 봅니다.
+   DNS에는 이미 Resend용 기록(`send`, `resend._domainkey`)이 있습니다. 목록에 없으면 도메인을 추가하고 화면에 나온 기록만 그대로 넣습니다.
+   루트(`wethru.com`)의 MX·SPF는 건드리지 않습니다. 루트 MX가 바뀌면 ceo@wethru.com 메일을 못 받게 되므로 "Receiving"은 켜지 않습니다.
+3. **발송 키 만들기** — [resend.com/api-keys](https://resend.com/api-keys) › Create API Key › 권한 "Sending access", 도메인 "wethru.com".
+4. **키 넣기** — `cd workers/diagnosis-form && npx wrangler secret put RESEND_API_KEY` 를 실행하고 붙여 넣습니다. 파일이나 대화창에는 적지 않습니다.
+5. **Worker 배포** — `npx wrangler deploy`. 중복 발송을 막는 저장 공간(Durable Object)이 이때 함께 만들어집니다.
+6. **시험** — 창을 하나 더 열어 `npx wrangler tail`을 켜 두고, 아래의 "본인 주소"를 바꿔 실행합니다.
+   메일이 오는지, 답장이 ceo@wethru.com으로 가는지 봅니다. 메일을 받은 주소로는 1시간 동안 다시 오지 않습니다.
+   안내한 점검표 링크는 wethru.com에 새 사이트를 올린 뒤에야 열립니다.
+
+   ```bash
+   curl -i https://wethru-diagnosis-form.<계정 이름>.workers.dev/ \
+     -H 'Origin: https://wethru-v5-preview.pages.dev' -H 'Content-Type: application/json' \
+     -d '{"org":"시험 · 서울","contact":"시험","concern":"시험 전송입니다","email":"본인 주소","marketing":false,"industry":"","blank":"","consent":true}'
+   ```
+
+보내지 않는 경우: 숨긴 칸이 채워진 요청, 같은 이메일로 1시간 안에 다시 한 신청, 접수 알림이 실패한 신청, 하루 30통을 넘긴 뒤의 신청.
+상호 자리에 링크·전화번호가 있으면 상호를 빼고 보냅니다. 둘 다 남의 주소를 적어 엉뚱한 메일을 보내는 일을 막기 위해서입니다.
 
 ## 메일 도메인 설정에서 조심할 점
 
@@ -45,17 +77,23 @@ Worker는 신청 내용을 저장하지 않고, 인증해 둔 받는 주소 한 
 
 | 답 | 뜻 | 할 일 |
 | --- | --- | --- |
-| `500 config` | 받는 주소나 보내는 주소가 없음 | 4번을 실행합니다. `wrangler.jsonc`의 `MAIL_FROM`도 확인합니다 |
-| `502 mail` | 메일 전송 실패 | `npx wrangler tail`을 켜고 5번을 다시 실행해 오류 이름을 봅니다. `E_RECIPIENT_PLAN_RESTRICTED`·`E_RECIPIENT_NOT_ALLOWED`면 받는 주소 인증(2번), `E_SENDER_DOMAIN_NOT_AVAILABLE`이면 위 "메일 도메인 설정"을 따릅니다. `TypeError`면 `MAIL_TO`·`MAIL_FROM`이 메일 주소 모양인지 확인합니다 |
+| `500 config` | 받는 주소나 보내는 주소가 없음 | "연결 순서" 4번(받는 주소 넣기)을 실행합니다. `wrangler.jsonc`의 `MAIL_FROM`도 확인합니다 |
+| `502 mail` | 메일 전송 실패 | `npx wrangler tail`을 켜고 "연결 순서" 5번(시험 전송)을 다시 실행해 오류 이름을 봅니다. `E_RECIPIENT_PLAN_RESTRICTED`·`E_RECIPIENT_NOT_ALLOWED`면 "연결 순서" 2번(받는 주소 인증), `E_SENDER_DOMAIN_NOT_AVAILABLE`이면 위 "메일 도메인 설정"을 따릅니다. `TypeError`면 `MAIL_TO`·`MAIL_FROM`이 메일 주소 모양인지 확인합니다 |
 | `403 origin` | 허용하지 않은 사이트 | `wrangler.jsonc`의 `ALLOWED_ORIGINS`에 사이트 주소를 추가하고 다시 배포합니다. 주소 끝에 `/`나 경로를 붙이지 않습니다(예: `https://wethru.com`) |
 | `429 rate_limit` | 1분에 5번 넘게 보냄 | 잠시 뒤 다시 시도합니다 |
 | `200`인데 메일이 안 옴 | 숨긴 칸이 채워진 요청으로 보고 버림 | 자동 입력 프로그램이 숨긴 칸까지 채운 경우입니다. `wrangler tail`에 "숨긴 칸이 채워진 요청을 버렸습니다"가 찍힙니다. 스팸함도 함께 확인합니다 |
 
-배포할 때 `ratelimits` 설정에서 오류가 나면 `wrangler.jsonc`의 해당 묶음을 지워도 됩니다. 나머지는 그대로 동작합니다.
+접수 확인 메일만 안 올 때는 `npx wrangler tail`에 찍힌 숫자를 봅니다. `401`은 키가 틀린 경우, `403`은 도메인이 인증되지 않은 경우, `429`는 Resend 한도(하루 100통)를 넘긴 경우입니다. "하루 발송 한도를 넘어"는 이 Worker가 정한 30통을 넘긴 것으로, 누군가 폼으로 메일을 마구 보내고 있다는 뜻일 수 있습니다.
+
+배포할 때 `ratelimits` 설정에서 오류가 나도, 접수 확인 메일을 켠 뒤에는 그 묶음을 지우지 않습니다. 지우면 한곳에서 주소를 바꿔 가며 연달아 메일을 보내게 할 수 있습니다.
+꼭 지워야 하면 먼저 `npx wrangler secret delete RESEND_API_KEY`로 접수 확인 메일을 끕니다.
 
 ## 기록에 남는 것
 
-- Worker는 신청 내용을 저장하지 않고, 기록(로그)에도 업체명·연락처·고민을 쓰지 않습니다.
+- Worker는 신청 내용을 저장하지 않고, 기록(로그)에도 업체명·연락처·고민·이메일을 쓰지 않습니다.
+- 중복 발송을 막으려고 이메일을 알아볼 수 없는 값(SHA-256)으로 바꿔 표시해 두고, 1시간이 지나면 지웁니다. 그날 보낸 통수도 숫자로만 셉니다.
+- 접수 확인 메일의 내용(받는 주소, 상호 포함)은 Resend에 30일 남습니다(미국). 무료 요금제에서는 끌 수 없습니다.
+  메일 한 통만 골라 지우는 기능도 없습니다. 신청자가 삭제를 요청하면 Resend 계정 메일로 법에 따른 삭제 요청임을 밝히고 메일 ID(resend.com/emails)를 적어 요청합니다.
 - `wrangler.jsonc`에서 요청 기록(Workers Logs)을 꺼 두었습니다. 켜면 신청자의 접속 정보가 Cloudflare에 쌓이니 그대로 둡니다.
 
 ## 시험 실행

@@ -1,7 +1,8 @@
 /**
  * 무료 진단 신청 폼 → 접수 알림 메일 (Cloudflare Worker)
  *
- * 신청 내용을 검증한 뒤, 미리 인증해 둔 받는 주소 한 곳(MAIL_TO)으로만 메일을 보냅니다.
+ * 신청 내용을 검증한 뒤, 미리 인증해 둔 받는 주소 한 곳(MAIL_TO)으로 접수 알림 메일을 보냅니다.
+ * 신청자가 이메일을 적었으면 접수 확인 메일도 한 통 보냅니다(auto-reply.js).
  * 이 Worker는 신청 내용을 저장하지 않고 로그에도 남기지 않습니다. 메일 제목에도 넣지 않습니다.
  * (메일을 전달하는 Cloudflare와 받는 메일함에는 각자의 기준대로 남습니다.)
  *
@@ -11,14 +12,21 @@
  *   MAIL_FROM        보내는 주소. wethru.com 주소여야 합니다
  *   ALLOWED_ORIGINS  폼을 둔 사이트 주소 목록 (쉼표로 구분)
  *   RATE_LIMITER     같은 곳에서 연달아 보내는 요청을 막는 바인딩 (없어도 동작)
+ *   자동 회신에 필요한 설정은 auto-reply.js 맨 위에 있습니다
  */
 
+import { sendAutoReply } from "./auto-reply.js";
+
+export { ReplyGuard } from "./auto-reply.js";
+
 const MAX_BODY_BYTES = 4096;
-const LIMITS = { org: 80, contact: 60, concern: 180, industry: 60 };
+const LIMITS = { org: 80, contact: 60, concern: 180, email: 100, industry: 60 };
 const REQUIRED = ["org", "contact", "concern"];
+// 받는 사람을 여럿 적거나 이름을 붙이는 모양은 받지 않습니다. 화면(v4/assets/v4.js)의 검사와 같습니다.
+const EMAIL_SHAPE = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@(?:[a-z0-9-]+\.)+[a-z]{2,}$/i;
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const origin = matchOrigin(request.headers.get("Origin"), env.ALLOWED_ORIGINS);
     const cors = origin ? corsHeaders(origin) : {};
 
@@ -54,7 +62,7 @@ export default {
 
     // 사람 눈에 보이지 않는 칸입니다. 채워져 있으면 자동 프로그램으로 보고,
     // 접수된 것처럼 답하되 메일은 보내지 않습니다.
-    if (typeof data.blank === "string" && data.blank.trim() !== "") {
+    if (data.blank != null && (typeof data.blank !== "string" || data.blank.trim() !== "")) {
       console.warn("diagnosis-form: 숨긴 칸이 채워진 요청을 버렸습니다.");
       return reply(200, null, cors);
     }
@@ -67,17 +75,22 @@ export default {
       fields[name] = value;
     }
     if (data.consent !== true) return reply(400, "required", cors, "consent");
+    if (fields.email && !EMAIL_SHAPE.test(fields.email)) return reply(400, "invalid", cors, "email");
+    // 정확히 true일 때만 동의로 적습니다. 안내 메일을 받겠다고 했으면 받을 주소가 있어야 합니다.
+    const marketing = data.marketing === true;
+    if (marketing && !fields.email) return reply(400, "required", cors, "email");
 
     if (!env.EMAIL || !env.MAIL_TO || !env.MAIL_FROM) {
       console.error("diagnosis-form: EMAIL, MAIL_TO, MAIL_FROM 설정이 빠졌습니다.");
       return reply(500, "config", cors);
     }
 
+    const now = new Date();
     const receivedAt = new Intl.DateTimeFormat("ko-KR", {
       timeZone: "Asia/Seoul",
       dateStyle: "medium",
       timeStyle: "short",
-    }).format(new Date());
+    }).format(now);
 
     try {
       await env.EMAIL.send({
@@ -90,9 +103,12 @@ export default {
           `업체명·지역: ${fields.org}`,
           `연락처: ${fields.contact}`,
           `가장 답답한 점: ${fields.concern}`,
+          `이메일: ${fields.email || "(적지 않음)"}`,
           `업종: ${fields.industry || "(적지 않음)"}`,
           "",
           "개인정보 수집·이용 동의: 동의함",
+          `광고성 정보 수신 동의(선택, 새 점검 글·운영 안내 메일): ${marketing}`,
+          `광고성 정보 동의 시각: ${marketing ? koreanIso(now) : "(동의하지 않음)"}`,
           `신청 일시: ${receivedAt} (한국 시간)`,
           `신청 화면: ${origin}`,
         ].join("\n"),
@@ -104,7 +120,11 @@ export default {
       return reply(502, "mail", cors);
     }
 
-    return reply(200, null, cors);
+    // 접수 알림이 나간 뒤에만 보냅니다. 신청자 화면은 이 메일을 기다리지 않습니다.
+    if (fields.email) ctx.waitUntil(sendAutoReply(env, fields));
+
+    // 수신 동의를 실제로 기록했을 때만 알려 줍니다. 화면은 이 값이 있어야 "처리되었습니다"라고 보여 줍니다.
+    return reply(200, null, cors, marketing ? { marketing: true } : {});
   },
 };
 
@@ -180,9 +200,15 @@ function oneLine(value) {
     .trim();
 }
 
-function reply(status, error, headers = {}, field) {
+/** 한국 시간으로 적은 ISO 8601 시각. 예: 2026-12-28T14:05:09+09:00 */
+function koreanIso(date) {
+  return new Date(date.getTime() + 9 * 60 * 60 * 1000).toISOString().replace(/\.\d{3}Z$/, "+09:00");
+}
+
+/** 오류면 어느 칸인지(field), 접수됐으면 함께 알릴 값(extra)을 덧붙입니다. */
+function reply(status, error, headers = {}, extra) {
   const body = error ? { ok: false, error } : { ok: true };
-  if (field) body.field = field;
+  Object.assign(body, typeof extra === "string" ? { field: extra } : extra);
   return new Response(JSON.stringify(body), {
     status,
     headers: {
