@@ -58,9 +58,9 @@ tools/deploy-preview.sh
 
 ## 실배포
 
-1. `tools/site.config.json`에 `bizNo`(000-00-00000), `address`를 넣습니다. 푸터·약관·JSON-LD에 함께 들어갑니다.
+1. `tools/site.config.json`의 `bizNo`(000-00-00000), `taxType`, `address`, `postalCode`, `site.phone`을 사업자등록증과 대조합니다. 푸터·약관·JSON-LD에 함께 들어갑니다.
+   `site.phone`을 지우면 전화번호는 어디에도 나오지 않습니다.
 2. 같은 파일에 `keepPeriod`, `keepUnsent`, `mailViewer`, `privacyStart`를 넣습니다. 처리방침과 폼 동의란에 함께 들어갑니다.
-   `v4/privacy.html` 이용약관의 `[대표 확인]`은 문안을 정한 뒤 직접 지웁니다.
 3. `workers/diagnosis-form/README.md` 순서대로 폼을 연결하고, 나온 주소를 `formEndpoint`에 넣습니다.
    폼의 칸이 바뀐 사이트를 올릴 때는 Worker부터 다시 배포합니다. 접수 확인 메일(Resend) 설정도 그 파일에 있습니다.
 4. 미리보기에 먼저 올려 신청 1건을 보내 봅니다. 메일이 와야 다음으로 갑니다.

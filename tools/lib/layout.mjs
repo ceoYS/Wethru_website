@@ -1,5 +1,5 @@
 // 모든 페이지의 공통 틀. <head>, 상단 메뉴, 모바일 메뉴, 푸터, 채팅 버튼을 여기서만 고칩니다.
-import { BLANKS, BRAND, KAKAO_CHAT, NOT_FOUND, ROBOTS, SITE, config, escapeHtml, pageUrl, site } from "./site.mjs";
+import { ADDRESS, BLANKS, BRAND, KAKAO_CHAT, NOT_FOUND, ROBOTS, SITE, config, escapeHtml, pageUrl, site } from "./site.mjs";
 
 const MENU = [
   ["cases/index.html", "제작 사례"],
@@ -181,9 +181,10 @@ ${menuItems(FOOTER_MENU, file, link, "          ")}
         <h3>사업자 정보</h3>
         <ul>
           <li>${BRAND} · 대표 ${site.owner}</li>
-          <li><a href="mailto:${site.email}">${site.email}</a></li>
+          <li><a href="mailto:${site.email}">${site.email}</a></li>${site.phone ? `
+          <li>전화 <a href="tel:${site.phone}">${site.phone}</a></li>` : ""}
           <li>사업자등록번호 ${escapeHtml(config.bizNo || BLANKS.bizNo)}</li>
-          <li>사업장 주소 ${escapeHtml(config.address || BLANKS.address)}</li>
+          <li>사업장 주소 ${escapeHtml(ADDRESS || BLANKS.address)}</li>
         </ul>
       </div>
       <div class="footer-col">

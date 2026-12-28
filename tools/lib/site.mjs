@@ -15,10 +15,12 @@ export const SITE = site.url;
 /** 화면과 메타에 쓰는 이름. 예: 위쓰루(WeThru) */
 export const BRAND = `${site.name}(${site.alternateName})`;
 export const KAKAO_CHAT = `${site.kakaoChannel}/chat`;
+/** 화면에 적는 주소. 우편번호가 있으면 앞에 붙입니다. 예: (11350) 경기도 … */
+export const ADDRESS = [config.postalCode && `(${config.postalCode})`, config.address].filter(Boolean).join(" ");
 
 export const ROBOTS = { live: "index, follow", preview: "noindex, nofollow" };
 
-// 발급 전이라 비어 있는 값은 화면에 이렇게 보입니다.
+// 값이 비어 있으면 화면에 이렇게 보입니다.
 export const BLANKS = {
   bizNo: "[발급 후 입력]",
   address: "[발급본 주소 입력]",

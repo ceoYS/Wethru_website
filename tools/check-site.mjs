@@ -7,7 +7,7 @@ import { DIST, NOT_FOUND, Problems, ROBOTS, SITE, config, escapeHtml, listFiles,
 // 사이트에 나오면 안 되는 주소와 문구
 const BANNED = [
   ...["interior.wethru.com", "plan.wethru.com", "profile.wethru.com", "pages.dev", "nitual", "나이츄얼"],
-  ...["일반과세", "간이과세", "content-map", "클로드", "Claude"],
+  ...["간이과세", "content-map", "클로드", "Claude"],
   "준비 작업", // 상품 이름은 "기초 공사"로 통일
   "VAT", // 화면 표기는 "부가세"로 통일
 ];

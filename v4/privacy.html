@@ -81,7 +81,7 @@ crumb: 개인정보 처리방침
     </ul>
 
     <h2>9. 개인정보 보호책임자</h2>
-    <p>선윤성(대표) · <a href="mailto:{{email}}">{{email}}</a></p>
+    <p>선윤성(대표) · <a href="mailto:{{email}}">{{email}}</a>{{#if phone}} · 전화 <a href="tel:{{phone}}">{{phone}}</a>{{/if}}</p>
 
     <h2>10. 도움을 받을 수 있는 곳</h2>
     <p>개인정보 침해로 상담이나 신고가 필요하시면 아래 기관에 문의하실 수 있습니다.</p>
@@ -101,9 +101,11 @@ crumb: 개인정보 처리방침
     <ul>
       <li><strong>상호</strong>　위쓰루(WeThru)</li>
       <li><strong>대표자</strong>　선윤성</li>
-      <li><strong>사업자등록번호</strong>　{{bizNo}}</li>
+      <li><strong>사업자등록번호</strong>　{{bizNo}}</li>{{#if taxType}}
+      <li><strong>과세 유형</strong>　{{taxType}} (세금계산서 발행 · 부가세 별도)</li>{{/if}}
       <li><strong>사업장 주소</strong>　{{address}}</li>
-      <li><strong>문의 메일</strong>　<a href="mailto:{{email}}">{{email}}</a></li>
+      <li><strong>문의 메일</strong>　<a href="mailto:{{email}}">{{email}}</a></li>{{#if phone}}
+      <li><strong>전화</strong>　<a href="tel:{{phone}}">{{phone}}</a></li>{{/if}}
     </ul>
   </div>
 </section>

@@ -13,7 +13,7 @@ import { cleanLinks, renderLayout } from "./lib/layout.mjs";
 import { checkPost, contents, filterButtons, postCard, renderPost } from "./lib/post.mjs";
 import { redirectPages, redirects, sitemap } from "./lib/routes.mjs";
 import { homeGraph, pageGraph, postGraph, schemaScript } from "./lib/schema.mjs";
-import { BLANKS, CONFIG_FILE, DIST, KAKAO_CHAT, NOT_FOUND, Problems, SRC, config, escapeHtml, listFiles, site } from "./lib/site.mjs";
+import { ADDRESS, BLANKS, CONFIG_FILE, DIST, KAKAO_CHAT, NOT_FOUND, Problems, SRC, config, escapeHtml, listFiles, site } from "./lib/site.mjs";
 import { fill, parseSource, plainText, readFaq } from "./lib/source.mjs";
 
 const LIVE = process.env.ALLOW_INDEX === "1";
@@ -42,14 +42,17 @@ stopIfBroken();
 
 const values = {
   ...Object.fromEntries(Object.entries(BLANKS).map(([key, blank]) => [key, escapeHtml(config[key] || blank)])),
+  address: escapeHtml(ADDRESS || BLANKS.address),
+  taxType: escapeHtml(config.taxType ?? ""),
   formEndpoint: escapeHtml(config.formEndpoint),
   email: site.email,
+  phone: escapeHtml(site.phone ?? ""),
   kakaoChat: KAKAO_CHAT,
   postCount: posts.length,
   postCards: posts.map((file) => postCard(basename(file), pages.get(file).meta)).join("\n"),
   filterButtons: filterButtons(),
 };
-const flags = { live: LIVE, form: Boolean(config.formEndpoint), analytics: LIVE && Boolean(config.gaMeasurementId) };
+const flags = { live: LIVE, form: Boolean(config.formEndpoint), analytics: LIVE && Boolean(config.gaMeasurementId), phone: Boolean(site.phone), taxType: Boolean(config.taxType) };
 
 const output = new Map();
 for (const [file, page] of pages) output.set(file, renderPage(file, page));
@@ -80,8 +83,12 @@ function stopIfBroken() {
 
 function checkConfig() {
   const fail = (message) => problems.add(CONFIG_FILE, message);
-  const { bizNo, formEndpoint, gaMeasurementId } = config;
+  const { address, bizNo, formEndpoint, gaMeasurementId, postalCode, taxType } = config;
   if (bizNo && !validBizNo(bizNo)) fail(`bizNo: 사업자등록번호를 다시 확인하세요(000-00-00000, 검증번호 불일치): ${bizNo}`);
+  if (address && address !== address.trim().split(/\s+/).join(" ")) fail("address: 앞뒤 공백이나 두 칸 띄어쓰기, 줄바꿈을 지워 주세요. JSON-LD 주소가 어긋납니다.");
+  if (postalCode && !(typeof postalCode === "string" && /^\d{5}$/.test(postalCode))) fail(`postalCode: 우편번호는 따옴표로 감싼 숫자 5자리입니다: ${postalCode}`);
+  if (taxType && taxType !== "일반과세자") fail(`taxType: 약관과 사업 안내 문안이 일반과세자 기준입니다. 다른 값이면 두 문안부터 고쳐야 합니다: ${taxType}`);
+  if (site.phone && !/^0\d{1,2}-\d{3,4}-\d{4}$/.test(site.phone)) fail(`site.phone: 전화번호는 010-0000-0000 모양으로 적습니다: ${site.phone}`);
   if (formEndpoint && !/^https:\/\/[^\s"<>]+$/.test(formEndpoint)) fail("formEndpoint: https:// 주소여야 합니다.");
   if (gaMeasurementId && !/^G-[A-Z0-9]+$/.test(gaMeasurementId)) fail(`gaMeasurementId: G-로 시작하는 측정 ID여야 합니다: ${gaMeasurementId}`);
   for (const key of ["googleSiteVerification", "naverSiteVerification"]) {

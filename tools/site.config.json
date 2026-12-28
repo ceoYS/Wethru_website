@@ -1,6 +1,8 @@
 {
-  "bizNo": "",
-  "address": "",
+  "bizNo": "803-23-02240",
+  "taxType": "일반과세자",
+  "address": "경기도 동두천시 지행로 60, 효원월드타워 제7층 에이43호",
+  "postalCode": "11350",
   "keepPeriod": "6개월",
   "keepUnsent": "30일",
   "mailViewer": "대표 본인",
@@ -15,6 +17,7 @@
     "alternateName": "WeThru",
     "owner": "선윤성",
     "email": "ceo@wethru.com",
+    "phone": "010-4059-1552",
     "kakaoChannel": "https://pf.kakao.com/_wRVBX",
     "businessProfileVerification": "Rw4bEqh6f2cTFW60UDG-fGUnYUXWQwjse_5PiCXBqys",
     "offers": [

@@ -13,10 +13,11 @@ export function homeGraph(faq) {
       alternateName: site.alternateName,
       legalName: BRAND,
       ...(config.bizNo && { taxID: config.bizNo }),
-      ...(config.address && { address: asIs(JSON.stringify({ "@type": "PostalAddress", streetAddress: config.address, addressCountry: "KR" })) }),
+      ...(config.address && { address: postalAddress() }),
       url: SITE,
       logo: `${SITE}assets/brand/apple-touch-icon.png`,
       email: site.email,
+      ...(site.phone && { telephone: site.phone.replace(/^0/, "+82-") }),
       sameAs: asIs(JSON.stringify([site.kakaoChannel])),
       founder: { "@type": "Person", name: site.owner },
     },
@@ -74,6 +75,13 @@ function faqPage(faq, id) {
     ...(id && { "@id": id }),
     mainEntity: faq.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })),
   };
+}
+
+/** "경기도 동두천시 지행로 60, …"을 시·도 / 시·군·구 / 나머지로 나눕니다. 두 마디 이하면 통째로 적습니다. */
+function postalAddress() {
+  const [region, locality, ...street] = config.address.split(" ");
+  const parts = street.length ? { streetAddress: street.join(" "), addressLocality: locality, addressRegion: region } : { streetAddress: config.address };
+  return { "@type": "PostalAddress", ...parts, ...(config.postalCode && { postalCode: config.postalCode }), addressCountry: "KR" };
 }
 
 /** 짧은 묶음은 여러 줄로 펼치지 않고 적힌 그대로 넣습니다. */
