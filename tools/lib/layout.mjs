@@ -6,6 +6,7 @@ const MENU = [
   ["index.html#service", "서비스"],
   ["quote/index.html", "견적기"],
   ["blog/index.html", "블로그"],
+  ["support/index.html", "정부지원사업 찾기"],
   ["about/index.html", "회사 소개"],
 ];
 const FOOTER_MENU = [
@@ -13,7 +14,7 @@ const FOOTER_MENU = [
   ["index.html#service", "서비스"],
   ["index.html#pricing", "요금표"],
   ["quote/index.html", "견적기"],
-  ["support/index.html", "정부지원사업"],
+  ["support/index.html", "정부지원사업 찾기"],
   ["business-plan/index.html", "사업계획서·IR"],
   ["blog/index.html", "블로그"],
   ["about/index.html", "회사 소개"],
@@ -103,7 +104,7 @@ function head({ file, meta, jsonLd }, live, link) {
   return lines.filter(Boolean).join("\n");
 }
 
-/** 실배포에만 넣는 태그. 소유확인은 검색엔진이 확인하는 첫 화면에만, GA4는 39쪽 모두에 넣습니다. */
+/** 실배포에만 넣는 태그. 소유확인은 검색엔진이 확인하는 첫 화면에만, GA4는 모든 페이지에 넣습니다. */
 function liveTags(isHome) {
   const { gaMeasurementId: ga, googleSiteVerification: google, naverSiteVerification: naver } = config;
   return [
