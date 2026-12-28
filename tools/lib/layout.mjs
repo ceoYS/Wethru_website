@@ -183,7 +183,8 @@ ${menuItems(FOOTER_MENU, file, link, "          ")}
           <li>${BRAND} · 대표 ${site.owner}</li>
           <li><a href="mailto:${site.email}">${site.email}</a></li>${site.phone ? `
           <li>전화 <a href="tel:${site.phone}">${site.phone}</a></li>` : ""}
-          <li>사업자등록번호 ${escapeHtml(config.bizNo || BLANKS.bizNo)}</li>
+          <li>사업자등록번호 ${escapeHtml(config.bizNo || BLANKS.bizNo)}</li>${config.taxType ? `
+          <li>과세 유형 ${escapeHtml(config.taxType)}</li>` : ""}
           <li>사업장 주소 ${escapeHtml(ADDRESS || BLANKS.address)}</li>
         </ul>
       </div>
