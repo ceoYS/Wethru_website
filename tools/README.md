@@ -61,6 +61,7 @@ tools/deploy-preview.sh
 2. 같은 파일에 `keepPeriod`, `keepUnsent`, `mailViewer`, `privacyStart`를 넣습니다. 처리방침과 폼 동의란에 함께 들어갑니다.
    `v4/privacy.html` 이용약관의 `[대표 확인]`은 문안을 정한 뒤 직접 지웁니다.
 3. `workers/diagnosis-form/README.md` 순서대로 폼을 연결하고, 나온 주소를 `formEndpoint`에 넣습니다.
+   폼의 칸이 바뀐 사이트를 올릴 때는 Worker부터 다시 배포합니다. 접수 확인 메일(Resend) 설정도 그 파일에 있습니다.
 4. 미리보기에 먼저 올려 신청 1건을 보내 봅니다. 메일이 와야 다음으로 갑니다.
 5. 방문 분석과 소유확인은 선택입니다. 빈칸이면 아무것도 넣지 않고, 값이 있어도 미리보기에는 넣지 않습니다.
    - `gaMeasurementId`: GA4 측정 ID(`G-XXXXXXXXXX`). 모든 페이지에 들어가고, 진단 신청이 접수되면 `generate_lead`를 1번 보냅니다.

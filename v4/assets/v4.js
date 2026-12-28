@@ -373,11 +373,26 @@
       concern: "가장 답답한 점을 한 줄로 적어 주세요.",
       consent: "개인정보 수집·이용에 동의해 주세요."
     };
+    /* Optional, but it must be a usable address, and the opt-in for news mail needs one. Same shape check as the Worker. */
+    var emailField = form.elements.email;
+    var marketing = form.elements.marketing;
+    var emailShape = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@(?:[a-z0-9-]+\.)+[a-z]{2,}$/i;
+    fields.splice(3, 0, emailField);
+
+    function problem(input) {
+      if (input === emailField) {
+        var address = input.value.trim();
+        if (address) return emailShape.test(address) ? "" : "이메일 주소를 다시 확인해 주세요. 예) name@naver.com";
+        return marketing.checked ? "안내 메일을 받으실 이메일을 적어 주세요. 받지 않으시려면 아래 ‘광고성 정보 수신 동의’ 체크를 풀어 주세요." : "";
+      }
+      return (input.type === "checkbox" ? input.checked : input.value.trim()) ? "" : messages[input.name];
+    }
 
     function validate(input) {
-      var valid = input.type === "checkbox" ? input.checked : !!input.value.trim();
+      var message = problem(input);
+      var valid = !message;
       var error = document.getElementById("err-" + input.name);
-      error.textContent = valid ? "" : messages[input.name];
+      error.textContent = message;
       error.hidden = valid;
       if (valid) input.removeAttribute("aria-invalid");
       else input.setAttribute("aria-invalid", "true");
@@ -388,7 +403,8 @@
       success.hidden = true;
       failure.hidden = true;
       sent = false;
-      if (event.target.hasAttribute("aria-invalid")) validate(event.target);
+      var changed = event.target === marketing ? emailField : event.target;
+      if (changed.hasAttribute("aria-invalid")) validate(changed);
     });
     form.addEventListener("submit", function (event) {
       event.preventDefault();
@@ -401,8 +417,8 @@
         (invalid[0] || success).focus();
         return;
       }
-      var data = { consent: form.elements.consent.checked };
-      ["org", "contact", "concern", "industry", "blank"].forEach(function (name) {
+      var data = { consent: form.elements.consent.checked, marketing: marketing.checked };
+      ["org", "contact", "concern", "email", "industry", "blank"].forEach(function (name) {
         data[name] = form.elements[name].value;
       });
       sending = true;
@@ -418,16 +434,23 @@
         body: JSON.stringify(data),
         signal: abort.signal
       }).then(function (response) {
-        return response.json().then(function (result) { return response.ok && result.ok === true; });
+        return response.json().then(function (result) { return response.ok && result.ok === true ? result : null; });
       }).catch(function () {
-        return false;
-      }).then(function (accepted) {
+        return null;
+      }).then(function (result) {
+        var accepted = !!result;
         clearTimeout(timer);
         sending = false;
         sent = accepted;
         submitButton.disabled = false;
         submitButton.textContent = idleLabel;
-        if (accepted) form.reset();
+        if (accepted) {
+          form.reset();
+          /* Anyone who opts in to news mail must be told the sender, the date and the result (정보통신망법 제50조 제7항). */
+          success.textContent = success.getAttribute("data-live") + (result.marketing === true
+            ? " 위쓰루의 광고성 정보 수신 동의도 " + new Date().toLocaleDateString("ko-KR", { timeZone: "Asia/Seoul", dateStyle: "long" }) + "에 정상 처리되었습니다."
+            : "");
+        }
         /* Only the live build loads gtag. No form content is sent. */
         if (accepted && !data.blank.trim() && typeof window.gtag === "function") window.gtag("event", "generate_lead");
         var message = accepted ? success : failure;

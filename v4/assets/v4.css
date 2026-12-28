@@ -1203,13 +1203,13 @@ body:has(.concept-view[open]) { overflow: hidden; }
 .field .req { color: var(--accent); font-weight: 600; margin-left: 4px; font-size: 12.5px; }
 .field .req--optional { color: var(--ink-3); font-weight: 400; margin-left: 8px; }
 #f-industry { scroll-margin-top: 140px; }
-.field input[type="text"] {
+.field input:is([type="text"], [type="email"]) {
   height: 50px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--frame);
   font-family: var(--font); font-size: 16px; color: var(--ink); width: 100%;
   transition: border-color var(--ease), box-shadow var(--ease);
 }
-.field input[type="text"]::placeholder { color: var(--ink-4); }
-.field input[type="text"]:focus { outline: none; border-color: var(--accent); }
+.field input:is([type="text"], [type="email"])::placeholder { color: var(--ink-4); }
+.field input:is([type="text"], [type="email"]):focus { outline: none; border-color: var(--accent); }
 .diag-form .error { font-size: 13px; color: var(--accent); font-weight: 600; }
 .diag-form .error[hidden] { display: none; }
 .field input[aria-invalid="true"] { border-color: var(--accent); }
@@ -1243,7 +1243,7 @@ body:has(.concept-view[open]) { overflow: hidden; }
   }
   .kakao-float.is-aside:not(:focus-visible) { opacity: 0; pointer-events: none; }
   .kakao-float:focus-visible { outline-color: var(--ink); }
-  body:has(.diag-form input[type="text"]:focus, .mobile-sheet:not([hidden]), .concept-view[open]) .kakao-float { visibility: hidden; }
+  body:has(.diag-form input:is([type="text"], [type="email"]):focus, .mobile-sheet:not([hidden]), .concept-view[open]) .kakao-float { visibility: hidden; }
   .diag-kakao, .pricing-cta .link-underline { display: none; }
   body .site-footer { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
 }
@@ -1823,4 +1823,6 @@ main > .sec { border-top: 1px solid var(--line-soft); }
 }
 
 /* What the applicant agrees to, shown next to the consent checkbox. */
+.consent-wrap { margin-bottom: 20px; }
+.consent-note strong { color: var(--ink-3); font-weight: 600; }
 .consent-note { list-style: none; margin: 0 0 8px; padding: 0 0 0 28px; font-size: 13px; line-height: 1.65; color: var(--ink-4); word-break: keep-all; }
