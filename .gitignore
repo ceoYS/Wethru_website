@@ -3,3 +3,9 @@
 
 # tools/build-site.mjs output
 dist/
+
+# keys and local settings never go into the repository
+.dev.vars
+.env
+.env.*
+node_modules/

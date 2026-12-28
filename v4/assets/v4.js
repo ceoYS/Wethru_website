@@ -363,7 +363,8 @@
     var sent = false;
     var idleLabel = submitButton.textContent;
     if (endpoint) {
-      form.querySelector(".form-note").hidden = true;
+      var note = form.querySelector(".form-note");
+      if (note) note.hidden = true;
       success.textContent = success.getAttribute("data-live");
     }
     var fields = Array.from(form.querySelectorAll("input[required]"));

@@ -15,7 +15,7 @@ Worker는 신청 내용을 저장하지 않습니다. 월 고정비는 0원입�
 처리방침을 먼저 끝내고, 폼 주소는 맨 마지막에 넣습니다. 순서가 바뀌면 처리방침이 비어 있는 채로 신청을 받게 됩니다.
 
 1. **처리방침 마무리** — `tools/site.config.json`의 `keepPeriod`(보관 기간), `keepUnsent`(못 보낸 신청 보관 기간),
-   `mailViewer`(메일함을 여는 사람), `privacyStart`(시행일)를 채우고, `v4/privacy.html`의 이용약관 `[대표 확인]`을 정리합니다.
+   `mailViewer`(메일함을 여는 사람), `privacyStart`(시행일)를 채웁니다.
    빈칸이 남아 있으면 `formEndpoint`를 넣어도 빌드가 멈춥니다.
 2. **받는 주소 인증** — Cloudflare 대시보드 › Compute › Email Service › Email Routing › Destination Addresses 에서
    신청 메일을 받을 실제 메일 주소가 "인증됨"인지 확인합니다.

@@ -12,6 +12,9 @@ TARGET=${1:-../wethru-release}
 stop() { printf '멈췄습니다: %s\n' "$1" >&2; exit 1; }
 
 [ -e "$TARGET" ] && stop "작업 폴더가 이미 있습니다($TARGET). 지난번 작업이면 확인한 뒤 git worktree remove로 치우세요."
+# 어느 커밋의 사이트가 올라갔는지 남도록, 커밋한 내용만 올립니다.
+[ -z "$(git status --porcelain)" ] || stop "커밋하지 않은 변경이 있습니다. 커밋한 뒤 다시 실행하세요."
+SOURCE=$(git rev-parse --short HEAD)
 
 ALLOW_INDEX=1 node tools/build-site.mjs
 node tools/check-site.mjs
@@ -24,12 +27,14 @@ git -C "$TARGET" rm -rq -- . ':!CNAME' ':!.nojekyll'
 cp -R dist/. "$TARGET"/
 rm "$TARGET/_redirects" # Cloudflare Pages 전용
 git -C "$TARGET" add -A
+# dist/를 미리보기용(noindex)으로 되돌려 둡니다. 실배포용 dist/가 미리보기에 올라가지 않게 합니다.
+node tools/build-site.mjs >/dev/null || echo "dist/를 미리보기용으로 되돌리지 못했습니다. node tools/build-site.mjs를 직접 실행하세요." >&2
 
 git -C "$TARGET" status --short | cut -c1 | sort | uniq -c
 cat <<EOF
 
 아직 공개되지 않았습니다. 확인한 뒤 아래 두 줄을 실행하면 wethru.com이 바뀝니다.
-  git -C $TARGET commit -m "WeThru v5 실배포"
+  git -C $TARGET commit -m "WeThru v5 실배포 ($SOURCE)"
   git -C $TARGET push origin $BRANCH
 
 되돌리기: git -C $TARGET revert --no-edit HEAD && git -C $TARGET push origin $BRANCH
