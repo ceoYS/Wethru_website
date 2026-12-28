@@ -1223,7 +1223,8 @@ body:has(.concept-view[open]) { overflow: hidden; }
   border-top: 1px solid var(--line-strong); margin-top: 20px; padding-top: 16px;
   font-size: 15px; color: var(--ink-2);
 }
-.form-success a, .form-fail a { color: var(--accent); text-underline-offset: 3px; }
+.form-more { margin-top: 10px; font-size: 14px; color: var(--ink-3); }
+.form-success a, .form-fail a, .form-more a { color: var(--accent); text-underline-offset: 3px; }
 .form-fail { margin-top: 16px; font-size: 14px; font-weight: 600; color: var(--accent); }
 /* A field people never see; automated senders fill it in and are ignored. */
 .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }

@@ -375,7 +375,8 @@
     };
     /* Optional, but it must be a usable address, and the opt-in for news mail needs one. Same shape check as the Worker. */
     var emailField = form.elements.email;
-    var marketing = form.elements.marketing;
+    var optIns = [form.elements.promotion, form.elements.marketing];
+    var more = form.querySelector(".form-more");
     var emailShape = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@(?:[a-z0-9-]+\.)+[a-z]{2,}$/i;
     fields.splice(3, 0, emailField);
 
@@ -383,7 +384,7 @@
       if (input === emailField) {
         var address = input.value.trim();
         if (address) return emailShape.test(address) ? "" : "이메일 주소를 다시 확인해 주세요. 예) name@naver.com";
-        return marketing.checked ? "안내 메일을 받으실 이메일을 적어 주세요. 받지 않으시려면 아래 ‘광고성 정보 수신 동의’ 체크를 풀어 주세요." : "";
+        return optIns.some(function (box) { return box.checked; }) ? "안내 메일을 받으실 이메일을 적어 주세요. 받지 않으시려면 아래 (선택) 칸의 체크를 풀어 주세요." : "";
       }
       return (input.type === "checkbox" ? input.checked : input.value.trim()) ? "" : messages[input.name];
     }
@@ -403,7 +404,8 @@
       success.hidden = true;
       failure.hidden = true;
       sent = false;
-      var changed = event.target === marketing ? emailField : event.target;
+      more.hidden = true;
+      var changed = optIns.indexOf(event.target) > -1 ? emailField : event.target;
       if (changed.hasAttribute("aria-invalid")) validate(changed);
     });
     form.addEventListener("submit", function (event) {
@@ -417,7 +419,7 @@
         (invalid[0] || success).focus();
         return;
       }
-      var data = { consent: form.elements.consent.checked, marketing: marketing.checked };
+      var data = { consent: form.elements.consent.checked, promotion: optIns[0].checked, marketing: optIns[1].checked };
       ["org", "contact", "concern", "email", "industry", "blank"].forEach(function (name) {
         data[name] = form.elements[name].value;
       });
@@ -448,13 +450,15 @@
           form.reset();
           /* Anyone who opts in to news mail must be told the sender, the date and the result (정보통신망법 제50조 제7항). */
           success.textContent = success.getAttribute("data-live") + (result.marketing === true
-            ? " 위쓰루의 광고성 정보 수신 동의도 " + new Date().toLocaleDateString("ko-KR", { timeZone: "Asia/Seoul", dateStyle: "long" }) + "에 정상 처리되었습니다."
+            ? " 위쓰루의 광고성 정보 수신 동의도 " + new Date().toLocaleDateString("ko-KR", { timeZone: "Asia/Seoul", dateStyle: "long" }) + "에 정상 처리되었습니다." +
+              (data.promotion ? "" : " 다만 홍보 목적 개인정보 수집·이용에는 동의하지 않으셔서 안내 메일은 보내 드리지 않습니다.")
             : "");
         }
         /* Only the live build loads gtag. No form content is sent. */
         if (accepted && !data.blank.trim() && typeof window.gtag === "function") window.gtag("event", "generate_lead");
         var message = accepted ? success : failure;
         message.hidden = false;
+        more.hidden = !accepted;
         message.focus();
       });
     });

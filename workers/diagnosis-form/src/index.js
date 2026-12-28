@@ -77,8 +77,10 @@ export default {
     if (data.consent !== true) return reply(400, "required", cors, "consent");
     if (fields.email && !EMAIL_SHAPE.test(fields.email)) return reply(400, "invalid", cors, "email");
     // 정확히 true일 때만 동의로 적습니다. 안내 메일을 받겠다고 했으면 받을 주소가 있어야 합니다.
+    // 이메일을 홍보에 써도 된다는 동의(개인정보 보호법)와 광고를 받겠다는 동의(정보통신망법)는 서로 다릅니다.
+    const promotion = data.promotion === true;
     const marketing = data.marketing === true;
-    if (marketing && !fields.email) return reply(400, "required", cors, "email");
+    if ((promotion || marketing) && !fields.email) return reply(400, "required", cors, "email");
 
     if (!env.EMAIL || !env.MAIL_TO || !env.MAIL_FROM) {
       console.error("diagnosis-form: EMAIL, MAIL_TO, MAIL_FROM 설정이 빠졌습니다.");
@@ -107,8 +109,10 @@ export default {
           `업종: ${fields.industry || "(적지 않음)"}`,
           "",
           "개인정보 수집·이용 동의: 동의함",
+          `홍보 목적 개인정보 수집·이용 동의(선택): ${promotion}`,
           `광고성 정보 수신 동의(선택, 새 점검 글·운영 안내 메일): ${marketing}`,
-          `광고성 정보 동의 시각: ${marketing ? koreanIso(now) : "(동의하지 않음)"}`,
+          `선택 동의 시각: ${promotion || marketing ? koreanIso(now) : "(동의하지 않음)"}`,
+          `안내 메일 발송: ${promotion && marketing ? "가능" : "불가"} (두 선택 동의가 모두 true일 때만)`,
           `신청 일시: ${receivedAt} (한국 시간)`,
           `신청 화면: ${origin}`,
         ].join("\n"),

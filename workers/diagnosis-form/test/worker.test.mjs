@@ -200,7 +200,7 @@ test("줄바꿈을 넣어도 메일 제목과 본문 줄이 깨지지 않는다"
   const mail = env.sent[0];
   assert.doesNotMatch(mail.subject, /[\r\n\u2028]|Bcc/);
   assert.match(mail.text, /업체명·지역: 가게 Bcc: someone@example.com 끝\n/);
-  assert.equal(mail.text.split("\n").length, 13);
+  assert.equal(mail.text.split("\n").length, 15);
   assert.match(mail.text, /연락처: a b c/);
   assert.deepEqual(Object.keys(mail).sort(), ["from", "subject", "text", "to"]);
 });
@@ -349,20 +349,30 @@ test("답에 신청 내용을 되돌려 보내지 않는다", async () => {
 test("광고성 정보 수신 동의 여부와 시각을 접수 알림 메일에 적는다", async () => {
   const before = Math.floor(Date.now() / 1000) * 1000;
   const yes = makeEnv();
-  const agreed = await send(yes, { ...VALID, email: "guest@example.com", marketing: true });
+  const agreed = await send(yes, { ...VALID, email: "guest@example.com", promotion: true, marketing: true });
   assert.equal(agreed.response.status, 200);
   assert.deepEqual(await agreed.response.json(), { ok: true, marketing: true });
   assert.match(yes.sent[0].text, /이메일: guest@example\.com\n/);
   assert.match(yes.sent[0].text, /광고성 정보 수신 동의\(선택, 새 점검 글·운영 안내 메일\): true\n/);
-  const stamp = yes.sent[0].text.match(/광고성 정보 동의 시각: (\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\+09:00)\n/)[1];
+  assert.match(yes.sent[0].text, /홍보 목적 개인정보 수집·이용 동의\(선택\): true\n/);
+  assert.match(yes.sent[0].text, /안내 메일 발송: 가능/);
+  const stamp = yes.sent[0].text.match(/선택 동의 시각: (\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\+09:00)\n/)[1];
   assert.ok(Date.parse(stamp) >= before && Date.parse(stamp) <= Date.now(), stamp);
 
   // 체크하지 않았거나, 값이 없거나, true가 아닌 값이면 동의로 적지 않는다
   for (const marketing of [false, undefined, "true", 1, null]) {
     const no = makeEnv();
-    const { response } = await send(no, { ...VALID, email: "guest@example.com", marketing });
+    const { response } = await send(no, { ...VALID, email: "guest@example.com", promotion: marketing, marketing });
     assert.deepEqual(await response.json(), { ok: true }, String(marketing));
-    assert.match(no.sent[0].text, /운영 안내 메일\): false\n광고성 정보 동의 시각: \(동의하지 않음\)\n/);
+    assert.match(no.sent[0].text, /이용 동의\(선택\): false\n.+운영 안내 메일\): false\n선택 동의 시각: \(동의하지 않음\)\n안내 메일 발송: 불가/);
+  }
+
+  // 한쪽만 동의하면 각각 그대로 적고, 안내 메일은 보낼 수 없다고 표시한다
+  for (const [promotion, marketing] of [[true, false], [false, true]]) {
+    const half = makeEnv();
+    const { response } = await send(half, { ...VALID, email: "guest@example.com", promotion, marketing });
+    assert.deepEqual(await response.json(), marketing ? { ok: true, marketing: true } : { ok: true });
+    assert.match(half.sent[0].text, new RegExp(`이용 동의\\(선택\\): ${promotion}\\n.+운영 안내 메일\\): ${marketing}\\n선택 동의 시각: 20.+\\n안내 메일 발송: 불가`));
   }
 });
 
@@ -379,10 +389,12 @@ test("이메일은 없어도 접수하고, 잘못 적었거나 안내 메일에 
     assert.equal(env.sent.length + env.replies.length, 0);
   }
 
-  const env = makeEnv();
-  const { response } = await send(env, { ...VALID, marketing: true });
-  assert.deepEqual(await response.json(), { ok: false, error: "required", field: "email" });
-  assert.equal(env.sent.length, 0);
+  for (const box of ["promotion", "marketing"]) {
+    const env = makeEnv();
+    const { response } = await send(env, { ...VALID, [box]: true });
+    assert.deepEqual(await response.json(), { ok: false, error: "required", field: "email" });
+    assert.equal(env.sent.length, 0);
+  }
 });
 
 /* ---------- 접수 확인 메일 (자동 회신) ---------- */
@@ -403,14 +415,14 @@ test("신청자에게 접수 확인 메일을 한 통 보낸다", async () => {
   assert.equal(body.subject, "[위쓰루] 무료 진단 1장 접수 확인 (○○인테리어)");
   assert.deepEqual(body.text.split("\n").filter(Boolean), [
     "○○인테리어 무료 진단 1장 신청이 정상 접수되었습니다.",
-    "영업일 기준 24시간 안에 ceo@wethru.com에서 보내드립니다.",
-    "기다리시는 동안 직접 먼저 확인해 보실 수 있는 점검표입니다: https://wethru.com/blog/local-conversion-checklist.html",
+    "영업일 기준 24시간 안에 ceo@wethru.com에서 보내드립니다. 이번 주 3곳이 이미 찼거나 인테리어가 아닌 업종이면, 보내 드릴 날짜나 가능 여부를 먼저 알려 드립니다.",
     "영업 전화는 드리지 않습니다. 신청 내용 수정이 필요하면 이 메일에 바로 답장해 주세요.",
     "보내는 곳: 위쓰루 / ceo@wethru.com",
   ]);
   assert.equal(body.html, undefined);
   assert.equal(body.cc ?? body.bcc, undefined);
-  // 접수 사실만 알리는 메일이어야 한다. 가격·할인·상품 문구가 들어가면 광고가 된다
+  // 접수 사실만 알리는 메일이어야 한다. 가격·할인·상품 문구나 링크가 들어가면 광고가 된다
+  assert.doesNotMatch(body.text, /https?:|www\.|\.html/);
   assert.doesNotMatch(body.text + body.subject, /\d+만|원|할인|가격|요금|견적|이벤트|기본형|전환형|월간|혜택|마감/);
   // 신청자가 적은 연락처와 고민은 싣지 않는다
   for (const value of [VALID.contact, VALID.concern]) assert.ok(!body.text.includes(value));
