@@ -47,11 +47,10 @@ Cloudflare 무료 요금제는 인증한 주소로만 메일을 보낼 수 있�
 다만 새 폼에는 "접수 확인 메일과 진단 1장을 보내 드립니다"라고 적혀 있으니, **새 폼이 든 사이트를 올리기 전에 아래를 끝냅니다**(미리보기도 같습니다).
 
 1. **처리방침 시행일** — 이메일 칸, 선택 동의, Resend는 `v4/privacy.html`에 이미 적혀 있습니다. 시행일(`tools/site.config.json`의 `privacyStart`)을 새 폼을 올리는 날짜로 바꿉니다.
-2. **도메인 확인** — [resend.com/domains](https://resend.com/domains)에서 wethru.com이 "Verified"인지 봅니다.
-   DNS에는 이미 Resend용 기록(`send`, `resend._domainkey`)이 있습니다. 목록에 없으면 도메인을 추가하고 화면에 나온 기록만 그대로 넣습니다.
+2. **도메인 확인** — wethru.com은 `ceo@wethru.com` 메일 발송(Gmail › Resend SMTP)에 이미 쓰고 있고 Region은 Tokyo(ap-northeast-1)입니다(2026-12-28 대표 확인). 도메인을 새로 추가하지 않습니다.
    루트(`wethru.com`)의 MX·SPF는 건드리지 않습니다. 루트 MX가 바뀌면 ceo@wethru.com 메일을 못 받게 되므로 "Receiving"은 켜지 않습니다.
-   같은 화면의 Region이 Tokyo(ap-northeast-1)가 아니면 처리방침 5번의 "미국, 일본"을 맞게 고칩니다.
-3. **발송 키 만들기** — [resend.com/api-keys](https://resend.com/api-keys) › Create API Key › 권한 "Sending access", 도메인 "wethru.com".
+   Region을 바꾸면 처리방침 5번의 "일본(도쿄 서버에서 발송)"도 고칩니다.
+3. **발송 키 만들기** — [resend.com/api-keys](https://resend.com/api-keys) › Create API Key › 권한 "Sending access", 도메인 "wethru.com". Gmail에 넣어 둔 키는 그대로 두고 새로 만듭니다.
 4. **키 넣기** — `cd workers/diagnosis-form && npx wrangler secret put RESEND_API_KEY` 를 실행하고 붙여 넣습니다. 파일이나 대화창에는 적지 않습니다.
 5. **Worker 배포** — `npx wrangler deploy`. 중복 발송을 막는 저장 공간(Durable Object)이 이때 함께 만들어집니다.
 6. **시험** — 창을 하나 더 열어 `npx wrangler tail`을 켜 두고, 아래의 "본인 주소"를 바꿔 실행합니다.
@@ -83,7 +82,7 @@ Cloudflare 무료 요금제는 인증한 주소로만 메일을 보낼 수 있�
 | `429 rate_limit` | 1분에 5번 넘게 보냄 | 잠시 뒤 다시 시도합니다 |
 | `200`인데 메일이 안 옴 | 숨긴 칸이 채워진 요청으로 보고 버림 | 자동 입력 프로그램이 숨긴 칸까지 채운 경우입니다. `wrangler tail`에 "숨긴 칸이 채워진 요청을 버렸습니다"가 찍힙니다. 스팸함도 함께 확인합니다 |
 
-접수 확인 메일만 안 올 때는 `npx wrangler tail`에 찍힌 숫자를 봅니다. `401`은 키가 틀린 경우, `403`은 도메인이 인증되지 않은 경우, `429`는 Resend 한도(하루 100통)를 넘긴 경우입니다. "하루 발송 한도를 넘어"는 이 Worker가 정한 30통을 넘긴 것으로, 누군가 폼으로 메일을 마구 보내고 있다는 뜻일 수 있습니다.
+접수 확인 메일만 안 올 때는 `npx wrangler tail`에 찍힌 숫자를 봅니다. `401`은 키가 틀린 경우, `403`은 도메인이 인증되지 않은 경우, `429`는 Resend 한도(하루 100통, Gmail에서 `ceo@wethru.com` 이름으로 보낸 메일 포함)를 넘긴 경우입니다. "하루 발송 한도를 넘어"는 이 Worker가 정한 30통을 넘긴 것으로, 누군가 폼으로 메일을 마구 보내고 있다는 뜻일 수 있습니다.
 
 배포할 때 `ratelimits` 설정에서 오류가 나도, 접수 확인 메일을 켠 뒤에는 그 묶음을 지우지 않습니다. 지우면 한곳에서 주소를 바꿔 가며 연달아 메일을 보내게 할 수 있습니다.
 꼭 지워야 하면 먼저 `npx wrangler secret delete RESEND_API_KEY`로 접수 확인 메일을 끕니다.
@@ -92,8 +91,10 @@ Cloudflare 무료 요금제는 인증한 주소로만 메일을 보낼 수 있�
 
 - Worker는 신청 내용을 저장하지 않고, 기록(로그)에도 업체명·연락처·고민·이메일을 쓰지 않습니다.
 - 중복 발송을 막으려고 이메일을 알아볼 수 없는 값(SHA-256)으로 바꿔 표시해 두고, 1시간이 지나면 지웁니다. 그날 보낸 통수도 숫자로만 셉니다.
-- 접수 확인 메일의 내용(받는 주소, 상호 포함)은 Resend에 30일 남고, 백업본은 최대 7일 더 남습니다(미국). 무료 요금제에서는 끌 수 없습니다.
+- 접수 확인 메일과 `ceo@wethru.com` 이름으로 보낸 메일(진단 1장, 답장)의 내용은 Resend에 30일 남고, 백업본은 최대 7일 더 남습니다(미국). 무료 요금제에서는 끌 수 없습니다.
   메일 한 통만 골라 지우는 기능도 없습니다. 신청자가 삭제를 요청하면 resend.com/support#contact 문의 양식에 Resend 가입 메일 주소를 넣고, 법에 따른 삭제 요청이라는 점과 메일 ID(resend.com/emails에서 확인)를 적어 보냅니다.
+  메일이 되돌아오거나 스팸으로 신고된 주소는 30일이 지나도 resend.com/emails/suppressions 목록에 남습니다. 보관 기간이 끝나거나 삭제 요청을 받으면 이 목록에서도 그 주소를 뺍니다.
+- `ceo@wethru.com` 이름으로 보낸 메일은 Gmail 보낸편지함에도 남습니다. 지울 때는 받은 메일과 보낸 메일을 모두 지우고 휴지통까지 비웁니다.
 - 진단을 보내지 못한 신청은 30일 안에 접수 알림 메일을 지웁니다. 두 선택 동의가 모두 true면 지우기 전에 이메일, 동의 여부, 동의 시각만 따로 옮겨 적고, 신청일부터 6개월이 되면 그것도 지웁니다.
 - `wrangler.jsonc`에서 요청 기록(Workers Logs)을 꺼 두었습니다. 켜면 신청자의 접속 정보가 Cloudflare에 쌓이니 그대로 둡니다.
 
