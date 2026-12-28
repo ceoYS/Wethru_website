@@ -22,6 +22,11 @@ export { ReplyGuard } from "./auto-reply.js";
 const MAX_BODY_BYTES = 4096;
 const LIMITS = { org: 80, contact: 60, concern: 180, email: 100, industry: 60 };
 const REQUIRED = ["org", "contact", "concern"];
+const CONSULTATION = { org: 80, email: 100, service: 16, concern: 600 };
+const SERVICES = new Map([
+  ["explore", "Help choosing a service"], ["website", "Website"],
+  ["search", "Korea SEO · AEO"], ["care", "Ongoing Care"],
+]);
 // v4/assets/v4.js와 같은 형식만 받습니다.
 const KAKAO_ID = /^(?=.*[a-z])[a-z0-9._-]{4,20}$/i;
 const KOREAN_MOBILE = /^(?:0|\+82[ -]?(?:\(0\)[ -]?)?)1(?:0[ -]?\d{4}|[16789][ -]?\d{3,4})[ -]?\d{4}$/;
@@ -68,15 +73,21 @@ export default {
       return reply(400, "invalid", cors, "blank");
     }
 
+    // 기존 한국어 신청은 kind가 없습니다. 영문 상담은 메일 회신만 받고 홍보에는 동의할 수 없습니다.
+    const consultation = data.kind === "consultation";
+    if (data.kind !== undefined && !consultation) return reply(400, "invalid", cors, "kind");
+    if (consultation && (data.marketing || data.promotion)) return reply(400, "invalid", cors, "consent");
+    const limits = consultation ? CONSULTATION : LIMITS;
     const fields = {};
-    for (const name of Object.keys(LIMITS)) {
+    for (const name of Object.keys(limits)) {
       const value = oneLine(data[name]);
-      if (value.length > LIMITS[name]) return reply(400, "too_long", cors, name);
-      if (!value && REQUIRED.includes(name)) return reply(400, "required", cors, name);
+      if (value.length > limits[name]) return reply(400, "too_long", cors, name);
+      if (!value && (consultation || REQUIRED.includes(name))) return reply(400, "required", cors, name);
       fields[name] = value;
     }
     if (data.consent !== true) return reply(400, "required", cors, "consent");
-    if (![KAKAO_ID, KOREAN_MOBILE, INTERNATIONAL_PHONE].some(pattern => pattern.test(fields.contact))) {
+    if (consultation && !SERVICES.has(fields.service)) return reply(400, "invalid", cors, "service");
+    if (!consultation && ![KAKAO_ID, KOREAN_MOBILE, INTERNATIONAL_PHONE].some(pattern => pattern.test(fields.contact))) {
       return reply(400, "invalid", cors, "contact");
     }
     if (fields.email && !EMAIL_SHAPE.test(fields.email)) return reply(400, "invalid", cors, "email");
@@ -101,9 +112,20 @@ export default {
     try {
       await env.EMAIL.send({
         to: env.MAIL_TO,
-        from: { email: env.MAIL_FROM, name: "위쓰루 진단 신청" },
-        subject: `[무료 진단 신청] ${receivedAt} 접수`,
-        text: [
+        from: { email: env.MAIL_FROM, name: consultation ? "WeThru 영문 상담" : "위쓰루 진단 신청" },
+        subject: `[${consultation ? "영문 무료 상담" : "무료 진단 신청"}] ${receivedAt} 접수`,
+        text: consultation ? [
+          "영문 무료 상담 문의가 들어왔습니다.",
+          "",
+          `브랜드·회사: ${fields.org}`,
+          `회신 이메일: ${fields.email}`,
+          `서비스: ${SERVICES.get(fields.service)}`,
+          `문의 내용: ${fields.concern}`,
+          "",
+          "개인정보 수집·이용 동의: 동의함 (상담 회신용)",
+          `신청 일시: ${receivedAt} (한국 시간)`,
+          `신청 화면: ${origin}/en/`,
+        ].join("\n") : [
           "무료 진단 신청이 들어왔습니다.",
           "",
           `업체명·지역: ${fields.org}`,
@@ -129,7 +151,7 @@ export default {
     }
 
     // 접수 알림이 나간 뒤에만 보냅니다. 신청자 화면은 이 메일을 기다리지 않습니다.
-    if (fields.email) ctx.waitUntil(sendAutoReply(env, fields));
+    if (!consultation && fields.email) ctx.waitUntil(sendAutoReply(env, fields));
 
     // 수신 동의를 실제로 기록했을 때만 알려 줍니다. 화면은 이 값이 있어야 "처리되었습니다"라고 보여 줍니다.
     return reply(200, null, cors, marketing ? { marketing: true } : {});

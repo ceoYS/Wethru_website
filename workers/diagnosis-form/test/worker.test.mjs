@@ -598,3 +598,54 @@ test("상호만 꺼내고, 링크나 전화번호가 섞였으면 상호 없이 
   assert.match(env.replies[0].body.text, /^무료 진단 1장 신청이 정상 접수되었습니다\.\n/);
   assert.doesNotMatch(env.replies[0].body.text, /spam/);
 });
+
+const INQUIRY = {
+  kind: "consultation", org: "Example Studio", email: "hello@example.com",
+  service: "website", concern: "Korean launch\nProduct catalog", consent: true, blank: "",
+};
+
+test("영문 문의는 국내 연락처 없이 접수하고 운영자에게만 한 통 보낸다", async () => {
+  for (const service of ["explore", "website", "search", "care"]) {
+    const env = makeEnv();
+    const { response } = await send(env, { ...INQUIRY, service });
+    assert.deepEqual(await response.json(), { ok: true });
+    assert.equal(env.replies.length, 0);
+    assert.equal(env.sent.length, 1);
+    const [mail] = env.sent;
+    assert.equal(mail.to, env.MAIL_TO);
+    assert.match(mail.subject, /영문 무료 상담/);
+    assert.ok(!mail.subject.includes(INQUIRY.org));
+    assert.match(mail.text, /Korean launch Product catalog/);
+    assert.ok(mail.text.includes(INQUIRY.email));
+    assert.ok(mail.text.includes("동의함"));
+    assert.ok(!mail.text.includes("홍보"));
+  }
+});
+
+test("영문 문의의 필수 항목, 서비스, 동의, 자동 입력과 길이를 서버에서 확인한다", async () => {
+  const env = makeEnv();
+  for (const change of [
+    { org: " " }, { email: "" }, { email: "bad@" }, { concern: [] },
+    { service: "constructor" }, { kind: "other" }, { consent: "true" },
+    { blank: "autofill" }, { consent: false }, { marketing: true }, { promotion: true },
+    { concern: "a".repeat(601) }, { org: "a".repeat(81) }, { email: "a".repeat(100) + "@x.com" },
+  ]) {
+    const { response } = await send(env, { ...INQUIRY, ...change });
+    assert.equal(response.status, 400);
+    assert.equal((await response.json()).ok, false);
+  }
+  assert.equal(env.sent.length, 0);
+  assert.equal(env.replies.length, 0);
+  assert.equal((await worker.fetch(post({ ...INQUIRY, concern: "a".repeat(600) }), env)).status, 200);
+});
+
+test("영문 문의도 출처, 요청 제한 및 운영자 발송 실패에 따라 실패 응답을 보낸다", async () => {
+  const env = makeEnv();
+  assert.equal((await worker.fetch(post(INQUIRY, { origin: "https://unlisted.example" }), env)).status, 403);
+  const limited = makeEnv({ RATE_LIMITER: { limit: async () => ({ success: false }) } });
+  assert.equal((await worker.fetch(post(INQUIRY), limited)).status, 429);
+  const broken = makeEnv({ EMAIL: { send: async () => { throw new Error("failed"); } } });
+  const response = await quiet(() => worker.fetch(post(INQUIRY), broken), []);
+  assert.equal(response.status, 502);
+  assert.equal((await response.json()).ok, false);
+});

@@ -142,7 +142,7 @@ function renderPage(file, { meta, body: source }) {
   const plain = { ...meta, title: plainText(meta.title ?? ""), description: plainText(meta.description ?? "") };
   let graph;
   if (file === "index.html") graph = homeGraph(readFaq(body, fail));
-  else if (file === ENGLISH) graph = englishGraph(plain);
+  else if (file === ENGLISH) graph = englishGraph(plain, readFaq(body, fail));
   else if (isPost) graph = postGraph(file, plain, readFaq(body, fail));
   else if (file !== NOT_FOUND) {
     if (!meta.schema || !meta.crumb) fail("페이지 정보에 schema와 crumb이 필요합니다.");

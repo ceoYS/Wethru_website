@@ -1,57 +1,228 @@
 ---
 title: Korean &amp; English Websites for Brands Entering Korea | WeThru
-description: WeThru builds Korean and English websites for international brands entering South Korea. Get help with Korean content, Naver and Google search, and a free consultation.
+description: Launch a bilingual website for South Korea. Explore Korean copywriting, Naver and Google SEO, AI search and ongoing support. Request a free consultation in English.
 style: en.css
+script: globe.js
+script: consultation.js
 ---
 <main id="main">
   <section class="wrap en-intro" aria-labelledby="en-title">
     <div class="en-copy">
       <p class="en-label">Web design &amp; search in South Korea</p>
       <h1 id="en-title">Bring your brand<br>to <em>Korea.</em></h1>
-      <p>We build websites in Korean and English and help local customers find your business on Naver and Google.</p>
-      <a class="btn btn-primary" href="mailto:{{email}}?subject=Free%20consultation%20for%20the%20Korean%20market">Get a free consultation <span aria-hidden="true">↗</span></a>
+      <p>We build websites in Korean and English and help local customers find you on Naver and Google.</p>
+      <div class="intro-actions">
+        <a class="btn btn-primary" href="#contact">Get a free consultation <span aria-hidden="true">↗</span></a>
+        <a class="en-link" href="#work">See our work <span aria-hidden="true">↓</span></a>
+      </div>
     </div>
-    <figure class="en-map" aria-hidden="true">
-      <img src="korea.webp" alt="" width="1320" height="1200" fetchpriority="high">
-      <figcaption>Seoul <span lang="ko">서울</span></figcaption>
+    <figure class="en-map">
+      <canvas width="660" height="600" aria-label="Routes from New York, London, Tokyo and Singapore to Seoul. Drag or use the left and right arrow keys to turn the globe." role="img"></canvas>
+      <noscript><img src="korea.webp" alt="World routes to Seoul, South Korea" width="1320" height="1200"></noscript>
+      <figcaption hidden>
+        <label class="route-picker">
+          <select aria-label="Choose a route to Seoul"><option value="">All routes</option></select>
+        </label>
+        <button type="button" class="motion-button" aria-label="Pause rotation"><span aria-hidden="true"></span></button>
+        <button type="button" class="locate-button" aria-label="Center globe on Seoul">Seoul <span lang="ko">서울</span></button>
+      </figcaption>
     </figure>
   </section>
-  <section class="en-work" id="services" aria-labelledby="work-title">
-    <div class="wrap">
-      <h2 id="work-title">How we can help</h2>
-      <div class="en-services">
+
+  <section class="en-band" id="why" aria-labelledby="why-title">
+    <div class="wrap en-block">
+      <p class="en-label">Why Korea</p>
+      <h2 id="why-title">Where do your customers look first?</h2>
+      <div class="evidence">
         <article>
-          <svg viewBox="0 0 32 32" aria-hidden="true">
-            <rect x="2" y="5" width="28" height="22" rx="3"/>
-            <path d="M2 11h28M7 8h.5M11 8h.5M15 11v16M19 16h7M19 20h4"/>
-          </svg>
-          <h3>Korean &amp; English websites</h3>
-          <p>Give visitors a clear way to switch languages, explore your services and get in touch from a phone or desktop.</p>
+          <h3><strong>62.86%</strong> Naver’s share of search</h3>
+          <p>A shopper looking for a lighting store might type <span lang="ko">“성수 조명 쇼룸”</span>. We use those local terms on the page and check that the address matches your Naver listing.</p>
         </article>
         <article>
-          <svg viewBox="0 0 32 32" aria-hidden="true">
-            <path d="M26 13c0 7-10 16-10 16S6 20 6 13a10 10 0 0 1 20 0Z"/>
-            <circle cx="16" cy="13" r="4"/>
-          </svg>
-          <h3>Korean market entry</h3>
-          <p>Tell us who you want to reach. We’ll adapt your product descriptions, FAQs and contact options to the questions Korean customers ask.</p>
+          <h3><strong>29.55%</strong> Google’s share of search</h3>
+          <p>The same shopper might search for “lighting showroom in Seongsu” in English. Separate page titles and language links help Google find the right version.</p>
         </article>
         <article>
-          <svg viewBox="0 0 32 32" aria-hidden="true">
-            <circle cx="14" cy="14" r="10.5"/>
-            <path d="m22 22 7 7M9 17l4-5 3 3 3-4"/>
-          </svg>
-          <h3>Search in Korea</h3>
-          <p>We research Korean search terms and structure your pages for Naver and Google with clear titles, a sitemap and structured data.</p>
+          <h3><strong>77.4%</strong> Mobile share of online spending</h3>
+          <p>On a phone, a visitor should be able to check opening hours, get directions or ask about stock without copying an address into another app.</p>
         </article>
+      </div>
+      <p class="en-source">South Korea · Search shares, 2025 average from <a href="https://pulse.mk.co.kr/news/english/11923196" target="_blank" rel="noopener">InternetTrend via Maeil Business Newspaper ↗</a> · Mobile share of online shopping value, December 2025, <a href="https://mods.go.kr/boardDownload.es?bid=11722&amp;list_no=443346&amp;seq=1" target="_blank" rel="noopener">official statistics (PDF) ↗</a></p>
+    </div>
+  </section>
+
+  <section class="wrap en-block" id="work" aria-labelledby="work-title">
+    <p class="en-label">Selected work</p>
+    <h2 id="work-title">From first look to first inquiry.</h2>
+    <div class="proof">
+      <div class="case-screens">
+        <img src="../cases/ikki-pc.webp" width="1280" height="1360" loading="lazy" alt="IKKI Archive’s Korean website showing its botanical interiors">
+        <img src="../cases/ikki-mobile.webp" width="780" height="1688" loading="lazy" alt="The mobile layout of the same site">
+      </div>
+      <div class="proof-copy">
+        <p class="proof-tag"><i></i> Live project · Korean</p>
+        <h3>IKKI Archive</h3>
+        <p>For a designer who works with plants, the space comes first. Visitors can browse projects by setting, then call the studio directly from the first screen.</p>
+        <a class="en-link" href="https://ikkiarchive.com/" target="_blank" rel="noopener">Visit the live site <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="proof demo">
+      <div class="demo-window">
+        <div class="demo-bar">
+          <span>Studio Sowol</span>
+          <div role="group" aria-label="Example page language" hidden>
+            <button type="button" data-language="ko" aria-pressed="true" aria-label="Korean">KO</button>
+            <button type="button" data-language="en" aria-pressed="false" aria-label="English">EN</button>
+          </div>
+        </div>
+        <div class="demo-photo">
+          <div aria-live="polite">
+            <div lang="ko" id="demo-ko">
+              <p>서울 성수동</p><strong>조명 쇼룸 방문 안내</strong>
+              <span>화–일 오전 11시 ~ 오후 7시 · 예약 없이 방문 가능</span>
+            </div>
+            <div lang="en" id="demo-en" hidden>
+              <p>Seongsu, Seoul</p><strong>Visit our lighting showroom</strong>
+              <span>Tue–Sun, 11 am–7 pm · Walk-ins welcome</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="proof-copy">
+        <p class="proof-tag">Interactive example · Fictional studio</p>
+        <h3>One store, two ways in.</h3>
+        <p>Switch between Korean and English to see how a showroom answers “Can I visit without booking?” in each language.</p>
+        <ul class="checklist">
+          <li><b>SEO</b> · A URL for each language, linked with hreflang and listed in the sitemap.</li>
+          <li><b>AEO</b> · Direct answers about hours and bookings, with structured data that matches the page.</li>
+        </ul>
       </div>
     </div>
   </section>
-  <section class="wrap en-contact" id="contact" aria-labelledby="contact-title">
-    <div>
-      <h2 id="contact-title">Planning a launch in Korea?</h2>
-      <p>Email us in English or Korean for a free consultation. Share your website if you have one and tell us who you’d like to reach.</p>
+
+  <section class="en-band" id="services" aria-labelledby="services-title">
+    <div class="wrap en-block">
+      <p class="en-label">Services</p>
+      <h2 id="services-title">Choose what you need for launch.</h2>
+      <p class="en-sub">Start with a new site or bring your existing one. We quote bilingual work by page count, languages and features, with tax and third-party costs shown separately.</p>
+      <div class="packages">
+        <article>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="5" width="28" height="22" rx="3"/><path d="M2 11h28M7 8h.5M11 8h.5M15 11v16M19 16h7M19 20h4"/></svg>
+          <h3>Website</h3><p>One-time build</p>
+          <ul class="checklist">
+            <li>Mobile and desktop layouts</li>
+            <li>Korean and English pages with a language switch</li>
+            <li>Inquiry form, page titles and sitemap</li>
+            <li>Source files and accounts handed over to you</li>
+          </ul>
+          <a class="en-link" href="#contact" data-service="website">Discuss a website <span aria-hidden="true">↗</span></a>
+        </article>
+        <article>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="10.5"/><path d="m22 22 7 7M9 17l4-5 3 3 3-4"/></svg>
+          <h3>Korea SEO · AEO</h3><p>One-time search setup</p>
+          <ul class="checklist">
+            <li>Korean search terms and customer questions</li>
+            <li>Naver and Google indexing checks</li>
+            <li>Local copy, FAQs and structured data</li>
+            <li>Baseline checks for search and AI answers</li>
+          </ul>
+          <a class="en-link" href="#contact" data-service="search">Discuss search <span aria-hidden="true">↗</span></a>
+        </article>
+        <article>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M28 14a12 12 0 0 0-21-6L4 12m0 0V5m0 7h7M4 18a12 12 0 0 0 21 6l3-4m0 0v7m0-7h-7"/><path d="m12 16 3 3 6-7"/></svg>
+          <h3>Ongoing Care</h3><p>Optional monthly support</p>
+          <ul class="checklist">
+            <li>First-month content and channel setup</li>
+            <li>New case studies and FAQ updates</li>
+            <li>Local listing and search checks</li>
+            <li>Monthly findings and priorities for the next month</li>
+          </ul>
+          <a class="en-link" href="#contact" data-service="care">Discuss ongoing care <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+      <p class="en-source">The Korean homepage lists domestic interior packages. International projects receive a separate written quote. Domain renewal and paid ads are separate.</p>
     </div>
-    <a href="mailto:{{email}}?subject=Free%20consultation%20for%20the%20Korean%20market">{{email}} <span aria-hidden="true">↗</span></a>
+  </section>
+
+  <section class="wrap en-block" id="process" aria-labelledby="process-title">
+    <p class="en-label">Process</p>
+    <h2 id="process-title">What happens after you reach out?</h2>
+    <ol class="steps">
+      <li><h3>Consultation</h3><p>Tell us about your audience and timing. We agree on scope, fees and a launch date in writing.</p></li>
+      <li><h3>Strategy &amp; Copy</h3><p>We map the questions buyers ask, then draft the page structure and copy for your review.</p></li>
+      <li><h3>Build &amp; SEO</h3><p>Preview both languages on mobile and desktop. We check search settings, links and the inquiry flow.</p></li>
+      <li><h3>Launch &amp; Care</h3><p>We publish the approved pages and hand over the files. Choose monthly support if you need it.</p></li>
+    </ol>
+  </section>
+
+  <section class="wrap en-block en-faq" id="faq" aria-labelledby="faq-title">
+    <div><p class="en-label">FAQ</p><h2 id="faq-title">Before we start.</h2></div>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>How long does a bilingual launch take?</summary>
+        <div class="faq-a"><p>Our standard website process targets launch in week four. A bilingual project may take longer depending on page count, copy and approvals. We confirm the schedule in your quote before work begins.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>Can you write Korean copy from English materials?</summary>
+        <div class="faq-a"><p>Yes. Send us your English site, product notes or brand guide. We can include Korean copywriting in the quote and send you a draft to check names, technical terms and claims before publication.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>Will we appear on Naver, Google and in AI answers?</summary>
+        <div class="faq-a"><p>We check that Naver and Google can access the pages and help set up Naver Search Advisor and Google Search Console. For answer engine optimization (AEO), we write clear answers and add matching structured data. Indexing, rankings and AI citations are up to each platform.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>How do payment and taxes work?</summary>
+        <div class="faq-a"><p>For website builds, we collect 50% at kickoff and 50% before final handover. Our listed fees exclude Korean value-added tax. We confirm the currency, payment method and applicable tax in writing before you pay.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>Can we work together across time zones?</summary>
+        <div class="faq-a"><p>Yes. We work on Korea Standard Time (UTC+9). We can share drafts and collect feedback by email. If you need a call, tell us your time zone and a few times that work for you.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>Do we need a monthly maintenance plan?</summary>
+        <div class="faq-a"><p>No. You own the site files, accounts and domain. For a static site within the Cloudflare Pages free plan, basic hosting costs KRW 0 per month. Domain renewal and paid tools are separate. If you choose monthly care, you can cancel before the next billing date.</p></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="en-band" id="contact" aria-labelledby="contact-title">
+    <div class="wrap en-block en-contact">
+      <div>
+        <p class="en-label">Free consultation</p>
+        <h2 id="contact-title">What are you planning in Korea?</h2>
+        <p class="en-sub">Tell us a little about your project. We’ll reply by email in English. No sales calls.</p>
+        <a class="en-link" href="mailto:{{email}}">{{email}} <span aria-hidden="true">↗</span></a>
+      </div>
+      {{#if form}}
+      <form class="en-form" id="consultation" method="post" data-endpoint="{{formEndpoint}}" aria-labelledby="contact-title" novalidate>
+        <div class="form-pair">
+          <label>Brand or company<input name="org" autocomplete="organization" required maxlength="80" placeholder="Your brand" aria-describedby="error-org"><span id="error-org" class="field-error" hidden></span></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required maxlength="100" placeholder="you@company.com" aria-describedby="error-email"><span id="error-email" class="field-error" hidden></span></label>
+        </div>
+        <label>What do you need?
+          <select name="service" required aria-describedby="error-service">
+            <option value="explore">Help choosing a service</option>
+            <option value="website">Website</option>
+            <option value="search">Korea SEO · AEO</option>
+            <option value="care">Ongoing Care</option>
+          </select>
+          <span id="error-service" class="field-error" hidden></span>
+        </label>
+        <label>Project brief<textarea name="concern" rows="4" required maxlength="600" aria-describedby="error-concern" placeholder="What do you offer, and who do you want to reach in Korea?"></textarea><span id="error-concern" class="field-error" hidden></span></label>
+        <div class="hp-field" aria-hidden="true"><input type="text" name="blank" aria-label="Leave blank" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true"></div>
+        <details class="en-policy">
+          <summary>How we use your details</summary>
+          <p>WeThru uses the information above, submission time and source only to handle your consultation. Cloudflare routes your message to Gmail. We use Resend for outgoing email. Your data may be processed abroad, including in the US and Japan. We keep inquiries for up to six months, or up to 30 days if unanswered. You can decline and contact us by email instead, or email us to request deletion.</p>
+          <a href="../privacy.html" target="_blank" rel="noopener" hreflang="ko">Privacy policy (Korean) ↗</a>
+        </details>
+        <label class="en-agree"><input type="checkbox" name="consent" required aria-describedby="error-consent"><span>I agree to WeThru using my details to answer this inquiry.</span></label>
+        <span id="error-consent" class="field-error" hidden></span>
+        <button class="btn btn-primary" type="submit" disabled>Send inquiry <span aria-hidden="true">↗</span></button>
+        <noscript>Enable JavaScript to submit, or email us at <a href="mailto:{{email}}">{{email}}</a>.</noscript>
+        <p role="alert" tabindex="-1" class="en-error" hidden></p>
+        <p role="status" tabindex="-1" class="en-success" hidden></p>
+      </form>
+      {{else}}<p>Please email us to request your free consultation.</p>{{/if}}
+    </div>
   </section>
 </main>

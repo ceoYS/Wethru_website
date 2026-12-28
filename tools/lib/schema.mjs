@@ -23,10 +23,11 @@ function organization(english = false) {
   };
 }
 
-export function englishGraph({ title, description }) {
+export function englishGraph({ title, description }, faq) {
   const url = pageUrl(ENGLISH);
   return [
     organization(true),
+    faqPage(faq, url + "#faq"),
     {
       "@type": "WebPage", "@id": url + "#page", url, name: title, description,
       inLanguage: "en", publisher: ORG, mainEntity: { "@id": url + "#service" },

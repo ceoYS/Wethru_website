@@ -139,9 +139,13 @@ function englishHeader(link) {
   <div class="wrap en-header">
     <a class="wordmark" href="#main" aria-label="WeThru home">${logo(link)}</a>
     <nav aria-label="Main navigation">
+      <a href="#why">Why Korea</a>
+      <a href="#work">Work</a>
       <a href="#services">Services</a>
-      <a href="#contact">Contact</a>
+      <a href="#process">Process</a>
+      <a href="#faq">FAQ</a>
       <a class="language-link" href="${link("index.html")}" lang="ko" hreflang="ko">한국어</a>
+      <a class="btn btn-primary btn-sm" href="#contact">Contact us <span aria-hidden="true">↗</span></a>
     </nav>
   </div>
 </header>`;

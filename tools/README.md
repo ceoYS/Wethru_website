@@ -28,7 +28,8 @@
 
 `v4/`의 페이지는 맨 위 `---` 사이의 정보와 본문으로 되어 있습니다. 머리말과 푸터는 빌드할 때 붙습니다.
 
-영문 상담 링크는 설정의 `site.email`로 연결됩니다. 영문 지도와 전용 공유 이미지는
+영문 무료 상담은 `formEndpoint`에 `kind: "consultation"`을 보냅니다. 운영 반영 시 [Worker](../workers/diagnosis-form/README.md)를 먼저 갱신하세요. 별도 이메일 링크는 `site.email`을 씁니다.
+영문 FAQ는 본문에서 JSON-LD를 생성합니다. 지구본과 전용 공유 이미지는
 [Natural Earth](https://www.naturalearthdata.com/)의 공개 해안선 데이터(1:110m land)를 바탕으로 제작했습니다.
 
 ### 블로그 글 추가

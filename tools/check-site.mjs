@@ -3,6 +3,7 @@
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { BASIC, BASIC_OFFER, DIST, ENGLISH, HOSTING, LANGUAGES, NOT_FOUND, REVIEW, Problems, ROBOTS, SITE, config, escapeHtml, listFiles, pageUrl, site } from "./lib/site.mjs";
+import { readFaq } from "./lib/source.mjs";
 
 // 사이트에 나오면 안 되는 주소와 문구
 const BANNED = [
@@ -95,7 +96,10 @@ function checkPage(file, text) {
   const headings = text.match(/<h1[\s>]/g)?.length ?? 0;
   if (headings !== 1) fail(`h1이 ${headings}개입니다.`);
   if (file === "index.html" && !text.includes('<meta name="business-profile-verification"')) fail("business-profile-verification 태그가 없습니다.");
-  if (file === "index.html" && text.split(`data-endpoint="${escapeHtml(config.formEndpoint)}"`).length !== 2) fail("진단 폼의 data-endpoint가 설정(formEndpoint)과 다릅니다. 신청이 전송되지 않습니다.");
+  if (file === "index.html" || (english && config.formEndpoint)) {
+    const endpoint = `data-endpoint="${escapeHtml(config.formEndpoint)}"`;
+    if (text.split(endpoint).length !== 2) fail("문의 폼의 data-endpoint와 설정(formEndpoint)을 확인하세요.");
+  }
   if (file === "estimate/index.html") {
     const options = { 기본형: ["basic", "daangn"], 전환형: ["conversion"], "월간 운영": ["monthly"] };
     for (const { name, price } of site.offers) if (!options[name]?.every((value) => text.includes(`value="${value}" data-price="${price}"`))) fail(`${name} 금액이 설정(offers)의 ${price}원과 다릅니다.`);
@@ -111,7 +115,14 @@ function checkPage(file, text) {
         const org = data["@graph"]?.find(item => item["@type"] === "Organization");
         const service = data["@graph"]?.find(item => item["@type"] === "Service");
         if (!org || !service || service.provider?.["@id"] !== org["@id"]) fail("서비스와 사업자 연결을 확인하세요.");
-        if (!english) {
+        if (english) {
+          const questions = data["@graph"].find(item => item["@type"] === "FAQPage")?.mainEntity;
+          const visible = readFaq(text.replace(LD_JSON, ""), fail);
+          if (visible.length !== 6 || questions?.length !== visible.length ||
+              visible.some(({ question, answer }, i) => questions[i].name !== question || questions[i].acceptedAnswer?.text !== answer)) {
+            fail("영문 FAQ 6개와 FAQPage 문답을 확인하세요.");
+          }
+        } else {
           const basic = service?.offers?.find(item => item.name === BASIC.name);
           if (Number(basic?.price) !== BASIC.price || !basic?.description?.includes(BASIC_OFFER)) fail("Offer 기본형 금액·조건이 다릅니다.");
         }
