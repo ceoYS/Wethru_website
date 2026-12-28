@@ -1,0 +1,65 @@
+/* WeThru's own price estimator. The panel, heading and terms strip come from assets/quote.css. */
+.quote-page .estimate-options { align-content: start; }
+.estimate legend small { margin-left: 4px; font-size: 13px; font-weight: 400; color: var(--ink-3); }
+.pick {
+  display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; column-gap: 12px; row-gap: 3px; align-items: center;
+  min-height: 48px; padding: 11px 14px; cursor: pointer;
+  border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface);
+  transition: border-color var(--ease), background var(--ease);
+}
+.pick + .pick { margin-top: 6px; }
+.pick:hover { border-color: var(--ink-4); }
+.pick:has(:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.pick:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
+.pick:has(:disabled) { cursor: default; }
+.pick input { margin: 0; width: 18px; height: 18px; accent-color: var(--accent); cursor: inherit; }
+.pick input:focus-visible { outline: none; }
+.pick-name { font-size: 16px; font-weight: 600; color: var(--ink); }
+.pick-price { font-size: 16px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.pick:has(:checked) .pick-price { color: var(--accent); }
+.pick-note { grid-column: 2 / -1; font-size: 14px; line-height: 1.5; color: var(--ink-3); }
+.pick-note .keep { white-space: nowrap; }
+
+.pick-total { display: none; }
+.quote-page .estimate-result { justify-content: flex-start; gap: 18px; scroll-margin-top: 72px; }
+.build-total div:first-child dd { color: var(--accent); }
+.build-rows, .build-lists ul { list-style: none; }
+.build-rows { border-top: 1px solid var(--line-strong); }
+.build-rows li {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+  padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 15px;
+}
+.build-rows b { flex: none; font-weight: 500; color: var(--ink); text-align: right; }
+.build-rows small { font-size: 13px; color: var(--ink-3); }
+.build-lists { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; font-size: 14px; }
+.build-lists h3 { margin-bottom: 6px; font-size: 14px; color: var(--ink); }
+.build-lists li { position: relative; padding-left: 13px; }
+.build-lists li + li { margin-top: 5px; }
+.build-lists li::before { content: "·"; position: absolute; left: 2px; color: var(--accent); }
+.build-rows li[hidden], .build-lists li[hidden] { display: none; }
+.build-actions { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; }
+.build-actions .btn { min-height: 50px; padding-inline: 12px; }
+.build-actions .btn[hidden] { display: none; }
+.build-actions .btn-primary:only-child, .build-actions .btn-primary:has(+ [hidden]) { grid-column: 1 / -1; }
+
+@media (max-width: 900px) {
+  .estimate legend { margin-bottom: 8px; }
+  .quote-page .estimate-options { gap: 22px; }
+  /* The result sits below the choices on phones, so the running total follows along at the bottom. */
+  .pick-total {
+    display: block; text-align: center; position: sticky; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 5;
+    background: var(--surface-2); border-color: var(--accent); font-size: 15px;
+  }
+  .pick-total b { color: var(--accent); }
+  .quote-page .estimate-result { padding-top: 16px; gap: 14px; }
+}
+@media (max-width: 480px) {
+  .pick { padding: 11px 12px; column-gap: 10px; }
+  .pick-name, .pick-price { font-size: 15px; }
+  .pick-note { font-size: 13px; }
+  .build-rows li { font-size: 14px; }
+  .build-rows li > span > small { display: block; }
+  .build-rows li > span > small[hidden] { display: none; }
+  .build-lists { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .build-actions { grid-template-columns: minmax(0, 1fr); }
+}

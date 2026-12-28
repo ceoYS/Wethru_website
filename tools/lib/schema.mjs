@@ -1,4 +1,4 @@
-// 구조화 데이터(JSON-LD). 39쪽 모두 여기서 만듭니다.
+// 구조화 데이터(JSON-LD). 모든 페이지의 것을 여기서 만듭니다.
 import { BRAND, SITE, config, pageUrl, site } from "./site.mjs";
 
 const ORG = { "@id": `${SITE}#org` };

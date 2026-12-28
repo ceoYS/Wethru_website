@@ -2,12 +2,13 @@
 //   node tools/check-site.mjs
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { DIST, NOT_FOUND, Problems, ROBOTS, SITE, config, escapeHtml, listFiles, pageUrl } from "./lib/site.mjs";
+import { DIST, NOT_FOUND, Problems, ROBOTS, SITE, config, escapeHtml, listFiles, pageUrl, site } from "./lib/site.mjs";
 
 // 사이트에 나오면 안 되는 주소와 문구
 const BANNED = [
   ...["interior.wethru.com", "plan.wethru.com", "profile.wethru.com", "pages.dev", "nitual", "나이츄얼"],
   ...["일반과세", "간이과세", "content-map", "클로드", "Claude"],
+  "준비 작업", // 상품 이름은 "기초 공사"로 통일
 ];
 // 로고에 넣었다가 안드로이드에서 지글거려 뺀 스타일입니다.
 const BANNED_STYLES = ["drop-shadow"];
@@ -65,6 +66,10 @@ function checkPage(file, text) {
   if (headings !== 1) fail(`h1이 ${headings}개입니다.`);
   if (file === "index.html" && !text.includes('<meta name="business-profile-verification"')) fail("business-profile-verification 태그가 없습니다.");
   if (file === "index.html" && text.split(`data-endpoint="${escapeHtml(config.formEndpoint)}"`).length !== 2) fail("진단 폼의 data-endpoint가 설정(formEndpoint)과 다릅니다. 신청이 전송되지 않습니다.");
+  if (file === "estimate/index.html") {
+    const options = { 기본형: ["basic", "daangn"], 전환형: ["conversion"], "월간 운영": ["monthly"] };
+    for (const { name, price } of site.offers) if (!options[name]?.every((value) => text.includes(`value="${value}" data-price="${price}"`))) fail(`${name} 금액이 설정(offers)의 ${price}원과 다릅니다.`);
+  }
 
   const blocks = [...text.matchAll(LD_JSON)];
   if (!blocks.length) fail("JSON-LD가 없습니다.");
