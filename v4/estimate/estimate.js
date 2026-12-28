@@ -78,7 +78,7 @@
     const c = calculate();
     const lines = ["[WeThru 홈페이지 제작 예상 견적 · VAT 별도]", planName(c.plan) + " · " + won(c.price) + (c.plan.dataset.limit ? " (" + c.plan.dataset.limit + ")" : "")];
     if (c.plan.dataset.option) lines.push("당근 비즈프로필 연결 세팅 · " + optionText(c));
-    if (c.setupPrice) lines.push("기초 공사 · " + won(c.setupPrice));
+    if (c.setupPrice) lines.push("기초 공사 · " + won(c.setupPrice) + " (착수 시 전액 선불)");
     if (c.perMonth) lines.push(nameOf(c.run) + " · 둘째 달부터 월 " + won(c.perMonth));
     lines.push(
       "처음 한 번 내는 돈 · " + won(c.once) + " (VAT 포함 " + withVat(c.once) + ")",
