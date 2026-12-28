@@ -2,6 +2,8 @@
 
 2026년 12월 24일 한국 시간 기준으로 [K-Startup 공고 목록](https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do)과 [마감일순 목록](https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?ordFld=deadline)에서 골라 각 상세 공고를 확인했다. 24건을 검색 대상으로 넣고, 2027년 통합공고는 별도 링크로 구분했다. 기업마당은 외부 검색 링크로만 제공한다.
 
+2026년 12월 28일에 접수가 끝난 4건(180022, 179947, 180017, 179935)을 숨겼다. `v4/support/index.html`에는 메모로 남아 있고 공개 페이지에는 나오지 않는다. 남은 공고는 20건이다.
+
 ## 수록 목록 관리
 
 - 데이터는 `v4/support/index.html`에 있다. 원문 링크의 `pbancSn`으로 중복을 확인한 다음 `.notice-list`의 목록 항목을 추가하거나 교체한다. 자바스크립트 없이도 원문을 읽을 수 있도록 마감일순으로 둔다.
