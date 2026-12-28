@@ -12,6 +12,14 @@ export const NOT_FOUND = "404.html";
 export const config = JSON.parse(readFileSync(join(ROOT, CONFIG_FILE), "utf8"));
 export const site = config.site;
 export const SITE = site.url;
+export const ENGLISH = "en/index.html";
+export const LANGUAGES = { ko: SITE, en: pageUrl(ENGLISH), "x-default": SITE };
+export const BASIC = site.offers.find(({ name }) => name === "기본형") ?? {};
+export const BASIC_PRICE = `${BASIC.price / 10000}만 원`;
+export const BASIC_LIMIT = `초기 ${BASIC.initialClients}곳 한정, 이후 ${BASIC.regularPrice / 10000}만 원`;
+export const BASIC_OFFER = `${BASIC.name} ${BASIC_PRICE} (${BASIC_LIMIT})`;
+export const HOSTING = "기본 호스팅 월 0원 · 도메인 갱신비 별도";
+export const REVIEW = "전환형은 최종 검수본을 보내 드린 날부터 14일 안에 수정 요청이나 이의가 없으면 검수를 마친 것으로 봅니다.";
 /** 화면과 메타에 쓰는 이름. 예: 위쓰루(WeThru) */
 export const BRAND = `${site.name}(${site.alternateName})`;
 export const KAKAO_CHAT = `${site.kakaoChannel}/chat`;

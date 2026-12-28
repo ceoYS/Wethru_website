@@ -22,7 +22,10 @@ export { ReplyGuard } from "./auto-reply.js";
 const MAX_BODY_BYTES = 4096;
 const LIMITS = { org: 80, contact: 60, concern: 180, email: 100, industry: 60 };
 const REQUIRED = ["org", "contact", "concern"];
-// 받는 사람을 여럿 적거나 이름을 붙이는 모양은 받지 않습니다. 화면(v4/assets/v4.js)의 검사와 같습니다.
+// v4/assets/v4.js와 같은 형식만 받습니다.
+const KAKAO_ID = /^(?=.*[a-z])[a-z0-9._-]{4,20}$/i;
+const KOREAN_MOBILE = /^(?:0|\+82[ -]?(?:\(0\)[ -]?)?)1(?:0[ -]?\d{4}|[16789][ -]?\d{3,4})[ -]?\d{4}$/;
+const INTERNATIONAL_PHONE = /^\+(?!82)[1-9](?:[ -]?\d){7,14}$/;
 const EMAIL_SHAPE = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@(?:[a-z0-9-]+\.)+[a-z]{2,}$/i;
 
 export default {
@@ -60,11 +63,9 @@ export default {
       return reply(400, "invalid_json", cors);
     }
 
-    // 사람 눈에 보이지 않는 칸입니다. 채워져 있으면 자동 프로그램으로 보고,
-    // 접수된 것처럼 답하되 메일은 보내지 않습니다.
-    if (data.blank != null && (typeof data.blank !== "string" || data.blank.trim() !== "")) {
-      console.warn("diagnosis-form: 숨긴 칸이 채워진 요청을 버렸습니다.");
-      return reply(200, null, cors);
+    // 자동완성으로 채워지는 경우도 있으므로 신청 화면에서 다시 시도할 수 있게 합니다.
+    if (data.blank !== undefined && data.blank !== "") {
+      return reply(400, "invalid", cors, "blank");
     }
 
     const fields = {};
@@ -75,6 +76,9 @@ export default {
       fields[name] = value;
     }
     if (data.consent !== true) return reply(400, "required", cors, "consent");
+    if (![KAKAO_ID, KOREAN_MOBILE, INTERNATIONAL_PHONE].some(pattern => pattern.test(fields.contact))) {
+      return reply(400, "invalid", cors, "contact");
+    }
     if (fields.email && !EMAIL_SHAPE.test(fields.email)) return reply(400, "invalid", cors, "email");
     // 정확히 true일 때만 동의로 적습니다. 안내 메일을 받겠다고 했으면 받을 주소가 있어야 합니다.
     // 이메일을 홍보에 써도 된다는 동의(개인정보 보호법)와 광고를 받겠다는 동의(정보통신망법)는 서로 다릅니다.

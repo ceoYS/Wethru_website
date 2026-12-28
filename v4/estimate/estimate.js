@@ -83,7 +83,7 @@
     lines.push(
       "처음 한 번 내는 돈 · " + won(c.once) + " (부가세 포함 " + withVat(c.once) + ")",
       "제작비 결제" + (c.setupPrice ? "(기초 공사 제외)" : "") + " · 착수금 " + won(c.make / 2) + ", 인도 전 잔금 " + won(c.make / 2),
-      "월 유지비 · 0원 (도메인 갱신비 별도)",
+      byId("build-hosting").textContent,
       "공개한 요금표로 계산한 예상 금액입니다. 최종 금액과 작업 범위는 상담 후 확정합니다."
     );
     return lines.join("\n");

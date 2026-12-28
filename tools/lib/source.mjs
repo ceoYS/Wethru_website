@@ -36,7 +36,7 @@ export function parseSource(text, fail) {
   return { meta, body: withoutNotes(match[2]) };
 }
 
-function isDate(value) {
+export function isDate(value) {
   const day = new Date(`${value}T00:00:00Z`);
   return /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(day.getTime()) && day.toISOString().startsWith(value);
 }

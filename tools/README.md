@@ -4,8 +4,8 @@
 
 | 명령 | 결과 |
 | --- | --- |
-| `node tools/build-site.mjs` | 미리보기용. 41쪽 모두 `noindex, nofollow` |
-| `ALLOW_INDEX=1 node tools/build-site.mjs` | 실배포용. 41쪽 모두 `index, follow`. 빈칸이 하나라도 있으면 목록을 보여 주고 멈춤 |
+| `node tools/build-site.mjs` | 미리보기용. 42쪽 모두 `noindex, nofollow` |
+| `ALLOW_INDEX=1 node tools/build-site.mjs` | 실배포용. 42쪽 모두 `index, follow`. 빈칸이 하나라도 있으면 목록을 보여 주고 멈춤 |
 | `node tools/check-site.mjs` | `dist/` 검사. JSON-LD, 내부 링크, sitemap, 금지 문구 |
 | `tools/deploy-preview.sh` | 미리보기 빌드·검사를 통과하면 wethru-v5-preview에 배포 |
 
@@ -18,13 +18,18 @@
 | --- | --- |
 | 사업자 정보, 문의 메일, 카카오톡 주소, JSON-LD 가격 | `tools/site.config.json` |
 | `<head>` 메타, 상단 메뉴, 모바일 메뉴, 푸터, 채팅 버튼 | `tools/lib/layout.mjs` |
-| 예상 견적 확인기 금액 | `v4/estimate/index.html`의 `data-price`와 옆에 보이는 금액, 결과 칸에 처음 적힌 금액, 맨 위 `description`, 기본형의 `초기 5곳` 안내 |
+| 기본형 가격·한정 조건 | `tools/site.config.json`의 기본형 `price`, `initialClients`, `regularPrice` (홈·견적기·약관·블로그·JSON-LD에 공통 사용) |
+| 예상 견적 확인기 | `v4/estimate/index.html`의 옵션별 금액과 초기 합계, 부가세 및 분할 결제 금액 |
+| 영문 첫 화면 | `v4/en/` 본문과 스타일, `tools/lib/layout.mjs`의 메뉴 및 공유 이미지. 한국어 홈을 기본 언어로 사용 |
 | 블로그 글의 틀, 글 끝 CTA, 분류 이름, 목록 카드 | `tools/lib/post.mjs` |
 | JSON-LD | `tools/lib/schema.mjs` |
 | 옛 주소 이동, sitemap | `tools/lib/routes.mjs` |
 | 페이지 본문 | `v4/` |
 
 `v4/`의 페이지는 맨 위 `---` 사이의 정보와 본문으로 되어 있습니다. 머리말과 푸터는 빌드할 때 붙습니다.
+
+영문 상담 링크는 설정의 `site.email`로 연결됩니다. 영문 지도와 전용 공유 이미지는
+[Natural Earth](https://www.naturalearthdata.com/)의 공개 해안선 데이터(1:110m land)를 바탕으로 제작했습니다.
 
 ### 블로그 글 추가
 

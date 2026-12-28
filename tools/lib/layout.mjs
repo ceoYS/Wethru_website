@@ -1,5 +1,5 @@
 // 모든 페이지의 공통 틀. <head>, 상단 메뉴, 모바일 메뉴, 푸터, 채팅 버튼을 여기서만 고칩니다.
-import { ADDRESS, BLANKS, BRAND, KAKAO_CHAT, NOT_FOUND, ROBOTS, SITE, config, escapeHtml, pageUrl, site } from "./site.mjs";
+import { ADDRESS, BLANKS, BRAND, ENGLISH, KAKAO_CHAT, LANGUAGES, NOT_FOUND, ROBOTS, SITE, config, escapeHtml, pageUrl, site } from "./site.mjs";
 
 const MENU = [
   ["cases/index.html", "제작 사례"],
@@ -19,11 +19,13 @@ const FOOTER_MENU = [
   ["blog/index.html", "블로그"],
   ["about/index.html", "회사 소개"],
   ["index.html#diagnosis", "무료 진단"],
+  [ENGLISH, "English"],
 ];
 const DIAGNOSIS = "index.html#diagnosis";
 
 const SHARE_IMAGE = {
   site: { file: "og-wethru.jpg", alt: `시공 사례와 예상 견적 범위를 홈페이지 한곳에 — ${BRAND}` },
+  en: { file: "og-en.jpg", alt: "WeThru — Korean and English websites for brands entering South Korea" },
   blog: { file: "og-blog.jpg", alt: `인테리어 업체 홈페이지·검색 실무 가이드 — ${BRAND}` },
 };
 
@@ -48,18 +50,18 @@ export function cleanLinks(html) {
  */
 export function renderLayout({ file, meta, content, jsonLd }, live) {
   const link = linksFrom(file);
+  const english = file === ENGLISH;
   const main = content.indexOf("<main");
   return `<!DOCTYPE html>
-<html lang="ko">
+<html lang="${english ? "en" : "ko"}">
 <head>
 ${head({ file, meta, jsonLd }, live, link)}
 </head>
 <body>
-${content.slice(0, main)}<a class="skip-link" href="#main">본문으로 건너뛰기</a>
-${header(file, link)}
-${mobileMenu(file, link)}
-${content.slice(main)}${footer(file, link, live)}
-${chatButton()}
+${content.slice(0, main)}<a class="skip-link" href="#main">${english ? "Skip to content" : "본문으로 건너뛰기"}</a>
+${english ? englishHeader(link) : [header(file, link), mobileMenu(file, link)].join("\n")}
+${content.slice(main)}${english ? englishFooter(link) : footer(file, link, live)}
+${english ? "" : chatButton()}
 ${["assets/v4.js"].map(link).concat(meta.script).map((src) => `<script src="${src}" defer></script>`).join("\n")}
 </body>
 </html>
@@ -69,23 +71,26 @@ ${["assets/v4.js"].map(link).concat(meta.script).map((src) => `<script src="${sr
 function head({ file, meta, jsonLd }, live, link) {
   const isPage = file !== NOT_FOUND;
   const isHome = file === "index.html";
+  const english = file === ENGLISH;
   const title = meta.title.replaceAll('"', "&quot;");
   const description = meta.description?.replaceAll('"', "&quot;");
   const url = pageUrl(file);
-  const image = SHARE_IMAGE[file.startsWith("blog/") ? "blog" : "site"];
+  const image = SHARE_IMAGE[english ? "en" : file.startsWith("blog/") ? "blog" : "site"];
   const lines = [
     '<meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1">',
     `<meta name="robots" content="${isPage ? ROBOTS[live ? "live" : "preview"] : "noindex"}">`,
     isHome && `<meta name="business-profile-verification" content="${site.businessProfileVerification}">`,
     `<title>${title}</title>`,
+    ...(isHome || english ? Object.entries(LANGUAGES).map(([lang, href]) =>
+      `<link rel="alternate" hreflang="${lang}" href="${href}">`) : []),
     isPage && `<meta name="description" content="${description}">
 <link rel="canonical" href="${url}">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${description}">
 <meta property="og:type" content="${meta.date ? "article" : "website"}">
-<meta property="og:locale" content="ko_KR">
-<meta property="og:site_name" content="${BRAND}">
+<meta property="og:locale" content="${english ? "en_US" : "ko_KR"}">
+<meta property="og:site_name" content="${english ? site.alternateName : BRAND}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${SITE}assets/brand/${image.file}">
 <meta property="og:image:width" content="1200">
@@ -129,6 +134,41 @@ function logo(link, extra = "") {
   return `<img src="${link("assets/brand/wethru-wordmark.png")}" width="998" height="454" alt="${site.alternateName}"${extra}>`;
 }
 
+function englishHeader(link) {
+  return `<header class="site-header">
+  <div class="wrap en-header">
+    <a class="wordmark" href="#main" aria-label="WeThru home">${logo(link)}</a>
+    <nav aria-label="Main navigation">
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+      <a class="language-link" href="${link("index.html")}" lang="ko" hreflang="ko">한국어</a>
+    </nav>
+  </div>
+</header>`;
+}
+
+function englishFooter(link) {
+  return `<footer class="site-footer">
+  <div class="wrap">
+    <div class="en-business">
+      <div>
+        <span class="wordmark">${logo(link, ' loading="lazy"')}</span>
+        <p><a href="mailto:${site.email}">${site.email}</a>${site.phone ? ` · <a href="tel:${site.phone.replace(/^0/, "+82-")}">${site.phone.replace(/^0/, "+82 ")}</a>` : ""}</p>
+      </div>
+      <div>
+        <p><span lang="ko">${BRAND}</span> · Representative <span lang="ko">${site.owner}</span></p>
+        <p>Business registration ${escapeHtml(config.bizNo)} · <span lang="ko">${escapeHtml(config.taxType ?? "")}</span> · Established ${config.openingDate}</p>
+        <p lang="ko">${escapeHtml(ADDRESS)}</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ${site.alternateName}</span>
+      <span><a href="${link("privacy.html")}" hreflang="ko">Privacy</a> · <a href="${link("privacy.html#terms")}" hreflang="ko">Terms</a> (Korean)</span>
+    </div>
+  </div>
+</footer>`;
+}
+
 function header(file, link) {
   return `<header class="site-header">
   <div class="wrap header-inner">
@@ -139,6 +179,7 @@ ${menuItems(MENU, file, link, "        ")}
       </ul>
     </nav>
     <div class="header-cta">
+      <a class="language-link" href="${link(ENGLISH)}" lang="en" hreflang="en" aria-label="English">EN</a>
       <a class="btn btn-primary btn-sm" href="${link(DIAGNOSIS)}">무료 진단</a>
     </div>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">메뉴</button>
@@ -184,6 +225,7 @@ ${menuItems(FOOTER_MENU, file, link, "          ")}
           <li><a href="mailto:${site.email}">${site.email}</a></li>${site.phone ? `
           <li>전화 <a href="tel:${site.phone}">${site.phone}</a></li>` : ""}
           <li>사업자등록번호 ${escapeHtml(config.bizNo || BLANKS.bizNo)}</li>
+          <li>과세 유형 ${escapeHtml(config.taxType ?? "")} · 개업일 ${config.openingDate}</li>
           <li>사업장 주소 ${escapeHtml(ADDRESS || BLANKS.address)}</li>
         </ul>
       </div>
@@ -196,7 +238,7 @@ ${menuItems(FOOTER_MENU, file, link, "          ")}
         </ul>
       </div>
     </div>
-    <p class="other-industry"><a href="${link("index.html#f-industry")}">인테리어가 아닌 업종이신가요? 소개로 오셨다면 업종만 남겨 주세요.</a></p>
+    <p class="other-industry"><a href="${link(DIAGNOSIS)}">다른 업종으로 소개받으셨나요? 필수 항목과 함께 업종도 적어 주세요.</a></p>
     <div class="footer-bottom">
       <span>© 2026 ${site.alternateName}</span>
       <span>${live ? "인테리어·리모델링 업체 전용" : "v5 미리보기 · 인테리어 전용 · 비공개 검토용"}</span>

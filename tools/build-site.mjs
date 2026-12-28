@@ -12,9 +12,12 @@ import { basename, dirname, extname, join } from "node:path";
 import { cleanLinks, renderLayout } from "./lib/layout.mjs";
 import { checkPost, contents, filterButtons, postCard, renderPost } from "./lib/post.mjs";
 import { redirectPages, redirects, sitemap } from "./lib/routes.mjs";
-import { homeGraph, pageGraph, postGraph, schemaScript } from "./lib/schema.mjs";
-import { ADDRESS, BLANKS, CONFIG_FILE, DIST, KAKAO_CHAT, NOT_FOUND, Problems, SRC, config, escapeHtml, listFiles, site } from "./lib/site.mjs";
-import { fill, parseSource, plainText, readFaq } from "./lib/source.mjs";
+import { englishGraph, homeGraph, pageGraph, postGraph, schemaScript } from "./lib/schema.mjs";
+import {
+  ADDRESS, BASIC, BASIC_LIMIT, BASIC_OFFER, BASIC_PRICE, BLANKS, CONFIG_FILE, DIST, ENGLISH,
+  HOSTING, KAKAO_CHAT, NOT_FOUND, Problems, REVIEW, SRC, config, escapeHtml, listFiles, site,
+} from "./lib/site.mjs";
+import { fill, isDate, parseSource, plainText, readFaq } from "./lib/source.mjs";
 
 const LIVE = process.env.ALLOW_INDEX === "1";
 const BLOG_INDEX = "blog/index.html";
@@ -43,6 +46,13 @@ stopIfBroken();
 const values = {
   ...Object.fromEntries(Object.entries(BLANKS).map(([key, blank]) => [key, escapeHtml(config[key] || blank)])),
   address: escapeHtml(ADDRESS || BLANKS.address),
+  openingDate: config.openingDate,
+  basicAmount: BASIC.price,
+  basicPrice: BASIC_PRICE,
+  basicLimit: BASIC_LIMIT,
+  basicOffer: BASIC_OFFER,
+  hosting: HOSTING,
+  review: REVIEW,
   taxType: escapeHtml(config.taxType ?? ""),
   formEndpoint: escapeHtml(config.formEndpoint),
   email: site.email,
@@ -84,6 +94,8 @@ function stopIfBroken() {
 function checkConfig() {
   const fail = (message) => problems.add(CONFIG_FILE, message);
   const { address, bizNo, formEndpoint, gaMeasurementId, postalCode, taxType } = config;
+  if (!isDate(config.openingDate)) fail("openingDate: 개업일을 YYYY-MM-DD 형식으로 입력하세요.");
+  if (![BASIC.price, BASIC.initialClients, BASIC.regularPrice].every(n => Number.isSafeInteger(n) && n > 0)) fail("기본형 가격과 초기 고객 수를 확인하세요.");
   if (bizNo && !validBizNo(bizNo)) fail(`bizNo: 사업자등록번호를 다시 확인하세요(000-00-00000, 검증번호 불일치): ${bizNo}`);
   if (address && address !== address.trim().split(/\s+/).join(" ")) fail("address: 앞뒤 공백이나 두 칸 띄어쓰기, 줄바꿈을 지워 주세요. JSON-LD 주소가 어긋납니다.");
   if (postalCode && !(typeof postalCode === "string" && /^\d{5}$/.test(postalCode))) fail(`postalCode: 우편번호는 따옴표로 감싼 숫자 5자리입니다: ${postalCode}`);
@@ -95,7 +107,7 @@ function checkConfig() {
     if (config[key] && !/^[\w-]+$/.test(config[key])) fail(`${key}: 태그 전체가 아니라 content="…" 안의 값만 넣습니다: ${config[key]}`);
   }
   if (!LIVE) return;
-  for (const [key, label] of [["bizNo", "사업자등록번호"], ["address", "사업장 주소"], ["formEndpoint", "진단 폼 전송 주소"]]) {
+  for (const [key, label] of [["bizNo", "사업자등록번호"], ["taxType", "과세 유형"], ["address", "사업장 주소"], ["formEndpoint", "진단 폼 전송 주소"]]) {
     if (!config[key]) fail(`${key}: ${label}가 비어 있습니다.`);
   }
 }
@@ -121,6 +133,7 @@ function orderedPosts() {
 
 function renderPage(file, { meta, body: source }) {
   const fail = (message) => problems.add(`v4/${file}`, message);
+  if (meta.description) meta = { ...meta, description: fill(meta.description, values, flags, fail) };
   const body = fill(source, source.includes("{{toc}}") ? { ...values, toc: contents(source, fail) } : values, flags, fail);
   const isPost = posts.includes(file);
   const content = cleanLinks(isPost ? renderPost({ meta, body }) : body);
@@ -129,6 +142,7 @@ function renderPage(file, { meta, body: source }) {
   const plain = { ...meta, title: plainText(meta.title ?? ""), description: plainText(meta.description ?? "") };
   let graph;
   if (file === "index.html") graph = homeGraph(readFaq(body, fail));
+  else if (file === ENGLISH) graph = englishGraph(plain);
   else if (isPost) graph = postGraph(file, plain, readFaq(body, fail));
   else if (file !== NOT_FOUND) {
     if (!meta.schema || !meta.crumb) fail("페이지 정보에 schema와 crumb이 필요합니다.");

@@ -1,7 +1,8 @@
 {
   "bizNo": "803-23-02240",
   "taxType": "일반과세자",
-  "address": "경기도 동두천시 지행로 60, 효원월드타워 제7층 에이43호",
+  "openingDate": "2026-12-22",
+  "address": "경기도 동두천시 지행로 60, 7층 에이43호(지행동, 효원월드타워)",
   "postalCode": "11350",
   "keepPeriod": "6개월",
   "keepUnsent": "30일",
@@ -21,7 +22,7 @@
     "kakaoChannel": "https://pf.kakao.com/_wRVBX",
     "businessProfileVerification": "Rw4bEqh6f2cTFW60UDG-fGUnYUXWQwjse_5PiCXBqys",
     "offers": [
-      { "name": "기본형", "price": 790000 },
+      { "name": "기본형", "price": 790000, "initialClients": 5, "regularPrice": 990000 },
       { "name": "전환형", "price": 1990000 },
       { "name": "월간 운영", "price": 590000 }
     ]

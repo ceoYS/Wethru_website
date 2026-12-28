@@ -1,26 +1,49 @@
 // 구조화 데이터(JSON-LD). 모든 페이지의 것을 여기서 만듭니다.
-import { BRAND, SITE, config, pageUrl, site } from "./site.mjs";
+import { BASIC_OFFER, BRAND, ENGLISH, HOSTING, REVIEW, SITE, config, pageUrl, site } from "./site.mjs";
 
 const ORG = { "@id": `${SITE}#org` };
 const ORG_CARD = { "@type": "Organization", ...ORG, name: site.name, alternateName: site.alternateName, url: SITE };
 
+function organization(english = false) {
+  return {
+    "@type": "Organization",
+    ...ORG,
+    name: english ? site.alternateName : site.name,
+    alternateName: english ? site.name : site.alternateName,
+    legalName: BRAND,
+    foundingDate: config.openingDate,
+    ...(config.bizNo && { taxID: config.bizNo }),
+    ...(config.address && { address: postalAddress() }),
+    url: SITE,
+    logo: `${SITE}assets/brand/apple-touch-icon.png`,
+    email: site.email,
+    ...(site.phone && { telephone: site.phone.replace(/^0/, "+82-") }),
+    sameAs: asIs(JSON.stringify([site.kakaoChannel])),
+    founder: { "@type": "Person", name: site.owner },
+  };
+}
+
+export function englishGraph({ title, description }) {
+  const url = pageUrl(ENGLISH);
+  return [
+    organization(true),
+    {
+      "@type": "WebPage", "@id": url + "#page", url, name: title, description,
+      inLanguage: "en", publisher: ORG, mainEntity: { "@id": url + "#service" },
+    },
+    {
+      "@type": "Service", "@id": url + "#service", url, provider: ORG,
+      name: "Korean and English websites for brands entering South Korea",
+      serviceType: ["Bilingual web design", "Korean market entry", "Naver and Google search optimization"],
+      description, areaServed: { "@type": "Country", name: "South Korea" },
+      availableChannel: { "@type": "ServiceChannel", serviceUrl: url + "#contact", availableLanguage: ["en", "ko"] },
+    },
+  ];
+}
+
 export function homeGraph(faq) {
   return [
-    {
-      "@type": "Organization",
-      ...ORG,
-      name: site.name,
-      alternateName: site.alternateName,
-      legalName: BRAND,
-      ...(config.bizNo && { taxID: config.bizNo }),
-      ...(config.address && { address: postalAddress() }),
-      url: SITE,
-      logo: `${SITE}assets/brand/apple-touch-icon.png`,
-      email: site.email,
-      ...(site.phone && { telephone: site.phone.replace(/^0/, "+82-") }),
-      sameAs: asIs(JSON.stringify([site.kakaoChannel])),
-      founder: { "@type": "Person", name: site.owner },
-    },
+    organization(),
     { "@type": "WebSite", "@id": `${SITE}#website`, url: SITE, name: BRAND, inLanguage: "ko-KR", publisher: ORG },
     faqPage(faq, `${SITE}#faq`),
     {
@@ -29,7 +52,18 @@ export function homeGraph(faq) {
       serviceType: "전환 페이지 제작·검색·AI 진단",
       provider: ORG,
       areaServed: "KR",
-      offers: site.offers.map(({ name, price }) => asIs(`{ "@type": "Offer", "name": ${JSON.stringify(name)}, "price": "${price}", "priceCurrency": "KRW" }`)),
+      offers: site.offers.map(({ name, price }) => ({
+        "@type": "Offer",
+        name,
+        price: String(price),
+        priceCurrency: "KRW",
+        url: `${SITE}#pricing`,
+        description: {
+          기본형: `${BASIC_OFFER} · 1회 제작 · 부가세 별도. ${HOSTING}.`,
+          전환형: `1회 제작 · 부가세 별도. ${HOSTING}. ${REVIEW}`,
+          "월간 운영": "선택 상품 · 첫 달은 기초 공사비, 둘째 달부터 월 단위로 결제합니다. 부가세 별도.",
+        }[name],
+      })),
     },
   ];
 }

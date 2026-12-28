@@ -2,13 +2,14 @@
 //   node tools/check-site.mjs
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { DIST, NOT_FOUND, Problems, ROBOTS, SITE, config, escapeHtml, listFiles, pageUrl, site } from "./lib/site.mjs";
+import { BASIC, BASIC_OFFER, DIST, ENGLISH, HOSTING, LANGUAGES, NOT_FOUND, REVIEW, Problems, ROBOTS, SITE, config, escapeHtml, listFiles, pageUrl, site } from "./lib/site.mjs";
 
 // 사이트에 나오면 안 되는 주소와 문구
 const BANNED = [
   ...["interior.wethru.com", "plan.wethru.com", "profile.wethru.com", "pages.dev", "nitual", "나이츄얼"],
   ...["간이과세", "content-map", "클로드", "Claude"],
   "준비 작업", // 상품 이름은 "기초 공사"로 통일
+  "workers/diagnosis-form", "업종만 남겨", "월 유지비 0원", "eiec.kdi.re.kr/policy/materialView.do?num=291459",
   "VAT", // 화면 표기는 "부가세"로 통일
 ];
 // 로고에 넣었다가 안드로이드에서 지글거려 뺀 스타일입니다.
@@ -29,6 +30,7 @@ const pages = [...html].filter(([file, text]) => file !== NOT_FOUND && !text.inc
 const count = { schemas: 0, links: 0 };
 
 checkFiles();
+checkBusinessInfo();
 for (const [file, text] of pages) checkPage(file, text);
 const { robots, tracked } = checkBuildKind();
 checkLinks();
@@ -54,12 +56,39 @@ function checkFiles() {
   }
 }
 
+function checkBusinessInfo() {
+  for (const file of ["index.html", "privacy.html", "estimate/index.html", "llms.txt"]) {
+    const text = texts.get(file) ?? "";
+    for (const term of [BASIC_OFFER, REVIEW]) if (!text.includes(term)) problems.add(file, `상품 조건 누락: ${term}`);
+    if (file !== "privacy.html" && !text.includes(HOSTING)) problems.add(file, "기본 호스팅과 도메인 갱신비 안내가 없습니다.");
+  }
+  const llms = texts.get("llms.txt") ?? "";
+  for (const term of [config.openingDate, config.address, config.taxType, pageUrl(ENGLISH)]) {
+    if (term && !llms.includes(term)) problems.add("llms.txt", `사업자 정보 또는 영문 주소 누락: ${term}`);
+  }
+  for (const [file, text] of [...pages, [NOT_FOUND, html.get(NOT_FOUND) ?? ""]]) {
+    const footer = text.split('<footer class="site-footer">')[1] ?? "";
+    for (const term of [config.bizNo, config.taxType, config.openingDate, config.address, site.email]) {
+      if (term && !footer.includes(escapeHtml(term))) problems.add(file, `푸터 사업자 정보 누락: ${term}`);
+    }
+  }
+}
+
 function checkPage(file, text) {
   const fail = (message) => problems.add(file, message);
   const attr = (pattern) => text.match(pattern)?.[1];
   const url = pageUrl(file);
   if (attr(/<link rel="canonical" href="([^"]*)"/) !== url) fail(`canonical이 ${url}이 아닙니다.`);
   if (attr(/<meta property="og:url" content="([^"]*)"/) !== url) fail(`og:url이 ${url}이 아닙니다.`);
+  const english = file === ENGLISH;
+  if (attr(/<html lang="([^"]+)"/) !== (english ? "en" : "ko")) fail("문서 언어가 잘못되었습니다.");
+  if (attr(/<meta property="og:locale" content="([^"]+)"/) !== (english ? "en_US" : "ko_KR")) fail("OG 언어가 다릅니다.");
+  if (english || file === "index.html") {
+    for (const [lang, href] of Object.entries(LANGUAGES)) {
+      if (!text.includes(`rel="alternate" hreflang="${lang}" href="${href}"`)) fail(`hreflang 주소가 다릅니다: ${lang}`);
+    }
+  }
+  if (english && !text.includes(`href="mailto:${site.email}`)) fail("영문 상담 메일 링크가 없습니다.");
   const image = attr(/<meta property="og:image" content="([^"]*)"/) ?? "";
   if (!image.startsWith(SITE) || !existsSync(join(DIST, image.slice(SITE.length)))) fail(`og:image 파일이 없습니다: ${image || "태그 없음"}`);
   if (!text.includes('<meta name="twitter:card" content="summary_large_image">')) fail("twitter:card가 없습니다.");
@@ -76,7 +105,17 @@ function checkPage(file, text) {
   if (!blocks.length) fail("JSON-LD가 없습니다.");
   for (const [, body] of blocks) {
     try {
-      if (JSON.parse(body)["@context"] !== "https://schema.org") fail("JSON-LD @context가 다릅니다.");
+      const data = JSON.parse(body);
+      if (data["@context"] !== "https://schema.org") fail("JSON-LD @context가 다릅니다.");
+      if (english || file === "index.html") {
+        const org = data["@graph"]?.find(item => item["@type"] === "Organization");
+        const service = data["@graph"]?.find(item => item["@type"] === "Service");
+        if (!org || !service || service.provider?.["@id"] !== org["@id"]) fail("서비스와 사업자 연결을 확인하세요.");
+        if (!english) {
+          const basic = service?.offers?.find(item => item.name === BASIC.name);
+          if (Number(basic?.price) !== BASIC.price || !basic?.description?.includes(BASIC_OFFER)) fail("Offer 기본형 금액·조건이 다릅니다.");
+        }
+      }
       if (BLANK.test(body)) fail("JSON-LD에 빈칸 표시가 있습니다.");
       const entity = body.match(/&#?\w+;/)?.[0];
       if (entity) fail(`JSON-LD에 풀지 못한 문자가 있습니다: ${entity}`);
@@ -121,6 +160,7 @@ function checkLinks() {
 
 function checkSitemap() {
   const locs = [...(texts.get("sitemap.xml") ?? "").matchAll(/<loc>([^<]*)<\/loc>/g)].map(([, url]) => url);
+  if (!locs.includes(pageUrl(ENGLISH))) problems.add("sitemap.xml", "영문 홈이 빠졌습니다.");
   for (const url of locs) checkLink("sitemap.xml", url, SITE);
   if (locs.length !== pages.length || new Set(locs).size !== pages.length) problems.add("sitemap.xml", `주소 ${locs.length}개 ≠ 페이지 ${pages.length}개`);
   const posts = locs.filter((url) => /\/blog\/.+/.test(url)).length;

@@ -190,10 +190,34 @@ test("정해 둔 길이를 넘으면 거절한다", async () => {
   assert.equal(env.sent.length, 1);
 });
 
+test("휴대폰 번호와 카카오톡 ID 형식을 확인하고 잘못된 연락처에는 메일을 보내지 않는다", async () => {
+  for (const contact of [
+    "01012345678", "010 1234 5678", "010-1234-5678", "011-123-4567",
+    "+82 10-1234-5678", "+82 (0)10 1234 5678", "+821012345678", "+1-202-555-0100",
+    "ab12", "My.shop_2-3", "a".repeat(20),
+  ]) {
+    const env = makeEnv();
+    const response = await worker.fetch(post({ ...VALID, contact }), env);
+    assert.equal(response.status, 200, contact);
+    assert.ok(env.sent[0].text.includes("연락처: " + contact + "\n"));
+  }
+  for (const contact of [
+    "1234", "010-123-4567", "010123456789", "02-1234-5678", "+82 2 1234 5678",
+    "+0123456789", "+1234567890123456", "abc", "a".repeat(21), "----", "카톡입니다",
+    "a b c d", "guest@example.com", "https://example.com",
+  ]) {
+    const env = makeEnv();
+    const { response } = await send(env, { ...VALID, contact, email: "guest@example.com" });
+    assert.equal(response.status, 400, contact);
+    assert.deepEqual(await response.json(), { ok: false, error: "invalid", field: "contact" });
+    assert.equal(env.sent.length + env.replies.length, 0);
+  }
+});
+
 test("줄바꿈을 넣어도 메일 제목과 본문 줄이 깨지지 않는다", async () => {
   const env = makeEnv();
   const response = await worker.fetch(
-    post({ ...VALID, org: "가게\r\nBcc: someone@example.com\u2028끝", contact: "a\tb\u0000c" }),
+    post({ ...VALID, org: "가게\r\nBcc: someone@example.com\u2028끝", concern: "a\tb\u0000c" }),
     env,
   );
   assert.equal(response.status, 200);
@@ -201,27 +225,23 @@ test("줄바꿈을 넣어도 메일 제목과 본문 줄이 깨지지 않는다"
   assert.doesNotMatch(mail.subject, /[\r\n\u2028]|Bcc/);
   assert.match(mail.text, /업체명·지역: 가게 Bcc: someone@example.com 끝\n/);
   assert.equal(mail.text.split("\n").length, 15);
-  assert.match(mail.text, /연락처: a b c/);
+  assert.match(mail.text, /가장 답답한 점: a b c/);
   assert.deepEqual(Object.keys(mail).sort(), ["from", "subject", "text", "to"]);
 });
 
-test("숨긴 칸이 채워져 있으면 접수된 것처럼 답하고 메일은 보내지 않는다", async () => {
+test("숨긴 칸이 자동 입력되면 접수를 거절하고 값을 지워 다시 보낸 신청만 받는다", async () => {
   const env = makeEnv();
   const logged = [];
-  const original = console.warn;
-  console.warn = (...args) => logged.push(args.join(" "));
-  let response;
-  try {
-    response = await worker.fetch(post({ ...VALID, blank: "http://spam.example" }), env);
-  } finally {
-    console.warn = original;
-  }
-  assert.equal(response.status, 200);
-  assert.deepEqual(await response.json(), { ok: true });
+  const response = await quiet(() => worker.fetch(post({ ...VALID, blank: "autofill@example.com" }), env), logged);
+  assert.equal(response.status, 400);
+  assert.deepEqual(await response.json(), { ok: false, error: "invalid", field: "blank" });
+  assert.equal(response.headers.get("Access-Control-Allow-Origin"), SITE);
   assert.equal(env.sent.length, 0);
-  // 버렸다는 사실만 남기고 신청 내용은 남기지 않는다
-  assert.equal(logged.length, 1);
-  for (const value of [VALID.org, VALID.contact, VALID.concern, "spam.example"]) assert.ok(!logged[0].includes(value));
+  assert.deepEqual(logged, []);
+
+  const retry = await worker.fetch(post(VALID), env);
+  assert.equal(retry.status, 200);
+  assert.equal(env.sent.length, 1);
 });
 
 test("너무 큰 요청은 끝까지 읽지 않고 거절한다", async () => {
@@ -430,10 +450,10 @@ test("신청자에게 접수 확인 메일을 한 통 보낸다", async () => {
 
 test("숨긴 칸이 채워진 요청에는 자동 회신도 보내지 않는다", async () => {
   const env = makeEnv();
-  for (const blank of ["x", 1, 0, true, false, ["x"], { a: 1 }]) {
+  for (const blank of ["x", " ", null, 1, 0, true, false, ["x"], { a: 1 }]) {
     const { response } = await quiet(() => send(env, { ...VALID, email: "guest@example.com", marketing: true, blank }));
-    assert.equal(response.status, 200);
-    assert.deepEqual(await response.json(), { ok: true });
+    assert.equal(response.status, 400);
+    assert.deepEqual(await response.json(), { ok: false, error: "invalid", field: "blank" });
     assert.equal(env.sent.length, 0, JSON.stringify(blank));
     assert.equal(env.replies.length, 0, JSON.stringify(blank));
   }
