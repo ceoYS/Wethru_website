@@ -1,7 +1,6 @@
 (function () {
   "use strict";
 
-  /* Header hairline on scroll */
   var header = document.querySelector(".site-header");
   if (header) {
     var onScroll = function () {
@@ -11,16 +10,23 @@
     window.addEventListener("scroll", onScroll, { passive: true });
   }
 
-  /* On phones the floating chat button steps aside while it would cover a call-to-action button. */
+  var form = document.querySelector("#diag-form");
   var chat = document.querySelector(".kakao-float");
   if (chat) {
-    var ctas = Array.prototype.slice.call(document.querySelectorAll("main .btn"));
+    var clearAreas = Array.from(document.querySelectorAll("main .btn, main [data-avoid-chat], .industry-stage, .pricing-grid, .estimate, .site-footer"));
     var chatQueued = false;
     var placeChat = function () {
       chatQueued = false;
-      if (getComputedStyle(chat).display === "none") return;
+      if (getComputedStyle(chat).display === "none") {
+        chat.style.visibility = "";
+        return;
+      }
+      if (form) {
+        var bounds = form.getBoundingClientRect();
+        chat.style.visibility = bounds.top < window.innerHeight && bounds.bottom > 0 ? "hidden" : "";
+      }
       var box = chat.getBoundingClientRect();
-      chat.classList.toggle("is-aside", ctas.some(function (el) {
+      chat.classList.toggle("is-aside", clearAreas.some(function (el) {
         var r = el.getBoundingClientRect();
         return r.width > 0 && r.bottom > box.top - 8 && r.top < box.bottom + 8 &&
           r.right > box.left - 8 && r.left < box.right + 8;
@@ -33,10 +39,11 @@
     };
     window.addEventListener("scroll", queueChat, { passive: true });
     window.addEventListener("resize", queueChat);
+    window.addEventListener("load", queueChat);
+    if (form && "IntersectionObserver" in window) new IntersectionObserver(queueChat).observe(form);
     queueChat();
   }
 
-  /* Mobile menu sheet */
   var menuBtn = document.querySelector(".menu-toggle");
   var sheet = document.querySelector(".mobile-sheet");
   var sheetClose = document.querySelector(".sheet-close");
@@ -80,7 +87,6 @@
     });
   }
 
-  /* Keep only one copy of each moving row in the reading order. */
   document.querySelectorAll(".motion-toggle").forEach(function (button) {
     var strip = document.getElementById(button.getAttribute("aria-controls"));
     strip.querySelectorAll(".wall-set, .qmset").forEach(function (set) {
@@ -95,7 +101,6 @@
     });
   });
 
-  /* Switch both comparison layers together and keep the mobile previews in sync. */
   function addPicker(selector, label, choices, groups, initial = 0) {
     var grid = document.querySelector(selector);
     if (!grid) return;
@@ -130,7 +135,6 @@
   addPicker("#setup .stage-grid", "준비 화면", ["질문표", "정보 지도", "안내 페이지"], [".stage-card"], 1);
   addPicker("#execution .stage-grid", "실행 화면", ["콘텐츠", "발행 채널", "검색 설정"], [".stage-card"]);
 
-  // Use the actual HTML examples as matched layers so labels stay sharp at any zoom.
   const frame = document.getElementById("comparison-frame");
   if (frame) {
     const slider = document.createElement("input");
@@ -163,8 +167,6 @@
     paint();
   }
 
-  /* Concept demo: the phone and PC mock-ups open the full drafts in one dialog.
-     Without JS each mock-up is a plain link to its image. */
   var viewer = document.querySelector(".concept-view");
   if (viewer && viewer.showModal) {
     var content = viewer.querySelector(".concept-content");
@@ -187,7 +189,6 @@
     });
   }
 
-  /* Concept demo: switch the stage between the phone and the PC mock-up. */
   document.querySelectorAll(".view-switch").forEach(function (group) {
     var stage = document.getElementById(group.dataset.target);
     if (!stage) return;
@@ -201,8 +202,6 @@
     });
   });
 
-  /* Hero examples: each tab shows one condition and opens the quote demo with it.
-     The figures in the markup mirror the demo's sample rates in quote.js. */
   const scene = document.getElementById("scene");
   const tabs = Array.from(document.querySelectorAll(".industry-tabs button"));
   if (scene && tabs.length) {
@@ -230,7 +229,6 @@
     document.querySelector(".industry-tabs").hidden = false;
   }
 
-  /* On mobile keep the process overview visible and open the desired stage on demand. */
   document.querySelectorAll("#analysis, #execution, #report").forEach(section => {
     const title = section.querySelector("h2");
     const button = document.createElement("button");
@@ -255,7 +253,6 @@
     revealHash();
   });
 
-  /* Fictional monthly snapshots. Each question counts at most once per business. */
   const dashboard = document.querySelector("#report .dash");
   if (dashboard) {
     const months = dashboard.querySelector(".report-months");
@@ -301,7 +298,6 @@
     comparison.after(button);
   }
 
-  /* Keep content visible even when scripts or observers are unavailable. */
   if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const reveal = new IntersectionObserver((entries, observer) => {
       entries.forEach(entry => {
@@ -313,7 +309,6 @@
     document.querySelectorAll(".showcase, .proc, .diag, .gantt, .diag-copy").forEach(node => reveal.observe(node));
   }
 
-  /* FAQ accordion: one open at a time */
   var details = Array.prototype.slice.call(document.querySelectorAll(".faq-list details"));
   details.forEach(function (d) {
     d.addEventListener("toggle", function () {
@@ -325,7 +320,6 @@
     });
   });
 
-  /* Blog category filter */
   var filterBar = document.querySelector(".filter-bar");
   if (filterBar) {
     var buttons = Array.prototype.slice.call(filterBar.querySelectorAll(".filter-btn"));
@@ -350,13 +344,10 @@
     });
   }
 
-  /* Diagnosis form. With an empty data-endpoint it only checks the input and
-     sends nothing (preview). With an endpoint it posts the application to the
-     mail Worker in workers/diagnosis-form. */
-  var form = document.querySelector("#diag-form");
   if (form) {
     var success = form.querySelector(".form-success");
     var failure = form.querySelector(".form-fail");
+    var failureText = failure.querySelector("[data-failure]") || failure.firstChild;
     var submitButton = form.querySelector('button[type="submit"]');
     var endpoint = (form.getAttribute("data-endpoint") || "").trim();
     var sending = false;
@@ -374,14 +365,23 @@
       concern: "가장 답답한 점을 한 줄로 적어 주세요.",
       consent: "개인정보 수집·이용에 동의해 주세요."
     };
-    /* Optional, but it must be a usable address, and the opt-in for news mail needs one. Same shape check as the Worker. */
+    const KAKAO_ID = /^(?=.*[a-z])[a-z0-9._-]{4,20}$/i;
+    const KOREAN_MOBILE = /^(?:0|\+82[ -]?(?:\(0\)[ -]?)?)1(?:0[ -]?\d{4}|[16789][ -]?\d{3,4})[ -]?\d{4}$/;
+    const INTERNATIONAL_PHONE = /^\+(?!82)[1-9](?:[ -]?\d){7,14}$/;
+    const contactError = "휴대폰 번호(예: 010-0000-0000) 또는 영문을 포함한 카카오톡 ID 4~20자를 적어 주세요.";
+    const autoFillError = "자동 입력된 항목을 비웠습니다. 아직 접수되지 않았습니다. 입력 내용을 확인하고 다시 신청해 주세요.";
+    const timeoutError = "응답 시간이 지나 접수 여부를 확인하지 못했습니다. 중복 신청을 피하려면 카카오톡으로 먼저 확인해 주세요.";
     var emailField = form.elements.email;
     var optIns = [form.elements.promotion, form.elements.marketing];
     var more = form.querySelector(".form-more");
-    var emailShape = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@(?:[a-z0-9-]+\.)+[a-z]{2,}$/i;
+    var emailShape = /^(?=.{1,64}@)[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i;
     fields.splice(3, 0, emailField);
 
     function problem(input) {
+      if (input === form.elements.contact && input.value.trim()) {
+        const contact = input.value.trim().replace(/\s+/g, " ");
+        return [KAKAO_ID, KOREAN_MOBILE, INTERNATIONAL_PHONE].some(pattern => pattern.test(contact)) ? "" : contactError;
+      }
       if (input === emailField) {
         var address = input.value.trim();
         if (address) return emailShape.test(address) ? "" : "이메일 주소를 다시 확인해 주세요. 예) name@naver.com";
@@ -409,10 +409,22 @@
       var changed = optIns.indexOf(event.target) > -1 ? emailField : event.target;
       if (changed.hasAttribute("aria-invalid")) validate(changed);
     });
-    form.addEventListener("submit", function (event) {
+
+    function showFailure(message) {
+      failureText.textContent = message;
+      failure.hidden = false;
+      failure.focus();
+    }
+
+    form.addEventListener("submit", async function (event) {
       event.preventDefault();
-      /* A second tap right after a successful send must not wipe the confirmation. */
       if (sending || sent) return;
+      success.hidden = true;
+      if (form.elements.blank.value !== "") {
+        form.elements.blank.value = "";
+        showFailure(autoFillError);
+        return;
+      }
       var invalid = fields.filter(function (field) { return !validate(field); });
       failure.hidden = true;
       if (invalid.length || !endpoint) {
@@ -424,48 +436,66 @@
       ["org", "contact", "concern", "email", "industry", "blank"].forEach(function (name) {
         data[name] = form.elements[name].value;
       });
+      const controls = Array.from(form.elements).filter(control => !control.disabled);
       sending = true;
-      submitButton.disabled = true;
+      controls.forEach(control => { control.disabled = true; });
+      form.setAttribute("aria-busy", "true");
       submitButton.textContent = submitButton.getAttribute("data-sending") || idleLabel;
-      success.hidden = true;
-      /* Give up after 30 seconds (a send usually takes about 7) so a stalled connection ends in the retry message. */
-      var abort = new AbortController();
-      var timer = setTimeout(function () { abort.abort(); }, 30000);
-      fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-        signal: abort.signal
-      }).then(function (response) {
-        return response.json().then(function (result) { return response.ok && result.ok === true ? result : null; });
-      }).catch(function () {
-        return null;
-      }).then(function (result) {
-        var accepted = !!result;
+      let timer, result, error;
+      try {
+        const abort = new AbortController();
+        timer = setTimeout(() => abort.abort(), 30000);
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+          credentials: "omit",
+          signal: abort.signal
+        });
+        if (response.status === 429) {
+          error = "짧은 시간에 신청이 여러 번 들어왔습니다. 1분 뒤 다시 시도해 주세요.";
+        } else if (response.status === 408 || response.status === 504) {
+          error = timeoutError;
+        } else if (response.status >= 500) {
+          error = "서버 오류로 신청을 처리하지 못했습니다. 잠시 뒤 다시 시도해 주세요.";
+        } else {
+          result = await response.json();
+          if (!response.ok || !result || result.ok !== true) {
+            error = "신청을 접수하지 못했습니다. 입력 내용을 확인하고 다시 시도해 주세요.";
+            if (result && result.field === "contact") error = contactError;
+            if (result && result.field === "blank") {
+              form.elements.blank.value = "";
+              error = autoFillError;
+            }
+          }
+        }
+      } catch (err) {
+        error = err?.name === "AbortError" || err?.name === "TimeoutError"
+          ? timeoutError : "접수 여부를 확인하지 못했습니다. 인터넷 연결을 확인한 뒤 카카오톡으로 접수 여부를 문의해 주세요.";
+      } finally {
         clearTimeout(timer);
         sending = false;
-        sent = accepted;
-        submitButton.disabled = false;
+        controls.forEach(control => { control.disabled = false; });
+        form.removeAttribute("aria-busy");
         submitButton.textContent = idleLabel;
-        if (accepted) {
-          form.reset();
-          /* Anyone who opts in to news mail must be told the sender, the date and the result (정보통신망법 제50조 제7항). */
-          success.textContent = success.getAttribute("data-live") + (result.marketing === true
-            ? " 위쓰루의 광고성 정보 수신 동의도 " + new Date().toLocaleDateString("ko-KR", { timeZone: "Asia/Seoul", dateStyle: "long" }) + "에 정상 처리되었습니다." +
-              (data.promotion ? "" : " 다만 홍보 목적 개인정보 수집·이용에는 동의하지 않으셔서 안내 메일은 보내 드리지 않습니다.")
-            : "");
-        }
-        /* Only the live build loads gtag. No form content is sent. */
-        if (accepted && !data.blank.trim() && typeof window.gtag === "function") window.gtag("event", "generate_lead");
-        var message = accepted ? success : failure;
-        message.hidden = false;
-        more.hidden = !accepted;
-        message.focus();
-      });
+      }
+      if (error) {
+        showFailure(error);
+        return;
+      }
+      sent = true;
+      form.reset();
+      success.textContent = success.getAttribute("data-live") + (result.marketing === true
+        ? " 위쓰루의 광고성 정보 수신 동의도 " + new Date().toLocaleDateString("ko-KR", { timeZone: "Asia/Seoul", dateStyle: "long" }) + "에 정상 처리되었습니다." +
+          (data.promotion ? "" : " 다만 홍보 목적 개인정보 수집·이용에는 동의하지 않으셔서 안내 메일은 보내 드리지 않습니다.")
+        : "");
+      success.hidden = false;
+      more.hidden = false;
+      success.focus();
+      if (typeof window.gtag === "function") window.gtag("event", "generate_lead");
     });
     submitButton.disabled = false;
 
-    /* Visitors from another industry land on the one field meant for them. */
     var industryField = form.querySelector("#f-industry");
     var focusIndustry = function () {
       if (location.hash === "#f-industry") industryField.focus();

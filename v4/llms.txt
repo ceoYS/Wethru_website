@@ -3,26 +3,32 @@
 > 인테리어·리모델링 업체 전용 홈페이지 제작. 시공 사례와 예상 견적 범위를 홈페이지 한곳에 정리해, 예산이 맞는 문의로 이어지게 합니다.
 
 - 대표: 선윤성 / 문의: {{email}}{{#if phone}} / 전화: {{phone}}{{/if}}
-- 사업자등록번호: {{bizNo}} / 사업장: {{address}}
-- 맡는 업종: 인테리어·리모델링 업체
+- 사업자등록번호: {{bizNo}} / 과세 유형: {{taxType}} / 개업일: {{openingDate}}
+- 사업장: {{address}}
+- 국내 무료 진단 대상: 인테리어·리모델링 업체
 - 검색 순위나 AI 답변 노출은 보장하지 않습니다.
 
 ## 무료 진단
 
-- [무료 진단 1장 신청](https://wethru.com/#diagnosis): 업체명·지역, 연락처, 가장 답답한 점 한 줄을 남기면 진단 1장을 보냅니다. 주 3곳까지 받습니다.
+- [무료 진단 1장 신청](https://wethru.com/#diagnosis): 업체명·지역, 연락처, 가장 답답한 점 한 줄을 적고 개인정보 수집·이용에 동의하시면 진단 1장을 보내 드립니다. 주 3곳까지 받습니다.
 
 ## 요금 (부가세 별도)
 
-- [기본형 79만 원](https://wethru.com/#pricing): 1회 제작. 정적 반응형 페이지, 네이버 예약·톡톡 연결, 메타태그·사이트맵 설정. 초기 5곳 한정 가격이며 마감 후 99만 원입니다.
+- [{{basicOffer}}](https://wethru.com/#pricing): 1회 제작. 정적 반응형 페이지, 네이버 예약·톡톡 연결, 메타태그·사이트맵 설정.
 - [전환형 199만 원](https://wethru.com/#pricing): 1회 제작. 기본형 작업 전체에 예상 견적 범위 시뮬레이터, 조건별 시공 사례 카드, 초기 글 4편, 당근 비즈프로필 연결 세팅을 더합니다.
 - [월간 운영 월 59만 원](https://wethru.com/#pricing): 선택 사항. 매달 시공 사례 2건, 질문 답변글 2편, 지도 3곳 점검. 첫 달은 기초 공사(59만 원, 착수 시 전액 선불)를 합니다. 약정이 없습니다.
-- 별도 비용: 도메인 연 갱신비, 유료 광고비
+- {{hosting}}. 유료 광고비도 별도입니다.
 
 ## 자주 묻는 질문
 
 - [결제와 환불](https://wethru.com/#faq): 착수금 50%, 최종 인도 전 잔금 50%. 작업에 착수하기 전에 취소하면 전액 환불하고, 착수한 뒤에는 진행한 단계에 맞춰 정산합니다.
-- [수정 횟수](https://wethru.com/#faq): 시안을 확정한 뒤 2회까지 제작비에 포함합니다.
-- [소유권과 유지비](https://wethru.com/#faq): 계정·도메인·원본은 모두 고객 소유입니다. 고객 명의의 Cloudflare Pages 무료 요금제를 쓰므로 월 유지비는 0원입니다.
+- [수정 횟수](https://wethru.com/#faq): 시안을 확정한 뒤 2회까지 제작비에 포함합니다. {{review}}
+- [소유권과 유지비](https://wethru.com/#faq): 계정·도메인·원본은 모두 고객 소유입니다. 고객 명의로 Cloudflare Pages 무료 요금제를 씁니다. {{hosting}}.
+
+## English
+
+- [WeThru for international brands](https://wethru.com/en/) builds Korean and English websites and helps brands enter South Korea with local search optimization for Naver and Google.
+- [Free consultation in English](https://wethru.com/en/#contact) — Use the inquiry form for a bilingual Website, Korea SEO and AEO, or optional Ongoing Care. We reply by email. See [work](https://wethru.com/en/#work), [scope](https://wethru.com/en/#services) and [FAQs](https://wethru.com/en/#faq). Search rankings and inclusion in AI answers are not guaranteed.
 
 ## 주요 가이드
 
@@ -38,6 +44,7 @@
 ## 더 보기
 
 - [제작 사례·인테리어 시안](https://wethru.com/cases/)
+- [홈페이지 3년 유지비 계산기](https://wethru.com/calculator/) — 아임웹·월 유지보수형 견적과 위쓰루 {{basicOffer}}의 1~3년 총비용 비교. 부가세 별도.
 - [홈페이지 제작 예상 견적 확인기](https://wethru.com/estimate/)
 - [예상 견적 범위 시뮬레이터 데모](https://wethru.com/quote/)
 - [회사 소개](https://wethru.com/about/)

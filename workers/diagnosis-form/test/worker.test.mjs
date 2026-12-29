@@ -190,10 +190,34 @@ test("정해 둔 길이를 넘으면 거절한다", async () => {
   assert.equal(env.sent.length, 1);
 });
 
+test("휴대폰 번호와 카카오톡 ID 형식을 확인하고 잘못된 연락처에는 메일을 보내지 않는다", async () => {
+  for (const contact of [
+    "01012345678", "010 1234 5678", "010-1234-5678", "011-123-4567",
+    "+82 10-1234-5678", "+82 (0)10 1234 5678", "+821012345678", "+1-202-555-0100",
+    "ab12", "My.shop_2-3", "a".repeat(20),
+  ]) {
+    const env = makeEnv();
+    const response = await worker.fetch(post({ ...VALID, contact }), env);
+    assert.equal(response.status, 200, contact);
+    assert.ok(env.sent[0].text.includes("연락처: " + contact + "\n"));
+  }
+  for (const contact of [
+    "1234", "010-123-4567", "010123456789", "02-1234-5678", "+82 2 1234 5678",
+    "+0123456789", "+1234567890123456", "abc", "a".repeat(21), "----", "카톡입니다",
+    "a b c d", "guest@example.com", "https://example.com",
+  ]) {
+    const env = makeEnv();
+    const { response } = await send(env, { ...VALID, contact, email: "guest@example.com" });
+    assert.equal(response.status, 400, contact);
+    assert.deepEqual(await response.json(), { ok: false, error: "invalid", field: "contact" });
+    assert.equal(env.sent.length + env.replies.length, 0);
+  }
+});
+
 test("줄바꿈을 넣어도 메일 제목과 본문 줄이 깨지지 않는다", async () => {
   const env = makeEnv();
   const response = await worker.fetch(
-    post({ ...VALID, org: "가게\r\nBcc: someone@example.com\u2028끝", contact: "a\tb\u0000c" }),
+    post({ ...VALID, org: "가게\r\nBcc: someone@example.com\u2028끝", concern: "a\tb\u0000c" }),
     env,
   );
   assert.equal(response.status, 200);
@@ -201,27 +225,23 @@ test("줄바꿈을 넣어도 메일 제목과 본문 줄이 깨지지 않는다"
   assert.doesNotMatch(mail.subject, /[\r\n\u2028]|Bcc/);
   assert.match(mail.text, /업체명·지역: 가게 Bcc: someone@example.com 끝\n/);
   assert.equal(mail.text.split("\n").length, 15);
-  assert.match(mail.text, /연락처: a b c/);
+  assert.match(mail.text, /가장 답답한 점: a b c/);
   assert.deepEqual(Object.keys(mail).sort(), ["from", "subject", "text", "to"]);
 });
 
-test("숨긴 칸이 채워져 있으면 접수된 것처럼 답하고 메일은 보내지 않는다", async () => {
+test("숨긴 칸이 자동 입력되면 접수를 거절하고 값을 지워 다시 보낸 신청만 받는다", async () => {
   const env = makeEnv();
   const logged = [];
-  const original = console.warn;
-  console.warn = (...args) => logged.push(args.join(" "));
-  let response;
-  try {
-    response = await worker.fetch(post({ ...VALID, blank: "http://spam.example" }), env);
-  } finally {
-    console.warn = original;
-  }
-  assert.equal(response.status, 200);
-  assert.deepEqual(await response.json(), { ok: true });
+  const response = await quiet(() => worker.fetch(post({ ...VALID, blank: "autofill@example.com" }), env), logged);
+  assert.equal(response.status, 400);
+  assert.deepEqual(await response.json(), { ok: false, error: "invalid", field: "blank" });
+  assert.equal(response.headers.get("Access-Control-Allow-Origin"), SITE);
   assert.equal(env.sent.length, 0);
-  // 버렸다는 사실만 남기고 신청 내용은 남기지 않는다
-  assert.equal(logged.length, 1);
-  for (const value of [VALID.org, VALID.contact, VALID.concern, "spam.example"]) assert.ok(!logged[0].includes(value));
+  assert.deepEqual(logged, []);
+
+  const retry = await worker.fetch(post(VALID), env);
+  assert.equal(retry.status, 200);
+  assert.equal(env.sent.length, 1);
 });
 
 test("너무 큰 요청은 끝까지 읽지 않고 거절한다", async () => {
@@ -293,6 +313,17 @@ test("IPv6는 주소 뒤쪽을 바꿔도 같은 곳으로 센다", async () => {
     await worker.fetch(request, env);
   }
   assert.deepEqual(keys, ["2001:db8:1:2", "2001:db8:1:2", "2001:db8:1:3"]);
+});
+
+test("IPv6의 0이 앞부분부터 생략된 경우도 /64 기준으로 묶는다", async () => {
+  const keys = [];
+  const env = makeEnv({ RATE_LIMITER: { limit: async ({ key }) => { keys.push(key); return { success: true }; } } });
+  for (const ip of ["2001:db8::1", "2001:0DB8:0000:0:1::2", "2001:db8:0:1::1"]) {
+    const request = post(VALID);
+    request.headers.set("CF-Connecting-IP", ip);
+    await worker.fetch(request, env);
+  }
+  assert.deepEqual(keys, ["2001:db8:0:0", "2001:db8:0:0", "2001:db8:0:1"]);
 });
 
 test("허용 목록에 주소 끝 빗금이 붙어 있어도 같은 사이트로 본다", async () => {
@@ -430,10 +461,10 @@ test("신청자에게 접수 확인 메일을 한 통 보낸다", async () => {
 
 test("숨긴 칸이 채워진 요청에는 자동 회신도 보내지 않는다", async () => {
   const env = makeEnv();
-  for (const blank of ["x", 1, 0, true, false, ["x"], { a: 1 }]) {
+  for (const blank of ["x", " ", null, 1, 0, true, false, ["x"], { a: 1 }]) {
     const { response } = await quiet(() => send(env, { ...VALID, email: "guest@example.com", marketing: true, blank }));
-    assert.equal(response.status, 200);
-    assert.deepEqual(await response.json(), { ok: true });
+    assert.equal(response.status, 400);
+    assert.deepEqual(await response.json(), { ok: false, error: "invalid", field: "blank" });
     assert.equal(env.sent.length, 0, JSON.stringify(blank));
     assert.equal(env.replies.length, 0, JSON.stringify(blank));
   }
@@ -577,4 +608,70 @@ test("상호만 꺼내고, 링크나 전화번호가 섞였으면 상호 없이 
   assert.equal(env.replies[0].body.subject, "[위쓰루] 무료 진단 1장 접수 확인");
   assert.match(env.replies[0].body.text, /^무료 진단 1장 신청이 정상 접수되었습니다\.\n/);
   assert.doesNotMatch(env.replies[0].body.text, /spam/);
+});
+
+const INQUIRY = {
+  kind: "consultation", org: "Example Studio", email: "hello@example.com",
+  service: "website", concern: "Korean launch\nProduct catalog", consent: true, blank: "",
+};
+
+test("영문 문의는 국내 연락처 없이 접수하고 운영자에게만 한 통 보낸다", async () => {
+  for (const service of ["explore", "website", "search", "care"]) {
+    const env = makeEnv();
+    const { response } = await send(env, { ...INQUIRY, service });
+    assert.deepEqual(await response.json(), { ok: true });
+    assert.equal(env.replies.length, 0);
+    assert.equal(env.sent.length, 1);
+    const [mail] = env.sent;
+    assert.equal(mail.to, env.MAIL_TO);
+    assert.match(mail.subject, /영문 무료 상담/);
+    assert.ok(!mail.subject.includes(INQUIRY.org));
+    assert.match(mail.text, /Korean launch Product catalog/);
+    assert.ok(mail.text.includes(INQUIRY.email));
+    assert.ok(mail.text.includes("동의함"));
+    assert.ok(!mail.text.includes("홍보"));
+  }
+});
+
+test("영문 문의의 필수 항목, 서비스, 동의, 자동 입력과 길이를 서버에서 확인한다", async () => {
+  const env = makeEnv();
+  for (const change of [
+    { org: " " }, { email: "" }, { email: "bad@" }, { concern: [] },
+    { service: "constructor" }, { kind: "other" }, { consent: "true" },
+    { blank: "autofill" }, { consent: false }, { marketing: true }, { promotion: true },
+    { concern: "a".repeat(601) }, { org: "a".repeat(81) }, { email: "a".repeat(100) + "@x.com" },
+  ]) {
+    const { response } = await send(env, { ...INQUIRY, ...change });
+    assert.equal(response.status, 400);
+    assert.equal((await response.json()).ok, false);
+  }
+  assert.equal(env.sent.length, 0);
+  assert.equal(env.replies.length, 0);
+  assert.equal((await worker.fetch(post({ ...INQUIRY, concern: "a".repeat(600) }), env)).status, 200);
+});
+
+test("영문 문의도 출처, 요청 제한 및 운영자 발송 실패에 따라 실패 응답을 보낸다", async () => {
+  const env = makeEnv();
+  assert.equal((await worker.fetch(post(INQUIRY, { origin: "https://unlisted.example" }), env)).status, 403);
+  const limited = makeEnv({ RATE_LIMITER: { limit: async () => ({ success: false }) } });
+  assert.equal((await worker.fetch(post(INQUIRY), limited)).status, 429);
+  const broken = makeEnv({ EMAIL: { send: async () => { throw new Error("failed"); } } });
+  const response = await quiet(() => worker.fetch(post(INQUIRY), broken), []);
+  assert.equal(response.status, 502);
+  assert.equal((await response.json()).ok, false);
+});
+
+test("두 폼 모두 회신 불가능한 이메일은 거절하고 하위 도메인과 + 태그는 허용한다", async () => {
+  for (const form of [VALID, INQUIRY]) {
+    const env = makeEnv();
+    for (const email of [".name@example.com", "name.@example.com", "a..b@example.com",
+      "a@-host.example", "a@host-.example", "a".repeat(65) + "@example.com", "a@" + "x".repeat(64) + ".com"]) {
+      const { response } = await send(env, { ...form, email });
+      assert.equal(response.status, 400, email);
+      assert.equal((await response.json()).field, "email");
+    }
+    assert.equal(env.sent.length + env.replies.length, 0);
+    const { response } = await send(env, { ...form, email: "a.b+quote@my-brand.example.org" });
+    assert.equal(response.status, 200);
+  }
 });

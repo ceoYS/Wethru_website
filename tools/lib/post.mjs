@@ -1,18 +1,27 @@
 // 블로그 글의 틀과 글 목록. 글 제목·설명·날짜는 각 글의 맨 위 정보 한 곳에만 적습니다.
+import { BASIC_OFFER } from "./site.mjs";
 
 /** 목록의 분류 버튼. 글의 category에는 왼쪽 이름을 띄어쓰기로 나눠 적습니다. */
 export const CATEGORIES = { interior: "인테리어", cost: "전환·비용", guide: "가이드" };
 
 const CTA = {
   diagnosis: {
-    title: "손님은 어디서 문의를 멈췄을까요?",
-    text: "업체명·지역, 연락처, 고민 한 줄이면 됩니다.",
+    title: {
+      interior: "우리 시공 사례를 본 손님이 쉽게 문의할 수 있을까요?",
+      cost: "방문은 늘었는데 견적 문의가 뜸한 이유를 찾고 계신가요?",
+      guide: "검색부터 문의까지 손님이 어디서 막히는지 확인해 드립니다.",
+    },
+    text: "업체명과 지역, 연락처를 적고 가장 답답한 점을 한 줄로 남겨 주세요.",
     href: "../index.html#diagnosis",
     button: "무료 진단 1장 신청",
   },
   pricing: {
-    title: "얼마에 어디까지 해 주는지 먼저 보세요.",
-    text: "기본형 79만&nbsp;원, 전환형 199만&nbsp;원, 월간 운영 59만&nbsp;원의 작업 범위를 나란히 적었습니다. 부가세 별도입니다.",
+    title: {
+      interior: "시공 사례와 견적 안내를 담은 홈페이지, 얼마에 만들 수 있을까요?",
+      cost: "한 번 내는 제작비와 매달 내는 운영비를 비교해 보세요.",
+      guide: "계약 전에 어디까지 맡길 수 있는지 확인하세요.",
+    },
+    text: `${BASIC_OFFER}, 전환형 199만&nbsp;원, 월간 운영 월 59만&nbsp;원입니다. 부가세는 별도이며 요금표에서 상품별 작업 범위를 볼 수 있습니다.`,
     href: "../index.html#pricing",
     button: "요금표 보기",
   },
@@ -41,6 +50,8 @@ export function renderPost({ meta, body }) {
       ? ["가이드", `<span>${date}</span>`, "위쓰루(WeThru) 가이드"]
       : ['<a href="index.html">가이드</a>', `<time datetime="${date}">${date}</time>`, "위쓰루(WeThru)"];
   const cta = CTA[meta.cta];
+  const topics = meta.category.split(" ");
+  const topic = topics.includes("guide") ? "guide" : topics[0];
   const related = [...meta.related.map((line) => line.split(" | ")), ["index.html", "가이드 전체 보기 →"]];
   return `<main id="main">
 <div class="wrap">
@@ -55,7 +66,7 @@ export function renderPost({ meta, body }) {
 ${body}      </div>
       <div class="cta-banner">
         <div>
-          <p>${cta.title}</p>
+          <p>${cta.title[topic]}</p>
           <p class="cta-sub">${cta.text}</p>
         </div>
         <a class="btn btn-primary" href="${cta.href}">${cta.button}</a>

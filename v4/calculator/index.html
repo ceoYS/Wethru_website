@@ -1,0 +1,129 @@
+---
+title: 홈페이지 3년 유지비 계산기 | 위쓰루(WeThru)
+description: 아임웹이나 월 유지보수형 홈페이지에 드는 제작비, 월 관리비, 연간 도메인·호스팅 비용을 입력하고 위쓰루 기본형과 1~3년 누적 총비용을 비교하세요. 부가세 별도.
+schema: WebPage
+crumb: 홈페이지 3년 유지비 계산기
+style: calculator.css
+script: calculator.js
+---
+<main id="main" class="cost-page wrap">
+  <header class="cost-head">
+    <div>
+      <p class="kicker">무료 도구</p>
+      <h1>홈페이지 3년 유지비 계산기</h1>
+      <p>아임웹·월 유지보수형과 위쓰루 <strong>기본형 {{basicPrice}}</strong> ({{basicLimit}})을 비교해 보세요.</p>
+    </div>
+    <img src="illustration.svg" alt="" width="360" height="188">
+  </header>
+
+  <noscript>
+    <p>자동 계산을 사용하려면 자바스크립트를 켜 주세요. 총비용은 제작비에 선택 기간의 월 요금과 연간 비용을 더한 금액입니다.</p>
+    <a class="link-arrow" href="/#diagnosis">무료 진단 1장 신청하기 →</a>
+  </noscript>
+  <form class="cost-grid" id="cost-form" aria-label="홈페이지 유지비 계산" data-avoid-chat hidden>
+    <section class="cost-panel cost-inputs" aria-labelledby="cost-input-title">
+      <div class="cost-heading">
+        <h2 id="cost-input-title">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg>
+          비교할 견적
+        </h2>
+        <button type="button" id="cost-reset">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3.5 10A8.5 8.5 0 1 1 5 17"/></svg>
+          초기화
+        </button>
+      </div>
+      <fieldset>
+        <legend class="sr-only">비교할 견적 예시</legend>
+        <div class="cost-choice">
+          <label><input type="radio" name="plan" value="maintenance" data-monthly="55000" data-hint="예시 금액을 실제 견적에 맞게 바꿔 보세요." checked><span>월 유지보수형</span></label>
+          <label><input type="radio" name="plan" value="imweb" data-monthly="16000" data-hint="직접 제작하고 Starter를 연간 결제하는 예시입니다."><span>아임웹</span></label>
+        </div>
+      </fieldset>
+      <p id="cost-hint"></p>
+      <div class="cost-fields">
+        <label>
+          <span>제작비 <small>1회</small></span>
+          <span class="cost-money"><input name="setup" inputmode="numeric" value="0" aria-describedby="cost-error">원</span>
+        </label>
+        <label>
+          <span>관리비·구독료 <small>월</small></span>
+          <span class="cost-money"><input name="monthly" inputmode="numeric" aria-describedby="cost-error">원</span>
+        </label>
+        <label>
+          <span>추가 호스팅비 <small>연</small></span>
+          <span class="cost-money"><input name="hosting" inputmode="numeric" value="0" aria-describedby="cost-error">원</span>
+        </label>
+        <label>
+          <span>도메인 비용 <small>연 · 양쪽 공통</small></span>
+          <span class="cost-money"><input name="domain" inputmode="numeric" value="25,000" aria-describedby="cost-error">원</span>
+        </label>
+      </div>
+      <p id="cost-error" role="alert"></p>
+      <fieldset class="cost-period">
+        <legend>비교 기간</legend>
+        <div class="cost-choice">
+          <label><input type="radio" name="years" value="1"><span>1년</span></label>
+          <label><input type="radio" name="years" value="2"><span>2년</span></label>
+          <label><input type="radio" name="years" value="3" checked><span>3년</span></label>
+        </div>
+      </fieldset>
+      <a class="cost-jump" href="#cost-results">
+        <span id="cost-preview"></span>
+        <span>결과 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></span>
+      </a>
+    </section>
+
+    <section class="cost-panel cost-results" id="cost-results" aria-labelledby="cost-result-title">
+      <div class="cost-heading">
+        <h2 id="cost-result-title">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v17h18M8 15v-5m5 5V4m5 11V8"/></svg>
+          누적 비용 비교
+        </h2>
+        <span>부가세 별도</span>
+      </div>
+      <fieldset class="cost-rate">
+        <legend class="sr-only">위쓰루 기본형 제작비</legend>
+        <div class="cost-choice">
+          <label><input type="radio" name="fee" value="{{basicAmount}}" checked><span>초기 {{basicInitialClients}}곳 · {{basicPrice}}</span></label>
+          <label><input type="radio" name="fee" value="{{basicRegularAmount}}"><span>이후 · {{basicRegularPrice}}</span></label>
+        </div>
+      </fieldset>
+      <table>
+        <caption class="sr-only">선택 기간의 항목별 비용과 누적 총비용</caption>
+        <thead>
+          <tr><th scope="col">항목</th><th scope="col" id="cost-plan"></th><th scope="col">위쓰루 기본형</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">제작비</th><td id="cost-setup"></td><td id="cost-basic"></td></tr>
+          <tr><th scope="row">월 요금 <small id="cost-months"></small></th><td id="cost-monthly"></td><td>0원</td></tr>
+          <tr><th scope="row">도메인·호스팅 <small id="cost-years"></small></th><td id="cost-annual"></td><td id="cost-domain"></td></tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <th scope="row" id="cost-total-label"></th>
+            <td><strong id="cost-total"></strong><span class="cost-track" aria-hidden="true"><i></i></span></td>
+            <td><strong id="cost-basic-total"></strong><span class="cost-track" aria-hidden="true"><i></i></span></td>
+          </tr>
+        </tfoot>
+      </table>
+      <div class="cost-summary" role="status" aria-atomic="true">
+        <p id="cost-gap"></p>
+        <p id="cost-direction"></p>
+      </div>
+      <a class="btn btn-primary" href="/#diagnosis">무료 진단 1장 신청하기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    </section>
+  </form>
+  <details class="cost-notes">
+    <summary>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg>
+      계산 기준과 포함 비용
+    </summary>
+    <ul>
+      <li>제작비는 한 번, 관리비·구독료는 매달, 도메인과 호스팅 비용은 해마다 더합니다. 모든 금액은 부가세 별도입니다.</li>
+      <li>위쓰루 {{basicOffer}}. {{hosting}}입니다. 대표님 명의의 Cloudflare Pages 무료 요금제를 기준으로 계산합니다. <a href="../index.html#pricing">요금표 보기</a></li>
+      <li>도메인은 양쪽 모두 같은 주소를 쓴다고 보고 연 25,000원으로 잡았습니다. 구독료에 호스팅이 포함되면 추가 호스팅비는 0원으로 두세요.</li>
+      <li>월 유지보수형은 제작비 없이 월 55,000원을 내는 예시입니다. 아임웹은 직접 제작하고 Starter를 연간 결제하는 예시입니다(월 16,000원, <a href="../blog/imweb-vs-static-html-interior.html">2026년 12월 27일 기준</a>).</li>
+      <li>직접 작업하는 시간, 추가 수정비, 광고비와 위쓰루의 선택 상품인 월간 운영은 제외했습니다. 계약 전에 각 견적에 포함된 작업을 확인하세요.</li>
+    </ul>
+  </details>
+</main>

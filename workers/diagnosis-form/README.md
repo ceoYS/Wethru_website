@@ -8,7 +8,13 @@
 Worker는 신청 내용을 저장하지 않습니다. 월 고정비는 0원입니다(Workers·Resend 무료 요금제).
 
 2026-12-27에 아래 "연결 순서" 1~7번을 마치고 **미리보기 사이트의 폼을 연결**했습니다. 미리보기 폼으로 보낸 시험 신청은 접수까지 약 7초 걸렸습니다(화면 제한 시간 30초).
-지금부터 미리보기에서 신청하면 실제로 메일이 갑니다. wethru.com에는 아직 올리지 않았습니다.
+미리보기와 운영 사이트에 같은 Worker 주소를 설정하면 두 사이트 모두 실제로 신청 메일을 보냅니다. 화면 테스트에서는 전송 요청을 모의 응답으로 대체하세요.
+
+## 영문 상담
+
+`/en/#contact`는 같은 주소에 `kind: "consultation"`과 회사명, 이메일, 서비스, 문의 내용, 필수 동의, 스팸 방지 칸을 보냅니다.
+메일 회신용으로만 접수하며 한국어 자동 회신이나 홍보 메일은 보내지 않습니다. 운영자 메일 발송이 성공해야 접수됩니다.
+기존 한국어 폼은 그대로 작동하므로 영문 폼을 공개할 때는 이 요청을 지원하는 Worker를 먼저 반영합니다.
 
 ## 연결 순서
 
@@ -31,7 +37,7 @@ Worker는 신청 내용을 저장하지 않습니다. 월 고정비는 0원입�
    ```bash
    curl -i https://wethru-diagnosis-form.<계정 이름>.workers.dev/ \
      -H 'Origin: https://wethru-v5-preview.pages.dev' -H 'Content-Type: application/json' \
-     -d '{"org":"시험 · 서울","contact":"시험","concern":"시험 전송입니다","industry":"","blank":"","consent":true}'
+     -d '{"org":"시험 · 서울","contact":"test_id","concern":"시험 전송입니다","industry":"","blank":"","consent":true}'
    ```
 
 6. **폼 연결** — `tools/site.config.json`의 `formEndpoint`에 3번 주소를 넣습니다. 빌드할 때 폼에 들어갑니다.
@@ -44,7 +50,7 @@ Worker는 신청 내용을 저장하지 않습니다. 월 고정비는 0원입�
 
 Cloudflare 무료 요금제는 인증한 주소로만 메일을 보낼 수 있어, 신청자에게 가는 메일은 Resend로 보냅니다(무료: 하루 100통, 월 3,000통).
 `RESEND_API_KEY`를 넣기 전에는 이 메일만 나가지 않고 접수는 그대로 됩니다.
-다만 새 폼에는 "접수 확인 메일과 진단 1장을 보내 드립니다"라고 적혀 있으니, **새 폼이 든 사이트를 올리기 전에 아래를 끝냅니다**(미리보기도 같습니다).
+접수 성공 응답은 운영자에게 보낼 알림이 처리됐다는 뜻입니다. 새 폼을 공개하기 전에 아래 설정을 마치고 신청자에게도 확인 메일이 도착하는지 확인합니다.
 
 1. **처리방침 시행일** — 이메일 칸, 선택 동의, Resend는 `v4/privacy.html`에 이미 적혀 있습니다. 시행일(`tools/site.config.json`의 `privacyStart`)을 새 폼을 올리는 날짜로 바꿉니다.
 2. **도메인 확인** — wethru.com은 `ceo@wethru.com` 메일 발송(Gmail › Resend SMTP)에 이미 쓰고 있고 Region은 Tokyo(ap-northeast-1)입니다(2026-12-28 대표 확인). 도메인을 새로 추가하지 않습니다.
@@ -59,7 +65,7 @@ Cloudflare 무료 요금제는 인증한 주소로만 메일을 보낼 수 있�
    ```bash
    curl -i https://wethru-diagnosis-form.<계정 이름>.workers.dev/ \
      -H 'Origin: https://wethru-v5-preview.pages.dev' -H 'Content-Type: application/json' \
-     -d '{"org":"시험 · 서울","contact":"시험","concern":"시험 전송입니다","email":"본인 주소","promotion":false,"marketing":false,"industry":"","blank":"","consent":true}'
+     -d '{"org":"시험 · 서울","contact":"test_id","concern":"시험 전송입니다","email":"본인 주소","promotion":false,"marketing":false,"industry":"","blank":"","consent":true}'
    ```
 
 보내지 않는 경우: 숨긴 칸이 채워진 요청, 같은 이메일로 1시간 안에 다시 한 신청, 접수 알림이 실패한 신청, 하루 30통을 넘긴 뒤의 신청.
@@ -74,13 +80,19 @@ Cloudflare 무료 요금제는 인증한 주소로만 메일을 보낼 수 있�
 
 ## 막혔을 때
 
+연락처는 휴대폰 번호(`010-1234-5678`, `+82 10 1234 5678` 등)나 영문이 들어간 4~20자의 카카오톡 ID(영문·숫자·마침표·밑줄·붙임표)를 받습니다. 해외 번호는 `+` 뒤에 국가번호를 포함해 8~15자리로 적습니다. 이 검사는 형식만 확인합니다.
+
+신청 화면은 전송 중에 입력란과 동의 체크박스, 신청 버튼을 잠급니다. 실패하면 적어 둔 내용을 유지하고 다시 입력할 수 있게 합니다. 30초 동안 응답이 없으면 접수 여부가 불분명하므로 다시 보내기 전에 접수 알림을 확인합니다.
+
 | 답 | 뜻 | 할 일 |
 | --- | --- | --- |
+| `400 invalid` · `field: blank` | 숨긴 칸에 값이 있어 접수하지 않음 | 신청 화면에서 자동 입력된 값을 지우고 재확인을 요청합니다. 내용을 확인한 뒤 다시 신청합니다 |
+| `400 invalid` · `field: contact` | 연락처 형식 오류 | 휴대폰 번호나 카카오톡 ID를 확인합니다 |
 | `500 config` | 받는 주소나 보내는 주소가 없음 | "연결 순서" 4번(받는 주소 넣기)을 실행합니다. `wrangler.jsonc`의 `MAIL_FROM`도 확인합니다 |
 | `502 mail` | 메일 전송 실패 | `npx wrangler tail`을 켜고 "연결 순서" 5번(시험 전송)을 다시 실행해 오류 이름을 봅니다. `E_RECIPIENT_PLAN_RESTRICTED`·`E_RECIPIENT_NOT_ALLOWED`면 "연결 순서" 2번(받는 주소 인증), `E_SENDER_DOMAIN_NOT_AVAILABLE`이면 위 "메일 도메인 설정"을 따릅니다. `TypeError`면 `MAIL_TO`·`MAIL_FROM`이 메일 주소 모양인지 확인합니다 |
 | `403 origin` | 허용하지 않은 사이트 | `wrangler.jsonc`의 `ALLOWED_ORIGINS`에 사이트 주소를 추가하고 다시 배포합니다. 주소 끝에 `/`나 경로를 붙이지 않습니다(예: `https://wethru.com`) |
 | `429 rate_limit` | 1분에 5번 넘게 보냄 | 잠시 뒤 다시 시도합니다 |
-| `200`인데 메일이 안 옴 | 숨긴 칸이 채워진 요청으로 보고 버림 | 자동 입력 프로그램이 숨긴 칸까지 채운 경우입니다. `wrangler tail`에 "숨긴 칸이 채워진 요청을 버렸습니다"가 찍힙니다. 스팸함도 함께 확인합니다 |
+| `200`인데 접수 알림이 안 옴 | 받는 주소와 수신 상태 확인 필요 | `MAIL_TO`를 확인하고 수신함과 스팸함을 확인합니다 |
 
 접수 확인 메일만 안 올 때는 `npx wrangler tail`에 찍힌 숫자를 봅니다. `401`은 키가 틀린 경우, `403`은 도메인이 인증되지 않은 경우, `429`는 Resend 한도(하루 100통, Gmail에서 `ceo@wethru.com` 이름으로 보낸 메일 포함)를 넘긴 경우입니다. "하루 발송 한도를 넘어"는 이 Worker가 정한 30통을 넘긴 것으로, 누군가 폼으로 메일을 마구 보내고 있다는 뜻일 수 있습니다.
 
