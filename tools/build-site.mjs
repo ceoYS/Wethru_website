@@ -16,7 +16,7 @@ import { redirectPages, redirects, sitemap } from "./lib/routes.mjs";
 import { serviceGraph, englishPageGraph, homeGraph, pageGraph, postGraph, schemaScript } from "./lib/schema.mjs";
 import {
   ADDRESS, BASIC, BASIC_LIMIT, BASIC_OFFER, BASIC_PRICE, BLANKS, CONFIG_FILE, DIST, ENGLISH, GLOBAL_WEB, GLOBAL_SEO,
-  HOSTING, KAKAO_CHAT, NOT_FOUND, Problems, REVIEW, SRC, config, escapeHtml, listFiles, pageUrl, site,
+  HOSTING, KAKAO_CHAT, NOT_FOUND, OFFLINE_PAGES, Problems, REVIEW, SRC, config, escapeHtml, listFiles, pageUrl, site,
 } from "./lib/site.mjs";
 import { fill, isDate, parseSource, plainText, readFaq } from "./lib/source.mjs";
 
@@ -72,10 +72,16 @@ const flags = { live: LIVE, form: Boolean(config.formEndpoint), analytics: LIVE 
 const output = new Map();
 for (const [file, page] of pages) output.set(file, renderPage(file, page));
 for (const file of TEXTS) output.set(file, fill(read(file), values, flags, (message) => problems.add(`v4/${file}`, message)));
-output.set("sitemap.xml", sitemap([...pages].filter(([file]) => file !== NOT_FOUND).map(([file, { meta }]) => ({ file, updated: meta.updated ?? meta.date }))));
+output.set("sitemap.xml", sitemap([...pages].filter(([file]) => file !== NOT_FOUND && !OFFLINE_PAGES.has(file)).map(([file, { meta }]) => ({ file, updated: meta.updated ?? meta.date }))));
 output.set("_redirects", redirects());
 if (LIVE) for (const { file, html } of redirectPages()) output.set(file, html);
-else output.set("_headers", "/*\n  X-Robots-Tag: noindex, nofollow\n");
+else output.set("_headers", `/*
+  X-Robots-Tag: noindex, nofollow
+/card/*
+  ! X-Robots-Tag
+/demo/*
+  ! X-Robots-Tag
+`);
 stopIfBroken();
 
 rmSync(DIST, { recursive: true, force: true });
@@ -84,7 +90,7 @@ for (const [file, text] of output) {
   mkdirSync(dirname(join(DIST, file)), { recursive: true });
   writeFileSync(join(DIST, file), text);
 }
-console.log(`${LIVE ? "실배포(index, follow)" : "미리보기(noindex)"} 빌드 완료: dist/ · ${pages.size - 1}쪽 + 404`);
+console.log(`${LIVE ? "실배포(index, follow)" : "미리보기(noindex)"} 빌드 완료: dist/ · ${pages.size - 1}쪽(명함·샘플 ${OFFLINE_PAGES.size}쪽은 noindex, follow) + 404`);
 
 function read(file) {
   return readFileSync(join(SRC, file), "utf8");
@@ -142,7 +148,7 @@ function renderPage(file, { meta, body: source }) {
   const body = fill(source, source.includes("{{toc}}") ? { ...values, toc: contents(source, fail) } : values, flags, fail);
   const isPost = posts.includes(file);
   const servicePage = [ENGLISH, GLOBAL_WEB, GLOBAL_SEO].includes(file);
-  if (isGuide(file) || servicePage) {
+  if (isGuide(file) || servicePage || OFFLINE_PAGES.has(file)) {
     const cover = join(dirname(file), "share.jpg");
     if (files.includes(cover)) meta = { ...meta, cover: pageUrl(cover) };
   }

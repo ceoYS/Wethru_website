@@ -1,0 +1,58 @@
+.jewelry {
+  --ink: #392f26;
+  --paper: #fffefa;
+  --tint: #f8f3ea;
+  --accent: #85602c;
+  --button: #775327;
+  --button-text: white;
+  --radius: 2px;
+  --count: 4;
+}
+.brand { font-size: 20px; letter-spacing: .18em; }
+.hero { background: linear-gradient(125deg, #fbf6ef 40%, #efe2cb, #fdf9ef 86%); }
+h1, h2 { font-family: var(--serif); font-weight: 500; letter-spacing: -.065em; }
+h1 { font-size: clamp(36px, 3.95vw, 56px); line-height: 1.4; }
+.portrait::before, .portrait::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 98%;
+  height: 80%;
+  transform: rotate(-23deg);
+  border: 1px solid #ac814e73;
+  border-radius: 50%;
+}
+.portrait::after { transform: rotate(-29deg); }
+.portrait img { width: 84%; }
+.ring {
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  background: var(--tint) url("collection.svg") no-repeat 0 center / 400% 100%;
+}
+.products li:nth-child(2) .ring { background-position-x: 33.333%; }
+.products li:nth-child(3) .ring { background-position-x: 66.667%; }
+.products li:nth-child(4) .ring { background-position-x: 100%; }
+.products h3 span { margin-left: 5px; color: var(--accent); font: italic 18px/1 var(--serif); letter-spacing: 0; }
+.faq details { border-top: 1px solid var(--line); }
+.faq details:last-child { border-bottom: 1px solid var(--line); }
+.faq summary { display: flex; justify-content: space-between; gap: 16px; padding-block: 18px; font-weight: 560; font-size: 17px; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--accent); font: 23px/1 var(--serif); }
+.faq [open] summary::after { content: "−"; }
+.faq details p { padding: 0 30px 20px 0; }
+@media (max-width: 960px) {
+  .products { grid-template-columns: repeat(2, 1fr); row-gap: 30px; }
+}
+@media (max-width: 840px) {
+  .brand { font-size: 16px; }
+  h1 { font-size: clamp(30px, 8.75vw, 44px); }
+  .portrait { margin-block: 34px; }
+}
+@media (max-width: 620px) {
+  .products { gap: 22px 14px; }
+  .products h3 { font-size: 19px; margin: 14px 0 6px; }
+  .products p, .products p + p { font-size: 14px; line-height: 1.55; }
+  .products p + p { margin-bottom: 8px; }
+  .products strong { font-size: 16px; }
+  .faq summary { font-size: 16px; }
+}

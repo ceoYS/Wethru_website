@@ -1,5 +1,5 @@
 // 모든 페이지의 공통 틀. <head>, 상단 메뉴, 모바일 메뉴, 푸터, 채팅 버튼을 여기서만 고칩니다.
-import { ADDRESS, BLANKS, BRAND, ENGLISH, GLOBAL_SEO, GLOBAL_WEB, KAKAO_CHAT, NOT_FOUND, ROBOTS, SITE, config, escapeHtml, pageUrl, site } from "./site.mjs";
+import { ADDRESS, BLANKS, BRAND, CARD, ENGLISH, GLOBAL_SEO, GLOBAL_WEB, KAKAO_CHAT, NOT_FOUND, OFFLINE_PAGES, ROBOTS, SITE, config, escapeHtml, pageUrl, site } from "./site.mjs";
 import { EN_MENU, INSIGHTS, alternates, isEnglish, isGuide } from "./english.mjs";
 
 const MENU = [
@@ -54,6 +54,21 @@ export function cleanLinks(html) {
 export function renderLayout({ file, meta, content, jsonLd }, live) {
   const link = linksFrom(file);
   const english = isEnglish(file);
+  if (OFFLINE_PAGES.has(file)) {
+    const demo = file !== CARD;
+    return `<!DOCTYPE html>
+<html lang="ko">
+<head>
+${head({ file, meta, jsonLd }, live, link)}
+</head>
+<body class="${demo ? file.split("/")[1] : "hub"}">
+${content}
+${offlineFooter(demo)}
+${meta.script.map((src) => `<script src="${src}" defer></script>`).join("\n")}
+</body>
+</html>
+`;
+  }
   const main = content.indexOf("<main");
   return `<!DOCTYPE html>
 <html lang="${english ? "en" : "ko"}">
@@ -73,6 +88,8 @@ ${["assets/v4.js"].map(link).concat(meta.script).map((src) => `<script src="${sr
 
 function head({ file, meta, jsonLd }, live, link) {
   const isPage = file !== NOT_FOUND;
+  const offline = OFFLINE_PAGES.has(file);
+  const robots = offline ? ROBOTS.offline : ROBOTS[live ? "live" : "preview"];
   const isHome = file === "index.html";
   const english = isEnglish(file);
   const title = meta.title.replaceAll('"', "&quot;");
@@ -83,7 +100,7 @@ function head({ file, meta, jsonLd }, live, link) {
   const lines = [
     '<meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1">',
-    `<meta name="robots" content="${isPage ? ROBOTS[live ? "live" : "preview"] : "noindex"}">`,
+    `<meta name="robots" content="${isPage ? robots : "noindex"}">`,
     isHome && `<meta name="business-profile-verification" content="${site.businessProfileVerification}">`,
     `<title>${title}</title>`,
     ...Object.entries(alternates(file)).map(([lang, href]) =>
@@ -105,8 +122,8 @@ function head({ file, meta, jsonLd }, live, link) {
     `<link rel="icon" type="image/png" sizes="32x32" href="${link("assets/brand/favicon-32.png")}">
 <link rel="icon" type="image/png" sizes="64x64" href="${link("assets/brand/favicon-64.png")}">
 <link rel="apple-touch-icon" href="${link("assets/brand/apple-touch-icon.png")}">
-<link rel="preload" href="${link("assets/fonts/PretendardVariable.woff2")}" as="font" type="font/woff2" crossorigin>`,
-    ...["assets/v4.css", ...(english ? ["en/en.css"] : [])].map(link).concat(meta.style).map((href) => `<link rel="stylesheet" href="${href}">`),
+<link rel="preload" href="${link(offline ? "assets/fonts/WeThruQR.woff2" : "assets/fonts/PretendardVariable.woff2")}" as="font" type="font/woff2" crossorigin>`,
+    ...[offline ? "assets/offline.css" : "assets/v4.css", ...(english ? ["en/en.css"] : [])].map(link).concat(meta.style).map((href) => `<link rel="stylesheet" href="${href}">`),
     ...(isGuide(file) ? [
       `<meta property="article:published_time" content="${meta.date}">`,
       `<meta property="article:modified_time" content="${meta.updated || meta.date}">`,
@@ -298,4 +315,25 @@ function chatButton() {
   </svg>
   카카오톡 문의
 </a>`;
+}
+
+function offlineFooter(demo) {
+  const price = site.offers.find(({ name }) => name === "전환형").price;
+  const info = `<div class="business" lang="ko">
+    <p>${BRAND} · 대표 ${site.owner} · <a href="mailto:${site.email}">${site.email}</a></p>
+    <p>사업자등록번호 ${escapeHtml(config.bizNo)} · ${escapeHtml(config.taxType)} · 개업일 ${config.openingDate}</p>
+    <p>${escapeHtml(ADDRESS)}</p>
+  </div>`;
+  if (!demo) return `<footer class="site-footer">${info}</footer>`;
+  return `<footer class="site-footer">
+  <details>
+    <summary data-en="WeThru business details">위쓰루 사업자 정보</summary>
+    ${info}
+  </details>
+  <a class="inquiry" href="/card/">
+    <span data-en="Conversion site · KRW ${price.toLocaleString("en-US")}">이 구조로 제작 시 전환형 ${price / 10000}만 원</span>
+    <span aria-hidden="true"> · </span><strong data-en="Ask about your brand">내 브랜드 샘플 문의</strong>
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16 16 4M4 4h12v12"/></svg>
+  </a>
+</footer>`;
 }

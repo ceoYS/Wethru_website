@@ -4,10 +4,21 @@
 
 | 명령 | 결과 |
 | --- | --- |
-| `node tools/build-site.mjs` | 미리보기용. 53쪽 모두 `noindex, nofollow` |
-| `ALLOW_INDEX=1 node tools/build-site.mjs` | 실배포용. 53쪽 모두 `index, follow`. 빈칸이 하나라도 있으면 목록을 보여 주고 멈춤 |
+| `node tools/build-site.mjs` | 미리보기용. 기존 53쪽 `noindex, nofollow` |
+| `ALLOW_INDEX=1 node tools/build-site.mjs` | 실배포용. 기존 53쪽 `index, follow`. 빈칸이 하나라도 있으면 목록을 보여 주고 멈춤 |
 | `node tools/check-site.mjs` | `dist/` 검사. JSON-LD, 내부 링크, sitemap, 금지 문구 |
 | `tools/deploy-preview.sh` | 미리보기 빌드·검사를 통과하면 wethru-v5-preview에 배포 |
+
+`npm run build`와 `npm run check`도 각각 같은 빌드와 검사를 실행합니다.
+`npm test`는 두 단계를 차례로 실행합니다. 추가 패키지는 필요 없습니다.
+
+명함 전용 `/card/`와 `/demo/franchise/`, `/demo/jewelry/`, `/demo/tailor/`는 두 빌드 모두
+`noindex, follow`이며 사이트맵에 넣지 않습니다. 샘플 폼은 브라우저에서만 동작합니다.
+
+네 페이지는 로컬 Pretendard에서 쓰는 글자만 추린 `WeThruQR.woff2`를 공유합니다.
+문구를 바꾼 뒤에는 필요에 따라 `npm run build` → `python3 tools/subset-offline-font.py` → `npm test`로
+글꼴을 갱신합니다. 글꼴을 다시 만들 때만 Python의 fontTools와 Brotli가 필요합니다.
+원본 라이선스는 `fonts/OFL-Pretendard.txt`와 새 글꼴 메타데이터에 들어 있습니다.
 
 빌드나 검사에서 걸리면 파일별로 원인을 모아 보여 주고 멈춥니다. 정해 둔 형식이 아닌 파일(메모, 출처 목록)이
 `v4/`에 있어도 멈춥니다. 공개해도 되는 출처 기록만 `docs/internal/`에 둡니다.

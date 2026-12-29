@@ -2,11 +2,13 @@
 //   node tools/check-site.mjs
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { BASIC, BASIC_OFFER, DIST, ENGLISH, GLOBAL_SEO, GLOBAL_WEB, HOSTING, NOT_FOUND, REVIEW, Problems, ROBOTS, SITE, config, escapeHtml, listFiles, pageUrl, site } from "./lib/site.mjs";
+import { BASIC, BASIC_OFFER, CARD, DIST, ENGLISH, GLOBAL_SEO, GLOBAL_WEB, HOSTING, NOT_FOUND, OFFLINE_PAGES, REVIEW, Problems, ROBOTS, SITE, config, escapeHtml, listFiles, pageUrl, site } from "./lib/site.mjs";
 import { INSIGHTS, alternates, isEnglish, isGuide } from "./lib/english.mjs";
 import { plainText, readFaq } from "./lib/source.mjs";
 
 // 사이트에 나오면 안 되는 주소와 문구
+// 비공개 고객명은 검사 패턴에도 원문을 남기지 않습니다.
+const privateName = /\ub178\ucee4\uc2a4|\x6b\x6e\x6f\x63\x6b\x65\x72\x73/i;
 const BANNED = [
   ...["interior.wethru.com", "plan.wethru.com", "profile.wethru.com", "pages.dev", "nitual", "나이츄얼"],
   ...["간이과세", "content-map", "클로드", "Claude"],
@@ -26,31 +28,46 @@ if (!existsSync(DIST)) {
 }
 
 const files = listFiles(DIST);
-const texts = new Map(files.filter((file) => /\.(html|css|js|txt|xml)$/.test(file)).map((file) => [file, readFileSync(join(DIST, file), "utf8")]));
+const texts = new Map(files.filter((file) => /\.(html|css|js|txt|xml|svg)$/.test(file)).map((file) => [file, readFileSync(join(DIST, file), "utf8")]));
 const html = new Map([...texts].filter(([file]) => file.endsWith(".html")));
 const pages = [...html].filter(([file, text]) => file !== NOT_FOUND && !text.includes('http-equiv="refresh"'));
+const publicPages = pages.filter(([file]) => !OFFLINE_PAGES.has(file));
 const count = { schemas: 0, links: 0 };
 
 checkFiles();
 checkBusinessInfo();
+for (const file of OFFLINE_PAGES) {
+  const text = html.get(file) ?? "";
+  const fail = (reason) => problems.add(file, reason);
+  if (!text.includes(`<meta name="robots" content="${ROBOTS.offline}">`)) fail("명함·샘플은 noindex, follow여야 합니다.");
+  if (file === CARD) {
+    if (/검색최적화|네이버 플레이스|비즈프로필|마케팅/.test(text)) fail("명함에 쓰지 않는 문구가 들어갔습니다.");
+    for (const path of [...OFFLINE_PAGES].filter(page => page !== CARD)) {
+      if (!text.includes(`href="${new URL(pageUrl(path)).pathname}"`)) fail(`샘플 연결 누락: ${path}`);
+    }
+  } else {
+    if (!text.includes("예시 브랜드 · ") || !text.includes('href="/card/"')) fail("샘플 표시와 명함 링크를 확인하세요.");
+    if (!text.includes('<form method="dialog"') || /data-endpoint=|\s(?:form)?action=/.test(text)) fail("샘플 폼은 실제로 전송하면 안 됩니다.");
+  }
+}
 for (const [file, text] of pages) checkPage(file, text);
 const { robots, tracked } = checkBuildKind();
 checkLinks();
 const { locs, posts } = checkSitemap();
 
 console.log(
-  `페이지 ${pages.length} · robots "${robots}" · JSON-LD ${count.schemas} · 내부 링크 ${count.links} · sitemap ${locs}(블로그 ${posts}) · 이동 페이지 ${html.size - pages.length - 1} · GA4 ${tracked}쪽`,
+  `페이지 ${pages.length} · robots "${robots}" (명함·샘플 ${OFFLINE_PAGES.size}쪽 "${ROBOTS.offline}") · JSON-LD ${count.schemas} · 내부 링크 ${count.links} · sitemap ${locs}(블로그 ${posts}) · 이동 페이지 ${html.size - pages.length - 1} · GA4 ${tracked}쪽`,
 );
 problems.stopIfAny("검사에서 걸렸습니다. 문제");
 console.log("문제 0건");
 
 function checkFiles() {
   for (const file of files) {
-    if (/노커스|knockers/i.test(file)) problems.add(file, "공개 협의 전인 고객명이 파일명에 포함되어 있습니다.");
+    if (privateName.test(file)) problems.add(file, "공개 협의 전인 고객명이 파일명에 포함되어 있습니다.");
     if (/\.(md|txt|json|map)$/.test(file) && !["robots.txt", "llms.txt"].includes(file)) problems.add(file, "공개하면 안 되는 파일입니다.");
   }
   for (const [file, text] of texts) {
-    if (/노커스|knockers/i.test(text)) problems.add(file, "공개 협의 전인 고객명이 포함되어 있습니다.");
+    if (privateName.test(text)) problems.add(file, "공개 협의 전인 고객명이 포함되어 있습니다.");
     for (const word of BANNED) if (text.includes(word)) problems.add(file, `금지 문구 "${word}"`);
     for (const style of BANNED_STYLES) if (text.includes(style)) problems.add(file, `쓰지 않기로 한 스타일 "${style}"`);
     for (const [number] of text.matchAll(/(?<!\d)\d{3}-\d{2}-\d{5}(?!\d)/g)) if (number !== config.bizNo) problems.add(file, `설정과 다른 사업자등록번호: ${number}`);
@@ -172,9 +189,9 @@ function checkBuildKind() {
       seen.set(value, file);
     }
   }
-  const kinds = new Set(pages.map(([, text]) => text.match(/<meta name="robots" content="([^"]*)"/)?.[1]));
+  const kinds = new Set(publicPages.map(([, text]) => text.match(/<meta name="robots" content="([^"]*)"/)?.[1]));
   const robots = [...kinds].join(" / ");
-  if (kinds.size !== 1) problems.add("robots", `값이 섞여 있습니다: ${robots}`);
+  if (kinds.size !== 1 || ![ROBOTS.live, ROBOTS.preview].includes(robots)) problems.add("robots", `값이 섞여 있습니다: ${robots}`);
   if (kinds.has(ROBOTS.live)) for (const [file, text] of html) if (BLANK.test(text)) problems.add(file, "빈칸 표시가 남아 있습니다.");
   if (kinds.has(ROBOTS.preview)) {
     for (const [file, text] of html) if (/googletagmanager|(?:google|naver)-site-verification/.test(text)) problems.add(file, "미리보기에 분석·소유확인 태그가 들어갔습니다.");
@@ -195,9 +212,9 @@ function checkLinks() {
 
 function checkSitemap() {
   const locs = [...(texts.get("sitemap.xml") ?? "").matchAll(/<loc>([^<]*)<\/loc>/g)].map(([, url]) => url);
-  for (const [file] of pages) if (!locs.includes(pageUrl(file))) problems.add("sitemap.xml", `누락된 페이지: ${file}`);
+  for (const [file] of publicPages) if (!locs.includes(pageUrl(file))) problems.add("sitemap.xml", `누락된 페이지: ${file}`);
   for (const url of locs) checkLink("sitemap.xml", url, SITE);
-  if (locs.length !== pages.length || new Set(locs).size !== pages.length) problems.add("sitemap.xml", `주소 ${locs.length}개 ≠ 페이지 ${pages.length}개`);
+  if (locs.length !== publicPages.length || new Set(locs).size !== publicPages.length) problems.add("sitemap.xml", `주소 ${locs.length}개 ≠ 공개 페이지 ${publicPages.length}개`);
   for (const file of [GLOBAL_SEO, GLOBAL_WEB]) {
     if (!locs.includes(pageUrl(file)) || !texts.get("llms.txt")?.includes(`](${pageUrl(file)})`)) {
       problems.add(file, "서비스 주소가 sitemap 또는 llms.txt에 없습니다.");

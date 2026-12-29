@@ -1,0 +1,9 @@
+{
+  "name": "wethru-website",
+  "private": true,
+  "scripts": {
+    "build": "node tools/build-site.mjs",
+    "check": "node tools/check-site.mjs",
+    "test": "npm run build && npm run check"
+  }
+}

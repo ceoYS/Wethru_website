@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="420" height="300" viewBox="0 0 420 300" stroke="#5f2a16" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <linearGradient id="green" x2=".24" y2="1">
+    <stop stop-color="#a6a449"/><stop offset=".42" stop-color="#767e34"/><stop offset="1" stop-color="#333c0d"/>
+  </linearGradient>
+  <linearGradient id="pepper" x2=".62" y2=".71">
+    <stop stop-color="#ff7f37"/><stop offset=".37" stop-color="#ed401d"/><stop offset="1" stop-color="#bd2812"/>
+  </linearGradient>
+  <radialGradient id="glaze" cx=".34" cy=".18" r=".86">
+    <stop stop-color="#fffef1"/><stop offset=".54" stop-color="#ffefd6"/><stop offset="1" stop-color="#c09273"/>
+  </radialGradient>
+  <linearGradient id="rind" x2=".13" y2="1">
+    <stop stop-color="#9d4221"/><stop offset=".50" stop-color="#c87243"/><stop offset="1" stop-color="#763014"/>
+  </linearGradient>
+  <linearGradient id="cloveSkin" x2=".73" y2=".44">
+    <stop stop-color="#fffddf"/><stop offset=".86" stop-color="#f9db9d"/><stop offset="1" stop-color="#e9b575"/>
+  </linearGradient>
+  <linearGradient id="steam" x2="0" y2="1">
+    <stop stop-color="#c26740" stop-opacity=".46"/><stop offset="1" stop-color="#993414"/>
+  </linearGradient>
+  <g id="leaf" stroke="#3b371c">
+    <path d="M0 0Q-25-4-26-18L-31-17L-29-26L-33-27L-26-37L-30-39L-20-45L-23-47L-13-53L-16-56L-6-58L-8-60L1-73L7-63L11-63L11-57L15-59L18-53L23-54L22-46L27-47L25-39L32-41L28-33L33-31L31-23L36-21L27-13L31-10Q11 4 0 0Z" fill="url(#green)" stroke-width="1.25"/>
+    <path d="M0-1Q10-22 2-68L8-55L14-55L16-47L22-48L18-42L23-39L26-31L29-25L21-22L28-17L17-8Z" fill="url(#cross)" stroke="none"/>
+    <path d="M21-48Q13-41 7-32M18-49L6-40M28-30Q13-26 6-14M32-24L5-8M24-16L4-5M-14-51L0-41M-22-40L-1-25M-23-37L4-18M-26-25L-6-15M-23-18L-8-10" fill="none" stroke-width="2" opacity=".7"/>
+    <path d="M-2-2Q8-34 1-66M-23-32Q-9-29 3-14M-20-44L4-31M3-45L12-54M3-29L23-42M2-11L28-25" fill="none" stroke="#ede2a0" stroke-width="1.35"/>
+  </g>
+  <g id="chive" stroke="#413018">
+    <path d="M0 0C23-19 74-11 91 4L88 11Q44-10 3 6Z" fill="url(#green)" stroke-width="1.15"/>
+    <path d="M1 1Q37-22 89 5Q37-12 4 4Z" fill="#b7ac57" stroke="none"/>
+    <path d="M3 1l10-4M20-6l6-1M45-8Q62-7 84 3" fill="none" stroke="#eee7ad" stroke-width="1.2"/>
+  </g>
+  <g id="chili">
+    <path fill="#ac3119" stroke-width="1.5" d="M-16 1C-10-10 11-12 17-5Q20-1 17 5C14 11-13 16-17 9Q-19 4-16 1ZM-10 4C-8 8 10 5 12 1Q10-6 0-3Q-11 0-10 4Z" fill-rule="evenodd"/>
+    <path fill="url(#pepper)" stroke-width="1.2" d="M-17 1C-9-10 10-13 17-6C24 3 1 11-10 9Q-21 9-17 1ZM-10 3C-8 7 12 3 12-2Q11-7 0-4Q-11-1-10 3Z" fill-rule="evenodd"/>
+    <path fill="none" stroke="#fff3d5" stroke-width="1.7" d="M-14 1Q-11-3-7-4M-3-6L-1-6M2 6L7 4"/>
+    <path d="M6 0Q6-3 11-3Q10 1 6 0Z" fill="#f1de86"/>
+  </g>
+  <g id="clove">
+    <path fill="url(#cloveSkin)" stroke-width="1.7" d="M-16 3C-18-4-7-10 1-9C10-8 17-4 18-1Q21 9 6 11C-6 13-15 9-16 3Z"/>
+    <path fill="#d2995b" d="M-17 3C-14 9 14 9 18-1Q20 9 6 11C-6 13-15 9-17 3Z"/>
+    <ellipse rx="6" ry="2.8" cy="-1" fill="#eac785" stroke-width=".65"/>
+    <path d="M-13 0Q-11-4-7-5M-4-6L-2-6" fill="none" stroke="#b76b35"/>
+  </g>
+  <ellipse id="sesame" rx="2.7" ry="1.25" fill="#ffefc0" stroke="#9c5122" stroke-width=".8"/>
+  <pattern id="engrave" width="3.4" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(34)">
+    <path d="M0 0v5m.4-5v5" stroke="#713b21" stroke-width=".55"/>
+  </pattern>
+  <pattern id="cross" width="4" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-27)">
+    <path d="M1 0v6" stroke-width=".75"/>
+  </pattern>
+  <pattern id="shadow" width="13" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-2)">
+    <path d="M0 .5h13M0 3h9.5m1.5 0h1" stroke-width="1.1"/>
+  </pattern>
+  <linearGradient id="celadon" x2="0" y2="1">
+    <stop stop-color="#fff7df"/><stop offset=".45" stop-color="#f4dcb5"/><stop offset=".85" stop-color="#c38257"/><stop offset="1" stop-color="#ac5432"/>
+  </linearGradient>
+
+  <linearGradient id="fat" x2=".11" y2=".46">
+    <stop stop-color="#c86c3b"/><stop offset=".25" stop-color="#ffedcc"/><stop offset=".5" stop-color="#fff6dd"/><stop offset="1" stop-color="#d9824a"/>
+  </linearGradient>
+  <linearGradient id="lean" x2="0" y2="1">
+    <stop stop-color="#ffc79c"/><stop offset=".45" stop-color="#dc8762"/><stop offset="1" stop-color="#b44b24"/>
+  </linearGradient>
+  <g id="slice">
+    <path d="M-4 8C-3-2 2-6 14-5Q22-8 28-3L48-2C60-5 65-2 70 0Q82-2 90-1C98-5 113-4 114 6L116 28Q116 42 109 45C94 50 78 46 65 47C50 42 44 49 30 46Q1 48 0 36Z" fill="url(#rind)" stroke-width="1.45"/>
+    <path d="M-4 9Q1 0 10 1Q20-2 27 1C51 6 54 0 62 4S80 3 90 4Q106-1 109 6L111 28C111 41 105 43 95 42Q75 41 61 42C49 37 40 46 29 42C12 42 2 40 0 35Q-5 25-4 9Z" fill="url(#fat)" stroke-width="1.1"/>
+    <path d="M-3 11C6 6 13 15 26 10C32 7 48 16 61 11Q67 8 83 12C94 13 97 6 109 11L111 31C111 41 104 42 97 41C80 38 65 41 60 40Q48 37 36 41C25 40 14 43 5 38Q-3 33-3 13Z" fill="url(#lean)" stroke-width=".85"/>
+    <path d="M3 26Q12 21 20 26C37 31 40 20 49 21S61 26 74 24C82 20 86 28 100 20L111 18V23C102 22 100 27 93 26S81 24 73 27Q60 32 50 25C41 24 36 31 28 30S15 24 3 26Z" fill="#ffe5bd" stroke="#a85832" stroke-width=".6"/>
+    <path d="M-2 26L-1 18Q3 9 26 13C40 16 48 20 57 14L73 11Q94 14 106 8L106 13Q79 20 61 16C50 24 26 15 17 17L8 16Z" fill="url(#engrave)" stroke="none" opacity=".9"/>
+    <path d="M-1 33Q8 34 16 30L32 34L43 29L47 29L59 34L69 31L88 34L109 23L110 39L94 42L58 40L29 42L8 40Z" fill="url(#cross)" stroke="none" opacity=".8"/>
+    <path d="M2 18L7 14L17 16L27 13L38 16L35 16L26 14L17 17L10 16L8 18ZM40 17Q52 18 61 13L72 12Q58 14 56 17ZM64 18Q77 12 88 16L81 16L73 15ZM2 32Q16 31 21 34L34 35L37 33L31 33L19 31L14 28L10 30ZM40 30Q45 26 51 31L46 29L39 32ZM68 33Q76 27 87 31L82 31L79 29ZM89 31L100 25L107 24L100 27ZM86 19L90 16L99 15L92 18Z" stroke="none" fill="#ffe1bf"/>
+    <path d="M2 26Q9 23 13 22Q26 27 36 22L48 19L62 23L73 21L84 22L110 15L111 21L85 24L72 23L62 26L48 22L25 26Q17 23 2 26M2 34L12 36L23 33L31 35L48 31L67 36L80 31L87 33L110 28L106 41L12 41Z" fill="url(#engrave)" stroke="none"/>
+    <path d="M2 30l4-2m-2 5 5-5m-1 6 6-6m1 7 4-5m3 3 2-2m11 5 3-4m16-3 3-1m3 4 6-2m-9 6 3-2m16-1 4-3m8 2 1-1m5 1 3-3m2 2 4-5m-2 5 7-6M3 19l2-3m1 4 4-6m0 6 3-3m9 2 1-2m4 4 3-4m3 1 3-4m-1 8 5-6m18 4 3-5m1 5 6-7m-1 6 3-4m6 4 4-5m1 4 2-2m6 3 2-3m5 1 4-5m0 5 3-3M-1 14Q1 6 9 5M19 4l4 1m12 0q3 2 8 1m33 2h4m18-2q6-2 10 2" stroke="#994222" fill="none" stroke-width=".85"/>
+    <path d="M26-1Q10-6 4 0M36 0L51 1M57 0L63 1M78 2L89 1M93 0L97-1M106 2L108 3M9 8L17 8M26 6L31 6M52 9L56 8M67 7L73 7M93 7L97 6M11 13L17 15M27 13Q37 12 41 15" fill="none" stroke="#fff9dc" stroke-width="1.8"/>
+    <path d="M11 3Q20 7 25 4M27 4Q30 3 35 7M51 6Q56 5 60 7M93 6Q101 4 106 6" fill="none" stroke="#fff" stroke-width="1.9"/>
+    <path d="M25 44L28 41M36 45L39 42M40 45L45 41M64 45L67 43M67 45L70 43M71 45L75 43M81 45L85 43M88 45L91 44M102 45L108 42M112 37L115 34M111 34L115 29M111 29L115 25M111 24L115 20M111 20L114 16M111 16L114 12M111 12L114 9M110 8L112 6M10-2L13-4M27-1L29-3M30 0L34-2M65 1L67 0M87 2L91 0M101 0L104-2" stroke-width="1.1" fill="none"/>
+  </g>
+</defs>
+
+<g stroke="none">
+  <ellipse cx="215" cy="265" rx="145" ry="21" fill="url(#shadow)" opacity=".4"/>
+  <ellipse cx="212" cy="265" rx="111" ry="17" fill="url(#shadow)" opacity=".7"/>
+  <ellipse cx="209" cy="263" rx="90" ry="15" fill="#5f2a16"/>
+</g>
+
+<!-- Foot and rim -->
+<path d="M122 238Q125 252 125 261C128 283 293 282 295 260L298 238Z" fill="url(#celadon)" stroke-width="2.4"/>
+<path d="M124 256C142 279 281 278 296 254L298 242H122Z" fill="#73321c"/>
+<path d="M15 171C21 210 94 263 209 264C315 265 395 217 405 174Z" fill="url(#celadon)" stroke-width="2.3"/>
+<path d="M19 182C47 226 141 252 253 245C316 240 353 223 392 200C321 282 105 290 19 182Z" fill="url(#engrave)" stroke="none"/>
+<path d="M54 217C123 264 305 269 378 213C310 274 142 287 54 217Z" fill="url(#cross)" stroke="none"/>
+<path d="M24 194C86 264 339 267 396 191M41 209C115 263 302 264 379 209" fill="none"/>
+<ellipse cx="210" cy="171" rx="195" ry="74" fill="url(#glaze)" stroke-width="1.9"/>
+<ellipse cx="210" cy="170" rx="190" ry="71" fill="none" stroke-width=".9"/>
+<ellipse cx="210" cy="170" rx="185" ry="68" fill="none" stroke="#a04023" stroke-width="2"/>
+<ellipse cx="210" cy="170" rx="181" ry="65" fill="none" stroke="#a04023" stroke-width=".8"/>
+<ellipse cx="210" cy="171" rx="167" ry="57" fill="url(#celadon)" stroke-width="1.4"/>
+<ellipse cx="210" cy="170" rx="164" ry="55" fill="url(#engrave)" stroke="none"/>
+<ellipse cx="210" cy="166" rx="158" ry="50" fill="#7f331e" stroke="none"/>
+<!-- Perilla leaves, chives and peppers -->
+<use xlink:href="#leaf" transform="translate(129 167) rotate(-88) scale(.9 1.24)"/>
+<use xlink:href="#leaf" transform="translate(166 168) rotate(-113) scale(.9 1.42)"/>
+<use xlink:href="#leaf" transform="translate(136 184) rotate(-124) scale(.82 .76)"/>
+<use xlink:href="#leaf" transform="translate(301 155) rotate(56) scale(.9 1.26)"/>
+<use xlink:href="#leaf" transform="translate(271 138) rotate(41) scale(1.22 1.44)"/>
+<use xlink:href="#leaf" transform="translate(237 126) rotate(-6) scale(1.06 1.04)"/>
+<path d="M205 96Q221 77 252 74Q285 62 310 89L337 120L216 146Z" fill="#49441b"/>
+<use xlink:href="#chive" transform="translate(218 79) rotate(5) scale(1.2)"/>
+<use xlink:href="#chive" transform="translate(218 108) rotate(-32) scale(.94)"/>
+<use xlink:href="#chive" transform="translate(252 96) rotate(-5)"/>
+<use xlink:href="#chive" transform="translate(236 67) rotate(31) scale(1.23)"/>
+<use xlink:href="#chive" transform="translate(191 102) rotate(-18) scale(1.12)"/>
+<use xlink:href="#chili" transform="translate(257 75) rotate(30) scale(1 .89)"/>
+<use xlink:href="#chive" transform="translate(212 84) rotate(21) scale(1.3)"/>
+<use xlink:href="#chive" transform="translate(239 105) rotate(-11) scale(1.13)"/>
+<use xlink:href="#chive" transform="translate(206 109) rotate(-24) scale(1.2)"/>
+<use xlink:href="#chili" transform="translate(292 96) rotate(-21)"/>
+<use xlink:href="#chive" transform="translate(264 85) rotate(30)"/>
+<use xlink:href="#chili" transform="translate(341 128) rotate(42) scale(1.16 .97)"/>
+<use xlink:href="#chili" transform="translate(348 140) rotate(5)"/>
+<use xlink:href="#chili" transform="translate(219 95) rotate(-35)"/>
+<use xlink:href="#sesame" transform="translate(280 70) rotate(-40)"/>
+<use xlink:href="#sesame" transform="translate(241 87) rotate(52)"/>
+<use xlink:href="#sesame" transform="translate(247 82) rotate(-20)"/>
+<use xlink:href="#sesame" transform="translate(283 97) rotate(45)"/>
+<use xlink:href="#sesame" transform="translate(322 97) rotate(-5)"/>
+<use xlink:href="#sesame" transform="translate(271 95) rotate(-70)"/>
+<use xlink:href="#sesame" transform="translate(302 71) rotate(60)"/>
+<use xlink:href="#sesame" transform="translate(339 108) rotate(75)"/>
+<use xlink:href="#sesame" transform="translate(260 78) rotate(33)"/>
+
+<g>
+  <use xlink:href="#slice" transform="translate(174 66) matrix(.77 .52 -.75 .70 0 0)"/>
+  <use xlink:href="#slice" transform="translate(157 72) matrix(.77 .54 -.75 .72 0 0)"/>
+  <use xlink:href="#slice" transform="translate(136 75) matrix(.78 .56 -.74 .73 0 0)"/>
+  <use xlink:href="#slice" transform="translate(121 76) matrix(.78 .59 -.73 .74 0 0)"/>
+  <use xlink:href="#slice" transform="translate(101 84) matrix(.76 .58 -.72 .73 0 0)"/>
+  <use xlink:href="#slice" transform="translate(86 91) matrix(.73 .61 -.71 .75 0 0)"/>
+  <use xlink:href="#slice" transform="translate(68 98) matrix(.71 .61 -.70 .74 0 0)"/>
+  <use xlink:href="#slice" transform="translate(283 106) matrix(.79 .49 -.74 .72 0 0)"/>
+  <use xlink:href="#slice" transform="translate(265 108) matrix(.8 .52 -.74 .73 0 0)"/>
+  <use xlink:href="#slice" transform="translate(248 111) matrix(.81 .56 -.73 .74 0 0)"/>
+  <use xlink:href="#slice" transform="translate(229 112) matrix(.80 .57 -.74 .72 0 0)"/>
+  <use xlink:href="#slice" transform="translate(212 117) matrix(.79 .59 -.73 .73 0 0)"/>
+  <use xlink:href="#slice" transform="translate(195 120) matrix(.79 .59 -.72 .72 0 0)"/>
+  <use xlink:href="#slice" transform="translate(173 124) matrix(.77 .61 -.71 .72 0 0)"/>
+  <use xlink:href="#slice" transform="translate(153 131) matrix(.75 .60 -.7 .73 0 0)"/>
+</g>
+<!-- Sliced garlic, red pepper and scallion curls -->
+<path d="M60 160Q84 175 121 166L143 190L128 214L94 207L95 195Q41 184 60 160ZM109 123L123 107L167 98L177 110L197 128L159 122L150 118L134 134L114 137ZM223 155L248 143L276 136L289 176L266 161L247 174L222 166Z" fill="url(#engrave)" stroke="none"/>
+<use xlink:href="#clove" transform="translate(60 157) rotate(26)"/>
+<use xlink:href="#clove" transform="translate(58 171) rotate(11)"/>
+<use xlink:href="#chili" transform="translate(91 183) rotate(54)"/>
+<use xlink:href="#chili" transform="translate(75 181) rotate(-36) scale(1.05)"/>
+<use xlink:href="#clove" transform="translate(111 193) rotate(-24) scale(.93)"/>
+<use xlink:href="#clove" transform="translate(118 205) rotate(20) scale(.95)"/>
+<path fill="#6f7729" stroke-width="1.3" d="M109 133C126 130 127 98 155 94L160 100C137 102 142 127 113 137Z"/>
+<path fill="#9aa549" stroke-width="1.3" d="M157 86C136 79 114 103 143 128L138 132C106 108 129 76 154 80ZM150 92C154 104 193 104 198 124L201 119C193 95 166 103 155 88Z"/>
+<use xlink:href="#chili" transform="translate(157 108) rotate(8)"/>
+<path fill="#6e813e" stroke-width="1.3" d="M224 151Q230 150 257 117L262 119Q246 145 227 155ZM246 155C273 120 278 166 291 169L287 172C270 165 275 130 252 157Z"/>
+<path fill="#a7ae50" stroke-width="1.4" d="M218 154Q257 130 277 140L276 144Q249 138 217 159Z"/>
+<use xlink:href="#chili" transform="translate(248 155) rotate(-10) scale(1.04)"/>
+<use xlink:href="#sesame" transform="translate(108 107) rotate(-24)"/>
+<use xlink:href="#sesame" transform="translate(96 115) rotate(-41)"/>
+<use xlink:href="#sesame" transform="translate(164 131) rotate(27)"/>
+<use xlink:href="#sesame" transform="translate(121 147) rotate(-41)"/>
+<use xlink:href="#sesame" transform="translate(89 146) rotate(-24)"/>
+<use xlink:href="#sesame" transform="translate(153 88) rotate(-59)"/>
+<use xlink:href="#sesame" transform="translate(148 84) rotate(40)"/>
+<use xlink:href="#sesame" transform="translate(183 90) rotate(-24)"/>
+<use xlink:href="#sesame" transform="translate(176 112) rotate(-71)"/>
+<use xlink:href="#sesame" transform="translate(200 151) rotate(44)"/>
+<use xlink:href="#sesame" transform="translate(201 170) rotate(-24)"/>
+<use xlink:href="#sesame" transform="translate(179 166) rotate(19)"/>
+<use xlink:href="#sesame" transform="translate(207 172) rotate(50)"/>
+<use xlink:href="#sesame" transform="translate(260 173) rotate(14)"/>
+<use xlink:href="#sesame" transform="translate(242 188) rotate(-48)"/>
+<use xlink:href="#sesame" transform="translate(271 131) rotate(-10)"/>
+<use xlink:href="#sesame" transform="translate(287 119) rotate(-77)"/>
+<use xlink:href="#sesame" transform="translate(304 154) rotate(43)"/>
+<use xlink:href="#sesame" transform="translate(312 149) rotate(-23)"/>
+<use xlink:href="#sesame" transform="translate(311 177) rotate(-19)"/>
+<use xlink:href="#sesame" transform="translate(207 197) rotate(-41)"/>
+<use xlink:href="#sesame" transform="translate(168 188) rotate(44)"/>
+
+<!-- Steam -->
+<g stroke="none" fill="url(#steam)">
+  <path d="M119 69C133 48 97 47 113 17C107 43 140 46 119 69Z"/>
+  <path d="M110 59C104 52 97 46 101 35C101 48 108 48 110 59Z"/>
+  <path d="M191 49C209 30 170 32 194 5C180 27 216 28 191 49Z"/>
+  <path d="M207 42C215 29 200 27 205 16C204 27 221 32 207 42Z"/>
+  <path d="M272 49C257 35 284 29 268 13C293 27 268 37 272 49Z"/>
+  <path d="M263 41C258 33 265 30 264 24C266 31 263 33 263 41Z"/>
+</g>
+</svg>
