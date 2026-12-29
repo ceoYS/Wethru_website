@@ -28,7 +28,16 @@
 ## English
 
 - [WeThru for international brands](https://wethru.com/en/) builds Korean and English websites and helps brands enter South Korea with local search optimization for Naver and Google.
-- [Free consultation in English](https://wethru.com/en/#contact) — Use the inquiry form for a bilingual Website, Korea SEO and AEO, or optional Ongoing Care. We reply by email. See [work](https://wethru.com/en/#work), [scope](https://wethru.com/en/#services) and [FAQs](https://wethru.com/en/#faq). Search rankings and inclusion in AI answers are not guaranteed.
+- [Free consultation in English](https://wethru.com/en/#contact) — Use the inquiry form for a bilingual Website, Korea SEO and AEO, or optional Ongoing Care. We reply by email. Search rankings and inclusion in AI answers are not guaranteed.
+- [Frequently asked questions](https://wethru.com/en/#faq)
+- [Insights](https://wethru.com/en/blog/) — Practical guides for overseas teams launching in Korea. Compare Naver and Google, write Korean pages, test Kakao inquiries and plan a bilingual launch.
+- [A launch checklist for your Korean website](https://wethru.com/en/blog/korea-launch-checklist/) — Check Korean copy, local listings, bilingual URLs, contact forms and account ownership before launch. Use the on-page checklist during your final review.
+- [Building a Korean landing page that doesn’t read like a translation](https://wethru.com/en/blog/korean-landing-page-copy/) — Turn an English headline into useful Korean copy. See before-and-after examples for a showroom, opening hours, walk-ins and a clear inquiry button.
+- [How Korean customers search and get in touch](https://wethru.com/en/blog/korean-search-to-inquiry/) — Trace a customer question from Naver to a mobile page and a KakaoTalk inquiry. Learn where AEO fits and how to measure an actual reply.
+- [Why Google SEO alone falls short in Korea](https://wethru.com/en/blog/naver-vs-google/) — Compare a Korean query on Naver and Google, check whether each engine can find your pages and decide if you need a local business listing.
+- [Pricing](https://wethru.com/en/pricing/) — Compare a bilingual website build, a one-time Korean search setup and optional monthly care. See how we scope fees, overseas invoices and tax.
+- [Process](https://wethru.com/en/process/) — Follow a Korean and English website project from the first email to handover. See who reviews copy, how we test inquiries and what you own at launch.
+- [Work](https://wethru.com/en/work/) — See the Korean website for IKKI Archive and compare the Korean and English versions of WeThru. Explore the layouts and the inquiry paths behind them.
 
 ## 주요 가이드
 

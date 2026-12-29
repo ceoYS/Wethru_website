@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/v4.css">
-<link rel="stylesheet" href="en.css">
+<link rel="stylesheet" href="../en/en.css">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -163,18 +163,46 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap en-header">
-    <a class="wordmark" href="#main" aria-label="WeThru home"><img src="../assets/brand/wethru-wordmark.png" width="998" height="454" alt="WeThru"></a>
-    <nav aria-label="Main navigation">
-      <a href="#why">Why Korea</a>
-      <a href="#work">Work</a>
-      <a href="#services">Services</a>
-      <a href="#process">Process</a>
-      <a href="#faq">FAQ</a>
-      <a class="language-link" href="../" lang="ko" hreflang="ko">한국어</a>
-      <a class="btn btn-primary btn-sm" href="#contact">Contact us <span aria-hidden="true">↗</span></a>
-    </nav>
+    <a class="wordmark" href="../en/" aria-label="WeThru home"><img src="../assets/brand/wethru-wordmark.png" width="998" height="454" alt="WeThru"></a>
+    <nav class="main-nav" aria-label="Main navigation"><ul>
+        <li><a href="../en/work/">Work</a></li>
+        <li><a href="../en/pricing/">Pricing</a></li>
+        <li><a href="../en/process/">Process</a></li>
+        <li><a href="../en/blog/">Insights</a></li>
+    </ul></nav>
+    <div class="header-cta">
+      <div class="en-languages">
+        <a href="../" hreflang="ko" aria-label="Switch to Korean">KR</a>
+        <span aria-hidden="true">/</span>
+        <a href="../en/" hreflang="en" aria-label="English home">EN</a>
+      </div>
+      <a class="btn btn-primary btn-sm" href="/en/#contact">Start a Project <span aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="en-menu" aria-expanded="false">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 6h20M2 12h20M2 18h20"/></svg>
+      </button>
+    </div>
   </div>
 </header>
+<div class="mobile-sheet en-sheet" id="en-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="mobile-sheet-top">
+    <span class="wordmark"><img src="../assets/brand/wethru-wordmark.png" width="998" height="454" alt="WeThru"></span>
+    <button type="button" class="sheet-close" aria-label="Close menu">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7"><path d="M4 4l16 16M20 4 4 20"/></svg>
+    </button>
+  </div>
+  <nav class="mobile-sheet-nav" aria-label="Mobile navigation"><ul>
+        <li><a href="../en/work/">Work</a></li>
+        <li><a href="../en/pricing/">Pricing</a></li>
+        <li><a href="../en/process/">Process</a></li>
+        <li><a href="../en/blog/">Insights</a></li>
+  </ul></nav>
+  <div class="en-languages">
+        <a href="../" hreflang="ko" aria-label="Switch to Korean">KR</a>
+        <span aria-hidden="true">/</span>
+        <a href="../en/" hreflang="en" aria-label="English home">EN</a>
+      </div>
+  <div class="mobile-sheet-cta"><a class="btn btn-primary btn-sm" href="/en/#contact">Start a Project <span aria-hidden="true">↗</span></a></div>
+</div>
 <main id="main">
   <section class="wrap en-intro" aria-labelledby="en-title">
     <div class="en-copy">
@@ -183,7 +211,7 @@
       <p>We build websites in Korean and English and help local customers find you on Naver and Google.</p>
       <div class="intro-actions">
         <a class="btn btn-primary" href="#contact">Get a free consultation <span aria-hidden="true">↗</span></a>
-        <a class="en-link" href="#work">See our work <span aria-hidden="true">↓</span></a>
+        <a class="en-link" href="/en/work/">See our work <span aria-hidden="true">→</span></a>
       </div>
     </div>
     <figure class="en-map">
@@ -221,108 +249,23 @@
     </div>
   </section>
 
-  <section class="wrap en-block" id="work" aria-labelledby="work-title">
-    <p class="en-label">Selected work</p>
-    <h2 id="work-title">From first look to first inquiry.</h2>
-    <div class="proof">
-      <div class="case-screens">
-        <img src="../cases/ikki-pc.webp" width="1280" height="1360" loading="lazy" alt="IKKI Archive’s Korean website showing its botanical interiors">
-        <img src="../cases/ikki-mobile.webp" width="780" height="1688" loading="lazy" alt="The mobile layout of the same site">
-      </div>
-      <div class="proof-copy">
-        <p class="proof-tag"><i></i> Live project · Korean</p>
-        <h3>IKKI Archive</h3>
-        <p>For a designer who works with plants, the space comes first. Visitors can browse projects by setting, then call the studio directly from the first screen.</p>
-        <a class="en-link" href="https://ikkiarchive.com/" target="_blank" rel="noopener">Visit the live site <span aria-hidden="true">↗</span></a>
-      </div>
+  <section class="wrap en-block" aria-labelledby="explore-title">
+    <p class="en-label">Explore WeThru</p>
+    <h2 id="explore-title">Plan your Korean website.</h2>
+    <div class="explore-grid">
+      <a id="work" href="/en/work/">
+        <h3>Work</h3><p>See IKKI Archive and our own bilingual site on real screens.</p>
+      </a>
+      <a id="services" href="/en/pricing/">
+        <h3>Pricing</h3><p>Compare a website build, Korean SEO and AEO, and optional monthly care.</p>
+      </a>
+      <a id="process" href="/en/process/">
+        <h3>Process</h3><p>Know what to prepare, what you approve and what you take home.</p>
+      </a>
+      <a href="/en/blog/">
+        <h3>Insights</h3><p>Read practical guides to Korean copy, Naver search and customer inquiries.</p>
+      </a>
     </div>
-    <div class="proof demo">
-      <div class="demo-window">
-        <div class="demo-bar">
-          <span>Studio Sowol</span>
-          <div role="group" aria-label="Example page language" hidden>
-            <button type="button" data-language="ko" aria-pressed="true" aria-label="Korean">KO</button>
-            <button type="button" data-language="en" aria-pressed="false" aria-label="English">EN</button>
-          </div>
-        </div>
-        <div class="demo-photo">
-          <div aria-live="polite">
-            <div lang="ko" id="demo-ko">
-              <p>서울 성수동</p><strong>조명 쇼룸 방문 안내</strong>
-              <span>화–일 오전 11시 ~ 오후 7시 · 예약 없이 방문 가능</span>
-            </div>
-            <div lang="en" id="demo-en" hidden>
-              <p>Seongsu, Seoul</p><strong>Visit our lighting showroom</strong>
-              <span>Tue–Sun, 11 am–7 pm · Walk-ins welcome</span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="proof-copy">
-        <p class="proof-tag">Interactive example · Fictional studio</p>
-        <h3>One store, two ways in.</h3>
-        <p>Switch between Korean and English to see how a showroom answers “Can I visit without booking?” in each language.</p>
-        <ul class="checklist">
-          <li><b>SEO</b> · A URL for each language, linked with hreflang and listed in the sitemap.</li>
-          <li><b>AEO</b> · Direct answers about hours and bookings, with structured data that matches the page.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="en-band" id="services" aria-labelledby="services-title">
-    <div class="wrap en-block">
-      <p class="en-label">Services</p>
-      <h2 id="services-title">Choose what you need for launch.</h2>
-      <p class="en-sub">Start with a new site or bring your existing one. We quote bilingual work by page count, languages and features, with tax and third-party costs shown separately.</p>
-      <div class="packages">
-        <article>
-          <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="5" width="28" height="22" rx="3"/><path d="M2 11h28M7 8h.5M11 8h.5M15 11v16M19 16h7M19 20h4"/></svg>
-          <h3>Website</h3><p>One-time build</p>
-          <ul class="checklist">
-            <li>Mobile and desktop layouts</li>
-            <li>Korean and English pages with a language switch</li>
-            <li>Inquiry form, page titles and sitemap</li>
-            <li>Source files and accounts handed over to you</li>
-          </ul>
-          <a class="en-link" href="#contact" data-service="website">Discuss a website <span aria-hidden="true">↗</span></a>
-        </article>
-        <article>
-          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="10.5"/><path d="m22 22 7 7M9 17l4-5 3 3 3-4"/></svg>
-          <h3>Korea SEO · AEO</h3><p>One-time search setup</p>
-          <ul class="checklist">
-            <li>Korean search terms and customer questions</li>
-            <li>Naver and Google indexing checks</li>
-            <li>Local copy, FAQs and structured data</li>
-            <li>Baseline checks for search and AI answers</li>
-          </ul>
-          <a class="en-link" href="#contact" data-service="search">Discuss search <span aria-hidden="true">↗</span></a>
-        </article>
-        <article>
-          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M28 14a12 12 0 0 0-21-6L4 12m0 0V5m0 7h7M4 18a12 12 0 0 0 21 6l3-4m0 0v7m0-7h-7"/><path d="m12 16 3 3 6-7"/></svg>
-          <h3>Ongoing Care</h3><p>Optional monthly support</p>
-          <ul class="checklist">
-            <li>First-month content and channel setup</li>
-            <li>New case studies and FAQ updates</li>
-            <li>Local listing and search checks</li>
-            <li>Monthly findings and priorities for the next month</li>
-          </ul>
-          <a class="en-link" href="#contact" data-service="care">Discuss ongoing care <span aria-hidden="true">↗</span></a>
-        </article>
-      </div>
-      <p class="en-source">The Korean homepage lists domestic interior packages. International projects receive a separate written quote. Domain renewal and paid ads are separate.</p>
-    </div>
-  </section>
-
-  <section class="wrap en-block" id="process" aria-labelledby="process-title">
-    <p class="en-label">Process</p>
-    <h2 id="process-title">What happens after you reach out?</h2>
-    <ol class="steps">
-      <li><h3>Consultation</h3><p>Tell us about your audience and timing. We agree on scope, fees and a launch date in writing.</p></li>
-      <li><h3>Strategy &amp; Copy</h3><p>We map the questions buyers ask, then draft the page structure and copy for your review.</p></li>
-      <li><h3>Build &amp; SEO</h3><p>Preview both languages on mobile and desktop. We check search settings, links and the inquiry flow.</p></li>
-      <li><h3>Launch &amp; Care</h3><p>We publish the approved pages and hand over the files. Choose monthly support if you need it.</p></li>
-    </ol>
   </section>
 
   <section class="wrap en-block en-faq" id="faq" aria-labelledby="faq-title">
@@ -398,6 +341,13 @@
 </main>
 <footer class="site-footer">
   <div class="wrap">
+    <nav class="en-footer-links" aria-label="Footer">
+      <a href="../en/work/">Work</a>
+      <a href="../en/pricing/">Pricing</a>
+      <a href="../en/process/">Process</a>
+      <a href="../en/blog/">Insights</a>
+      <a href="/en/#contact">Start a Project <span aria-hidden="true">↗</span></a>
+    </nav>
     <div class="en-business">
       <div>
         <span class="wordmark"><img src="../assets/brand/wethru-wordmark.png" width="998" height="454" alt="WeThru" loading="lazy"></span>

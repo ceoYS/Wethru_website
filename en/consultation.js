@@ -1,17 +1,6 @@
 (() => {
   "use strict";
 
-  const languages = document.querySelectorAll("[data-language]");
-  languages[0].parentElement.hidden = false;
-  for (const button of languages) {
-    button.addEventListener("click", () => {
-      languages.forEach(item => {
-        item.setAttribute("aria-pressed", String(item === button));
-        document.getElementById("demo-" + item.dataset.language).hidden = item !== button;
-      });
-    });
-  }
-
   const form = document.getElementById("consultation");
   if (!form || !form.dataset.endpoint) return;
   const { org, email, service, concern, consent, blank } = form.elements;
@@ -58,14 +47,8 @@
     editing();
     if (event.target.hasAttribute("aria-invalid")) validate(event.target);
   });
-  document.querySelectorAll("[data-service]").forEach(link => {
-    link.addEventListener("click", () => {
-      if (sending) return;
-      editing();
-      service.value = link.dataset.service;
-      validate(service);
-    });
-  });
+  const requested = new URLSearchParams(location.search).get("service");
+  if (Array.from(service.options).some(option => option.value === requested)) service.value = requested;
 
   form.addEventListener("submit", async event => {
     event.preventDefault();
