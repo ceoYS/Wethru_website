@@ -1,0 +1,57 @@
+.franchise {
+  --ink: #392319;
+  --paper: #fffcf6;
+  --tint: #f9eddd;
+  --accent: #a73b19;
+  --button: #a63816;
+  --button-text: #fff;
+  --radius: 8px;
+}
+.brand { font-family: var(--serif); letter-spacing: -.055em; font-size: 27px; font-weight: 800; }
+h1 { font-weight: 780; line-height: 1.23; }
+h1 em { font-style: normal; color: var(--accent); }
+.portrait::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 82%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #f3d2b7;
+  outline: 1px solid #dcb28a;
+  outline-offset: 9px;
+}
+.strengths {
+  padding-block: 48px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.strengths li { padding-inline: clamp(22px, 3.5vw, 56px); }
+.strengths li:first-child { padding-left: 0; }
+.strengths li:last-child { padding-right: 0; }
+.strengths li + li { border-left: 1px solid var(--line); }
+.strengths svg { width: 40px; stroke: var(--accent); stroke-width: 1.6; fill: none; margin: 0 0 12px -4px; }
+.strengths h2 { font-size: 22px; }
+.figures { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 7vw, 108px); }
+tr > :last-child { text-align: right; }
+tbody td { font-weight: 560; }
+td, th { padding-block: 11px; }
+th small { color: var(--muted); font-weight: 400; margin-left: 8px; }
+tfoot { background: var(--tint); color: var(--accent); font-size: 20px; }
+tfoot th, tfoot td { font-weight: 690; padding-inline: 14px; }
+.routine { border-block: 1px solid var(--line); padding-block: 12px; margin: 24px 0 32px; }
+.routine div { display: flex; align-items: baseline; gap: 20px; padding-block: 8px; }
+.routine dt { color: var(--accent); font-weight: 660; }
+.ratio { height: 16px; background: linear-gradient(90deg, var(--accent) 35%, #e9cfb9 35%); margin-block: 20px 10px; border-radius: 4px; }
+.legend { display: flex; justify-content: space-between; font-size: 15px; }
+.legend span:first-child { color: var(--accent); }
+@media (max-width: 840px) {
+  .brand { font-size: 22px; }
+  .portrait { width: min(92%, 340px); margin-block: 40px; }
+  .strengths { grid-template-columns: 1fr; padding-block: 32px; gap: 24px; }
+  .strengths li { padding: 0; display: grid; grid-template-columns: 52px auto; }
+  .strengths li + li { border: 0; }
+  .strengths svg { grid-row: span 2; }
+  .strengths h2 { font-size: 19px; margin-bottom: 4px; }
+  .figures { grid-template-columns: 1fr; gap: var(--space); }
+}

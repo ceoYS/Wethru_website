@@ -1,0 +1,200 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" fill="none">
+  <defs>
+    <filter id="soft" x="-60%" y="-100%" width="220%" height="300%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <filter id="fine" x="-60%" y="-100%" width="220%" height="300%">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+    <linearGradient id="lip" x2="1" y2=".55">
+      <stop stop-color="#88572a"/>
+      <stop offset=".02" stop-color="#f3c58c"/>
+      <stop offset=".08" stop-color="#fff5d5"/>
+      <stop offset=".16" stop-color="#fffef9"/>
+      <stop offset=".21" stop-color="#d5ad78"/>
+      <stop offset=".38" stop-color="#fdf0c2"/>
+      <stop offset=".51" stop-color="#fffaed"/>
+      <stop offset=".62" stop-color="#f9deb6"/>
+      <stop offset=".73" stop-color="#c18c56"/>
+      <stop offset=".76" stop-color="#946038"/>
+      <stop offset=".8" stop-color="#f3d0a2"/>
+      <stop offset=".86" stop-color="#fffdf3"/>
+      <stop offset=".95" stop-color="#ffdda5"/>
+      <stop offset="1" stop-color="#9e6026"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#6c3f1b"/>
+      <stop offset=".06" stop-color="#e9b67e"/>
+      <stop offset=".1" stop-color="#fff3de"/>
+      <stop offset=".16" stop-color="#ad7943"/>
+      <stop offset=".22" stop-color="#46220f"/>
+      <stop offset=".32" stop-color="#a86f39"/>
+      <stop offset=".33" stop-color="#e8bb8d"/>
+      <stop offset=".43" stop-color="#fff9ea"/>
+      <stop offset=".48" stop-color="#fff9ea"/>
+      <stop offset=".5" stop-color="#d59b62"/>
+      <stop offset=".55" stop-color="#673413"/>
+      <stop offset=".61" stop-color="#915c35"/>
+      <stop offset=".78" stop-color="#ffdda9"/>
+      <stop offset=".84" stop-color="#9d6640"/>
+      <stop offset=".88" stop-color="#60301b"/>
+      <stop offset=".96" stop-color="#f6c682"/>
+      <stop offset="1" stop-color="#4d2617"/>
+    </linearGradient>
+    <linearGradient id="inside">
+      <stop stop-color="#aa713b"/>
+      <stop offset=".07" stop-color="#f8d6a3"/>
+      <stop offset=".15" stop-color="#fffae7"/>
+      <stop offset=".2" stop-color="#e5b787"/>
+      <stop offset=".28" stop-color="#ab7442"/>
+      <stop offset=".43" stop-color="#77401b"/>
+      <stop offset=".5" stop-color="#885329"/>
+      <stop offset=".55" stop-color="#ad7644"/>
+      <stop offset=".65" stop-color="#f3c18c"/>
+      <stop offset=".77" stop-color="#fff0ce"/>
+      <stop offset=".86" stop-color="#e8b176"/>
+      <stop offset=".93" stop-color="#a3622f"/>
+      <stop offset="1" stop-color="#512c19"/>
+    </linearGradient>
+    <linearGradient id="innerLight" x2="0" y2="1">
+      <stop stop-color="#361406" stop-opacity=".52"/>
+      <stop offset=".1" stop-color="#582414" stop-opacity=".25"/>
+      <stop offset=".35" stop-color="#ffe6bd" stop-opacity=".1"/>
+      <stop offset=".42" stop-color="#fffceb" stop-opacity=".54"/>
+      <stop offset=".48" stop-color="#ffd085" stop-opacity=".29"/>
+      <stop offset=".56" stop-color="#642c16" stop-opacity=".23"/>
+      <stop offset="1" stop-color="#48230f" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="satin">
+      <stop stop-color="#664124"/>
+      <stop offset=".016" stop-color="#c09560"/>
+      <stop offset=".06" stop-color="#edcb93"/>
+      <stop offset=".13" stop-color="#ffefd0"/>
+      <stop offset=".21" stop-color="#fff7df"/>
+      <stop offset=".36" stop-color="#d4ac7a"/>
+      <stop offset=".5" stop-color="#a06d3d"/>
+      <stop offset=".59" stop-color="#b07d4a"/>
+      <stop offset=".68" stop-color="#e7ba84"/>
+      <stop offset=".81" stop-color="#fff5d5"/>
+      <stop offset=".88" stop-color="#dfb072"/>
+      <stop offset=".96" stop-color="#a66e39"/>
+      <stop offset=".99" stop-color="#68401e"/>
+      <stop offset="1" stop-color="#e1b473"/>
+    </linearGradient>
+    <linearGradient id="polish">
+      <stop stop-color="#60321a"/>
+      <stop offset=".02" stop-color="#d3965b"/>
+      <stop offset=".04" stop-color="#ffe4bf"/>
+      <stop offset=".06" stop-color="#df975d"/>
+      <stop offset=".1" stop-color="#945327"/>
+      <stop offset=".14" stop-color="#63331b"/>
+      <stop offset=".21" stop-color="#cb894a"/>
+      <stop offset=".25" stop-color="#fed19b"/>
+      <stop offset=".3" stop-color="#fff7df"/>
+      <stop offset=".36" stop-color="#fffbf4"/>
+      <stop offset=".39" stop-color="#fff0ce"/>
+      <stop offset=".5" stop-color="#f0b476"/>
+      <stop offset=".63" stop-color="#ba703c"/>
+      <stop offset=".69" stop-color="#7d4323"/>
+      <stop offset=".7" stop-color="#4a2312"/>
+      <stop offset=".75" stop-color="#673319"/>
+      <stop offset=".8" stop-color="#ba713f"/>
+      <stop offset=".88" stop-color="#ffddab"/>
+      <stop offset=".93" stop-color="#fffcec"/>
+      <stop offset=".97" stop-color="#ffdda5"/>
+      <stop offset="1" stop-color="#8f4e22"/>
+    </linearGradient>
+    <linearGradient id="shine" x2=".18" y2="1">
+      <stop stop-color="#ffdea3" stop-opacity="0"/>
+      <stop offset=".45" stop-color="#ffdea3" stop-opacity=".1"/>
+      <stop offset=".65" stop-color="#fffef7" stop-opacity=".5"/>
+      <stop offset=".76" stop-color="#ffcf8a" stop-opacity=".2"/>
+      <stop offset=".79" stop-color="#591e08" stop-opacity=".23"/>
+      <stop offset=".92" stop-color="#7a3516" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#fffad7" stop-opacity=".58"/>
+    </linearGradient>
+    <path id="arc" d="M-114 0a114 72 0 0 0 228 0"/>
+    <path id="wall" d="M-114 0a114 72 0 0 0 228 0v46a114 72 0 0 1-228 0Z"/>
+    <path id="inner" d="M-98 0a98 62 0 0 1 196 0v46a98 62 0 0 0-196 0Z"/>
+    <path id="rim" fill-rule="evenodd" d="M-114 0a114 72 0 1 0 228 0a114 72 0 1 0-228 0M-98 0a98 62 0 1 0 196 0a98 62 0 1 0-196 0"/>
+    <g id="interior">
+      <use href="#rim" y="46" fill="url(#edge)" stroke="#7b4a26" stroke-width=".7"/>
+      <use href="#inner" fill="url(#inside)" stroke="url(#edge)" stroke-width="1.5"/>
+      <use href="#inner" fill="url(#innerLight)"/>
+      <path d="M-98 43a98 62 0 0 1 196 0" stroke="#ffd89b" opacity=".55"/>
+    </g>
+    <g id="top">
+      <use href="#rim" fill="url(#lip)" stroke="url(#edge)" stroke-width="1"/>
+      <ellipse rx="112.8" ry="70.9" stroke="white" stroke-opacity=".78"/>
+      <ellipse rx="99" ry="63" stroke="#fffbe7" stroke-opacity=".74"/>
+      <use href="#arc" transform="translate(0 1.6) scale(.995 1)" stroke="url(#edge)" stroke-width="2"/>
+      <use href="#arc" transform="translate(0 44.5) scale(.992 1)" stroke="url(#edge)" stroke-width="2.4"/>
+      <use href="#arc" y="42.4" stroke="#fff1bf" stroke-opacity=".65"/>
+    </g>
+    <g id="engraving" stroke-width=".5">
+      <use href="#arc" stroke="#63371d"/>
+      <use href="#arc" y=".6" stroke="#fff9d8"/>
+      <use href="#arc" y="1.1" stroke="#ffebba"/>
+      <use href="#arc" y="1.6" stroke="#81522f"/>
+      <use href="#arc" y="2.3" stroke="#fff"/>
+      <use href="#arc" y="3.3" stroke="#9b6838"/>
+    </g>
+    <g id="brushed">
+      <use href="#engraving"/>
+      <use href="#engraving" y="4"/>
+      <use href="#engraving" y="8"/>
+    </g>
+    <radialGradient id="halo">
+      <stop stop-color="#fff"/>
+      <stop offset=".3" stop-color="#fff8cf" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#fff8cf" stop-opacity="0"/>
+    </radialGradient>
+    <g id="glint">
+      <circle r="15" fill="url(#halo)"/>
+      <path d="M0-25C1-1 1-1 16 0 1 1 1 1 0 25-1 1-1 1-16 0-1-1-1-1 0-25" fill="#fff"/>
+    </g>
+  </defs>
+  <g fill="#955c2d">
+    <g filter="url(#soft)">
+      <ellipse cx="131" cy="219" rx="97" ry="13" opacity=".18"/>
+      <ellipse cx="108" cy="224" rx="60" ry="7" opacity=".3"/>
+      <ellipse cx="279" cy="247" rx="115" ry="21" opacity=".22"/>
+      <ellipse cx="263" cy="262" rx="82" ry="7" opacity=".43"/>
+    </g>
+    <g filter="url(#fine)">
+      <ellipse cx="108" cy="225" rx="36" ry="3" opacity=".5"/>
+      <ellipse cx="272" cy="264" rx="41" ry="3" opacity=".6"/>
+    </g>
+  </g>
+  <g transform="translate(125 99) rotate(-32)">
+    <use href="#interior"/>
+    <use href="#wall" fill="url(#satin)" stroke="#805530" stroke-width=".8"/>
+    <g opacity=".15">
+      <use href="#brushed" y="5"/>
+      <use href="#brushed" y="17"/>
+      <use href="#brushed" y="29"/>
+    </g>
+    <use href="#arc" y="6" stroke="#875530" stroke-width="1.2"/>
+    <use href="#arc" y="7" stroke="#fff7db" opacity=".86"/>
+    <use href="#arc" y="39" stroke="#8e6031" stroke-width="1.2"/>
+    <use href="#arc" y="40" stroke="#fff4cf" opacity=".9"/>
+    <use href="#top"/>
+  </g>
+  <g transform="translate(279 167) rotate(10) scale(.98 .87)">
+    <use href="#interior"/>
+    <use href="#wall" fill="url(#polish)" stroke="#7d431e" stroke-width=".8"/>
+    <use href="#wall" fill="url(#shine)"/>
+    <use href="#top"/>
+    <g transform="translate(22 93.5) rotate(-7) scale(.95 1)">
+      <circle r="15" fill="url(#edge)" stroke="#ffecbc"/>
+      <circle r="13.5" fill="url(#lip)" stroke="#ffcfa0"/>
+      <circle r="11.5" fill="#fff" stroke="#592d13" stroke-width="1.5"/>
+      <path d="M0-11 4-6 9-7 7 0 11 3 5 5 4 10 0 6-5 10-5 4-11 2-6-2-9-7-3-6Z" fill="#5c534e"/>
+      <path d="M0-9 8-4 7 3 2 8-4 7-8 2-6-5Z" fill="#ccd0d0"/>
+      <path d="M0-10 2-4 8-4 3 0 6 5 0 3-4 7-4 1-9-1-3-3Z" fill="#fff"/>
+      <path d="M-4 1 0 3-4 7ZM0-9-3-3-6-5ZM2-4 3 0 6-2Z" fill="#7f7373"/>
+    </g>
+  </g>
+  <use href="#glint" transform="translate(80 47) rotate(18)"/>
+  <use href="#glint" transform="translate(278 244) rotate(18) scale(.72)"/>
+</svg>
