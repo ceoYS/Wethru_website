@@ -21,6 +21,8 @@
 .pick-note .keep { white-space: nowrap; }
 
 .pick-total { display: none; }
+.pick-total small .keep { white-space: nowrap; }
+.pick-total small:not([hidden]) { display: block; margin-top: 3px; text-wrap: balance; font-size: 12px; font-weight: 400; color: var(--ink-2); white-space: normal; }
 .quote-page .estimate-result { justify-content: flex-start; gap: 18px; scroll-margin-top: 72px; }
 .build-total div:first-child dd { color: var(--accent); }
 .build-rows, .build-lists ul { list-style: none; }
@@ -47,7 +49,7 @@
   .quote-page .estimate-options { gap: 22px; }
   /* The result sits below the choices on phones, so the running total follows along at the bottom. */
   .pick-total {
-    display: block; text-align: center; position: sticky; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 5;
+    display: block; text-align: center; position: sticky; padding: 10px 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 5;
     background: var(--surface-2); border-color: var(--accent); font-size: 15px;
   }
   .pick-total b { color: var(--accent); }
