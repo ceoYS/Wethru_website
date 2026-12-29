@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340">
+  <defs>
+    <linearGradient id="night" x2="1" y2=".75">
+      <stop stop-color="#0a1934"/><stop offset=".55" stop-color="#143a7b"/><stop offset="1" stop-color="#276feb"/>
+    </linearGradient>
+    <linearGradient id="ice" x1=".2" y1=".3" x2=".95" y2=".72">
+      <stop stop-color="#2445a0"/><stop offset=".46" stop-color="#649dff"/><stop offset=".78" stop-color="#d9f7ff"/><stop offset="1" stop-color="#537fe8"/>
+    </linearGradient>
+    <path id="wave" d="M-100 320 Q160 480 269 231 C409 -89 448 302 700 -88"/>
+    <g id="band" stroke="url(#ice)" fill="none" stroke-width="1.45">
+      <use href="#wave"/><use href="#wave" y="6"/><use href="#wave" y="12"/>
+      <use href="#wave" y="18"/><use href="#wave" y="24"/><use href="#wave" y="30"/>
+    </g>
+  </defs>
+  <path fill="url(#night)" d="M0 0h600v340H0z"/>
+  <g transform="translate(-5 -35) skewX(9)">
+    <use href="#band"/><use href="#band" y="36"/><use href="#band" y="72"/>
+    <use href="#band" y="108"/><use href="#band" y="144"/><use href="#band" y="180"/>
+    <use href="#band" y="216"/><use href="#band" y="252"/><use href="#band" y="288"/><use href="#band" y="324"/>
+  </g>
+</svg>

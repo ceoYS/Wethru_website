@@ -3,12 +3,13 @@
 
   const form = document.getElementById("consultation");
   if (!form || !form.dataset.endpoint) return;
-  const { org, email, service, concern, consent, blank } = form.elements;
-  const fields = [org, email, service, concern, consent];
+  const { org, email, projectType, service, concern, consent, blank } = form.elements;
+  const fields = [org, email, projectType, service, concern, consent];
   const emailFormat = /^(?=.{1,64}@)[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i;
   const required = {
     org: "Enter your brand or company name.",
     email: "Enter an email address where we can reach you.",
+    projectType: "Choose Entering Korea or Global Website.",
     service: "Choose a service or ask for help choosing.",
     concern: "Tell us a little about your project.",
     consent: "Please agree so we can reply to your inquiry.",
@@ -47,8 +48,22 @@
     editing();
     if (event.target.hasAttribute("aria-invalid")) validate(event.target);
   });
-  const requested = new URLSearchParams(location.search).get("service");
+  const query = new URLSearchParams(location.search);
+  const requested = query.get("service");
+  const project = query.get("project");
+  const koreaSearch = service.querySelector('[value="search"]');
+  function syncOptions() {
+    const global = projectType.value === "global";
+    if (global && service.value === "search") service.value = "explore";
+    koreaSearch.hidden = koreaSearch.disabled = global;
+  }
+  if (["korea", "global"].includes(project)) projectType.value = project;
   if (Array.from(service.options).some(option => option.value === requested)) service.value = requested;
+  if (requested === "search" && !projectType.value) projectType.value = "korea";
+  if (projectType.value === "global" && !requested) service.value = "website";
+  syncOptions();
+  projectType.addEventListener("change", syncOptions);
+  window.addEventListener("pageshow", syncOptions);
 
   form.addEventListener("submit", async event => {
     event.preventDefault();
@@ -64,9 +79,11 @@
       invalid[0].focus();
       return;
     }
+    // Keep the current Worker contract. The selected label and brief together fit its 600-character limit.
+    const brief = "[" + projectType.selectedOptions[0].text + "] " + concern.value.trim();
     const body = JSON.stringify({
       kind: "consultation", org: org.value.trim(), email: email.value.trim(),
-      service: service.value, concern: concern.value.trim(), consent: consent.checked, blank: "",
+      service: service.value, concern: brief, consent: consent.checked, blank: "",
     });
     const controls = Array.from(form.elements).filter(item => !item.disabled);
     const controller = new AbortController();
@@ -105,6 +122,7 @@
     }
     sent = true;
     form.reset();
+    syncOptions();
     announce(success, "Thank you. We received your inquiry and will reply by email.");
     if (typeof window.gtag === "function") window.gtag("event", "generate_lead");
   });
