@@ -1,5 +1,7 @@
 // 구조화 데이터(JSON-LD). 모든 페이지의 것을 여기서 만듭니다.
 import { BASIC_OFFER, BRAND, ENGLISH, HOSTING, REVIEW, SITE, config, pageUrl, site } from "./site.mjs";
+import { INSIGHTS, isGuide } from "./english.mjs";
+import { plainText } from "./source.mjs";
 
 const ORG = { "@id": `${SITE}#org` };
 const ORG_CARD = { "@type": "Organization", ...ORG, name: site.name, alternateName: site.alternateName, url: SITE };
@@ -40,6 +42,31 @@ export function englishGraph({ title, description }, faq) {
       availableChannel: { "@type": "ServiceChannel", serviceUrl: url + "#contact", availableLanguage: ["en", "ko"] },
     },
   ];
+}
+
+export function englishPageGraph(file, meta) {
+  const url = pageUrl(file);
+  const article = isGuide(file);
+  const trail = [["Home", pageUrl(ENGLISH)]];
+  if (article) trail.push(["Insights", pageUrl(INSIGHTS)]);
+  trail.push([plainText(meta.head || meta.crumb || meta.title), url]);
+  const page = {
+    "@type": file === INSIGHTS ? "CollectionPage" : "WebPage",
+    "@id": url + "#page", url, name: meta.title, description: meta.description,
+    inLanguage: "en", publisher: ORG,
+  };
+  const graph = [organization(true), page, breadcrumbs(trail, false)];
+  if (article) {
+    page.mainEntity = { "@id": url + "#article" };
+    graph.push({
+      "@type": "Article", ...page.mainEntity, url, inLanguage: "en",
+      headline: plainText(meta.head), description: meta.description,
+      datePublished: meta.date, dateModified: meta.updated || meta.date,
+      articleSection: plainText(meta.category), author: ORG, publisher: ORG,
+      image: meta.cover || SITE + "assets/brand/og-en.jpg", mainEntityOfPage: { "@id": page["@id"] },
+    });
+  }
+  return graph;
 }
 
 export function homeGraph(faq) {
@@ -97,10 +124,11 @@ export function postGraph(file, { schema = "Article", title, description, date, 
   ];
 }
 
-function breadcrumbs(trail) {
+function breadcrumbs(trail, includeHome = true) {
+  const items = includeHome ? [["홈", SITE], ...trail] : trail;
   return {
     "@type": "BreadcrumbList",
-    itemListElement: [["홈", SITE], ...trail].map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })),
+    itemListElement: items.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })),
   };
 }
 

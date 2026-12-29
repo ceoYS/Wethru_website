@@ -9,13 +9,14 @@
 // 방문 분석(GA4)과 검색엔진 소유확인 태그는 값이 있어도 실배포 빌드에만 넣습니다.
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { basename, dirname, extname, join } from "node:path";
+import { englishDirectory, isEnglish, isGuide, renderGuide } from "./lib/english.mjs";
 import { cleanLinks, renderLayout } from "./lib/layout.mjs";
 import { checkPost, contents, filterButtons, postCard, renderPost } from "./lib/post.mjs";
 import { redirectPages, redirects, sitemap } from "./lib/routes.mjs";
-import { englishGraph, homeGraph, pageGraph, postGraph, schemaScript } from "./lib/schema.mjs";
+import { englishGraph, englishPageGraph, homeGraph, pageGraph, postGraph, schemaScript } from "./lib/schema.mjs";
 import {
   ADDRESS, BASIC, BASIC_LIMIT, BASIC_OFFER, BASIC_PRICE, BLANKS, CONFIG_FILE, DIST, ENGLISH,
-  HOSTING, KAKAO_CHAT, NOT_FOUND, Problems, REVIEW, SRC, config, escapeHtml, listFiles, site,
+  HOSTING, KAKAO_CHAT, NOT_FOUND, Problems, REVIEW, SRC, config, escapeHtml, listFiles, pageUrl, site,
 } from "./lib/site.mjs";
 import { fill, isDate, parseSource, plainText, readFaq } from "./lib/source.mjs";
 
@@ -44,6 +45,7 @@ const posts = orderedPosts();
 stopIfBroken();
 
 const values = {
+  ...englishDirectory(pages, problems),
   ...Object.fromEntries(Object.entries(BLANKS).map(([key, blank]) => [key, escapeHtml(config[key] || blank)])),
   address: escapeHtml(ADDRESS || BLANKS.address),
   openingDate: config.openingDate,
@@ -139,13 +141,18 @@ function renderPage(file, { meta, body: source }) {
   if (meta.description) meta = { ...meta, description: fill(meta.description, values, flags, fail) };
   const body = fill(source, source.includes("{{toc}}") ? { ...values, toc: contents(source, fail) } : values, flags, fail);
   const isPost = posts.includes(file);
-  const content = cleanLinks(isPost ? renderPost({ meta, body }) : body);
+  if (isGuide(file)) {
+    const cover = join(dirname(file), "share.jpg");
+    if (files.includes(cover)) meta = { ...meta, cover: pageUrl(cover) };
+  }
+  const content = cleanLinks(isPost ? renderPost({ meta, body }) : isGuide(file) ? renderGuide(meta, body) : body);
 
   if (file !== NOT_FOUND && !meta.description) fail("페이지 정보에 description이 없습니다.");
   const plain = { ...meta, title: plainText(meta.title ?? ""), description: plainText(meta.description ?? "") };
   let graph;
   if (file === "index.html") graph = homeGraph(readFaq(body, fail));
   else if (file === ENGLISH) graph = englishGraph(plain, readFaq(body, fail));
+  else if (isEnglish(file)) graph = englishPageGraph(file, plain);
   else if (isPost) graph = postGraph(file, plain, readFaq(body, fail));
   else if (file !== NOT_FOUND) {
     if (!meta.schema || !meta.crumb) fail("페이지 정보에 schema와 crumb이 필요합니다.");

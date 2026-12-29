@@ -2,8 +2,9 @@
 //   node tools/check-site.mjs
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { BASIC, BASIC_OFFER, DIST, ENGLISH, HOSTING, LANGUAGES, NOT_FOUND, REVIEW, Problems, ROBOTS, SITE, config, escapeHtml, listFiles, pageUrl, site } from "./lib/site.mjs";
-import { readFaq } from "./lib/source.mjs";
+import { BASIC, BASIC_OFFER, DIST, ENGLISH, HOSTING, NOT_FOUND, REVIEW, Problems, ROBOTS, SITE, config, escapeHtml, listFiles, pageUrl, site } from "./lib/site.mjs";
+import { INSIGHTS, alternates, isEnglish, isGuide } from "./lib/english.mjs";
+import { plainText, readFaq } from "./lib/source.mjs";
 
 // 사이트에 나오면 안 되는 주소와 문구
 const BANNED = [
@@ -87,11 +88,11 @@ function checkPage(file, text) {
   const url = pageUrl(file);
   if (attr(/<link rel="canonical" href="([^"]*)"/) !== url) fail(`canonical이 ${url}이 아닙니다.`);
   if (attr(/<meta property="og:url" content="([^"]*)"/) !== url) fail(`og:url이 ${url}이 아닙니다.`);
-  const english = file === ENGLISH;
+  const english = isEnglish(file);
   if (attr(/<html lang="([^"]+)"/) !== (english ? "en" : "ko")) fail("문서 언어가 잘못되었습니다.");
   if (attr(/<meta property="og:locale" content="([^"]+)"/) !== (english ? "en_US" : "ko_KR")) fail("OG 언어가 다릅니다.");
   if (english || file === "index.html") {
-    for (const [lang, href] of Object.entries(LANGUAGES)) {
+    for (const [lang, href] of Object.entries(alternates(file))) {
       if (!text.includes(`rel="alternate" hreflang="${lang}" href="${href}"`)) fail(`hreflang 주소가 다릅니다: ${lang}`);
     }
   }
@@ -102,7 +103,7 @@ function checkPage(file, text) {
   const headings = text.match(/<h1[\s>]/g)?.length ?? 0;
   if (headings !== 1) fail(`h1이 ${headings}개입니다.`);
   if (file === "index.html" && !text.includes('<meta name="business-profile-verification"')) fail("business-profile-verification 태그가 없습니다.");
-  if (file === "index.html" || (english && config.formEndpoint)) {
+  if (file === "index.html" || (file === ENGLISH && config.formEndpoint)) {
     const endpoint = `data-endpoint="${escapeHtml(config.formEndpoint)}"`;
     if (text.split(endpoint).length !== 2) fail("문의 폼의 data-endpoint와 설정(formEndpoint)을 확인하세요.");
   }
@@ -117,7 +118,20 @@ function checkPage(file, text) {
     try {
       const data = JSON.parse(body);
       if (data["@context"] !== "https://schema.org") fail("JSON-LD @context가 다릅니다.");
-      if (english || file === "index.html") {
+      if (english && file !== ENGLISH) {
+        const page = data["@graph"]?.find(item => item["@type"] === (file === INSIGHTS ? "CollectionPage" : "WebPage"));
+        if (page?.url !== url || page?.inLanguage !== "en") fail("영문 페이지의 URL과 언어를 확인하세요.");
+        if (isGuide(file)) {
+          const article = data["@graph"].find(item => item["@type"] === "Article");
+          const heading = plainText(attr(/<h1[^>]*>([\s\S]*?)<\/h1>/) ?? "");
+          if (article?.url !== url || article?.inLanguage !== "en" || article?.headline !== heading ||
+              article?.image !== image || !article?.datePublished || article.datePublished !== attr(/<time datetime="([^"]+)"/) ||
+              article?.description !== page?.description || !text.includes('property="og:type" content="article"')) {
+            fail("영문 글의 Article 정보 또는 OG 유형을 확인하세요.");
+          }
+        }
+      }
+      if (file === ENGLISH || file === "index.html") {
         const org = data["@graph"]?.find(item => item["@type"] === "Organization");
         const service = data["@graph"]?.find(item => item["@type"] === "Service");
         if (!org || !service || service.provider?.["@id"] !== org["@id"]) fail("서비스와 사업자 연결을 확인하세요.");
@@ -177,13 +191,22 @@ function checkLinks() {
 
 function checkSitemap() {
   const locs = [...(texts.get("sitemap.xml") ?? "").matchAll(/<loc>([^<]*)<\/loc>/g)].map(([, url]) => url);
-  if (!locs.includes(pageUrl(ENGLISH))) problems.add("sitemap.xml", "영문 홈이 빠졌습니다.");
+  for (const [file] of pages) if (!locs.includes(pageUrl(file))) problems.add("sitemap.xml", `누락된 페이지: ${file}`);
   for (const url of locs) checkLink("sitemap.xml", url, SITE);
   if (locs.length !== pages.length || new Set(locs).size !== pages.length) problems.add("sitemap.xml", `주소 ${locs.length}개 ≠ 페이지 ${pages.length}개`);
-  const posts = locs.filter((url) => /\/blog\/.+/.test(url)).length;
+  const guides = pages.filter(([file]) => isGuide(file));
+  const directory = html.get(INSIGHTS) ?? "";
+  const llms = texts.get("llms.txt") ?? "";
+  for (const [file] of pages.filter(([file]) => isEnglish(file))) {
+    if (!llms.includes(`](${pageUrl(file)})`)) problems.add("llms.txt", `영문 링크 누락: ${file}`);
+    if (isGuide(file) && !directory.includes(`href="${new URL(pageUrl(file)).pathname}"`)) problems.add(INSIGHTS, `글 누락: ${file}`);
+  }
+  const guideCards = directory.match(/class="guide-card"/g)?.length ?? 0;
+  if (!guides.length || guides.length !== guideCards) problems.add(INSIGHTS, `글 ${guides.length}편 ≠ 카드 ${guideCards}개`);
+  const posts = locs.filter((url) => url.startsWith(SITE + "blog/") && url !== SITE + "blog/").length;
   const cards = html.get("blog/index.html")?.match(/class="post-card/g)?.length ?? 0;
   if (posts !== cards) problems.add("sitemap.xml", `블로그 ${posts}편 ≠ 목록 ${cards}편`);
-  return { locs: locs.length, posts };
+  return { locs: locs.length, posts: posts + guides.length };
 }
 
 function checkLink(from, raw, base) {

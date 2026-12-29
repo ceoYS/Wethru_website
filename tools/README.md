@@ -4,8 +4,8 @@
 
 | 명령 | 결과 |
 | --- | --- |
-| `node tools/build-site.mjs` | 미리보기용. 43쪽 모두 `noindex, nofollow` |
-| `ALLOW_INDEX=1 node tools/build-site.mjs` | 실배포용. 43쪽 모두 `index, follow`. 빈칸이 하나라도 있으면 목록을 보여 주고 멈춤 |
+| `node tools/build-site.mjs` | 미리보기용. 51쪽 모두 `noindex, nofollow` |
+| `ALLOW_INDEX=1 node tools/build-site.mjs` | 실배포용. 51쪽 모두 `index, follow`. 빈칸이 하나라도 있으면 목록을 보여 주고 멈춤 |
 | `node tools/check-site.mjs` | `dist/` 검사. JSON-LD, 내부 링크, sitemap, 금지 문구 |
 | `tools/deploy-preview.sh` | 미리보기 빌드·검사를 통과하면 wethru-v5-preview에 배포 |
 
@@ -21,7 +21,7 @@
 | 기본형 가격·한정 조건 | `tools/site.config.json`의 기본형 `price`, `initialClients`, `regularPrice` (홈·견적기·약관·블로그·JSON-LD에 공통 사용) |
 | 3년 유지비 계산기 | `site.offers`의 초기 요금, 한정 수량, 이후 요금을 사용합니다. 비교할 견적 예시는 `v4/calculator/index.html`에서 수정합니다. |
 | 예상 견적 확인기 | `v4/estimate/index.html`의 옵션별 금액과 초기 합계, 부가세 및 분할 결제 금액 |
-| 영문 첫 화면 | `v4/en/` 본문과 스타일, `tools/lib/layout.mjs`의 메뉴 및 공유 이미지. 한국어 홈을 기본 언어로 사용 |
+| 영문 사이트 | `v4/en/` 본문과 스타일, `tools/lib/english.mjs`의 메뉴와 한국어 연결 대상, `tools/lib/layout.mjs`의 공통 헤더와 푸터 |
 | 블로그 글의 틀, 글 끝 CTA, 분류 이름, 목록 카드 | `tools/lib/post.mjs` |
 | JSON-LD | `tools/lib/schema.mjs` |
 | 옛 주소 이동, sitemap | `tools/lib/routes.mjs` |
@@ -33,7 +33,13 @@
 영문 FAQ는 본문에서 JSON-LD를 생성합니다. 지구본과 전용 공유 이미지는
 [Natural Earth](https://www.naturalearthdata.com/)의 공개 해안선 데이터(1:110m land)를 바탕으로 제작했습니다.
 
-### 블로그 글 추가
+### 영문 Insights 추가
+
+1. `v4/en/blog/글-주소/index.html`을 만듭니다. 기존 글의 머리말에서 `title`, `description`, `head`(화면 제목), `date`, `category`, `summary`, `kicker`(카드 그림 선택값)를 바꿉니다. 현재 그림은 `search`, `copy`, `chat`, `launch`입니다.
+2. 본문은 첫 문단부터 작성합니다. `<h2 id="short-name">Heading</h2>`으로 쓴 소제목은 목차에 자동으로 실립니다. 글과 같은 폴더에 1200×630 `share.jpg`를 두면 OG·Twitter·Article에 쓰고, 없으면 기본 영문 공유 이미지를 씁니다.
+3. 빌드가 Insights 목록, Article, sitemap, llms.txt와 언어 태그를 생성합니다. 한국어 홈과 영문 홈은 서로 연결합니다. 번역본이 없는 글은 영어 원문을 기본 주소로 사용하며 KR 버튼은 한국어 블로그로 연결합니다.
+
+### 한국어 블로그 글 추가
 
 `v4/blog/새-글.html`을 만들고, `v4/blog/index.html` 맨 위에 `post: 새-글.html`을 원하는 순서에 넣습니다.
 목록 카드, 글 수, 목차, JSON-LD(본문 FAQ 포함), sitemap은 빌드가 만듭니다.

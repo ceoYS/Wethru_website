@@ -1,5 +1,6 @@
 // 모든 페이지의 공통 틀. <head>, 상단 메뉴, 모바일 메뉴, 푸터, 채팅 버튼을 여기서만 고칩니다.
-import { ADDRESS, BLANKS, BRAND, ENGLISH, KAKAO_CHAT, LANGUAGES, NOT_FOUND, ROBOTS, SITE, config, escapeHtml, pageUrl, site } from "./site.mjs";
+import { ADDRESS, BLANKS, BRAND, ENGLISH, KAKAO_CHAT, NOT_FOUND, ROBOTS, SITE, config, escapeHtml, pageUrl, site } from "./site.mjs";
+import { EN_MENU, INSIGHTS, alternates, isEnglish, isGuide } from "./english.mjs";
 
 const MENU = [
   ["cases/index.html", "제작 사례"],
@@ -51,7 +52,7 @@ export function cleanLinks(html) {
  */
 export function renderLayout({ file, meta, content, jsonLd }, live) {
   const link = linksFrom(file);
-  const english = file === ENGLISH;
+  const english = isEnglish(file);
   const main = content.indexOf("<main");
   return `<!DOCTYPE html>
 <html lang="${english ? "en" : "ko"}">
@@ -60,7 +61,7 @@ ${head({ file, meta, jsonLd }, live, link)}
 </head>
 <body>
 ${content.slice(0, main)}<a class="skip-link" href="#main">${english ? "Skip to content" : "본문으로 건너뛰기"}</a>
-${english ? englishHeader(link) : [header(file, link), mobileMenu(file, link)].join("\n")}
+${english ? englishHeader(file, link) : [header(file, link), mobileMenu(file, link)].join("\n")}
 ${content.slice(main)}${english ? englishFooter(link) : footer(file, link, live)}
 ${english ? "" : chatButton()}
 ${["assets/v4.js"].map(link).concat(meta.script).map((src) => `<script src="${src}" defer></script>`).join("\n")}
@@ -72,19 +73,20 @@ ${["assets/v4.js"].map(link).concat(meta.script).map((src) => `<script src="${sr
 function head({ file, meta, jsonLd }, live, link) {
   const isPage = file !== NOT_FOUND;
   const isHome = file === "index.html";
-  const english = file === ENGLISH;
+  const english = isEnglish(file);
   const title = meta.title.replaceAll('"', "&quot;");
   const description = meta.description?.replaceAll('"', "&quot;");
   const url = pageUrl(file);
   const image = SHARE_IMAGE[english ? "en" : file.startsWith("blog/") ? "blog" : "site"];
+  const imageUrl = meta.cover || `${SITE}assets/brand/${image.file}`;
   const lines = [
     '<meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1">',
     `<meta name="robots" content="${isPage ? ROBOTS[live ? "live" : "preview"] : "noindex"}">`,
     isHome && `<meta name="business-profile-verification" content="${site.businessProfileVerification}">`,
     `<title>${title}</title>`,
-    ...(isHome || english ? Object.entries(LANGUAGES).map(([lang, href]) =>
-      `<link rel="alternate" hreflang="${lang}" href="${href}">`) : []),
+    ...Object.entries(alternates(file)).map(([lang, href]) =>
+      `<link rel="alternate" hreflang="${lang}" href="${href}">`),
     isPage && `<meta name="description" content="${description}">
 <link rel="canonical" href="${url}">
 <meta property="og:title" content="${title}">
@@ -93,17 +95,21 @@ function head({ file, meta, jsonLd }, live, link) {
 <meta property="og:locale" content="${english ? "en_US" : "ko_KR"}">
 <meta property="og:site_name" content="${english ? site.alternateName : BRAND}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE}assets/brand/${image.file}">
+<meta property="og:image" content="${imageUrl}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${image.alt}">
+<meta property="og:image:alt" content="${meta.cover ? title : image.alt}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="${SITE}assets/brand/${image.file}">`,
+<meta name="twitter:image" content="${imageUrl}">`,
     `<link rel="icon" type="image/png" sizes="32x32" href="${link("assets/brand/favicon-32.png")}">
 <link rel="icon" type="image/png" sizes="64x64" href="${link("assets/brand/favicon-64.png")}">
 <link rel="apple-touch-icon" href="${link("assets/brand/apple-touch-icon.png")}">
 <link rel="preload" href="${link("assets/fonts/PretendardVariable.woff2")}" as="font" type="font/woff2" crossorigin>`,
-    ...["assets/v4.css"].map(link).concat(meta.style).map((href) => `<link rel="stylesheet" href="${href}">`),
+    ...["assets/v4.css", ...(english ? ["en/en.css"] : [])].map(link).concat(meta.style).map((href) => `<link rel="stylesheet" href="${href}">`),
+    ...(isGuide(file) ? [
+      `<meta property="article:published_time" content="${meta.date}">`,
+      `<meta property="article:modified_time" content="${meta.updated || meta.date}">`,
+    ] : []),
     jsonLd,
     ...(live && isPage ? liveTags(isHome) : []),
   ];
@@ -135,26 +141,53 @@ function logo(link, extra = "") {
   return `<img src="${link("assets/brand/wethru-wordmark.png")}" width="998" height="454" alt="${site.alternateName}"${extra}>`;
 }
 
-function englishHeader(link) {
+function englishHeader(file, link) {
+  const section = isGuide(file) ? INSIGHTS : file;
+  const korean = EN_MENU.find(([target]) => target === section)?.[2] ?? "index.html";
+  const items = menuItems(EN_MENU, file, link, "        ");
+  const cta = `<a class="btn btn-primary btn-sm" href="/en/#contact">Start a Project <span aria-hidden="true">↗</span></a>`;
+  const languages = `<div class="en-languages">
+        <a href="${link(korean)}" hreflang="ko" aria-label="Switch to Korean">KR</a>
+        <span aria-hidden="true">/</span>
+        <a href="${link(ENGLISH)}" hreflang="en" aria-label="English home">EN</a>
+      </div>`;
   return `<header class="site-header">
   <div class="wrap en-header">
-    <a class="wordmark" href="#main" aria-label="WeThru home">${logo(link)}</a>
-    <nav aria-label="Main navigation">
-      <a href="#why">Why Korea</a>
-      <a href="#work">Work</a>
-      <a href="#services">Services</a>
-      <a href="#process">Process</a>
-      <a href="#faq">FAQ</a>
-      <a class="language-link" href="${link("index.html")}" lang="ko" hreflang="ko">한국어</a>
-      <a class="btn btn-primary btn-sm" href="#contact">Contact us <span aria-hidden="true">↗</span></a>
-    </nav>
+    <a class="wordmark" href="${link(ENGLISH)}" aria-label="WeThru home">${logo(link)}</a>
+    <nav class="main-nav" aria-label="Main navigation"><ul>
+${items}
+    </ul></nav>
+    <div class="header-cta">
+      ${languages}
+      ${cta}
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="en-menu" aria-expanded="false">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 6h20M2 12h20M2 18h20"/></svg>
+      </button>
+    </div>
   </div>
-</header>`;
+</header>
+<div class="mobile-sheet en-sheet" id="en-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="mobile-sheet-top">
+    <span class="wordmark">${logo(link)}</span>
+    <button type="button" class="sheet-close" aria-label="Close menu">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7"><path d="M4 4l16 16M20 4 4 20"/></svg>
+    </button>
+  </div>
+  <nav class="mobile-sheet-nav" aria-label="Mobile navigation"><ul>
+${items}
+  </ul></nav>
+  ${languages}
+  <div class="mobile-sheet-cta">${cta}</div>
+</div>`;
 }
 
 function englishFooter(link) {
   return `<footer class="site-footer">
   <div class="wrap">
+    <nav class="en-footer-links" aria-label="Footer">
+      ${EN_MENU.map(([target, label]) => `<a href="${link(target)}">${label}</a>`).join("\n      ")}
+      <a href="/en/#contact">Start a Project <span aria-hidden="true">↗</span></a>
+    </nav>
     <div class="en-business">
       <div>
         <span class="wordmark">${logo(link, ' loading="lazy"')}</span>
