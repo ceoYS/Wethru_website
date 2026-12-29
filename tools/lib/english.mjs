@@ -1,5 +1,5 @@
 // English routes use the same source headers and directory URLs as the Korean site.
-import { ENGLISH, LANGUAGES, pageUrl } from "./site.mjs";
+import { ENGLISH, GLOBAL_SEO, GLOBAL_WEB, LANGUAGES, pageUrl } from "./site.mjs";
 import { plainText } from "./source.mjs";
 
 export const INSIGHTS = "en/blog/index.html";
@@ -7,6 +7,7 @@ export const isEnglish = file => file.startsWith("en/");
 export const isGuide = file => file.startsWith("en/blog/") && file !== INSIGHTS;
 
 export const EN_MENU = [
+  [GLOBAL_WEB, "Global Websites", GLOBAL_SEO],
   ["en/work/index.html", "Work", "cases/index.html"],
   ["en/pricing/index.html", "Pricing", "index.html#pricing"],
   ["en/process/index.html", "Process", "index.html#process"],
@@ -17,6 +18,7 @@ export const EN_MENU = [
 // related section without declaring it a translated copy to search engines.
 export function alternates(file) {
   if (file === ENGLISH || file === "index.html") return LANGUAGES;
+  if (file === GLOBAL_SEO) return { ko: pageUrl(file), "x-default": pageUrl(file) };
   if (isEnglish(file)) return { en: pageUrl(file), "x-default": pageUrl(file) };
   return {};
 }

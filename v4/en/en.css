@@ -374,3 +374,42 @@ html:lang(en) :is(main, main [id]) { scroll-margin-top:88px; }
   .guide-body h2 { margin-top:40px; }
   .guide-body blockquote { padding:15px 18px; }
 }
+
+/* The route choice stays next to the globe, ahead of the Korea-specific data. */
+.en-intro { padding-block:clamp(28px,3vw,44px) 12px; }
+.en-intro h1 { font-size:clamp(38px,4.84vw,68px); }
+.track-choice { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding-block:10px clamp(44px,5vw,76px); }
+.track-card {
+  display:flex; flex-direction:column; align-items:start; gap:8px; position:relative;
+  padding:clamp(23px,2.15vw,32px) 80px clamp(23px,2.15vw,32px) clamp(23px,2.15vw,32px);
+  border:1px solid var(--line-strong); border-radius:var(--radius-lg); text-decoration:none;
+  transition:border-color var(--ease); font-size:16px; line-height:1.52; color:var(--ink-2);
+  background:linear-gradient(112deg,#17191d,#101113);
+}
+.track-card + .track-card { background:linear-gradient(112deg,#142035,#0e1622); border-color:#294465; }
+.track-card:hover { border-color:var(--accent); }
+.track-number { text-transform:uppercase; letter-spacing:.13em; font-size:12px; font-weight:500; color:var(--accent); }
+.track-card strong { color:white; font-size:clamp(25px,2.1vw,30px); letter-spacing:-.033em; line-height:1.24; }
+.track-arrow {
+  position:absolute; right:7%; top:22%; display:grid; place-items:center; border-radius:50%; color:var(--accent);
+  border:1px solid var(--accent-line); width:40px; height:40px; font-size:19px; transition:background var(--ease);
+}
+.track-card:hover .track-arrow { color:#091325; background:var(--accent); }
+.en-form select { text-overflow:ellipsis; }
+@media (min-width:768px) and (max-width:960px) {
+  .en-header, .en-header .main-nav ul, .en-header .header-cta { gap:clamp(10px,1.55vw,15px); }
+  .en-header .btn { font-size:13px; padding-inline:14px; gap:8px; }
+  .en-header .main-nav a { font-size:13px; }
+}
+@media (max-width:767px) {
+  .en-intro { padding-block:28px 8px; }
+  .en-intro .en-map { width:min(82%,320px); }
+  .en-intro h1 { font-size:clamp(32px,10vw,56px); }
+  .track-choice { gap:9px; }
+  .track-card { padding:16px 13px; font-size:14px; gap:8px; }
+  .track-card strong { font-size:clamp(18px,4.9vw,23px); }
+  .track-number { font-size:11px; }
+  .track-arrow { top:12px; right:12px; width:24px; height:24px; font-size:14px; }
+  .en-sheet .mobile-sheet-nav a { padding:14px 0; font-size:23px; }
+  .en-header .main-nav ul { flex-wrap:wrap; }
+}

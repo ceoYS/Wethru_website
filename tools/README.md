@@ -4,8 +4,8 @@
 
 | 명령 | 결과 |
 | --- | --- |
-| `node tools/build-site.mjs` | 미리보기용. 51쪽 모두 `noindex, nofollow` |
-| `ALLOW_INDEX=1 node tools/build-site.mjs` | 실배포용. 51쪽 모두 `index, follow`. 빈칸이 하나라도 있으면 목록을 보여 주고 멈춤 |
+| `node tools/build-site.mjs` | 미리보기용. 53쪽 모두 `noindex, nofollow` |
+| `ALLOW_INDEX=1 node tools/build-site.mjs` | 실배포용. 53쪽 모두 `index, follow`. 빈칸이 하나라도 있으면 목록을 보여 주고 멈춤 |
 | `node tools/check-site.mjs` | `dist/` 검사. JSON-LD, 내부 링크, sitemap, 금지 문구 |
 | `tools/deploy-preview.sh` | 미리보기 빌드·검사를 통과하면 wethru-v5-preview에 배포 |
 
@@ -30,7 +30,8 @@
 `v4/`의 페이지는 맨 위 `---` 사이의 정보와 본문으로 되어 있습니다. 머리말과 푸터는 빌드할 때 붙습니다.
 
 영문 무료 상담은 `formEndpoint`에 `kind: "consultation"`을 보냅니다. 운영 반영 시 [Worker](../workers/diagnosis-form/README.md)를 먼저 갱신하세요. 별도 이메일 링크는 `site.email`을 씁니다.
-영문 FAQ는 본문에서 JSON-LD를 생성합니다. 지구본과 전용 공유 이미지는
+영문 폼의 프로젝트 유형은 기존 Worker의 600자 제한에 맞게 문의 본문 앞에 붙입니다. 유형을 제외한 입력 한도는 580자입니다. `/en/?project=global#contact`와 `/en/?project=korea#contact`를 쓰면 신청서에서 해당 유형이 선택됩니다.
+영문 홈과 `/en/global/`, `/global-seo/`는 본문 FAQ에서 JSON-LD를 만들고 각 폴더의 `share.jpg`를 공유 이미지로 사용합니다. 두 서비스는 대상 고객이 달라 번역본으로 서로 등록하지 않습니다. 영문 홈의 지구본과 해당 공유 이미지는
 [Natural Earth](https://www.naturalearthdata.com/)의 공개 해안선 데이터(1:110m land)를 바탕으로 제작했습니다.
 
 ### 영문 Insights 추가

@@ -1,5 +1,5 @@
 // 구조화 데이터(JSON-LD). 모든 페이지의 것을 여기서 만듭니다.
-import { BASIC_OFFER, BRAND, ENGLISH, HOSTING, REVIEW, SITE, config, pageUrl, site } from "./site.mjs";
+import { BASIC_OFFER, BRAND, ENGLISH, GLOBAL_SEO, GLOBAL_WEB, HOSTING, REVIEW, SITE, config, pageUrl, site } from "./site.mjs";
 import { INSIGHTS, isGuide } from "./english.mjs";
 import { plainText } from "./source.mjs";
 
@@ -25,22 +25,43 @@ function organization(english = false) {
   };
 }
 
-export function englishGraph({ title, description }, faq) {
-  const url = pageUrl(ENGLISH);
+const services = {
+  [ENGLISH]: {
+    name: "Custom websites worldwide and market entry in Korea",
+    serviceType: ["Custom web design", "Korean market entry", "Bilingual SEO"],
+    contact: "en/#contact",
+  },
+  [GLOBAL_WEB]: {
+    name: "Custom websites for international and local businesses",
+    serviceType: ["Custom web design", "Google SEO", "Answer engine optimization"],
+    contact: "en/?project=global#contact",
+  },
+  [GLOBAL_SEO]: {
+    name: "외국인 고객 유치를 위한 영문 홈페이지 제작과 해외 검색 설정",
+    serviceType: ["영문 홈페이지 제작", "구글 검색 최적화", "영문 예약 경로 점검"],
+    contact: "#diagnosis",
+  },
+};
+
+export function serviceGraph(file, { title, description, crumb, cover }, faq) {
+  const url = pageUrl(file);
+  const english = file !== GLOBAL_SEO;
+  const { name, serviceType, contact } = services[file];
+  const trail = english ? [["Home", pageUrl(ENGLISH)]] : [["홈", SITE]];
   return [
-    organization(true),
+    organization(english),
     faqPage(faq, url + "#faq"),
     {
       "@type": "WebPage", "@id": url + "#page", url, name: title, description,
-      inLanguage: "en", publisher: ORG, mainEntity: { "@id": url + "#service" },
+      inLanguage: english ? "en" : "ko-KR", publisher: ORG, mainEntity: { "@id": url + "#service" },
+      image: cover,
     },
     {
-      "@type": "Service", "@id": url + "#service", url, provider: ORG,
-      name: "Korean and English websites for brands entering South Korea",
-      serviceType: ["Bilingual web design", "Korean market entry", "Naver and Google search optimization"],
-      description, areaServed: { "@type": "Country", name: "South Korea" },
-      availableChannel: { "@type": "ServiceChannel", serviceUrl: url + "#contact", availableLanguage: ["en", "ko"] },
+      "@type": "Service", "@id": url + "#service", url, provider: ORG, name, serviceType, description,
+      areaServed: english ? "Worldwide" : { "@type": "Country", name: "South Korea" },
+      availableChannel: { "@type": "ServiceChannel", serviceUrl: SITE + contact, availableLanguage: ["en", "ko"] },
     },
+    ...(file === ENGLISH ? [] : [breadcrumbs([...trail, [crumb, url]], false)]),
   ];
 }
 

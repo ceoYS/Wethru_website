@@ -1,5 +1,5 @@
 // 모든 페이지의 공통 틀. <head>, 상단 메뉴, 모바일 메뉴, 푸터, 채팅 버튼을 여기서만 고칩니다.
-import { ADDRESS, BLANKS, BRAND, ENGLISH, KAKAO_CHAT, NOT_FOUND, ROBOTS, SITE, config, escapeHtml, pageUrl, site } from "./site.mjs";
+import { ADDRESS, BLANKS, BRAND, ENGLISH, GLOBAL_SEO, GLOBAL_WEB, KAKAO_CHAT, NOT_FOUND, ROBOTS, SITE, config, escapeHtml, pageUrl, site } from "./site.mjs";
 import { EN_MENU, INSIGHTS, alternates, isEnglish, isGuide } from "./english.mjs";
 
 const MENU = [
@@ -16,6 +16,7 @@ const FOOTER_MENU = [
   ["index.html#pricing", "요금표"],
   ["quote/index.html", "견적기"],
   ["support/index.html", "정부지원사업 찾기"],
+  [GLOBAL_SEO, "외국인 고객 유치"],
   ["calculator/index.html", "유지비 계산기"],
   ["business-plan/index.html", "사업계획서·IR"],
   ["blog/index.html", "블로그"],
@@ -62,7 +63,7 @@ ${head({ file, meta, jsonLd }, live, link)}
 <body>
 ${content.slice(0, main)}<a class="skip-link" href="#main">${english ? "Skip to content" : "본문으로 건너뛰기"}</a>
 ${english ? englishHeader(file, link) : [header(file, link), mobileMenu(file, link)].join("\n")}
-${content.slice(main)}${english ? englishFooter(link) : footer(file, link, live)}
+${content.slice(main)}${english ? englishFooter(file, link) : footer(file, link, live)}
 ${english ? "" : chatButton()}
 ${["assets/v4.js"].map(link).concat(meta.script).map((src) => `<script src="${src}" defer></script>`).join("\n")}
 </body>
@@ -145,7 +146,8 @@ function englishHeader(file, link) {
   const section = isGuide(file) ? INSIGHTS : file;
   const korean = EN_MENU.find(([target]) => target === section)?.[2] ?? "index.html";
   const items = menuItems(EN_MENU, file, link, "        ");
-  const cta = `<a class="btn btn-primary btn-sm" href="/en/#contact">Start a Project <span aria-hidden="true">↗</span></a>`;
+  const contact = file === GLOBAL_WEB ? "/en/?project=global#contact" : "/en/#contact";
+  const cta = `<a class="btn btn-primary btn-sm" href="${contact}">Start a Project <span aria-hidden="true">↗</span></a>`;
   const languages = `<div class="en-languages">
         <a href="${link(korean)}" hreflang="ko" aria-label="Switch to Korean">KR</a>
         <span aria-hidden="true">/</span>
@@ -181,12 +183,12 @@ ${items}
 </div>`;
 }
 
-function englishFooter(link) {
+function englishFooter(file, link) {
   return `<footer class="site-footer">
   <div class="wrap">
     <nav class="en-footer-links" aria-label="Footer">
       ${EN_MENU.map(([target, label]) => `<a href="${link(target)}">${label}</a>`).join("\n      ")}
-      <a href="/en/#contact">Start a Project <span aria-hidden="true">↗</span></a>
+      <a href="${file === GLOBAL_WEB ? "/en/?project=global#contact" : "/en/#contact"}">Start a Project <span aria-hidden="true">↗</span></a>
     </nav>
     <div class="en-business">
       <div>
@@ -217,7 +219,7 @@ ${menuItems(MENU, file, link, "        ")}
       </ul>
     </nav>
     <div class="header-cta">
-      <a class="language-link" href="${link(ENGLISH)}" lang="en" hreflang="en" aria-label="English">EN</a>
+      <a class="language-link" href="${link(file === GLOBAL_SEO ? GLOBAL_WEB : ENGLISH)}" lang="en" hreflang="en" aria-label="English">EN</a>
       <a class="btn btn-primary btn-sm" href="${link(DIAGNOSIS)}">무료 진단</a>
     </div>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">메뉴</button>
@@ -243,12 +245,15 @@ ${menuItems(MENU, file, link, "      ")}
 }
 
 function footer(file, link, live) {
+  const description = file === GLOBAL_SEO
+    ? "국내 매장을 찾는 외국인 손님을 위한<br>영문 홈페이지 제작과 검색 설정."
+    : "인테리어·리모델링 업체의<br>예상 견적 범위 페이지와 검색·AI 진단.";
   return `<footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-brand">
         <span class="wordmark">${logo(link, ' loading="lazy"')}</span>
-        <p>인테리어·리모델링 업체의<br>예상 견적 범위 페이지와 검색·AI 진단.</p>
+        <p>${description}</p>
       </div>
       <div class="footer-col">
         <h3>메뉴</h3>

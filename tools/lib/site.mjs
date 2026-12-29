@@ -13,6 +13,8 @@ export const config = JSON.parse(readFileSync(join(ROOT, CONFIG_FILE), "utf8"));
 export const site = config.site;
 export const SITE = site.url;
 export const ENGLISH = "en/index.html";
+export const GLOBAL_WEB = "en/global/index.html";
+export const GLOBAL_SEO = "global-seo/index.html";
 export const LANGUAGES = { ko: SITE, en: pageUrl(ENGLISH), "x-default": SITE };
 export const BASIC = site.offers.find(({ name }) => name === "기본형") ?? {};
 export const BASIC_PRICE = `${BASIC.price / 10000}만 원`;

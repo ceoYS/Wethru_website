@@ -2,7 +2,7 @@
 //   node tools/check-site.mjs
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { BASIC, BASIC_OFFER, DIST, ENGLISH, HOSTING, NOT_FOUND, REVIEW, Problems, ROBOTS, SITE, config, escapeHtml, listFiles, pageUrl, site } from "./lib/site.mjs";
+import { BASIC, BASIC_OFFER, DIST, ENGLISH, GLOBAL_SEO, GLOBAL_WEB, HOSTING, NOT_FOUND, REVIEW, Problems, ROBOTS, SITE, config, escapeHtml, listFiles, pageUrl, site } from "./lib/site.mjs";
 import { INSIGHTS, alternates, isEnglish, isGuide } from "./lib/english.mjs";
 import { plainText, readFaq } from "./lib/source.mjs";
 
@@ -46,9 +46,11 @@ console.log("문제 0건");
 
 function checkFiles() {
   for (const file of files) {
+    if (/노커스|knockers/i.test(file)) problems.add(file, "공개 협의 전인 고객명이 파일명에 포함되어 있습니다.");
     if (/\.(md|txt|json|map)$/.test(file) && !["robots.txt", "llms.txt"].includes(file)) problems.add(file, "공개하면 안 되는 파일입니다.");
   }
   for (const [file, text] of texts) {
+    if (/노커스|knockers/i.test(text)) problems.add(file, "공개 협의 전인 고객명이 포함되어 있습니다.");
     for (const word of BANNED) if (text.includes(word)) problems.add(file, `금지 문구 "${word}"`);
     for (const style of BANNED_STYLES) if (text.includes(style)) problems.add(file, `쓰지 않기로 한 스타일 "${style}"`);
     for (const [number] of text.matchAll(/(?<!\d)\d{3}-\d{2}-\d{5}(?!\d)/g)) if (number !== config.bizNo) problems.add(file, `설정과 다른 사업자등록번호: ${number}`);
@@ -89,9 +91,10 @@ function checkPage(file, text) {
   if (attr(/<link rel="canonical" href="([^"]*)"/) !== url) fail(`canonical이 ${url}이 아닙니다.`);
   if (attr(/<meta property="og:url" content="([^"]*)"/) !== url) fail(`og:url이 ${url}이 아닙니다.`);
   const english = isEnglish(file);
+  if ([ENGLISH, GLOBAL_WEB, GLOBAL_SEO].includes(file) && /\bAI\b/i.test(text)) fail("신규 서비스에서는 요청된 검색 서비스명을 써 주세요.");
   if (attr(/<html lang="([^"]+)"/) !== (english ? "en" : "ko")) fail("문서 언어가 잘못되었습니다.");
   if (attr(/<meta property="og:locale" content="([^"]+)"/) !== (english ? "en_US" : "ko_KR")) fail("OG 언어가 다릅니다.");
-  if (english || file === "index.html") {
+  if (english || file === "index.html" || file === GLOBAL_SEO) {
     for (const [lang, href] of Object.entries(alternates(file))) {
       if (!text.includes(`rel="alternate" hreflang="${lang}" href="${href}"`)) fail(`hreflang 주소가 다릅니다: ${lang}`);
     }
@@ -131,16 +134,17 @@ function checkPage(file, text) {
           }
         }
       }
-      if (file === ENGLISH || file === "index.html") {
+      if ([ENGLISH, GLOBAL_WEB, GLOBAL_SEO, "index.html"].includes(file)) {
         const org = data["@graph"]?.find(item => item["@type"] === "Organization");
         const service = data["@graph"]?.find(item => item["@type"] === "Service");
         if (!org || !service || service.provider?.["@id"] !== org["@id"]) fail("서비스와 사업자 연결을 확인하세요.");
-        if (english) {
+        if (file !== "index.html") {
+          if (service?.url !== url || !image.endsWith("/share.jpg")) fail("서비스 주소와 전용 공유 이미지를 확인하세요.");
           const questions = data["@graph"].find(item => item["@type"] === "FAQPage")?.mainEntity;
           const visible = readFaq(text.replace(LD_JSON, ""), fail);
-          if (visible.length !== 6 || questions?.length !== visible.length ||
+          if (visible.length !== (file === ENGLISH ? 6 : 3) || questions?.length !== visible.length ||
               visible.some(({ question, answer }, i) => questions[i].name !== question || questions[i].acceptedAnswer?.text !== answer)) {
-            fail("영문 FAQ 6개와 FAQPage 문답을 확인하세요.");
+            fail("화면의 FAQ와 FAQPage 문답을 확인하세요.");
           }
         } else {
           const basic = service?.offers?.find(item => item.name === BASIC.name);
@@ -194,6 +198,11 @@ function checkSitemap() {
   for (const [file] of pages) if (!locs.includes(pageUrl(file))) problems.add("sitemap.xml", `누락된 페이지: ${file}`);
   for (const url of locs) checkLink("sitemap.xml", url, SITE);
   if (locs.length !== pages.length || new Set(locs).size !== pages.length) problems.add("sitemap.xml", `주소 ${locs.length}개 ≠ 페이지 ${pages.length}개`);
+  for (const file of [GLOBAL_SEO, GLOBAL_WEB]) {
+    if (!locs.includes(pageUrl(file)) || !texts.get("llms.txt")?.includes(`](${pageUrl(file)})`)) {
+      problems.add(file, "서비스 주소가 sitemap 또는 llms.txt에 없습니다.");
+    }
+  }
   const guides = pages.filter(([file]) => isGuide(file));
   const directory = html.get(INSIGHTS) ?? "";
   const llms = texts.get("llms.txt") ?? "";

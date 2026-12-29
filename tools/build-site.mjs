@@ -13,9 +13,9 @@ import { englishDirectory, isEnglish, isGuide, renderGuide } from "./lib/english
 import { cleanLinks, renderLayout } from "./lib/layout.mjs";
 import { checkPost, contents, filterButtons, postCard, renderPost } from "./lib/post.mjs";
 import { redirectPages, redirects, sitemap } from "./lib/routes.mjs";
-import { englishGraph, englishPageGraph, homeGraph, pageGraph, postGraph, schemaScript } from "./lib/schema.mjs";
+import { serviceGraph, englishPageGraph, homeGraph, pageGraph, postGraph, schemaScript } from "./lib/schema.mjs";
 import {
-  ADDRESS, BASIC, BASIC_LIMIT, BASIC_OFFER, BASIC_PRICE, BLANKS, CONFIG_FILE, DIST, ENGLISH,
+  ADDRESS, BASIC, BASIC_LIMIT, BASIC_OFFER, BASIC_PRICE, BLANKS, CONFIG_FILE, DIST, ENGLISH, GLOBAL_WEB, GLOBAL_SEO,
   HOSTING, KAKAO_CHAT, NOT_FOUND, Problems, REVIEW, SRC, config, escapeHtml, listFiles, pageUrl, site,
 } from "./lib/site.mjs";
 import { fill, isDate, parseSource, plainText, readFaq } from "./lib/source.mjs";
@@ -141,7 +141,8 @@ function renderPage(file, { meta, body: source }) {
   if (meta.description) meta = { ...meta, description: fill(meta.description, values, flags, fail) };
   const body = fill(source, source.includes("{{toc}}") ? { ...values, toc: contents(source, fail) } : values, flags, fail);
   const isPost = posts.includes(file);
-  if (isGuide(file)) {
+  const servicePage = [ENGLISH, GLOBAL_WEB, GLOBAL_SEO].includes(file);
+  if (isGuide(file) || servicePage) {
     const cover = join(dirname(file), "share.jpg");
     if (files.includes(cover)) meta = { ...meta, cover: pageUrl(cover) };
   }
@@ -151,7 +152,7 @@ function renderPage(file, { meta, body: source }) {
   const plain = { ...meta, title: plainText(meta.title ?? ""), description: plainText(meta.description ?? "") };
   let graph;
   if (file === "index.html") graph = homeGraph(readFaq(body, fail));
-  else if (file === ENGLISH) graph = englishGraph(plain, readFaq(body, fail));
+  else if (servicePage) graph = serviceGraph(file, plain, readFaq(body, fail));
   else if (isEnglish(file)) graph = englishPageGraph(file, plain);
   else if (isPost) graph = postGraph(file, plain, readFaq(body, fail));
   else if (file !== NOT_FOUND) {
