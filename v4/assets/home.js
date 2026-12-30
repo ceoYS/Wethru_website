@@ -4,7 +4,8 @@
   const choices = [...group.querySelectorAll("button")];
   function select(button) {
     for (const item of choices) {
-      item.setAttribute("aria-pressed", String(item === button));
+      item.setAttribute("aria-selected", String(item === button));
+      item.tabIndex = item === button ? 0 : -1;
       document.getElementById(item.getAttribute("aria-controls")).hidden = item !== button;
     }
   }
