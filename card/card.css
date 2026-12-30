@@ -20,7 +20,7 @@
   font-weight: 500;
 }
 .identity { gap: 16px; color: #b6bac1; }
-.identity img { width: 102px; filter: brightness(0) invert(1); }
+.identity img { width: 102px; filter: none; }
 .mast a { min-height: 44px; gap: 6px; }
 .mast a:hover { color: var(--accent); }
 main { margin-block: auto; }
