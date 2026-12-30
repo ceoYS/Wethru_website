@@ -1,0 +1,183 @@
+---
+title: 집의결 | 주거·상업 인테리어 스튜디오 샘플
+description: 가상 업체 집의결의 아파트와 상업 공간 인테리어 프로젝트를 살펴보고 공사 세부 견적, 설계와 하자 보수 절차, 상담 예약을 확인하세요.
+schema: WebPage
+crumb: 인테리어 샘플
+style: /demo/demo.css
+style: /demo/interior/interior.css
+script: /demo/demo.js
+script: /demo/interior/interior.js
+---
+<header data-header>
+  <div class="bound nav">
+    <a href="#top" class="word">집의결 <span lang="en">Interior Design</span></a>
+    <nav aria-label="스튜디오 안내">
+      <a href="#projects">프로젝트</a><a href="#process">공사 안내</a><a href="#faq">자주 묻는 질문</a>
+    </nav>
+    <a class="request" href="#consult">상담 예약 <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" id="top">
+    <h1>집의결 주거·상업 인테리어</h1>
+    <a href="#projects" data-filter="home">
+      <picture><img data-parallax="4" src="photos/living.webp" width="1870" height="1248" alt="밝은 오크 바닥과 무광 수납장으로 마감한 아파트 거실" fetchpriority="high"></picture>
+      <div>
+        <span lang="en">01 &nbsp; Residential</span>
+        <h2>주거 공간</h2><p>아파트·주택 시공 사례 <span aria-hidden="true">↗</span></p>
+      </div>
+    </a>
+    <a href="#projects" data-filter="shop">
+      <picture><img data-parallax="5" src="photos/store.webp" width="1680" height="1120" alt="창가에 테이블을 배치한 카페 인테리어" fetchpriority="high"></picture>
+      <div>
+        <span lang="en">02 &nbsp; Commercial</span>
+        <h2>상업 공간</h2><p>카페·다이닝 시공 사례 <span aria-hidden="true">↗</span></p>
+      </div>
+    </a>
+    <p class="sample">예시 브랜드 · 인테리어 샘플 <span>가상 업체(집의결)</span></p>
+  </section>
+  <section id="projects">
+    <div class="bound block">
+      <div class="heading" data-reveal>
+        <div><p class="label" lang="en">Selected projects</p><h2>프로젝트</h2></div>
+        <div class="filters" role="group" aria-label="공간별 시공 사례" hidden>
+          <button type="button" aria-pressed="true" data-filter="all">전체</button>
+          <button type="button" aria-pressed="false" data-filter="home">주거</button>
+          <button type="button" aria-pressed="false" data-filter="shop">상업</button>
+        </div>
+      </div>
+      <p class="caption">가상의 시공 사례입니다. 사진을 선택하면 공사 범위와 마감재를 확인할 수 있습니다.</p>
+      <div class="work">
+        <article data-space="home" data-reveal>
+          <button type="button" aria-haspopup="dialog" data-zoom>
+            <img src="photos/oak.webp" width="1280" height="854" loading="lazy" alt="수납 벽과 오픈 주방이 있는 거실">
+            <span class="project">성동구 옥수동 아파트 <span aria-hidden="true">↗</span></span>
+            <small>주거 &nbsp; / &nbsp; 112㎡ &nbsp; / &nbsp; 7주</small>
+          </button>
+          <p>주방과 거실을 가르던 가벽을 철거했습니다. 현관 수납장은 벽면과 같은 깊이로 제작해 거실까지 통로를 넓게 확보했습니다.</p>
+          <small>오크 무늬목 · 강마루 · 벽면 도장</small>
+        </article>
+        <article data-space="shop" data-reveal>
+          <button type="button" aria-haspopup="dialog" data-zoom>
+            <img src="photos/coffee.webp" width="1680" height="1120" loading="lazy" alt="창가와 벽면에 좌석을 배치한 카페">
+            <span class="project">마포구 연남동 카페 <span aria-hidden="true">↗</span></span>
+            <small>상업 &nbsp; / &nbsp; 76㎡ &nbsp; / &nbsp; 5주</small>
+          </button>
+          <p>혼자 방문하는 손님을 위해 창가에 긴 바 테이블을 설치했습니다. 단체 손님이 쓰는 테이블은 입구에서 떨어진 곳에 배치했습니다.</p>
+          <small>원목 상판 · 포세린 타일 · 벽면 도장</small>
+        </article>
+        <article data-space="home" data-reveal>
+          <button type="button" aria-haspopup="dialog" data-zoom>
+            <img src="photos/island.webp" width="1280" height="854" loading="lazy" alt="식탁과 조리대를 나란히 둔 주방">
+            <span class="project">용산구 이촌동 아파트 <span aria-hidden="true">↗</span></span>
+            <small>주거 &nbsp; / &nbsp; 86㎡ &nbsp; / &nbsp; 4주</small>
+          </button>
+          <p>기존 주방 바닥을 유지하면서 키 큰 수납장과 식탁을 새로 제작했습니다. 자주 사용하는 가전은 조리대 뒤편에 모았습니다.</p>
+          <small>무광 라미네이트 · 오크 상판 · 펜던트 조명</small>
+        </article>
+        <article data-space="shop" data-reveal>
+          <button type="button" aria-haspopup="dialog" data-zoom>
+            <img src="photos/store.webp" width="1680" height="1120" loading="lazy" alt="주방과 객석 사이에 놓인 긴 카운터">
+            <span class="project">성동구 성수동 다이닝 <span aria-hidden="true">↗</span></span>
+            <small>상업 &nbsp; / &nbsp; 94㎡ &nbsp; / &nbsp; 6주</small>
+          </button>
+          <p>기존 천장과 창호를 살렸습니다. 직원이 음식을 내는 통로와 손님이 입장하는 통로가 겹치지 않도록 카운터 길이를 조정했습니다.</p>
+          <small>자작나무 합판 · 흑색 금속 · 투명 유리</small>
+        </article>
+        <article data-space="home" data-reveal>
+          <button type="button" aria-haspopup="dialog" data-zoom>
+            <img src="photos/sofa.webp" width="1280" height="868" loading="lazy" alt="블라인드와 밝은 마루를 시공한 거실">
+            <span class="project">서대문구 연희동 주택 <span aria-hidden="true">↗</span></span>
+            <small>주거 &nbsp; / &nbsp; 72㎡ &nbsp; / &nbsp; 5주</small>
+          </button>
+          <p>기존 천장 높이를 유지하고 벽 선반 아래에 조명을 넣었습니다. 저녁에 소파에서 책을 읽을 수 있도록 조명 위치를 정했습니다.</p>
+          <small>강마루 · 벽면 도장 · 우드 블라인드</small>
+        </article>
+        <article data-space="home" data-reveal>
+          <button type="button" aria-haspopup="dialog" data-zoom>
+            <img src="photos/wood.webp" width="1280" height="854" loading="lazy" alt="목재 수납장과 식탁이 있는 주방">
+            <span class="project">송파구 잠실동 아파트 <span aria-hidden="true">↗</span></span>
+            <small>주거 &nbsp; / &nbsp; 105㎡ &nbsp; / &nbsp; 6주</small>
+          </button>
+          <p>냉장고와 오븐 규격에 맞춰 수납장을 제작했습니다. 가구 문이 열리는 방향을 도면에서 먼저 확인한 뒤 식탁 크기를 정했습니다.</p>
+          <small>천연 무늬목 · 세라믹 상판 · 강마루</small>
+        </article>
+      </div>
+    </div>
+    <dialog aria-labelledby="project-name">
+      <button class="dismiss" type="button" aria-label="시공 사례 닫기">닫기 ×</button>
+      <img class="detail-image" src="photos/oak.webp" loading="lazy" width="1280" height="854" alt="">
+      <div class="detail"><h3 id="project-name"></h3><small></small><p></p><p></p>
+        <a class="button" href="#consult">비슷한 공사 상담하기 <span aria-hidden="true">↗</span></a>
+      </div>
+    </dialog>
+  </section>
+  <section id="process" class="bound block">
+    <div data-reveal><p class="label" lang="en">Our process</p><h2>계약 전부터 준공 후까지</h2></div>
+    <div class="process">
+      <figure data-zoom data-reveal><img src="photos/materials.webp" width="1400" height="933" loading="lazy" alt="도면 위에 원목과 패브릭 샘플을 놓고 비교하는 상담 장면"></figure>
+      <div>
+        <article data-reveal>
+          <h3>공사 항목마다 수량과 단가를 적습니다.</h3>
+          <p>실측 후 철거부터 가구 설치까지 공정별 견적서를 드립니다. 공사 중에 변경할 부분이 생기면 비용과 일정을 먼저 협의하고 서면으로 남깁니다.</p>
+          <details class="quote" name="quote">
+            <summary>거실 바닥 공사 견적 예시</summary>
+            <div>
+              <table>
+                <caption>시공 면적 30㎡ 기준 · 가상 예시</caption>
+                <tbody>
+                  <tr><th scope="row">바닥 철거</th><td>30㎡ × 15,000원</td><td>450,000원</td></tr>
+                  <tr><th scope="row">강마루 자재</th><td>30㎡ × 45,000원</td><td>1,350,000원</td></tr>
+                  <tr><th scope="row">마루 시공비</th><td>30㎡ × 20,000원</td><td>600,000원</td></tr>
+                  <tr><th scope="row">걸레받이</th><td>20m × 8,000원</td><td>160,000원</td></tr>
+                  <tr><th scope="row">부가세</th><td>10%</td><td>256,000원</td></tr>
+                </tbody>
+                <tfoot><tr><th scope="row" colspan="2">합계 · 부가세 포함</th><td>2,816,000원</td></tr></tfoot>
+              </table>
+              <p>자재비와 인건비를 포함합니다. 폐기물 처리와 바닥 면 고르기가 필요하면 추가 비용을 안내합니다.</p>
+            </div>
+          </details>
+        </article>
+        <article data-reveal>
+          <h3>3D 도면으로 가구 배치와 동선을 확인합니다.</h3>
+          <p>사용하실 가전과 가구의 실제 치수를 설계에 반영합니다. 수납장 문을 끝까지 열 수 있는지, 식탁 뒤로 사람이 지날 수 있는지 착공 전에 확인합니다.</p>
+        </article>
+        <article data-reveal>
+          <h3>하자 보수 범위와 기간을 서면으로 드립니다.</h3>
+          <p>준공 때 고객님과 함께 문과 서랍의 작동 상태, 타일 줄눈과 도장 마감을 점검합니다. 공종별 보증 기간과 접수 방법은 보증서에 기재합니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="faq" class="bound block pair">
+    <div data-reveal><p class="label" lang="en">Questions</p><h2>자주 묻는 질문</h2></div>
+    <div class="questions">
+      <details name="faq"><summary>실내건축공사업 면허는 어떻게 확인하나요?</summary><p>계약 전 시공사에 건설업 등록증을 요청하세요. 건설산업지식정보시스템에서 상호와 등록 업종이 일치하는지 확인할 수 있습니다. 집의결은 가상 업체로 실제 면허를 보유한 시공사가 아닙니다.</p></details>
+      <details name="faq"><summary>첫 상담 전에 어떤 자료가 필요한가요?</summary><p>현장 도면과 현재 사진을 준비하시면 구체적인 상담이 가능합니다. 공사할 곳과 그대로 둘 곳, 입주 예정일과 예산을 미리 정해 두시면 좋습니다.</p></details>
+      <details name="faq"><summary>입주 몇 달 전에 상담을 예약하면 될까요?</summary><p>아파트 전체 공사는 설계와 관리사무소 협의 기간을 고려해 입주 3개월 전 상담을 권합니다. 부분 공사는 교체할 품목의 제작 기간을 먼저 확인합니다.</p></details>
+      <details name="faq"><summary>공사가 끝난 뒤 하자는 어떻게 접수하나요?</summary><p>보증서에 적힌 담당자에게 문제가 생긴 위치와 사진을 보내 주세요. 시공 내역과 보증 범위를 확인해 방문 일정을 안내합니다.</p></details>
+    </div>
+  </section>
+  <section id="consult">
+    <div class="bound block pair">
+      <div>
+        <p class="label" lang="en">Consultation</p>
+        <h2>공사 상담 예약</h2>
+        <p>현장 위치와 면적, 원하시는 공사 범위를 알려주시면<br>가능한 착공 일정부터 확인해 드립니다.</p>
+        <p>월요일부터 금요일까지 &nbsp; 10:00 – 18:00<br>02-0000-0000 &nbsp; (예시 번호)</p>
+      </div>
+      <form method="dialog" autocomplete="off">
+        <label>공간 유형<select required id="choice"><option value="">공간 선택</option><option value="home">주거 공간</option><option value="shop">상업 공간</option></select></label>
+        <label>공사 범위<select required><option value="">공사 범위 선택</option><option>전체 공사</option><option>부분 공사</option><option>아직 미정</option></select></label>
+        <label>현장 지역<input type="text" required maxlength="50" placeholder="예시) 서울시 성동구"></label>
+        <label>면적(㎡)<input type="number" inputmode="decimal" min="1" max="9999" step="any" placeholder="예시) 84" required></label>
+        <label>상담 희망일<input type="date" required></label>
+        <label>연락처<input type="tel" inputmode="tel" maxlength="13" pattern="0[0-9]{1,2}-?[0-9]{3,4}-?[0-9]{4}" required placeholder="02-0000-0000"></label>
+        <p>가상 업체의 상담 예약 체험입니다. 예시 정보만 입력해 주세요. 입력한 내용은 저장되거나 전송되지 않습니다.</p>
+        <button type="submit" disabled class="button">예약 신청 체험 <span aria-hidden="true">↗</span></button>
+        <output hidden>예약 체험을 마쳤습니다. 실제 상담 일정은 예약되지 않았습니다.</output>
+        <noscript>예약 체험은 자바스크립트를 켜야 사용할 수 있습니다.</noscript>
+      </form>
+    </div>
+  </section>
+</main>

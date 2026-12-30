@@ -40,15 +40,17 @@ for (const file of OFFLINE_PAGES) {
   const text = html.get(file) ?? "";
   const fail = (reason) => problems.add(file, reason);
   if (!text.includes(`<meta name="robots" content="${ROBOTS.offline}">`)) fail("명함·샘플은 noindex, follow여야 합니다.");
-  if ((file === CARD || file === FRANCHISE) && /검색최적화|네이버 플레이스|비즈프로필|마케팅/.test(text)) {
-    fail("명함과 가맹모집 샘플에 쓰지 않는 문구가 들어갔습니다.");
+  if (/검색최적화|네이버 플레이스|비즈프로필|마케팅/.test(text)) {
+    fail("명함과 업종 샘플에 쓰지 않는 문구가 들어갔습니다.");
   }
-  if (file === FRANCHISE) {
+  if (file !== CARD) {
     const phone = site.phone?.replace(/\D/g, "");
     if (/tel:/i.test(text) || (phone && text.replace(/[\s()-]/g, "").includes(phone))) {
-      fail("가맹모집 샘플에 실제 연락처나 전화 링크가 있습니다.");
+      fail("업종 샘플에 실제 연락처나 전화 링크가 있습니다.");
     }
-    if (!text.includes("가상 업체(파도낙지)") || !text.includes("가상 예시 데이터")) fail("가상 브랜드와 매출 예시 표시를 확인하세요.");
+    if (/<svg\b|[.]svg["']/i.test(text)) fail("업종 샘플에는 사진을 사용하세요.");
+    if (!text.includes("가상 업체") || !text.includes("02-0000-0000")) fail("가상 업체와 예시 번호를 확인하세요.");
+    if (file === FRANCHISE && (!text.includes("가상 업체(파도낙지)") || !text.includes("가상 예시 데이터"))) fail("가상 브랜드와 매출 예시 표시를 확인하세요.");
   }
   if (file === CARD) {
     for (const path of [...OFFLINE_PAGES].filter(page => page !== CARD)) {

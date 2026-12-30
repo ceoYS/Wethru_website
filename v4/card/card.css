@@ -15,7 +15,7 @@
 .mast {
   justify-content: space-between;
   border-bottom: 1px solid var(--line);
-  min-height: 88px;
+  min-height: 68px;
   font-size: 14px;
   font-weight: 500;
 }
@@ -25,7 +25,7 @@
 .mast a:hover { color: var(--accent); }
 main { margin-block: auto; }
 h1 {
-  margin-block: clamp(36px, 6.4vh, 88px) clamp(40px, 6vh, 68px);
+  margin-block: clamp(22px, 3.5vh, 46px);
   font-size: clamp(38px, 3.45vw, 50px);
   line-height: 1.27;
   text-align: center;
@@ -51,27 +51,24 @@ em svg { position: absolute; width: 100%; left: 0; bottom: -.11em; }
   display: grid;
   place-items: center;
   grid-column: 1 / -1;
-  aspect-ratio: 1.66;
+  height: clamp(114px, 15svh, 184px);
   overflow: hidden;
 }
 .food { --tone: #efab87; }
-.food .art { background: #231811; }
 .jewelry { --tone: #e1c48c; }
-.jewelry .art { background: linear-gradient(138deg, #f3e6cf, #fffaf1 48%, #e9d6b9); }
 .suit { --tone: #a3bedf; }
-.suit .art { background: linear-gradient(120deg, #bdcad8, #e4eaf1 65%, #bfcbdb); }
+.brick { --tone: #eea58e; }
+.tax { --tone: #93caf9; }
+.interior { --tone: #d6ccad; }
 .art img {
   position: absolute;
-  height: 86%;
-  width: auto;
-  max-width: none;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   transition: transform .35s;
 }
-.food .art img { width: 100%; height: 100%; object-fit: cover; }
-.jewelry img { height: 77%; }
-.suit img { height: 95%; bottom: 0; }
 .label {
-  padding: 21px 0 23px clamp(14px, 1.6vw, 24px);
+  padding: 14px 0 16px clamp(14px, 1.6vw, 24px);
   font-weight: 590;
   font-size: clamp(16px, 1.45vw, 20px);
   letter-spacing: -.03em;
@@ -79,25 +76,25 @@ em svg { position: absolute; width: 100%; left: 0; bottom: -.11em; }
 }
 .label small {
   display: block;
-  margin-bottom: 6px;
+  margin-bottom: 3px;
   text-transform: uppercase;
   font-size: 11px;
   letter-spacing: .145em;
   font-weight: 600;
   color: var(--tone);
 }
-.sample > svg {
-  width: 38px;
-  padding: 8px;
+.sample > .arrow {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  font-size: 20px;
   margin-inline: 6px clamp(12px, 1.5vw, 22px);
   border: 1px solid #ffffff36;
   border-radius: 50%;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  fill: none;
   transition: color .2s, background .2s;
 }
-.contact { gap: 12px; justify-content: center; margin-block: clamp(32px, 5vh, 60px) clamp(42px, 6vh, 80px); }
+.contact { gap: 12px; justify-content: center; margin-block: clamp(22px, 3.4vh, 52px); }
 .contact a {
   justify-content: center;
   gap: 10px;
@@ -122,31 +119,29 @@ em svg { position: absolute; width: 100%; left: 0; bottom: -.11em; }
 }
 @media (max-width: 920px) {
   .hub { max-width: 520px; }
-  .mast { min-height: 68px; font-size: 13px; }
+  .mast { min-height: 56px; font-size: 13px; }
   .identity { gap: 10px; font-size: 12px; }
   .identity img { width: 77px; }
-  h1 { font-size: clamp(24px, 7.45vw, 38px); margin-block: clamp(24px, 4.3svh, 46px); line-height: 1.34; }
+  h1 { font-size: clamp(23px, 6.6vw, 34px); margin-block: clamp(14px, 2.2svh, 24px); line-height: 1.34; }
   .wide { display: none; }
   .compact { display: initial; }
-  .samples { grid-template-columns: 1fr; gap: 12px; }
-  .sample { grid-template-columns: 30% 1fr auto; border-radius: 12px; min-height: clamp(92px, 12.6svh, 126px); }
+  .samples { grid-template-columns: minmax(0,1fr); gap: 8px; }
+  .sample { grid-template-columns: 26% minmax(0,1fr) auto; border-radius: 8px; min-height: clamp(60px, 8.2svh, 82px); }
   .art { grid-column: auto; aspect-ratio: auto; height: 100%; }
-  .art img { width: 96%; height: auto; }
-  .suit img { height: 90%; width: auto; }
-  .label { font-size: clamp(14px, 4.15vw, 19px); padding: 12px 0 12px clamp(10px, 4vw, 22px); }
+  .label { font-size: clamp(14px, 4.15vw, 19px); padding: 8px 0 8px clamp(10px, 4vw, 22px); }
   .label small { font-size: 10px; }
-  .sample > svg { width: 21px; padding: 0; margin-inline: 4px 14px; border: 0; }
-  .contact { margin: 24px auto 30px; gap: 10px; }
-  .contact a { min-width: 0; flex: 1; min-height: 50px; font-size: clamp(12px, 3.65vw, 16px); gap: 6px; }
+  .sample > .arrow { width: 21px; padding: 0; margin-inline: 4px 14px; border: 0; }
+  .contact { margin: 16px auto 18px; gap: 10px; }
+  .contact a { min-width: 0; flex: 1; min-height: 46px; font-size: clamp(12px, 3.65vw, 16px); gap: 6px; }
   .contact svg { width: 18px; }
-  .site-footer { padding: 18px 0 max(18px, env(safe-area-inset-bottom)); }
+  .site-footer { padding: 12px 0 max(12px, env(safe-area-inset-bottom)); }
   .business { font-size: clamp(10px, 2.95vw, 12px); }
   .business p { display: block; }
   .business p + p::before { content: none; }
 }
 @media (max-width: 359px) {
   .hub { --gutter: 12px; }
-  .sample > svg { margin-right: 8px; width: 17px; }
+  .sample > .arrow { margin-right: 8px; width: 17px; }
   .label { padding-left: 9px; }
   .contact { gap: 6px; }
 }

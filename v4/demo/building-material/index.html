@@ -1,0 +1,151 @@
+---
+title: 들녘건재 | 외장용 점토벽돌 규격과 납품 견적 샘플
+description: 가상 업체 들녘건재의 외장용 점토벽돌 납품 샘플입니다. 벽돌 규격별 소요량을 계산하고 시공 사진과 견적 요청 절차를 확인하세요.
+schema: WebPage
+crumb: 건축자재 샘플
+style: /demo/demo.css
+style: /demo/building-material/brick.css
+script: /demo/demo.js
+script: /demo/building-material/brick.js
+---
+<header class="mast" data-header>
+  <div class="container">
+    <a href="#top" class="mark"><span aria-hidden="true"></span>들녘건재</a>
+    <nav id="sections" aria-label="납품 안내">
+      <a href="#products">제품 규격</a>
+      <a href="#estimate">소요량 계산</a>
+      <a href="#gallery">시공 갤러리</a>
+      <a href="#faq">납품 안내</a>
+    </nav>
+    <a class="request" href="#consult">견적·전화 문의 <span aria-hidden="true">↗</span></a>
+    <button class="menu" type="button" hidden aria-label="메뉴" aria-expanded="false" aria-controls="sections"></button>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" id="top">
+    <div class="scene">
+      <img src="photos/facade.webp" srcset="photos/facade-small.webp 1000w, photos/facade.webp 2400w" sizes="100vw" width="2400" height="1600" data-parallax="4" fetchpriority="high" alt="적색 벽돌을 띄어 쌓은 건물 외벽">
+    </div>
+    <div class="container">
+      <p class="notice">예시 브랜드 · 건축자재 샘플</p>
+      <h1>외장용 점토벽돌<br>규격별 현장 납품</h1>
+      <p class="lead">조적 면적과 줄눈 간격을 입력하면<br>규격에 맞춰 필요한 벽돌 수량을 계산합니다.</p>
+      <a class="action" href="#estimate">벽돌 소요량 계산 <span aria-hidden="true">↓</span></a>
+      <div class="caption"><span>가상 업체 들녘건재 · 시공 예시</span>
+        <div class="slides" hidden>
+          <span id="slide-count" aria-live="polite">01 / 03</span>
+          <button type="button" aria-label="이전 시공 사진">←</button><button type="button" aria-label="다음 시공 사진">→</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block container" id="products">
+    <div class="section-title" data-reveal>
+      <h2>제품 규격</h2>
+      <p>외장용 점토벽돌 3종 · 가로 × 폭 × 높이</p>
+    </div>
+    <div class="samples" data-reveal>
+      <article>
+        <div data-zoom><img src="photos/gray.webp" alt="명암 차이가 있는 회색 벽돌 표면" width="760" height="570" loading="lazy"></div>
+        <h3>장형 290 <span>혼합 회색</span></h3>
+        <dl><div><dt>규격</dt><dd>290 × 90 × 48 mm</dd></div><div><dt>1㎡당 소요량</dt><dd>약 57.5장</dd></div></dl>
+        <a href="#estimate" data-product="290">290 수량 계산 <span aria-hidden="true">↓</span></a>
+      </article>
+      <article>
+        <div data-zoom><img src="photos/sand.webp" alt="밝은 황토색 벽돌 표면" width="760" height="507" loading="lazy"></div>
+        <h3>중형 230 <span>황토색</span></h3>
+        <dl><div><dt>규격</dt><dd>230 × 90 × 57 mm</dd></div><div><dt>1㎡당 소요량</dt><dd>약 62.2장</dd></div></dl>
+        <a href="#estimate" data-product="230">230 수량 계산 <span aria-hidden="true">↓</span></a>
+      </article>
+      <article>
+        <div data-zoom><img src="photos/red.webp" alt="적갈색 벽돌 표면" width="760" height="507" loading="lazy"></div>
+        <h3>기본형 190 <span>적갈색</span></h3>
+        <dl><div><dt>규격</dt><dd>190 × 90 × 57 mm</dd></div><div><dt>1㎡당 소요량</dt><dd>약 74.6장</dd></div></dl>
+        <a href="#estimate" data-product="190">190 수량 계산 <span aria-hidden="true">↓</span></a>
+      </article>
+    </div>
+    <p class="fine">예시 규격입니다. 수평·수직 줄눈 간격 10 mm, 길이쌓기 한 겹 기준이며 할증은 제외했습니다. 색상은 출고 전 실물 견본으로 확인하십시오.</p>
+  </section>
+
+  <section class="block measure" id="estimate">
+    <div class="container">
+      <div data-reveal>
+        <h2>벽돌 소요량 계산</h2>
+        <p>창호 등 개구부를 뺀 순시공 면적을 입력하십시오.</p>
+        <div class="fields" id="dimensions">
+          <label>제품 규격
+            <select id="size">
+              <option value="290" data-height="48">장형 290</option>
+              <option value="230" data-height="57">중형 230</option>
+              <option value="190" data-height="57">기본형 190</option>
+            </select>
+          </label>
+          <label>순시공 면적 (㎡)<input type="number" id="area" value="100" min="0.01" max="1000000" step="0.01" inputmode="decimal" required></label>
+          <label>줄눈 간격 (mm)
+            <select id="joint"><option>8</option><option selected>10</option><option>12</option><option>15</option></select>
+          </label>
+          <label>할증률 (%)
+            <select id="waste"><option>0</option><option selected>5</option><option>7</option><option>10</option></select>
+          </label>
+        </div>
+      </div>
+      <div class="result" data-reveal>
+        <h3>예상 발주 수량</h3>
+        <p id="total" aria-live="polite">6,035장</p>
+        <dl>
+          <div><dt>1㎡당 벽돌 수</dt><dd id="per-meter">약 57.5장</dd></div>
+          <div><dt>할증 전 소요량</dt><dd id="net">5,748장</dd></div>
+        </dl>
+        <a href="#consult" class="action" id="copy-count">계산한 수량으로 견적 문의 <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+    <div class="container fine">길이쌓기 한 겹 기준으로 벽돌 가로와 높이에 각각 줄눈 간격을 더해 계산합니다. 소요량과 발주 수량은 각각 최종 계산 후 한 장 단위로 올립니다. 현장 절단량과 쌓기 방식에 따라 실제 발주량은 달라집니다.</div>
+  </section>
+
+  <section class="block container" id="gallery">
+    <div class="section-title" data-reveal><h2>시공 갤러리</h2><p>사진을 선택하면 크게 볼 수 있습니다.</p></div>
+    <div class="projects" data-reveal>
+      <button type="button"><span data-zoom><img src="photos/curve.webp" alt="곡면으로 쌓은 점토벽돌 기둥" loading="lazy"></span>곡면 기둥 조적</button>
+      <button type="button"><span data-zoom><img src="photos/home.webp" alt="황토색 벽돌을 쌓은 단독주택 입면" loading="lazy"></span>단독주택 외벽</button>
+      <button type="button"><span data-zoom><img src="photos/window.webp" alt="갈색 벽돌 벽과 창틀이 맞닿은 건물 모서리" loading="lazy"></span>창호 주변 마감</button>
+      <button type="button"><span data-zoom><img src="photos/street.webp" alt="나무 그늘이 비친 적색 벽돌 건물" loading="lazy"></span>상업시설 외벽</button>
+    </div>
+    <p class="fine">시공 방법과 마감을 설명하기 위한 참고 사진입니다.</p>
+    <dialog aria-labelledby="photo-name">
+      <div class="lightbox-title"><h3 id="photo-name"></h3><button type="button" aria-label="사진 닫기">닫기 ×</button></div>
+      <div id="preview"></div>
+    </dialog>
+  </section>
+
+  <section class="container split block" id="faq">
+    <h2 data-reveal>납품 안내</h2>
+    <div data-reveal>
+      <details name="faq"><summary>견적 요청 시 어떤 자료가 필요합니까?</summary><div>제품 규격과 색상, 수량, 납품 지역, 희망 반입일을 알려주십시오. 도면으로 물량을 검토할 때는 외벽 전개도와 개구부 치수가 필요합니다.</div></details>
+      <details name="faq"><summary>벽돌 색상은 출고 시마다 같습니까?</summary><div>점토벽돌은 소성 온도와 원료에 따라 색상 차이가 발생합니다. 착공 전 출고분의 견본을 확인하고, 같은 면에 쓸 물량은 한 번에 확보하는 것을 권장합니다.</div></details>
+      <details name="faq"><summary>운임과 하차 비용도 견적에 포함됩니까?</summary><div>자재비와 운임, 하차 비용을 구분해 안내합니다. 현장 진입로 폭과 차량 중량 제한, 지게차 배치 여부를 확인해 주십시오.</div></details>
+      <details name="faq"><summary>공정별로 나누어 납품받을 수 있습니까?</summary><div>가능합니다. 현장 적치 공간과 공정별 필요 수량을 알려주시면 재고 및 배차 일정을 확인해 차수별 출고 계획을 안내합니다.</div></details>
+    </div>
+  </section>
+
+  <section class="block" id="consult">
+    <div class="container split">
+      <div data-reveal>
+        <h2>납품 견적 문의</h2>
+        <p>전화 문의 <strong>예시 02-0000-0000</strong></p>
+        <p class="fine">가상 업체의 견적 요청 체험입니다.<br>입력 내용은 저장하거나 전송하지 않습니다.</p>
+      </div>
+      <form method="dialog" autocomplete="off" data-reveal>
+        <div class="fields">
+          <label>제품 규격<select id="choice"><option value="290">장형 290</option><option value="230">중형 230</option><option value="190">기본형 190</option><option value="other">규격 상담</option></select></label>
+          <label>예상 수량 (장)<input type="number" id="quantity" min="1" step="1" placeholder="수량 미정 시 공란" inputmode="numeric"></label>
+          <label>납품 지역<input type="text" placeholder="예시 경기 화성시" maxlength="40" required></label>
+          <label>희망 반입일<input type="date" required></label>
+        </div>
+        <label>현장 조건 (선택)<textarea rows="3" maxlength="300" placeholder="차량 진입 제한, 지게차 유무, 분할 납품 일정 등"></textarea></label>
+        <button type="submit" class="action" disabled>견적 요청 체험 <span aria-hidden="true">↗</span></button>
+        <output hidden>견적 요청 체험을 마쳤습니다. 실제 문의는 접수되지 않았습니다.</output>
+      </form>
+    </div>
+  </section>
+</main>

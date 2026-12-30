@@ -12,10 +12,11 @@
 `npm run build`와 `npm run check`도 각각 같은 빌드와 검사를 실행합니다.
 `npm test`는 두 단계를 차례로 실행합니다. 추가 패키지는 필요 없습니다.
 
-명함 전용 `/card/`와 `/demo/franchise/`, `/demo/jewelry/`, `/demo/tailor/`는 두 빌드 모두
+명함 전용 `/card/`와 `/demo/` 아래의 franchise, building-material, tax, interior, jewelry, tailor는 두 빌드 모두
 `noindex, follow`이며 사이트맵에 넣지 않습니다. 샘플 폼은 브라우저에서만 동작합니다.
 
-네 페이지는 로컬 Pretendard에서 쓰는 글자만 추린 `WeThruQR.woff2`를 공유합니다.
+명함과 신규·개편된 다섯 업종은 Pretendard에서 필요한 글자만 추린 `Industry.woff2`를 공유합니다.
+파도낙지의 `WeThruQR.woff2`는 분리해 두었으며 파도낙지를 수정할 때만 스크립트에 `--franchise`를 붙입니다.
 문구를 바꾼 뒤에는 필요에 따라 `npm run build` → `python3 tools/subset-offline-font.py` → `npm test`로
 글꼴을 갱신합니다. 글꼴을 다시 만들 때만 Python의 fontTools와 Brotli가 필요합니다.
 원본 라이선스는 `fonts/OFL-Pretendard.txt`와 새 글꼴 메타데이터에 들어 있습니다.

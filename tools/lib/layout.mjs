@@ -89,6 +89,8 @@ ${["assets/v4.js"].map(link).concat(meta.script).map((src) => `<script src="${sr
 function head({ file, meta, jsonLd }, live, link) {
   const isPage = file !== NOT_FOUND;
   const offline = OFFLINE_PAGES.has(file);
+  const industry = offline && file !== FRANCHISE;
+  const font = industry ? "Industry" : offline ? "WeThruQR" : "PretendardVariable";
   const robots = offline ? ROBOTS.offline : ROBOTS[live ? "live" : "preview"];
   const isHome = file === "index.html";
   const english = isEnglish(file);
@@ -101,7 +103,7 @@ function head({ file, meta, jsonLd }, live, link) {
     '<meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1">',
     `<meta name="robots" content="${isPage ? robots : "noindex"}">`,
-    file === FRANCHISE && '<meta name="format-detection" content="telephone=no">',
+    offline && '<meta name="format-detection" content="telephone=no">',
     isHome && `<meta name="business-profile-verification" content="${site.businessProfileVerification}">`,
     `<title>${title}</title>`,
     ...Object.entries(alternates(file)).map(([lang, href]) =>
@@ -123,8 +125,8 @@ function head({ file, meta, jsonLd }, live, link) {
     `<link rel="icon" type="image/png" sizes="32x32" href="${link("assets/brand/favicon-32.png")}">
 <link rel="icon" type="image/png" sizes="64x64" href="${link("assets/brand/favicon-64.png")}">
 <link rel="apple-touch-icon" href="${link("assets/brand/apple-touch-icon.png")}">
-<link rel="preload" href="${link(offline ? "assets/fonts/WeThruQR.woff2" : "assets/fonts/PretendardVariable.woff2")}" as="font" type="font/woff2" crossorigin>`,
-    ...[offline ? "assets/offline.css" : "assets/v4.css", ...(english ? ["en/en.css"] : [])].map(link).concat(meta.style).map((href) => `<link rel="stylesheet" href="${href}">`),
+<link rel="preload" href="${link(`assets/fonts/${font}.woff2`)}" as="font" type="font/woff2" crossorigin>`,
+    ...[offline ? "assets/offline.css" : "assets/v4.css", ...(industry ? ["assets/industry.css"] : []), ...(english ? ["en/en.css"] : [])].map(link).concat(meta.style).map((href) => `<link rel="stylesheet" href="${href}">`),
     ...(isGuide(file) ? [
       `<meta property="article:published_time" content="${meta.date}">`,
       `<meta property="article:modified_time" content="${meta.updated || meta.date}">`,
@@ -319,7 +321,6 @@ function chatButton() {
 }
 
 function offlineFooter(demo, file) {
-  const price = site.offers.find(({ name }) => name === "전환형").price;
   const info = `<div class="business" lang="ko">
     <p>${BRAND} · 대표 ${site.owner} · <a href="mailto:${site.email}">${site.email}</a></p>
     <p>사업자등록번호 ${escapeHtml(config.bizNo)} · ${escapeHtml(config.taxType)} · 개업일 ${config.openingDate}</p>
@@ -328,11 +329,7 @@ function offlineFooter(demo, file) {
   if (!demo) return `<footer class="site-footer">${info}</footer>`;
   const inquiry = file === FRANCHISE
     ? '<a class="inquiry" href="/card/">위쓰루 제작 문의 <span aria-hidden="true">↗</span></a>'
-    : `<a class="inquiry" href="/card/">
-    <span data-en="Conversion site · KRW ${price.toLocaleString("en-US")}">이 구조로 제작 시 전환형 ${price / 10000}만 원</span>
-    <span aria-hidden="true"> · </span><strong data-en="Ask about your brand">내 브랜드 샘플 문의</strong>
-    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16 16 4M4 4h12v12"/></svg>
-  </a>`;
+    : '<a class="inquiry" href="/card/"><span data-en="Website inquiries · WeThru">위쓰루 제작 문의</span> <span aria-hidden="true">↗</span></a>';
   return `<footer class="site-footer">
   <details>
     <summary data-en="WeThru business details">위쓰루 사업자 정보</summary>
