@@ -7,6 +7,7 @@ export const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 export const SRC = join(ROOT, "v4");
 export const DIST = join(ROOT, "dist");
 export const CONFIG_FILE = "tools/site.config.json";
+export const SCHEDULE_ADMIN = "admin/schedule/index.html";
 export const NOT_FOUND = "404.html";
 
 export const config = JSON.parse(readFileSync(join(ROOT, CONFIG_FILE), "utf8"));

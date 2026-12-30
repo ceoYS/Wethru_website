@@ -2,7 +2,7 @@
 //   node tools/check-site.mjs
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { BASIC, BASIC_OFFER, CARD, DIST, ENGLISH, FRANCHISE, GLOBAL_SEO, GLOBAL_WEB, HOSTING, NOT_FOUND, OFFLINE_PAGES, REVIEW, Problems, ROBOTS, SITE, config, escapeHtml, listFiles, pageUrl, site } from "./lib/site.mjs";
+import { BASIC, BASIC_OFFER, CARD, DIST, ENGLISH, FRANCHISE, GLOBAL_SEO, GLOBAL_WEB, HOSTING, NOT_FOUND, OFFLINE_PAGES, REVIEW, Problems, ROBOTS, SCHEDULE_ADMIN, SITE, config, escapeHtml, listFiles, pageUrl, site } from "./lib/site.mjs";
 import { INSIGHTS, alternates, isEnglish, isGuide } from "./lib/english.mjs";
 import { plainText, readFaq } from "./lib/source.mjs";
 
@@ -33,7 +33,8 @@ const files = listFiles(DIST);
 const texts = new Map(files.filter((file) => /\.(html|css|js|txt|xml|svg)$/.test(file)).map((file) => [file, readFileSync(join(DIST, file), "utf8")]));
 const html = new Map([...texts].filter(([file]) => file.endsWith(".html")));
 const pages = [...html].filter(([file, text]) => file !== NOT_FOUND && !text.includes('http-equiv="refresh"'));
-const publicPages = pages.filter(([file]) => !OFFLINE_PAGES.has(file));
+const customerPages = pages.filter(([file]) => file !== SCHEDULE_ADMIN);
+const publicPages = customerPages.filter(([file]) => !OFFLINE_PAGES.has(file));
 const count = { schemas: 0, links: 0 };
 
 checkFiles();
@@ -72,6 +73,7 @@ for (const file of OFFLINE_PAGES) {
 }
 for (const [file, text] of pages) checkPage(file, text);
 const { robots, tracked } = checkBuildKind();
+checkSchedule(robots === ROBOTS.live);
 checkLinks();
 const { locs, posts } = checkSitemap();
 
@@ -113,7 +115,7 @@ function checkBusinessInfo() {
   for (const term of [config.openingDate, config.address, config.taxType, pageUrl(ENGLISH)]) {
     if (term && !llms.includes(term)) problems.add("llms.txt", `사업자 정보 또는 영문 주소 누락: ${term}`);
   }
-  for (const [file, text] of [...pages, [NOT_FOUND, html.get(NOT_FOUND) ?? ""]]) {
+  for (const [file, text] of [...customerPages, [NOT_FOUND, html.get(NOT_FOUND) ?? ""]]) {
     const footer = text.split('<footer class="site-footer">')[1] ?? "";
     for (const term of [config.bizNo, config.taxType, config.openingDate, config.address, site.email]) {
       if (term && !footer.includes(escapeHtml(term))) problems.add(file, `푸터 사업자 정보 누락: ${term}`);
@@ -258,13 +260,48 @@ function checkBuildKind() {
     for (const [name, token] of [["google", config.googleSiteVerification], ["naver", config.naverSiteVerification]]) {
       if (token && !home.includes(`name="${name}-site-verification" content="${token}"`)) problems.add("index.html", `${name} 소유 확인 태그가 다릅니다.`);
     }
-    if (config.gaMeasurementId && !pages.every(([, text]) => text.includes(`gtag/js?id=${config.gaMeasurementId}`))) {
+    if (config.gaMeasurementId && !customerPages.every(([, text]) => text.includes(`gtag/js?id=${config.gaMeasurementId}`))) {
       problems.add("GA4", "설정된 측정 ID를 가진 태그가 누락된 페이지가 있습니다.");
     }
   }
-  if (tracked && tracked !== pages.length) problems.add("GA4", `${pages.length}쪽 중 ${tracked}쪽에만 있습니다.`);
+  if (tracked && tracked !== customerPages.length) problems.add("GA4", `${customerPages.length}쪽 중 ${tracked}쪽에만 있습니다.`);
   if (html.get("privacy.html")?.includes("Google Analytics") !== tracked > 0) problems.add("privacy.html", "방문 분석 안내가 실제 GA4 사용 여부와 다릅니다.");
   return { robots, tracked };
+}
+
+function checkSchedule(live) {
+  const origin = live && config.formEndpoint ? new URL(config.formEndpoint).origin : "";
+  const admin = html.get(SCHEDULE_ADMIN) ?? "";
+  const home = html.get("index.html") ?? "";
+  const notice = html.get("privacy.html") ?? "";
+  for (const file of ["index.html", "schedule/index.html"]) {
+    const text = html.get(file) ?? "";
+    for (const marker of [`data-schedule="${origin}"`, "assets/schedule.css", "assets/schedule.js",
+      "원하시는 날짜·시간을 골라 남겨 주시면 확인 후 메일/카톡으로 확정 안내드립니다."]) {
+      if (!text.includes(marker)) problems.add(file, `상담 일정 누락: ${marker}`);
+    }
+  }
+  if (!home.includes('type="hidden" name="preferredSlot"') || !home.includes('href="schedule/"') ||
+      !home.includes("상담 희망 일시는 선택") || !notice.includes("상담 희망 일시") || !notice.includes("상담 일정을 조율")) {
+    problems.add("index.html", "희망 일시 선택과 개인정보 처리 안내를 확인하세요.");
+  }
+  if (!html.get("schedule/index.html")?.includes('href="../#diag-form"')) problems.add("schedule/index.html", "일정 없이 신청할 수 있는 경로가 없습니다.");
+  for (const marker of [`data-endpoint="${origin}"`, `name="robots" content="${ROBOTS.preview}"`,
+    'name="referrer" content="no-referrer"', 'http-equiv="Content-Security-Policy"', "form-action 'none'",
+    "assets/schedule-admin.js", "assets/schedule-admin.css"]) {
+    if (!admin.includes(marker)) problems.add(SCHEDULE_ADMIN, `일정 관리 보호 설정 또는 파일 누락: ${marker}`);
+  }
+  if (/gtag|googletagmanager|assets\/v4\.js|kakao-float|site-verification/.test(admin)) {
+    problems.add(SCHEDULE_ADMIN, "관리 화면에 공용 추적 태그나 고객용 스크립트가 있습니다.");
+  }
+  for (const [file, text] of [...customerPages, ["llms.txt", texts.get("llms.txt") ?? ""]]) {
+    if (text.includes("/admin/schedule/")) problems.add(file, "관리 화면은 공개 목록에 노출하지 마세요.");
+  }
+  for (const file of ["index.html", "schedule/index.html", SCHEDULE_ADMIN]) {
+    if (!live && config.formEndpoint && html.get(file)?.includes(new URL(config.formEndpoint).origin)) {
+      problems.add(file, "미리보기 일정에 운영 주소가 들어갔습니다.");
+    }
+  }
 }
 
 function checkLinks() {

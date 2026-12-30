@@ -12,12 +12,22 @@
   // 신청자에게 가는 접수 확인 메일은 그래서 Resend로 보냅니다(src/auto-reply.js).
   "send_email": [{ "name": "EMAIL" }],
 
+  // 공개할 상담 시간만 담습니다. 운영 연결 전 docs/schedule-setup-kr.md에 따라 database_id를 확인합니다.
+  "d1_databases": [
+    { "binding": "SCHEDULE_DB", "database_name": "wethru-schedule", "migrations_dir": "migrations" }
+  ],
+
   // 같은 곳에서 1분에 5번 넘게 보내면 잠시 막습니다.
   "ratelimits": [
     {
       "name": "RATE_LIMITER",
       "namespace_id": "1001",
       "simple": { "limit": 5, "period": 60 }
+    },
+    {
+      "name": "SCHEDULE_LIMITER",
+      "namespace_id": "1002",
+      "simple": { "limit": 60, "period": 60 }
     }
   ],
 
@@ -26,6 +36,8 @@
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ReplyGuard"] }],
 
   "vars": {
+    // 관리 화면은 명시한 주소만 허용합니다. SCHEDULE_ADMIN_TOKEN은 별도 Secret입니다.
+    "SCHEDULE_ADMIN_ORIGINS": "https://wethru.com,https://www.wethru.com",
     // 보내는 주소. wethru.com 주소여야 합니다.
     "MAIL_FROM": "diagnosis@wethru.com",
     // 신청자가 접수 확인 메일에 답장하면 받을 주소.
