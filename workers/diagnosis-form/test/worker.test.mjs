@@ -214,6 +214,97 @@ test("휴대폰 번호와 카카오톡 ID 형식을 확인하고 잘못된 연�
   }
 });
 
+const EMAIL_ONLY = {
+  org: VALID.org, concern: VALID.concern, consent: true, blank: "",
+  contactMethod: "email", email: "owner+sample@example.org",
+};
+const KAKAO_ONLY = {
+  org: VALID.org, concern: VALID.concern, consent: true, blank: "",
+  contactMethod: "kakao", contact: "my_shop",
+};
+
+test("이메일만으로 신청하면 운영자 알림과 신청자 접수 확인을 구분한다", async () => {
+  for (const contactMethod of ["email", undefined]) {
+    const env = makeEnv();
+    const { response } = await send(env, { ...EMAIL_ONLY, contactMethod });
+    assert.deepEqual(await response.json(), { ok: true });
+    assert.equal(env.sent.length, 1);
+    assert.equal(env.sent[0].to, env.MAIL_TO);
+    assert.equal(env.sent[0].replyTo, undefined);
+    assert.ok(!env.sent[0].subject.includes(EMAIL_ONLY.email));
+    assert.match(env.sent[0].text, /진단서 전달: 이메일\n/);
+    assert.ok(env.sent[0].text.includes("이메일: " + EMAIL_ONLY.email));
+    assert.match(env.sent[0].text, /안내 메일 발송: 불가/);
+    assert.equal(env.replies.length, 1);
+    assert.deepEqual(env.replies[0].body.to, [EMAIL_ONLY.email]);
+    assert.equal(env.replies[0].body.reply_to, env.REPLY_TO);
+    assert.ok(!env.replies[0].body.text.includes(VALID.concern));
+  }
+});
+
+test("카카오톡 ID만으로 신청하면 운영자에게만 알린다", async () => {
+  const env = makeEnv();
+  const { response } = await send(env, KAKAO_ONLY);
+  assert.deepEqual(await response.json(), { ok: true });
+  assert.equal(env.sent.length, 1);
+  assert.equal(env.sent[0].to, env.MAIL_TO);
+  assert.match(env.sent[0].text, /진단서 전달: 카카오톡 ID my_shop\n/);
+  assert.ok(!env.sent[0].subject.includes(KAKAO_ONLY.contact));
+  assert.equal(env.replies.length, 0);
+  assert.equal(env.guards.size, 0);
+});
+
+test("선택한 수단과 다른 연락처, 잘못된 주소, 두 수단의 동시 제출을 거절한다", async () => {
+  const env = makeEnv();
+  for (const [body, field] of [
+    [{ ...EMAIL_ONLY, email: "" }, "email"],
+    [{ ...EMAIL_ONLY, email: KAKAO_ONLY.contact }, "email"],
+    [{ ...EMAIL_ONLY, email: "user@host" }, "email"],
+    [{ ...EMAIL_ONLY, email: "a@b.com\r\nBcc: guest@host.com" }, "email"],
+    [{ ...EMAIL_ONLY, contact: KAKAO_ONLY.contact }, "contact"],
+    [{ ...KAKAO_ONLY, contact: " " }, "contact"],
+    [{ ...KAKAO_ONLY, contact: VALID.contact }, "contact"],
+    [{ ...KAKAO_ONLY, contact: EMAIL_ONLY.email }, "contact"],
+    [{ ...KAKAO_ONLY, contact: "1234" }, "contact"],
+    [{ ...KAKAO_ONLY, contact: "abc" }, "contact"],
+    [{ ...KAKAO_ONLY, contact: "a".repeat(21) }, "contact"],
+    [{ ...KAKAO_ONLY, email: EMAIL_ONLY.email }, "email"],
+    [{ ...KAKAO_ONLY, promotion: true }, "email"],
+    [{ ...KAKAO_ONLY, marketing: true }, "email"],
+    [{ ...EMAIL_ONLY, contactMethod: "phone" }, "contactMethod"],
+    [{ ...EMAIL_ONLY, contactMethod: null }, "contactMethod"],
+  ]) {
+    const { response } = await send(env, body);
+    assert.equal(response.status, 400);
+    assert.equal((await response.json()).field, field);
+  }
+  assert.equal(env.sent.length + env.replies.length, 0);
+});
+
+test("두 수단 모두 필수 동의와 스팸 방지 검사를 통과해야 한다", async () => {
+  const env = makeEnv();
+  for (const body of [EMAIL_ONLY, KAKAO_ONLY]) {
+    for (const patch of [{ consent: false }, { consent: "true" }, { blank: "filled" }]) {
+      const { response } = await send(env, { ...body, ...patch });
+      assert.equal(response.status, 400);
+      assert.equal((await response.json()).field, Object.keys(patch)[0]);
+    }
+  }
+  assert.equal(env.sent.length + env.replies.length, 0);
+});
+
+test("이메일 단독 신청도 두 선택 동의를 각각 기록하고 모두 동의할 때만 소식 안내를 허용한다", async () => {
+  for (const promotion of [true, false]) {
+    for (const marketing of [true, false]) {
+      const env = makeEnv();
+      const { response } = await send(env, { ...EMAIL_ONLY, promotion, marketing });
+      assert.deepEqual(await response.json(), marketing ? { ok: true, marketing: true } : { ok: true });
+      assert.ok(env.sent[0].text.includes("안내 메일 발송: " + (promotion && marketing ? "가능" : "불가")));
+      assert.equal(env.replies.length, 1);
+    }
+  }
+});
+
 test("줄바꿈을 넣어도 메일 제목과 본문 줄이 깨지지 않는다", async () => {
   const env = makeEnv();
   const response = await worker.fetch(
@@ -446,8 +537,8 @@ test("신청자에게 접수 확인 메일을 한 통 보낸다", async () => {
   assert.equal(body.subject, "[위쓰루] 무료 진단 1장 접수 확인 (○○인테리어)");
   assert.deepEqual(body.text.split("\n").filter(Boolean), [
     "○○인테리어 무료 진단 신청을 받았습니다.",
-    "영업일 기준 24시간 안에 ceo@wethru.com에서 진단 결과를 보내 드립니다. 이번 주 세 자리가 모두 찼다면 받으실 날짜를 먼저 알려 드립니다.",
-    "영업 전화는 드리지 않습니다. 신청 내용 수정이 필요하면 이 메일에 바로 답장해 주세요.",
+    "영업일 기준 24시간 안에 ceo@wethru.com에서 진단서를 보내 드립니다.",
+    "신청 내용을 바꾸려면 이 메일에 답장해 주세요.",
     "보내는 곳: 위쓰루 / ceo@wethru.com",
   ]);
   assert.equal(body.html, undefined);

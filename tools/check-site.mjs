@@ -12,7 +12,9 @@ const privateName = /\ub178\ucee4\uc2a4|\x6b\x6e\x6f\x63\x6b\x65\x72\x73/i;
 const BANNED = [
   ...["interior.wethru.com", "plan.wethru.com", "profile.wethru.com", "pages.dev", "nitual", "나이츄얼"],
   ...["간이과세", "content-map", "클로드", "Claude"],
-  "준비 작업", // 상품 이름은 "기초 공사"로 통일
+  "준비 작업", "기초 공사", "첫 달 준비비", "운영 준비비", "둘째 달부터 월 59만 원",
+  "마케팅", "검색최적화", "비즈프로필", "네이버 플레이스", "정적 HTML", "영업 전화 없이",
+  "주 3곳", "한 주에 3곳", "피팅 일정을 둡니다", "연락처를 맞추고", "발행", "무약정", "원본은",
   "workers/diagnosis-form", "업종만 남겨", "월 유지비 0원", "eiec.kdi.re.kr/policy/materialView.do?num=291459",
   "VAT", // 화면 표기는 "부가세"로 통일
 ];
@@ -52,7 +54,7 @@ for (const file of OFFLINE_PAGES) {
     if (!text.includes("가상 업체") || !text.includes("02-0000-0000")) fail("가상 업체와 예시 번호를 확인하세요.");
     if (file === FRANCHISE) {
       if (!text.includes("가상 업체(파도낙지)") || !text.includes("상권별 운영 준비")) fail("가상 업체 표시와 상권별 운영 안내를 확인하세요.");
-      if (/안정적인 매출|안정적으로 매출|4,280|3,840|4,060/.test(text)) fail("가맹 샘플에 매출 보장 표현이나 가상 월매출 금액이 있습니다.");
+      if (/매출|수익률|4,280|3,840|4,060/.test(text)) fail("가맹 샘플에 매출 보장 표현이나 가상 월매출 금액이 있습니다.");
     }
   }
   if (file === CARD) {
@@ -119,6 +121,38 @@ function checkBusinessInfo() {
   }
 }
 
+function checkPlans(text, fail) {
+  const choices = [...text.matchAll(/<input\b[^>]*name="(?:build|monthly|setup)"[^>]*>/g)].map(match => match[0]);
+  const groups = { basic: "build", conversion: "build", none: "monthly", monthly: "monthly", reels: "monthly" };
+  if (choices.length !== 5 || site.offers.length !== 5) fail("제작 2종과 선택 관리 3종을 확인하세요.");
+  for (const [id, group] of Object.entries(groups)) {
+    const offer = site.offers.find(item => item.id === id);
+    const items = choices.filter(input => input.includes(`value="${id}"`));
+    if (!offer || items.length !== 1 || !items[0].includes(`name="${group}"`) || !items[0].includes('type="radio"')
+        || !items[0].includes(`data-price="${offer.price}"`) || items[0].includes(" checked") !== ["basic", "none"].includes(id)) {
+      fail(`선택 항목의 종류·금액·기본값이 설정과 다릅니다: ${id}`);
+    }
+  }
+}
+
+function checkHome(text, fail) {
+  const sections = [...text.matchAll(/<section\b[^>]*id="([^"]+)"/g)].map(match => match[1]);
+  if (sections.join() !== "top,search,work,before-after,service,process,pricing,report,faq,diagnosis") fail("홈 10개 섹션 순서를 확인하세요.");
+  const industries = ["jewelry", "franchise", "tailor", "building-material"];
+  const demos = [...text.matchAll(/data-href="demo\/([^/]+)\/"/g)].map(match => match[1]);
+  if (demos.join() !== industries.join()) fail("첫 화면 시안 4종의 순서가 다릅니다.");
+  for (const id of industries) {
+    if (!text.includes(`aria-controls="example-${id}"`) || !text.includes(`id="example-${id}"`)) fail(`업종별 전후 비교가 없습니다: ${id}`);
+  }
+  for (const term of ["wethru-wordmark-white.png", "가상 답변 예시", "이끼아카이브", "https://ikkiarchive.com/#contact",
+    'class="ui-stack"', 'class="ui-ch"', 'class="ui-table"', 'id="plan-first"', 'id="plan-next"', "답변 30개",
+    'name="contactMethod" value="email"', 'name="contactMethod" value="kakao"', 'name="consent"', 'name="promotion"',
+    'name="marketing"', config.keepPeriod, "비용 0원 · 메일이나 카톡으로 결과만 보내 드립니다."]) {
+    if (!text.includes(term)) fail(`홈 화면 필수 내용 누락: ${term}`);
+  }
+  if ((text.match(/측정 후 표시/g) ?? []).length < 2) fail("AI 언급·링크 결과를 측정 전에는 구분해 표시하세요.");
+}
+
 function checkPage(file, text) {
   const fail = (message) => problems.add(file, message);
   const attr = (pattern) => text.match(pattern)?.[1];
@@ -142,13 +176,13 @@ function checkPage(file, text) {
   if (headings !== 1) fail(`h1이 ${headings}개입니다.`);
   if (file === "index.html" && !text.includes('<meta name="business-profile-verification"')) fail("business-profile-verification 태그가 없습니다.");
   if (file === "index.html" || (file === ENGLISH && config.formEndpoint)) {
-    const endpoint = `data-endpoint="${escapeHtml(config.formEndpoint)}"`;
-    if (text.split(endpoint).length !== 2) fail("문의 폼의 data-endpoint와 설정(formEndpoint)을 확인하세요.");
+    const preview = file === "index.html" && text.includes(`<meta name="robots" content="${ROBOTS.preview}">`);
+    const endpoint = preview ? "" : escapeHtml(config.formEndpoint);
+    if (text.split(`data-endpoint="${endpoint}"`).length !== 2) fail("문의 폼 전송 주소가 현재 빌드 설정과 다릅니다.");
+    if (preview && config.formEndpoint && text.includes(config.formEndpoint)) fail("미리보기에 실제 진단 접수 주소가 노출되었습니다.");
   }
-  if (file === "estimate/index.html") {
-    const options = { 기본형: ["basic", "daangn"], 전환형: ["conversion"], "월간 운영": ["monthly"] };
-    for (const { name, price } of site.offers) if (!options[name]?.every((value) => text.includes(`value="${value}" data-price="${price}"`))) fail(`${name} 금액이 설정(offers)의 ${price}원과 다릅니다.`);
-  }
+  if (file === "index.html") checkHome(text, fail);
+  if (file === "estimate/index.html" || file === "index.html") checkPlans(text, fail);
 
   const blocks = [...text.matchAll(LD_JSON)];
   if (!blocks.length) fail("JSON-LD가 없습니다.");
@@ -182,6 +216,10 @@ function checkPage(file, text) {
             fail("화면의 FAQ와 FAQPage 문답을 확인하세요.");
           }
         } else {
+          for (const { name, price } of site.offers) {
+            const offer = service?.offers?.find(item => item.name === name);
+            if (!offer || Number(offer.price) !== price || offer.priceCurrency !== "KRW") fail(`구조화된 상품 정보의 금액을 확인하세요: ${name}`);
+          }
           const basic = service?.offers?.find(item => item.name === BASIC.name);
           if (Number(basic?.price) !== BASIC.price || !basic?.description?.includes(BASIC_OFFER)) fail("Offer 기본형 금액·조건이 다릅니다.");
         }
@@ -215,6 +253,15 @@ function checkBuildKind() {
     for (const [file, text] of html) if (/googletagmanager|(?:google|naver)-site-verification/.test(text)) problems.add(file, "미리보기에 분석·소유확인 태그가 들어갔습니다.");
   }
   const tracked = pages.filter(([, text]) => text.includes("googletagmanager.com/gtag/js")).length;
+  if (kinds.has(ROBOTS.live)) {
+    const home = html.get("index.html") ?? "";
+    for (const [name, token] of [["google", config.googleSiteVerification], ["naver", config.naverSiteVerification]]) {
+      if (token && !home.includes(`name="${name}-site-verification" content="${token}"`)) problems.add("index.html", `${name} 소유 확인 태그가 다릅니다.`);
+    }
+    if (config.gaMeasurementId && !pages.every(([, text]) => text.includes(`gtag/js?id=${config.gaMeasurementId}`))) {
+      problems.add("GA4", "설정된 측정 ID를 가진 태그가 누락된 페이지가 있습니다.");
+    }
+  }
   if (tracked && tracked !== pages.length) problems.add("GA4", `${pages.length}쪽 중 ${tracked}쪽에만 있습니다.`);
   if (html.get("privacy.html")?.includes("Google Analytics") !== tracked > 0) problems.add("privacy.html", "방문 분석 안내가 실제 GA4 사용 여부와 다릅니다.");
   return { robots, tracked };

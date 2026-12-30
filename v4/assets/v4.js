@@ -13,7 +13,7 @@
   var form = document.querySelector("#diag-form");
   var chat = document.querySelector(".kakao-float");
   if (chat) {
-    var clearAreas = Array.from(document.querySelectorAll("main .btn, main [data-avoid-chat], .industry-stage, .pricing-grid, .estimate, .site-footer"));
+    var clearAreas = Array.from(document.querySelectorAll("main .btn, main [data-avoid-chat], .industry-stage, .home-plans, .estimate, .site-footer"));
     var chatQueued = false;
     var placeChat = function () {
       chatQueued = false;
@@ -87,86 +87,6 @@
     });
   }
 
-  document.querySelectorAll(".motion-toggle").forEach(function (button) {
-    var strip = document.getElementById(button.getAttribute("aria-controls"));
-    strip.querySelectorAll(".wall-set, .qmset").forEach(function (set) {
-      var copy = set.cloneNode(true);
-      copy.setAttribute("aria-hidden", "true");
-      set.parentNode.appendChild(copy);
-    });
-    button.hidden = false;
-    button.addEventListener("click", function () {
-      var paused = strip.classList.toggle("is-paused");
-      button.setAttribute("aria-pressed", String(paused));
-    });
-  });
-
-  function addPicker(selector, label, choices, groups, initial = 0) {
-    var grid = document.querySelector(selector);
-    if (!grid) return;
-    var picker = document.createElement("div");
-    picker.className = "topic-picker";
-    picker.setAttribute("role", "group");
-    picker.setAttribute("aria-label", label);
-    var panels = groups.map(function (group) {
-      return grid.querySelectorAll(group);
-    });
-    function select(index) {
-      buttons.forEach(function (button, i) {
-        button.setAttribute("aria-pressed", String(i === index));
-        panels.forEach(function (set) {
-          set[i].classList.toggle("other-topic", i !== index);
-        });
-      });
-    }
-    var buttons = choices.map(function (choice, i) {
-      var button = document.createElement("button");
-      button.type = "button";
-      button.textContent = choice;
-      button.addEventListener("click", function () { select(i); });
-      picker.appendChild(button);
-      return button;
-    });
-    grid.before(picker);
-    select(initial);
-  }
-  addPicker(".ba-grid", "정리 전후 비교 항목", ["상담 신청", "AI 답변", "지도 정보"],
-    [".ba-col--before .mock", ".ba-col--after .mock"], 1);
-  addPicker("#setup .stage-grid", "준비 화면", ["질문표", "정보 지도", "안내 페이지"], [".stage-card"], 1);
-  addPicker("#execution .stage-grid", "실행 화면", ["콘텐츠", "발행 채널", "검색 설정"], [".stage-card"]);
-
-  const frame = document.getElementById("comparison-frame");
-  if (frame) {
-    const slider = document.createElement("input");
-    slider.type = "range";
-    slider.min = 0;
-    slider.max = 100;
-    slider.value = 50;
-    slider.setAttribute("aria-label", "정리 전 화면의 비율");
-    slider.setAttribute("aria-describedby", "split-help");
-    const actions = document.querySelector(".split-actions");
-    const before = frame.querySelector(".ba-col--before");
-    const after = frame.querySelector(".ba-col--after");
-    const presets = actions.querySelectorAll("button");
-    const paint = () => {
-      const value = Number(slider.value);
-      before.setAttribute("aria-hidden", String(value === 0));
-      after.setAttribute("aria-hidden", String(value === 100));
-      frame.style.setProperty("--split", value + "%");
-      slider.setAttribute("aria-valuetext", "정리 전 " + value + "%, 정리 후 " + (100 - value) + "%");
-      presets.forEach(preset => preset.setAttribute("aria-pressed", String(preset.dataset.split === slider.value)));
-    };
-    presets.forEach(button => button.addEventListener("click", () => {
-      slider.value = button.dataset.split;
-      paint();
-    }));
-    actions.hidden = false;
-    frame.append(slider);
-    frame.classList.add("split");
-    slider.addEventListener("input", paint);
-    paint();
-  }
-
   var viewer = document.querySelector(".concept-view");
   if (viewer && viewer.showModal) {
     var content = viewer.querySelector(".concept-content");
@@ -230,75 +150,6 @@
     document.querySelector(".industry-tabs").hidden = false;
   }
 
-  document.querySelectorAll("#analysis, #execution, #report").forEach(section => {
-    const title = section.querySelector("h2");
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "stage-expander";
-    button.setAttribute("aria-expanded", String(section.id === "execution"));
-    const wrap = section.querySelector(".wrap");
-    wrap.id = section.id + "-detail";
-    button.setAttribute("aria-controls", wrap.id);
-    button.append(section.querySelector(".kicker").cloneNode(true), title.textContent);
-    button.addEventListener("click", () => {
-      button.setAttribute("aria-expanded", String(button.getAttribute("aria-expanded") !== "true"));
-    });
-    section.prepend(button);
-    function revealHash() {
-      if (location.hash === "#" + section.id) button.setAttribute("aria-expanded", "true");
-    }
-    document.querySelectorAll(`a[href="#${section.id}"]`).forEach(link => {
-      link.addEventListener("click", () => button.setAttribute("aria-expanded", "true"));
-    });
-    window.addEventListener("hashchange", revealHash);
-    revealHash();
-  });
-
-  const dashboard = document.querySelector("#report .dash");
-  if (dashboard) {
-    const months = dashboard.querySelector(".report-months");
-    const buttons = months.querySelectorAll("button");
-    const stats = dashboard.querySelectorAll("[data-stat]");
-    const snapshots = {
-      10: { ours: 5, rival: 6, cases: 1, posts: 2, inquiries: 8, bookings: 2 },
-      11: { ours: 7, rival: 5, cases: 2, posts: 2, inquiries: 9, bookings: 4 }
-    };
-    function showMonth(month) {
-      const data = snapshots[month];
-      buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.month === month)));
-      stats.forEach(node => {
-        const key = node.dataset.stat;
-        node.textContent = key === "rate" ? (data.ours * 10) + "%" : data[key];
-      });
-      dashboard.querySelector(".question-meter").style.setProperty("--count", data.ours);
-      dashboard.querySelectorAll(".rival-bars > div").forEach(row => {
-        const key = row.querySelector("[data-stat]").dataset.stat;
-        row.querySelector("i").style.setProperty("--count", data[key]);
-      });
-      dashboard.querySelectorAll("[data-log]").forEach(log => { log.hidden = log.dataset.log !== month; });
-    }
-    buttons.forEach(button => button.addEventListener("click", () => showMonth(button.dataset.month)));
-    showMonth(months.querySelector('[aria-pressed="true"]').dataset.month);
-    months.hidden = false;
-  }
-
-  const comparison = document.querySelector(".comparison");
-  if (comparison) {
-    const button = document.createElement("button");
-    button.className = "compare-toggle";
-    button.type = "button";
-    button.setAttribute("aria-expanded", "false");
-    button.setAttribute("aria-controls", "price-comparison");
-    comparison.id = "price-comparison";
-    button.textContent = "비교 항목 4개 더 보기 ＋";
-    button.addEventListener("click", () => {
-      const show = button.getAttribute("aria-expanded") === "false";
-      button.setAttribute("aria-expanded", String(show));
-      button.textContent = show ? "추가 항목 접기 −" : "비교 항목 4개 더 보기 ＋";
-    });
-    comparison.after(button);
-  }
-
   if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const reveal = new IntersectionObserver((entries, observer) => {
       entries.forEach(entry => {
@@ -307,7 +158,7 @@
         observer.unobserve(entry.target);
       });
     }, { rootMargin: "0px 0px -5%" });
-    document.querySelectorAll(".showcase, .proc, .diag, .gantt, .diag-copy").forEach(node => reveal.observe(node));
+    document.querySelectorAll(".showcase, .diag-copy").forEach(node => reveal.observe(node));
   }
 
   var details = Array.prototype.slice.call(document.querySelectorAll(".faq-list details"));
@@ -359,33 +210,62 @@
       if (note) note.hidden = true;
       success.textContent = success.getAttribute("data-live");
     }
-    var fields = Array.from(form.querySelectorAll("input[required]"));
+    const contactMethod = form.elements.contactMethod;
+    const contactField = form.elements.contact;
     var messages = {
       org: "업체명과 지역을 적어 주세요.",
-      contact: "카카오톡 ID 또는 휴대폰 번호를 적어 주세요.",
+      contact: contactMethod ? "카카오톡 ID를 적어 주세요." : "카카오톡 ID 또는 휴대폰 번호를 적어 주세요.",
+      email: "결과를 받으실 이메일 주소를 적어 주세요.",
       concern: "가장 답답한 점을 한 줄로 적어 주세요.",
       consent: "개인정보 수집·이용에 동의해 주세요."
     };
     const KAKAO_ID = /^(?=.*[a-z])[a-z0-9._-]{4,20}$/i;
     const KOREAN_MOBILE = /^(?:0|\+82[ -]?(?:\(0\)[ -]?)?)1(?:0[ -]?\d{4}|[16789][ -]?\d{3,4})[ -]?\d{4}$/;
     const INTERNATIONAL_PHONE = /^\+(?!82)[1-9](?:[ -]?\d){7,14}$/;
-    const contactError = "휴대폰 번호(예: 010-0000-0000) 또는 영문을 포함한 카카오톡 ID 4~20자를 적어 주세요.";
+    const contactError = contactMethod
+      ? "카카오톡 ID를 확인해 주세요. 영문을 포함해 4~20자로 적어 주세요."
+      : "휴대폰 번호(예: 010-0000-0000) 또는 영문을 포함한 카카오톡 ID 4~20자를 적어 주세요.";
+    const emailError = "이메일 주소를 다시 확인해 주세요. 예) name@naver.com";
     const autoFillError = "자동 입력된 항목을 비웠습니다. 아직 접수되지 않았습니다. 입력 내용을 확인하고 다시 신청해 주세요.";
     const timeoutError = "답변이 늦어 접수 여부를 확인하지 못했습니다. 다시 신청하기 전에 카카오톡으로 문의해 주세요.";
     var emailField = form.elements.email;
     var optIns = [form.elements.promotion, form.elements.marketing];
     var more = form.querySelector(".form-more");
     var emailShape = /^(?=.{1,64}@)[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i;
-    fields.splice(3, 0, emailField);
+    function syncContactMethod() {
+      if (!contactMethod) return; // 이전 신청 화면에서는 연락처가 필수이고 이메일은 선택입니다.
+      const byEmail = contactMethod.value === "email";
+      [emailField, contactField].forEach(input => {
+        const active = (input === emailField) === byEmail;
+        input.closest(".field").hidden = !active;
+        input.disabled = !active;
+        input.required = active;
+        if (!active) {
+          input.removeAttribute("aria-invalid");
+          document.getElementById("err-" + input.name).hidden = true;
+        }
+      });
+      form.querySelector(".email-options").hidden = !byEmail;
+      optIns.forEach(box => {
+        box.disabled = !byEmail;
+        if (!byEmail) box.checked = false;
+      });
+    }
+    syncContactMethod();
+    form.addEventListener("change", event => {
+      if (event.target.name === "contactMethod") syncContactMethod();
+    });
 
     function problem(input) {
-      if (input === form.elements.contact && input.value.trim()) {
+      if (input === contactField && input.value.trim()) {
         const contact = input.value.trim().replace(/\s+/g, " ");
+        if (contactMethod) return KAKAO_ID.test(contact) ? "" : contactError;
         return [KAKAO_ID, KOREAN_MOBILE, INTERNATIONAL_PHONE].some(pattern => pattern.test(contact)) ? "" : contactError;
       }
       if (input === emailField) {
         var address = input.value.trim();
-        if (address) return emailShape.test(address) ? "" : "이메일 주소를 다시 확인해 주세요. 예) name@naver.com";
+        if (address) return emailShape.test(address) ? "" : emailError;
+        if (input.required) return messages.email;
         return optIns.some(function (box) { return box.checked; }) ? "소식을 받으실 이메일 주소를 적어 주세요. 소식을 원하지 않으시면 아래 선택 항목의 체크를 풀어 주세요." : "";
       }
       return (input.type === "checkbox" ? input.checked : input.value.trim()) ? "" : messages[input.name];
@@ -426,6 +306,8 @@
         showFailure(autoFillError);
         return;
       }
+      const fields = Array.from(form.querySelectorAll("input[required], input[name=email]"))
+        .filter(input => !input.disabled && input.type !== "radio");
       var invalid = fields.filter(function (field) { return !validate(field); });
       failure.hidden = true;
       if (invalid.length || !endpoint) {
@@ -433,9 +315,15 @@
         (invalid[0] || success).focus();
         return;
       }
-      var data = { consent: form.elements.consent.checked, promotion: optIns[0].checked, marketing: optIns[1].checked };
+      var data = { consent: form.elements.consent.checked };
+      if (contactMethod) data.contactMethod = contactMethod.value;
+      if (!emailField.disabled) {
+        data.promotion = optIns[0].checked;
+        data.marketing = optIns[1].checked;
+      }
       ["org", "contact", "concern", "email", "industry", "blank"].forEach(function (name) {
-        data[name] = form.elements[name].value;
+        const input = form.elements[name];
+        if (!input.disabled) data[name] = input.value.trim();
       });
       const controls = Array.from(form.elements).filter(control => !control.disabled);
       sending = true;
@@ -463,7 +351,8 @@
           result = await response.json();
           if (!response.ok || !result || result.ok !== true) {
             error = "신청을 접수하지 못했습니다. 입력 내용을 확인하고 다시 시도해 주세요.";
-            if (result && result.field === "contact") error = contactError;
+            if (result && result.field === "contact" && data.contact) error = contactError;
+            if (result && result.field === "email") error = emailError;
             if (result && result.field === "blank") {
               form.elements.blank.value = "";
               error = autoFillError;
@@ -486,6 +375,7 @@
       }
       sent = true;
       form.reset();
+      syncContactMethod();
       success.textContent = success.getAttribute("data-live") + (result.marketing === true
         ? " 위쓰루의 광고성 정보 수신 동의도 " + new Date().toLocaleDateString("ko-KR", { timeZone: "Asia/Seoul", dateStyle: "long" }) + "에 정상 처리되었습니다." +
           (data.promotion ? "" : " 다만 홍보 목적 개인정보 수집·이용에는 동의하지 않으셔서 안내 메일은 보내 드리지 않습니다.")

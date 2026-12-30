@@ -49,7 +49,7 @@ const values = {
   ...Object.fromEntries(Object.entries(BLANKS).map(([key, blank]) => [key, escapeHtml(config[key] || blank)])),
   address: escapeHtml(ADDRESS || BLANKS.address),
   openingDate: config.openingDate,
-  basicAmount: BASIC.price,
+  ...Object.fromEntries(site.offers.map(({ id, price }) => [id + "Amount", price])),
   basicRegularAmount: BASIC.regularPrice,
   basicRegularPrice: `${BASIC.regularPrice / 10000}만 원`,
   basicInitialClients: BASIC.initialClients,
@@ -149,7 +149,10 @@ function orderedPosts() {
 function renderPage(file, { meta, body: source }) {
   const fail = (message) => problems.add(`v4/${file}`, message);
   if (meta.description) meta = { ...meta, description: fill(meta.description, values, flags, fail) };
-  const body = fill(source, source.includes("{{toc}}") ? { ...values, toc: contents(source, fail) } : values, flags, fail);
+  const diagnosisPreview = !LIVE && (file === "index.html" || file === "privacy.html");
+  const pageValues = diagnosisPreview ? { ...values, formEndpoint: "" } : values;
+  const pageFlags = diagnosisPreview ? { ...flags, form: false } : flags;
+  const body = fill(source, source.includes("{{toc}}") ? { ...pageValues, toc: contents(source, fail) } : pageValues, pageFlags, fail);
   const isPost = posts.includes(file);
   const servicePage = [ENGLISH, GLOBAL_WEB, GLOBAL_SEO].includes(file);
   if (isGuide(file) || servicePage || OFFLINE_PAGES.has(file)) {

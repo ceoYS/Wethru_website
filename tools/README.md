@@ -30,9 +30,9 @@
 | --- | --- |
 | 사업자 정보, 문의 메일, 카카오톡 주소, JSON-LD 가격 | `tools/site.config.json` |
 | `<head>` 메타, 상단 메뉴, 모바일 메뉴, 푸터, 채팅 버튼 | `tools/lib/layout.mjs` |
-| 기본형 가격·한정 조건 | `tools/site.config.json`의 기본형 `price`, `initialClients`, `regularPrice` (홈·견적기·약관·블로그·JSON-LD에 공통 사용) |
+| 제작·관리 가격과 한정 조건 | `tools/site.config.json`의 `site.offers`에서 상품별 `price`, 기본형 `initialClients`, `regularPrice` (홈·견적기·약관·블로그·JSON-LD에 공통 사용) |
 | 3년 유지비 계산기 | `site.offers`의 초기 요금, 한정 수량, 이후 요금을 사용합니다. 비교할 견적 예시는 `v4/calculator/index.html`에서 수정합니다. |
-| 예상 견적 확인기 | `v4/estimate/index.html`의 옵션별 금액과 초기 합계, 부가세 및 분할 결제 금액 |
+| 제작 견적 계산기 | `v4/estimate/`에서 제작 2종과 관리 3종을 조합합니다. 첫 달은 제작비와 관리비 1회, 첫해는 제작비와 관리비 12회입니다. |
 | 영문 사이트 | `v4/en/` 본문과 스타일, `tools/lib/english.mjs`의 메뉴와 한국어 연결 대상, `tools/lib/layout.mjs`의 공통 헤더와 푸터 |
 | 블로그 글의 틀, 글 끝 CTA, 분류 이름, 목록 카드 | `tools/lib/post.mjs` |
 | JSON-LD | `tools/lib/schema.mjs` |
@@ -40,6 +40,8 @@
 | 페이지 본문 | `v4/` |
 
 `v4/`의 페이지는 맨 위 `---` 사이의 정보와 본문으로 되어 있습니다. 머리말과 푸터는 빌드할 때 붙습니다.
+
+국내 무료 진단은 미리보기에서 전송 주소를 비워 실제로 접수하지 않습니다. 결과 수신 방법은 이메일 또는 카카오톡 ID 중 하나입니다. 이메일을 선택한 경우에만 접수 안내를 보내며, 소식 안내용 이메일 수집·이용과 광고성 메일 수신에 모두 동의한 경우에만 소식을 보냅니다.
 
 영문 무료 상담은 `formEndpoint`에 `kind: "consultation"`을 보냅니다. 운영 반영 시 [Worker](../workers/diagnosis-form/README.md)를 먼저 갱신하세요. 별도 이메일 링크는 `site.email`을 씁니다.
 영문 폼의 프로젝트 유형은 기존 Worker의 600자 제한에 맞게 문의 본문 앞에 붙입니다. 유형을 제외한 입력 한도는 580자입니다. `/en/?project=global#contact`와 `/en/?project=korea#contact`를 쓰면 신청서에서 해당 유형이 선택됩니다.

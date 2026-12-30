@@ -21,7 +21,7 @@ export { ReplyGuard } from "./auto-reply.js";
 
 const MAX_BODY_BYTES = 4096;
 const LIMITS = { org: 80, contact: 60, concern: 180, email: 100, industry: 60 };
-const REQUIRED = ["org", "contact", "concern"];
+const REQUIRED = ["org", "concern"];
 const CONSULTATION = { org: 80, email: 100, service: 16, concern: 600 };
 const SERVICES = new Map([
   ["explore", "Help choosing a service"], ["website", "Website"],
@@ -77,6 +77,10 @@ export default {
     const consultation = data.kind === "consultation";
     if (data.kind !== undefined && !consultation) return reply(400, "invalid", cors, "kind");
     if (consultation && (data.marketing || data.promotion)) return reply(400, "invalid", cors, "consent");
+    const method = data.contactMethod;
+    if (method !== undefined && (consultation || !["email", "kakao"].includes(method))) {
+      return reply(400, "invalid", cors, "contactMethod");
+    }
     const limits = consultation ? CONSULTATION : LIMITS;
     const fields = {};
     for (const name of Object.keys(limits)) {
@@ -87,10 +91,23 @@ export default {
     }
     if (data.consent !== true) return reply(400, "required", cors, "consent");
     if (consultation && !SERVICES.has(fields.service)) return reply(400, "invalid", cors, "service");
-    if (!consultation && ![KAKAO_ID, KOREAN_MOBILE, INTERNATIONAL_PHONE].some(pattern => pattern.test(fields.contact))) {
-      return reply(400, "invalid", cors, "contact");
-    }
     if (fields.email && !EMAIL_SHAPE.test(fields.email)) return reply(400, "invalid", cors, "email");
+    if (!consultation) {
+      if (method === "email") {
+        if (!fields.email) return reply(400, "required", cors, "email");
+        if (fields.contact) return reply(400, "invalid", cors, "contact");
+      } else if (method === "kakao") {
+        if (!fields.contact) return reply(400, "required", cors, "contact");
+        if (!KAKAO_ID.test(fields.contact)) return reply(400, "invalid", cors, "contact");
+        if (fields.email) return reply(400, "invalid", cors, "email");
+      } else {
+        // 수단 구분이 없는 이전 폼의 휴대폰·카카오톡 ID와 추가 이메일도 받습니다.
+        if (!fields.contact && !fields.email) return reply(400, "required", cors, "contact");
+        if (fields.contact && ![KAKAO_ID, KOREAN_MOBILE, INTERNATIONAL_PHONE].some(pattern => pattern.test(fields.contact))) {
+          return reply(400, "invalid", cors, "contact");
+        }
+      }
+    }
     // 정확히 true일 때만 동의로 적습니다. 안내 메일을 받겠다고 했으면 받을 주소가 있어야 합니다.
     // 이메일을 홍보에 써도 된다는 동의(개인정보 보호법)와 광고를 받겠다는 동의(정보통신망법)는 서로 다릅니다.
     const promotion = data.promotion === true;
@@ -129,7 +146,9 @@ export default {
           "무료 진단 신청이 들어왔습니다.",
           "",
           `업체명·지역: ${fields.org}`,
-          `연락처: ${fields.contact}`,
+          !fields.contact ? "진단서 전달: 이메일"
+            : method === "kakao" ? `진단서 전달: 카카오톡 ID ${fields.contact}`
+            : `연락처: ${fields.contact}`,
           `가장 답답한 점: ${fields.concern}`,
           `이메일: ${fields.email || "(적지 않음)"}`,
           `업종: ${fields.industry || "(적지 않음)"}`,

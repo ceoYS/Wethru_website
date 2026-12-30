@@ -1,67 +1,97 @@
-/* WeThru's own price estimator. The panel, heading and terms strip come from assets/quote.css. */
-.quote-page .estimate-options { align-content: start; }
-.estimate legend small { margin-left: 4px; font-size: 13px; font-weight: 400; color: var(--ink-3); }
+.budget-page { max-width: 1152px; padding-block: clamp(30px, 3vw, 44px) 100px; }
+.budget-heading { margin-bottom: clamp(24px, 2.5vw, 34px); }
+.budget-heading .kicker { margin: 0; color: var(--accent); }
+.budget-heading h1 { margin: 10px 0; font-size: clamp(30px, 4.2vw, 52px); color: var(--ink); line-height: 1.18; }
+.budget-heading p:last-child { color: var(--ink-3); }
+.budget-page noscript p { padding-bottom: 20px; color: var(--accent); }
+.budget-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(365px, 1fr); align-items: start; gap: clamp(24px, 4vw, 56px); }
+.budget-grid fieldset { min-width: 0; padding: 0; margin: 0; border: 0; }
+.budget-grid fieldset + fieldset { margin-top: 30px; }
+.budget-grid legend { margin-bottom: 12px; padding: 0; font-weight: 600; font-size: 20px; letter-spacing: -.035em; color: var(--ink); }
+.budget-grid legend span { margin-right: 7px; font-size: 15px; color: var(--accent); }
+.mobile-total { display: none; }
 .pick {
-  display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; column-gap: 12px; row-gap: 3px; align-items: center;
-  min-height: 48px; padding: 11px 14px; cursor: pointer;
-  border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface);
-  transition: border-color var(--ease), background var(--ease);
+  display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; column-gap: 12px; row-gap: 5px; align-items: center;
+  padding: 17px 18px; cursor: pointer; border: 1px solid var(--line-strong); border-radius: var(--radius);
+  background: var(--panel); transition: border-color var(--ease), background var(--ease);
 }
-.pick + .pick { margin-top: 6px; }
+.pick + .pick { margin-top: 9px; }
 .pick:hover { border-color: var(--ink-4); }
 .pick:has(:checked) { border-color: var(--accent); background: var(--accent-soft); }
-.pick:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
-.pick:has(:disabled) { cursor: default; }
+.pick:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
 .pick input { margin: 0; width: 18px; height: 18px; accent-color: var(--accent); cursor: inherit; }
 .pick input:focus-visible { outline: none; }
-.pick-name { font-size: 16px; font-weight: 600; color: var(--ink); }
-.pick-price { font-size: 16px; font-weight: 600; color: var(--ink); white-space: nowrap; }
-.pick:has(:checked) .pick-price { color: var(--accent); }
-.pick-note { grid-column: 2 / -1; font-size: 14px; line-height: 1.5; color: var(--ink-3); }
-.pick-note .keep { white-space: nowrap; }
-
-.pick-total { display: none; }
-.pick-total small .keep { white-space: nowrap; }
-.pick-total small:not([hidden]) { display: block; margin-top: 3px; text-wrap: balance; font-size: 12px; font-weight: 400; color: var(--ink-2); white-space: normal; }
-.quote-page .estimate-result { justify-content: flex-start; gap: 18px; scroll-margin-top: 72px; }
-.build-total div:first-child dd { color: var(--accent); }
-.build-rows, .build-lists ul { list-style: none; }
-.build-rows { border-top: 1px solid var(--line-strong); }
-.build-rows li {
-  display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
-  padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 15px;
+.pick-name, .pick strong { font-size: 18px; font-weight: 600; color: var(--ink); line-height: 1.35; }
+.pick-name small { font-weight: 400; color: var(--ink-3); white-space: nowrap; }
+.pick strong { white-space: nowrap; }
+.pick-note, .pick-limit { grid-column: 2 / -1; font-size: 15px; line-height: 1.52; color: var(--ink-3); }
+.pick-limit { font-size: 13px; }
+.pick:has(:checked) :is(strong, .pick-limit) { color: var(--accent); }
+.budget-existing { display: inline-block; margin-top: 22px; font-size: 15px; text-underline-offset: 5px; }
+.budget-summary {
+  position: sticky; top: 94px; padding: clamp(18px, 2.4vw, 32px); border-radius: var(--radius-lg);
+  border: 1px solid var(--line-strong); background: var(--surface);
 }
-.build-rows b { flex: none; font-weight: 500; color: var(--ink); text-align: right; }
-.build-rows small { font-size: 13px; color: var(--ink-3); }
-.build-lists { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; font-size: 14px; }
-.build-lists h3 { margin-bottom: 6px; font-size: 14px; color: var(--ink); }
-.build-lists li { position: relative; padding-left: 13px; }
-.build-lists li + li { margin-top: 5px; }
-.build-lists li::before { content: "·"; position: absolute; left: 2px; color: var(--accent); }
-.build-rows li[hidden], .build-lists li[hidden] { display: none; }
-.build-actions { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; }
-.build-actions .btn { min-height: 50px; padding-inline: 12px; }
-.build-actions .btn[hidden] { display: none; }
-.build-actions .btn-primary:only-child, .build-actions .btn-primary:has(+ [hidden]) { grid-column: 1 / -1; }
-
+.budget-summary header, .budget-lines div, .budget-totals div { display: flex; gap: 12px; align-items: baseline; justify-content: space-between; }
+.budget-summary header { padding-bottom: 20px; border-bottom: 1px solid var(--line-strong); }
+.budget-summary h2 { color: var(--ink); font-size: 20px; }
+.budget-summary header span, .budget-lines small, .vat-line, .budget-pay { font-size: 14px; color: var(--ink-3); }
+.budget-totals { padding: 16px 0 22px; border-bottom: 1px solid var(--line-strong); }
+.budget-totals dd { color: var(--ink); font-weight: 600; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.4; letter-spacing: -.035em; }
+.budget-totals div:first-child dd { color: var(--accent); font-size: clamp(34px, 3vw, 42px); }
+.budget-totals div + div { margin-top: 6px; }
+.budget-lines { margin-top: 18px; font-size: 15px; }
+.budget-lines div { padding-bottom: 8px; }
+.budget-lines dd { color: var(--ink); white-space: nowrap; }
+.budget-lines small { display: inline-block; margin-left: 5px; }
+.vat-line { margin: 5px 0 18px; text-wrap: balance; }
+.vat-line span { margin-left: 5px; }
+.budget-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.budget-actions .btn { flex: 1 0 auto; font-size: 15px; padding: 10px 14px; min-height: 48px; }
+.budget-actions .btn[hidden] { display: none; }
+.budget-pay { margin-top: 10px; line-height: 1.55; }
+.budget-pay b { color: var(--ink-2); white-space: nowrap; }
+#estimate-status:not(:empty) { margin-top: 12px; color: var(--accent); font-size: 14px; }
+#estimate-summary { width: 100%; color: var(--ink); background: var(--bg); font: inherit; font-size: 14px; margin-top: 10px; padding: 12px; }
+.budget-details { margin-top: clamp(36px, 6vw, 72px); font-size: 16px; }
+.budget-details h2 { font-size: clamp(24px, 3vw, 32px); color: var(--ink); }
+.budget-details dl { margin-block: 20px; border-top: 1px solid var(--line-strong); }
+.budget-details dl div { display: grid; grid-template-columns: 18% minmax(0,1fr); gap: 14px; padding-block: 18px; border-bottom: 1px solid var(--line); }
+.budget-details dt { color: var(--ink); font-weight: 600; }
+.budget-details a { color: var(--accent); text-underline-offset: 4px; }
+.budget-links { display: flex; gap: 12px 24px; margin-top: 30px; flex-wrap: wrap; }
 @media (max-width: 900px) {
-  .estimate legend { margin-bottom: 8px; }
-  .quote-page .estimate-options { gap: 22px; }
-  /* The result sits below the choices on phones, so the running total follows along at the bottom. */
-  .pick-total {
-    display: block; text-align: center; position: sticky; padding: 10px 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 5;
-    background: var(--surface-2); border-color: var(--accent); font-size: 15px;
+  .budget-grid { display: block; }
+  .budget-page { max-width: 700px; }
+  .budget-summary { position: static; margin-top: 26px; }
+  .mobile-total {
+    position: sticky; z-index: 4; top: 60px; display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px;
+    align-items: center; margin: 0 0 24px; padding: 12px 16px; background: var(--surface-2);
+    border-radius: var(--radius); border: 1px solid var(--line-strong); color: var(--ink-2); font-size: 13px;
   }
-  .pick-total b { color: var(--accent); }
-  .quote-page .estimate-result { padding-top: 16px; gap: 14px; }
+  .mobile-total b { display: block; color: var(--ink); font-size: 20px; line-height: 1.3; }
+  .mobile-total span:first-child b { color: var(--accent); }
+  .mobile-total small { font-size: 12px; }
+  .pick input { scroll-margin-top: 170px; }
 }
-@media (max-width: 480px) {
-  .pick { padding: 11px 12px; column-gap: 10px; }
-  .pick-name, .pick-price { font-size: 15px; }
-  .pick-note { font-size: 13px; }
-  .build-rows li { font-size: 14px; }
-  .build-rows li > span > small { display: block; }
-  .build-rows li > span > small[hidden] { display: none; }
-  .build-lists { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .build-actions { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 540px) {
+  .budget-page { padding-top: 23px; }
+  .budget-heading p:last-child { font-size: 15px; }
+  .budget-grid legend { font-size: 18px; }
+  .pick { padding: 14px 12px; column-gap: 8px; }
+  .pick-name, .pick strong { font-size: 16px; }
+  .pick-name small { font-size: 13px; }
+  .pick-note { font-size: 14px; }
+  .budget-details { font-size: 15px; }
+  .budget-details dl div { display: block; padding-block: 14px; }
+  .budget-details dt { margin-bottom: 4px; }
+  .budget-summary header span, .budget-lines small, .vat-line { font-size: 13px; }
+  .budget-lines small { margin-left: 2px; }
+  .mobile-total { padding: 10px 12px; gap: 8px; }
+}
+@media (max-width: 370px) {
+  .mobile-total b { font-size: 17px; }
+  .pick-name, .pick strong { font-size: 15px; }
+  .budget-lines small { display: block; margin-left: 0; }
+  .budget-summary h2 { font-size: 18px; }
 }

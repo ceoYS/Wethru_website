@@ -16,7 +16,7 @@ export const ENGLISH = "en/index.html";
 export const GLOBAL_WEB = "en/global/index.html";
 export const GLOBAL_SEO = "global-seo/index.html";
 export const LANGUAGES = { ko: SITE, en: pageUrl(ENGLISH), "x-default": SITE };
-export const BASIC = site.offers.find(({ name }) => name === "기본형") ?? {};
+export const BASIC = site.offers.find(({ id }) => id === "basic") ?? {};
 export const BASIC_PRICE = `${BASIC.price / 10000}만 원`;
 export const BASIC_LIMIT = `초기 ${BASIC.initialClients}곳 한정, 이후 ${BASIC.regularPrice / 10000}만 원`;
 export const BASIC_OFFER = `${BASIC.name} ${BASIC_PRICE} (${BASIC_LIMIT})`;

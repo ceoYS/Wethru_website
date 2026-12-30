@@ -1,159 +1,110 @@
 ---
-title: 홈페이지 제작 예상 견적 확인기 | 위쓰루(WeThru)
-description: 우리 업체의 홈페이지 제작비를 확인하세요. {{basicOffer}}, 전환형 199만 원에 첫 달 준비비와 월간 운영비를 더해 계산해 보세요. 부가세 별도. {{hosting}}.
+title: 홈페이지 제작비와 월 관리비 계산하기 | 위쓰루(WeThru)
+description: {{basicOffer}}, 견적·예약 자동화형 (전환형) 199만 원. 직접 운영, 월 59만 원 관리, 릴스 포함 월 99만 원 중 하나를 골라 첫 달과 둘째 달부터 드는 비용을 계산해 보세요. 부가세 별도.
 schema: WebPage
-crumb: 예상 견적 확인기
-style: ../assets/quote.css
+crumb: 홈페이지 제작 견적
 style: estimate.css
 script: estimate.js
 ---
-<main id="main" class="quote-page">
-  <header class="quote-head wrap">
-    <p class="kicker">예상 견적 확인기</p>
-    <h1>우리 업체 홈페이지,<br>얼마에 만들 수 있을까요?</h1>
-    <p>필요한 항목을 고르면 처음 한 번 내는 제작비와 매달 나갈 운영비를 바로 확인할 수 있습니다.</p>
+<main id="main" class="budget-page wrap">
+  <header class="budget-heading">
+    <p class="kicker">홈페이지 제작 견적</p>
+    <h1>처음엔 얼마, 매달 얼마일까요?</h1>
+    <p>필요한 기능과 매달 맡기실 일을 골라 보세요.</p>
   </header>
-  <div class="wrap">
-    <noscript>
-      <p class="quote-noscript">자동 계산은 자바스크립트를 켜야 움직입니다. 지금은 필요한 항목 옆의 금액을 더해 보세요.</p>
-    </noscript>
-    <form class="estimate" id="build-estimate" aria-label="홈페이지 제작 예상 견적 계산">
-      <div class="estimate-options">
-        <fieldset>
-          <legend><span>01</span> 제작</legend>
-          <label class="pick">
-            <input type="radio" name="build" value="basic" data-price="{{basicAmount}}" data-limit="{{basicLimit}}" checked>
-            <span class="pick-name">기본형</span>
-            <span class="pick-price">{{basicPrice}}</span>
-            <span class="pick-note">처음 문의를 받을 페이지가 필요할 때 고르세요. <span class="keep">{{basicLimit}}</span>.</span>
-          </label>
-          <label class="pick">
-            <input type="radio" name="build" value="daangn" data-price="{{basicAmount}}" data-option="190000" data-limit="{{basicLimit}}">
-            <span class="pick-name">기본형 + 당근</span>
-            <span class="pick-price">98만 원</span>
-            <span class="pick-note">{{basicOffer}}에 당근 매장 페이지 연결비 19만 원을 더합니다.</span>
-          </label>
-          <label class="pick">
-            <input type="radio" name="build" value="conversion" data-price="1990000">
-            <span class="pick-name">전환형</span>
-            <span class="pick-price">199만 원</span>
-            <span class="pick-note">견적만 묻고 끊는 전화가 많을 때 추천합니다. 조건을 고르는 예상 견적기와 당근 매장 페이지 연결을 포함합니다.</span>
-          </label>
-        </fieldset>
-        <fieldset>
-          <legend><span>02</span> 운영 준비 <small>선택</small></legend>
-          <label class="pick">
-            <input type="checkbox" name="setup" data-price="590000">
-            <span class="pick-name">운영 준비</span>
-            <span class="pick-price">59만 원</span>
-            <span class="pick-note" id="setup-note">주요 페이지 3곳의 내용을 글로 정리하는 첫 작업입니다. 당근 매장 페이지도 연결합니다. 착수 시 전액 선불입니다.</span>
-          </label>
-        </fieldset>
-        <fieldset>
-          <legend><span>03</span> 매달 운영 <small>선택</small></legend>
-          <label class="pick">
-            <input type="radio" name="monthly" value="none" data-price="0" checked>
-            <span class="pick-name">안 함</span>
-            <span class="pick-price">월 0원</span>
-          </label>
-          <label class="pick">
-            <input type="radio" name="monthly" value="monthly" data-price="590000">
-            <span class="pick-name">월간 운영</span>
-            <span class="pick-price">월 59만 원</span>
-            <span class="pick-note">첫 달은 운영 준비비 59만 원, 둘째 달부터 월 요금을 냅니다. 약정은 없습니다.</span>
-          </label>
-          <label class="pick">
-            <input type="radio" name="monthly" value="reels" data-price="990000">
-            <span class="pick-name">월간 운영 + 릴스 2편</span>
-            <span class="pick-price">월 99만 원</span>
-            <span class="pick-note">월간 운영 59만 원을 포함한 금액입니다.</span>
-          </label>
-        </fieldset>
-        <a class="btn btn-secondary pick-total" href="#build-result">처음 <b id="pick-once">{{basicPrice}}</b> · 매달 <b id="pick-monthly">0원</b> ↓<small data-for="basic daangn">{{basicOffer}} · <span class="keep">부가세 별도</span></small></a>
+  <noscript>
+    <p>자동 계산을 쓰시려면 자바스크립트를 켜 주세요. 첫 달은 제작비와 월 관리비를 더한 금액이고, 둘째 달부터는 월 관리비만 냅니다.</p>
+    <style>.budget-page .budget-summary, .budget-page .mobile-total { display: none; }</style>
+  </noscript>
+  <form class="budget-grid" id="build-estimate" data-avoid-chat aria-label="홈페이지 제작 견적 계산">
+    <div class="budget-options">
+      <div class="mobile-total" aria-hidden="true">
+        <span>첫 달 총액 <b id="pick-once">{{basicPrice}}</b></span>
+        <span>둘째 달부터 <b id="pick-monthly">월 0원</b></span>
+        <small>부가세 별도</small>
       </div>
-      <div class="estimate-result" id="build-result">
-        <div class="estimate-heading">
-          <h2>예상 견적</h2>
-          <span class="sample-badge">부가세 별도</span>
-        </div>
-        <dl class="build-total" aria-live="polite" aria-atomic="true">
-          <div><dt>처음 한 번 내는 돈</dt><dd id="build-once">{{basicPrice}}</dd></div>
-          <div><dt id="build-monthly-label">매달 내는 돈</dt><dd id="build-monthly">0원</dd></div>
-        </dl>
-        <ul class="build-rows">
-          <li><span><span id="build-name">기본형</span> <small data-for="basic daangn">({{basicLimit}})</small></span><b id="build-price">{{basicPrice}}</b></li>
-          <li data-for="daangn" hidden><span>당근 매장 페이지 연결</span><b id="build-option">19만 원</b></li>
-          <li data-for="setup" hidden><span>운영 준비 <small><span data-for="monthly reels" hidden>첫 달 · </span>착수 시 전액 선불</small></span><b id="build-setup">59만 원</b></li>
-          <li><span id="build-hosting">{{hosting}}</span></li>
-          <li><span>제작비 착수금 50% <small data-for="setup" hidden>운영 준비 제외</small></span><b data-half>39만 5,000원</b></li>
-          <li><span>제작비 잔금 50% <small>최종 인도 전<span data-for="setup" hidden> · 운영 준비 제외</span></small></span><b data-half>39만 5,000원</b></li>
-          <li><span>부가세 포함</span><b id="build-vat">86만 9,000원</b></li>
-        </ul>
-        <div class="build-lists">
-          <div>
-            <h3>포함</h3>
-            <ul>
-              <li data-for="conversion" hidden>조건을 고르는 예상 견적기</li>
-              <li data-for="conversion" hidden>조건별 작업 사례</li>
-              <li data-for="conversion" hidden>초기 글 4편</li>
-              <li>휴대폰·PC 화면에 맞춰 보이는 페이지</li>
-              <li>네이버 예약·톡톡 연결</li>
-              <li>검색엔진용 검색에 뜰 페이지 제목과 목록 정리</li>
-              <li>시안 확정 후 수정 2회</li>
-              <li data-for="daangn conversion setup" hidden>당근 매장 페이지 연결</li>
-              <li data-for="setup" hidden>핵심 3페이지를 글로 옮김</li>
-              <li data-for="monthly reels" hidden>매달 작업 사례 2건, 질문 답변글 2편</li>
-              <li data-for="monthly reels" hidden>사례마다 당근 소식용 문구·사진 세트</li>
-              <li data-for="monthly reels" hidden>지도 3곳 월 1회 점검</li>
-              <li data-for="monthly reels" hidden>월말 핵심 10문항 캡처 1장</li>
-              <li data-for="reels" hidden>매달 릴스 2편</li>
-            </ul>
-          </div>
-          <div>
-            <h3>별도·제외</h3>
-            <ul>
-              <li>도메인 갱신비 (.com 연 2~3만 원대)</li>
-              <li>유료 광고비</li>
-              <li data-for="daangn conversion setup" hidden>당근 광고 운영·채팅 응대는 하지 않음</li>
-            </ul>
-          </div>
-        </div>
-        <div class="build-actions">
-          <a class="btn btn-primary" href="../index.html#diagnosis">무료 진단받기</a>
-          <button type="button" class="btn btn-secondary" id="build-copy" hidden>견적 요약 복사</button>
-        </div>
-        <p role="status" id="estimate-status"></p>
-        <textarea id="estimate-summary" aria-label="직접 복사할 견적 요약" rows="7" readonly hidden></textarea>
-        <p class="quote-copy-note">공개한 요금표로 계산한 예상 금액입니다. 최종 금액과 작업 범위는 상담 후 확정합니다.</p>
-      </div>
-    </form>
-    <div class="estimate-terms">
-      <p>손님에게 보여 줄 공사 견적기를 찾으신다면 데모를 먼저 보세요.</p>
-      <a class="link-arrow" href="../quote/index.html">인테리어 견적기 예시 →</a>
+      <fieldset>
+        <legend><span>01</span> 어떤 홈페이지가 필요하세요?</legend>
+        <label class="pick">
+          <input type="radio" name="build" value="basic" data-price="{{basicAmount}}" checked>
+          <span class="pick-name">신뢰·문의형 <small>(기본형)</small></span>
+          <strong>{{basicPrice}}</strong>
+          <span class="pick-note">강점과 작업 사례를 정리하고 카톡·전화·간단 문의를 연결합니다. AI 검색 기본 설정도 포함합니다.</span>
+          <span class="pick-limit">{{basicLimit}}</span>
+        </label>
+        <label class="pick">
+          <input type="radio" name="build" value="conversion" data-price="{{conversionAmount}}">
+          <span class="pick-name">견적·예약 자동화형 <small>(전환형)</small></span>
+          <strong>199만 원</strong>
+          <span class="pick-note">기본형에 조건별 예상 견적 계산기와 24시간 방문·상담 예약 접수를 더합니다. 조건별 사례, 초기 글 4편, 당근 매장 연결도 포함합니다.</span>
+        </label>
+      </fieldset>
+      <fieldset>
+        <legend><span>02</span> 매달 새 글도 맡기실까요?</legend>
+        <label class="pick">
+          <input type="radio" name="monthly" value="none" data-price="{{noneAmount}}" checked>
+          <span class="pick-name">직접 운영</span>
+          <strong>월 0원</strong>
+          <span class="pick-note">도메인과 계정은 대표님 명의로 만들고 원본 파일도 드립니다.</span>
+        </label>
+        <label class="pick">
+          <input type="radio" name="monthly" value="monthly" data-price="{{monthlyAmount}}">
+          <span class="pick-name">월간 관리</span>
+          <strong>월 59만 원</strong>
+          <span class="pick-note">매달 작업 사례 2건과 고객 질문에 답하는 글 2편을 올립니다. 지도 3곳을 월 1회 점검하고 AI 답변 분석을 한 장으로 보내 드립니다.</span>
+        </label>
+        <label class="pick">
+          <input type="radio" name="monthly" value="reels" data-price="{{reelsAmount}}">
+          <span class="pick-name">릴스 포함 월간 관리</span>
+          <strong>월 99만 원</strong>
+          <span class="pick-note">월간 관리 전체에 보내 주신 영상으로 만든 릴스 2편과 업로드 문구, 썸네일까지 포함합니다. 촬영은 별도입니다.</span>
+        </label>
+      </fieldset>
+      <a class="budget-existing" href="../index.html#diagnosis">이미 홈페이지가 있으세요? 새로 만들지, 고쳐 쓸지 먼저 봐드립니다.</a>
     </div>
-  </div>
-  <section class="website-prices" aria-labelledby="terms-title">
-    <div class="wrap">
-      <h2 id="terms-title">금액과 함께 확인해 주세요</h2>
-      <p>요금표에 적어 둔 기본 조건입니다.</p>
-      <dl class="quote-strip">
-        <div>
-          <dt>01　제작비 결제</dt>
-          <dd>착수금 50% · 잔금 50%</dd>
-        </div>
-        <div>
-          <dt>02　호스팅</dt>
-          <dd>{{hosting}}</dd>
-        </div>
-        <div>
-          <dt>03　수정</dt>
-          <dd>시안 확정 후 2회 포함</dd>
-        </div>
+    <section class="budget-summary" id="build-result" aria-labelledby="summary-heading">
+      <header>
+        <h2 id="summary-heading">우리 업체 예상 견적</h2>
+        <span>부가세 별도</span>
+      </header>
+      <dl class="budget-totals" aria-live="polite" aria-atomic="true">
+        <div><dt>첫 달 총액</dt><dd id="build-once">{{basicPrice}}</dd></div>
+        <div><dt>둘째 달부터</dt><dd id="build-monthly">월 0원</dd></div>
       </dl>
-      <div class="quote-foot">
-        <p>대표님 명의의 Cloudflare Pages 무료 요금제에 홈페이지를 올립니다. {{review}}</p>
-        <a class="link-arrow" href="../index.html#pricing">요금표 보기 →</a>
+      <dl class="budget-lines">
+        <div><dt>제작비 <small id="build-name">기본형</small></dt><dd id="build-price">{{basicPrice}}</dd></div>
+        <div><dt>첫 달 관리비 <small id="management-name">직접 운영</small></dt><dd id="management-price">0원</dd></div>
+        <div><dt>첫해 합계 <small>제작비 + 관리비 12개월</small></dt><dd id="build-year">{{basicPrice}}</dd></div>
+      </dl>
+      <p class="vat-line">부가세 포함 <span id="build-vat">첫 달 86만 9,000원 · 이후 월 0원</span></p>
+      <div class="budget-actions">
+        <a class="btn btn-primary" href="../index.html#diagnosis">우리 업체 무료 진단받기</a>
+        <button type="button" class="btn btn-secondary" id="build-copy" hidden>견적 복사</button>
       </div>
+      <p role="status" id="estimate-status"></p>
+      <textarea id="estimate-summary" aria-label="직접 복사할 견적 요약" rows="7" readonly hidden></textarea>
+      <p class="budget-pay">제작비는 시작할 때 <b data-half>39만 5,000원</b>, 최종 인도 전 <b data-half>39만 5,000원</b>으로 나누어 냅니다.</p>
+      <p class="budget-pay" data-for="basic">{{basicLimit}}</p>
+      <p class="budget-pay" data-for="conversion" hidden>외부 예약 서비스나 상담 신청 폼으로 희망 일정을 받습니다. 결제나 예약 시간 자동 확정은 포함되지 않습니다.</p>
+      <p class="budget-pay" data-for="monthly reels" hidden>관리는 첫 달부터 월 1회 결제하며 다음 결제일 전 언제든 해지할 수 있습니다.</p>
+      <p class="budget-pay" data-for="reels" hidden>릴스 촬영 비용은 별도입니다.</p>
+    </section>
+  </form>
+  <section class="budget-details" aria-labelledby="terms-title">
+    <h2 id="terms-title">견적과 함께 확인해 주세요</h2>
+    <dl>
+      <div><dt>제작과 관리</dt><dd>첫 달에는 제작비와 선택하신 관리비 한 달분만 냅니다. 월간 관리는 다음 결제일 전 언제든 해지하실 수 있습니다.</dd></div>
+      <div><dt>예약과 상담</dt><dd>전환형은 외부 예약 서비스나 상담 신청 폼으로 24시간 방문·상담 예약을 받습니다. 결제와 예약 시간 자동 확정은 포함되지 않습니다. 당근 매장 본인 인증과 광고, 채팅 응대는 대표님이 맡습니다.</dd></div>
+      <div><dt>월간 보고</dt><dd>매달 업종별 검색 추이와 상담 내용을 분석해 질문 10개를 만들고, 업체명을 빼고 AI에 3회씩 묻습니다. 답변 30개 중 업체명을 언급한 횟수와 홈페이지 링크가 붙은 횟수를 따로 셉니다. <a href="../index.html#report">보고서 예시 보기</a></dd></div>
+      <div><dt>별도 비용</dt><dd><span id="build-hosting">{{hosting}}</span>. 대표님 명의의 Cloudflare Pages 무료 요금제 기준입니다. 도메인(.com 연 2~3만 원대), 유료 광고비, 촬영비와 부가세는 별도입니다.</dd></div>
+      <div><dt>결제와 환불</dt><dd>제작비는 착수금 50%, 최종 인도 전 잔금 50%로 나눕니다. 시작 전에는 전액 환불하고, 시작 후에는 완료한 단계까지만 정산합니다.</dd></div>
+      <div><dt>수정과 검수</dt><dd>시안 확정 후 수정 2회를 포함합니다. 추가 수정은 범위와 비용을 먼저 상의합니다. {{review}}</dd></div>
+    </dl>
+    <p>최종 금액과 작업 범위는 상담 후 확정합니다. <a href="../privacy.html#terms">이용약관</a></p>
+    <div class="budget-links">
+      <a href="../index.html#pricing">제작 요금표 보기</a>
+      <a href="../calculator/index.html">3년 유지비 비교하기</a>
+      <a href="../quote/index.html">고객이 쓰는 견적기 예시 보기</a>
     </div>
   </section>
 </main>

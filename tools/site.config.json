@@ -22,9 +22,11 @@
     "kakaoChannel": "https://pf.kakao.com/_wRVBX",
     "businessProfileVerification": "Rw4bEqh6f2cTFW60UDG-fGUnYUXWQwjse_5PiCXBqys",
     "offers": [
-      { "name": "기본형", "price": 790000, "initialClients": 5, "regularPrice": 990000 },
-      { "name": "전환형", "price": 1990000 },
-      { "name": "월간 운영", "price": 590000 }
+      { "id": "basic", "name": "신뢰·문의형 (기본형)", "price": 790000, "initialClients": 5, "regularPrice": 990000 },
+      { "id": "conversion", "name": "견적·예약 자동화형 (전환형)", "price": 1990000 },
+      { "id": "none", "name": "직접 운영", "price": 0 },
+      { "id": "monthly", "name": "월간 관리", "price": 590000 },
+      { "id": "reels", "name": "릴스 포함 월간 관리", "price": 990000 }
     ]
   }
 }

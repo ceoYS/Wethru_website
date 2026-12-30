@@ -101,17 +101,19 @@ export function homeGraph(faq) {
       serviceType: "홈페이지 제작·검색·문의 경로 진단",
       provider: ORG,
       areaServed: "KR",
-      offers: site.offers.map(({ name, price }) => ({
+      offers: site.offers.map(({ id, name, price }) => ({
         "@type": "Offer",
         name,
         price: String(price),
         priceCurrency: "KRW",
         url: `${SITE}#pricing`,
         description: {
-          기본형: `${BASIC_OFFER} · 1회 제작 · 부가세 별도. ${HOSTING}.`,
-          전환형: `1회 제작 · 부가세 별도. ${HOSTING}. ${REVIEW}`,
-          "월간 운영": "선택 상품 · 첫 달은 운영 준비비, 둘째 달부터 월 단위로 결제합니다. 부가세 별도.",
-        }[name],
+          basic: `${BASIC_OFFER} · 1회 제작 · 부가세 별도. 강점과 사례 정리, 카톡·전화·간단 문의 연결, AI 검색 기본 설정. ${HOSTING}.`,
+          conversion: `1회 제작 · 부가세 별도. 기본형에 예상 견적 계산기, 24시간 방문·상담 예약 접수, 조건별 사례, 초기 글 4편, 당근 매장 연결을 더합니다. ${HOSTING}. ${REVIEW}`,
+          none: "직접 운영 시 월 관리비 0원. 도메인과 계정은 대표님 명의로 만들고 원본 파일도 드립니다.",
+          monthly: "선택한 첫 달부터 월 단위 결제 · 부가세 별도. 매월 사례 2건, 고객 질문에 답하는 글 2편, 지도 3곳 점검, AI 답변 30개의 업체명 언급과 홈페이지 링크를 따로 확인한 보고서 1장. 다음 결제일 전 언제든 해지할 수 있습니다.",
+          reels: "선택한 첫 달부터 월 단위 결제 · 부가세 별도. 월간 관리 전체와 릴스 2편, 업로드 문구와 썸네일 포함. 촬영은 별도이며 다음 결제일 전 언제든 해지할 수 있습니다.",
+        }[id],
       })),
     },
   ];
