@@ -343,6 +343,7 @@ test("너무 큰 요청은 끝까지 읽지 않고 거절한다", async () => {
   // 크기를 미리 밝힌 요청은 본문을 읽기 전에 거절한다
   let touched = false;
   const declared = {
+    url: URL_,
     method: "POST",
     headers: new Headers({ Origin: SITE, "Content-Type": "application/json", "Content-Length": "5000" }),
     get body() { touched = true; return null; },

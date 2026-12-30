@@ -16,6 +16,7 @@
  */
 
 import { sendAutoReply } from "./auto-reply.js";
+import { authorized, checkPreferredSlot, invalidChange, schedule, validMonth } from "./schedule.js";
 
 export { ReplyGuard } from "./auto-reply.js";
 
@@ -35,6 +36,12 @@ const EMAIL_SHAPE = /^(?=.{1,64}@)[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'
 
 export default {
   async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    const path = url.pathname.replace(/\/+$/, "");
+    if (path === "/schedule" || path === "/admin/schedule") {
+      return handleSchedule(request, url, env, path === "/admin/schedule");
+    }
+    if (path) return reply(404, "path");
     const origin = matchOrigin(request.headers.get("Origin"), env.ALLOWED_ORIGINS);
     const cors = origin ? corsHeaders(origin) : {};
 
@@ -126,6 +133,14 @@ export default {
       timeStyle: "short",
     }).format(now);
 
+    if (data.preferredSlot !== undefined) {
+      const status = consultation ? 400 : await checkPreferredSlot(env.SCHEDULE_DB, data.preferredSlot);
+      if (status !== 200) {
+        const code = status === 503 ? "schedule_unavailable" : status === 409 ? "closed" : "invalid";
+        return reply(status, code, cors, "preferredSlot");
+      }
+    }
+
     try {
       await env.EMAIL.send({
         to: env.MAIL_TO,
@@ -152,6 +167,7 @@ export default {
           `가장 답답한 점: ${fields.concern}`,
           `이메일: ${fields.email || "(적지 않음)"}`,
           `업종: ${fields.industry || "(적지 않음)"}`,
+          ...(data.preferredSlot ? [`희망 일시: ${data.preferredSlot.replace("T", " ")} (한국 시간, 확인 후 안내)`] : []),
           "",
           "개인정보 수집·이용 동의: 동의함",
           `홍보 목적 개인정보 수집·이용 동의(선택): ${promotion}`,
@@ -176,6 +192,53 @@ export default {
     return reply(200, null, cors, marketing ? { marketing: true } : {});
   },
 };
+
+async function handleSchedule(request, url, env, admin) {
+  const origin = request.headers.get("Origin");
+  const allowed = admin
+    ? origin && origin !== "null" && env.SCHEDULE_ADMIN_ORIGINS?.split(",").some(site => site.trim() === origin)
+    : matchOrigin(origin, env.ALLOWED_ORIGINS);
+  const methods = admin ? "GET, POST, OPTIONS" : "GET, OPTIONS";
+  const cors = allowed ? {
+    ...corsHeaders(origin),
+    "Access-Control-Allow-Methods": methods,
+    "Access-Control-Allow-Headers": admin ? "Authorization, Content-Type" : "Content-Type",
+  } : {};
+  if (request.method === "OPTIONS") {
+    return allowed ? new Response(null, { status: 204, headers: { ...cors, "Cache-Control": "no-store" } }) : reply(403, "origin");
+  }
+  if (origin && !allowed) return reply(403, "origin");
+  if (request.method !== "GET" && !(admin && request.method === "POST")) {
+    return reply(405, "method", { ...cors, Allow: methods });
+  }
+  if (env.SCHEDULE_LIMITER) {
+    const key = (admin ? "admin:" : "public:") + rateKey(request.headers.get("CF-Connecting-IP"));
+    if (!(await env.SCHEDULE_LIMITER.limit({ key })).success) return reply(429, "rate_limit", cors);
+  }
+  if (admin && !await authorized(request.headers.get("Authorization"), env.SCHEDULE_ADMIN_TOKEN)) {
+    return reply(401, "authorization", { ...cors, "WWW-Authenticate": "Bearer" });
+  }
+  if (admin && !allowed) return reply(403, "origin");
+  const month = url.searchParams.get("month");
+  if (!validMonth(month) || url.searchParams.size !== 1) return reply(400, "invalid", cors, "month");
+  let change = null;
+  if (request.method === "POST") {
+    const type = request.headers.get("Content-Type") || "";
+    if (type.split(";")[0].trim().toLowerCase() !== "application/json") return reply(415, "content_type", cors);
+    const body = await readBody(request, 8192);
+    if (body === null) return reply(413, "too_large", cors);
+    try { change = JSON.parse(body); } catch { return reply(400, "invalid_json", cors); }
+    const field = invalidChange(change);
+    if (field) return reply(400, "invalid", cors, field);
+  }
+  try {
+    const data = await schedule(env.SCHEDULE_DB, month, admin, change);
+    if (!data) return reply(400, "invalid", cors, "time");
+    return reply(200, null, cors, data);
+  } catch {
+    return reply(503, "schedule_unavailable", cors);
+  }
+}
 
 /** 허용 목록에 있는 주소면 그대로 돌려주고, 아니면 null. */
 function matchOrigin(origin, allowed) {

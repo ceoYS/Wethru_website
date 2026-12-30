@@ -1,5 +1,5 @@
 // 모든 페이지의 공통 틀. <head>, 상단 메뉴, 모바일 메뉴, 푸터, 채팅 버튼을 여기서만 고칩니다.
-import { ADDRESS, BLANKS, BRAND, CARD, ENGLISH, FRANCHISE, GLOBAL_SEO, GLOBAL_WEB, KAKAO_CHAT, NOT_FOUND, OFFLINE_PAGES, ROBOTS, SITE, config, escapeHtml, pageUrl, site } from "./site.mjs";
+import { ADDRESS, BLANKS, BRAND, CARD, ENGLISH, FRANCHISE, GLOBAL_SEO, GLOBAL_WEB, KAKAO_CHAT, NOT_FOUND, OFFLINE_PAGES, ROBOTS, SCHEDULE_ADMIN, SITE, config, escapeHtml, pageUrl, site } from "./site.mjs";
 import { EN_MENU, INSIGHTS, alternates, isEnglish, isGuide } from "./english.mjs";
 
 const MENU = [
@@ -22,6 +22,7 @@ const FOOTER_MENU = [
   ["business-plan/index.html", "사업계획서·IR"],
   ["blog/index.html", "블로그"],
   ["about/index.html", "회사 소개"],
+  ["schedule/index.html", "상담 일정"],
   ["index.html#diagnosis", "무료 진단"],
   [ENGLISH, "English"],
 ];
@@ -55,6 +56,19 @@ export function cleanLinks(html) {
 export function renderLayout({ file, meta, content, jsonLd }, live) {
   const link = linksFrom(file);
   const english = isEnglish(file);
+  if (file === SCHEDULE_ADMIN) {
+    return `<!DOCTYPE html>
+<html lang="ko">
+<head>
+${head({ file, meta, jsonLd }, live, link)}
+</head>
+<body>
+${content}
+${meta.script.map((src) => `<script src="${src}" defer></script>`).join("\n")}
+</body>
+</html>
+`;
+  }
   if (OFFLINE_PAGES.has(file)) {
     const demo = file !== CARD;
     return `<!DOCTYPE html>
@@ -92,7 +106,9 @@ function head({ file, meta, jsonLd }, live, link) {
   const offline = OFFLINE_PAGES.has(file);
   const industry = offline && file !== FRANCHISE;
   const font = industry ? "Industry" : offline ? "WeThruQR" : "PretendardVariable";
-  const robots = offline ? ROBOTS.offline : ROBOTS[live ? "live" : "preview"];
+  const admin = file === SCHEDULE_ADMIN;
+  const apiOrigin = admin && live && config.formEndpoint ? " " + new URL(config.formEndpoint).origin : "";
+  const robots = admin ? ROBOTS.preview : offline ? ROBOTS.offline : ROBOTS[live ? "live" : "preview"];
   const isHome = file === "index.html";
   const english = isEnglish(file);
   const title = meta.title.replaceAll('"', "&quot;");
@@ -104,6 +120,8 @@ function head({ file, meta, jsonLd }, live, link) {
     '<meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1">',
     `<meta name="robots" content="${isPage ? robots : "noindex"}">`,
+    admin && '<meta name="referrer" content="no-referrer">',
+    admin && `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'${apiOrigin}; object-src 'none'; base-uri 'none'; form-action 'none'">`,
     offline && '<meta name="format-detection" content="telephone=no">',
     isHome && `<meta name="business-profile-verification" content="${site.businessProfileVerification}">`,
     `<title>${title}</title>`,
@@ -133,7 +151,7 @@ function head({ file, meta, jsonLd }, live, link) {
       `<meta property="article:modified_time" content="${meta.updated || meta.date}">`,
     ] : []),
     jsonLd,
-    ...(live && isPage ? liveTags(isHome) : []),
+    ...(live && isPage && !admin ? liveTags(isHome) : []),
   ];
   return lines.filter(Boolean).join("\n");
 }

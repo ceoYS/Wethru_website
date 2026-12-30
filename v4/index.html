@@ -4,6 +4,8 @@ description: 강점과 사례를 모아 상담과 예약 신청까지 이어지�
 style: cases/cases.css
 style: assets/home.css
 style: assets/diagnosis.css
+style: assets/schedule.css
+script: assets/schedule.js
 script: assets/home.js
 ---
 <main id="main">
@@ -558,6 +560,26 @@ script: assets/home.js
       <form class="diag-form" id="diag-form" data-endpoint="{{formEndpoint}}" aria-labelledby="request-title" aria-describedby="form-assurance" novalidate>
         <h3 id="request-title">무료 진단 신청</h3>
         <p class="diag-delivery">영업일 기준 24시간 안에 링크나 PDF로 보내 드립니다.</p>
+        <div class="slot-field">
+          <input type="hidden" name="preferredSlot" value="">
+          <details id="schedule-choice">
+            <summary>
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round">
+                <rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/>
+              </svg>
+              <span>상담 희망 일시 <small>선택</small><strong data-selection role="status"></strong></span>
+            </summary>
+            <p class="slot-help">원하시는 날짜·시간을 골라 남겨 주시면 확인 후 메일/카톡으로 확정 안내드립니다.</p>
+            <div class="slot-picker" data-schedule="{{scheduleEndpoint}}">
+              <noscript>시간을 확인하려면 자바스크립트를 켜 주세요. 시간 선택 없이도 진단을 신청하실 수 있습니다.</noscript>
+            </div>
+          </details>
+          <div class="slot-actions">
+            <a href="schedule/">상담 일정 크게 보기 ↗</a>
+            <button type="button" class="slot-clear" hidden>선택 취소</button>
+          </div>
+          <p id="slot-warning" role="alert" tabindex="-1" hidden></p>
+        </div>
         <div class="field">
           <label for="f-org">업체명과 지역<span class="req">필수</span></label>
           <input type="text" id="f-org" name="org" autocomplete="organization" placeholder="예) ○○맞춤예복 · 서울 종로" maxlength="80" aria-describedby="err-org" required>
@@ -600,8 +622,8 @@ script: assets/home.js
             <span><label for="f-consent">개인정보 수집·이용에 동의합니다 (필수)</label> · <a href="privacy.html" target="_blank" rel="noopener">처리방침 보기</a></span>
           </div>
           <ul class="consent-note" id="consent-note">
-            <li>필수 항목은 업체명과 지역, 고민 한 줄, 이메일 주소 또는 카카오톡 ID입니다. 업종은 선택입니다.</li>
-            <li>신청 확인과 진단서 작성·전달에 사용합니다. 이메일을 고르면 접수 확인 메일도 보내 드립니다.</li>
+            <li>필수 항목은 업체명과 지역, 고민 한 줄, 이메일 주소 또는 카카오톡 ID입니다. 업종과 상담 희망 일시는 선택입니다.</li>
+            <li>신청 확인과 진단서 작성·전달, 상담 일정 조율에 사용합니다. 이메일을 고르면 접수 확인 메일도 보내 드립니다.</li>
             <li><strong>신청일부터 {{keepPeriod}} 동안 보관합니다.</strong></li>
             <li>동의를 거부하실 수 있습니다. 동의하지 않으시면 무료 진단을 신청할 수 없습니다.</li>
           </ul>
@@ -628,7 +650,7 @@ script: assets/home.js
 {{#if form}}{{else}}        <p class="form-note">미리보기 화면입니다. 입력하신 정보는 전송되지 않습니다.</p>
 {{/if}}        <button class="btn btn-primary btn-block" type="submit" data-sending="보내는 중입니다…" disabled>무료 진단 신청하기</button>
         <p class="form-assurance" id="form-assurance">비용 0원 · 메일이나 카톡으로 결과만 보내 드립니다.</p>
-        <p class="form-fail" role="alert" tabindex="-1" hidden><span data-failure>전송하지 못했습니다. 잠시 뒤 다시 눌러 주세요.</span> <a href="{{kakaoChat}}" target="_blank" rel="noopener">카카오톡으로 문의하기 →</a></p>
+        <p class="form-fail" role="alert" tabindex="-1" hidden><span data-failure>신청 정보가 전송되지 않았습니다. 잠시 뒤 다시 눌러 주세요.</span> <a href="{{kakaoChat}}" target="_blank" rel="noopener">카카오톡으로 문의하기 →</a></p>
         <p class="form-success" role="status" tabindex="-1" data-live="신청을 받았습니다. 영업일 기준 24시간 안에 선택하신 곳으로 진단서를 보내 드립니다." hidden>{{#if form}}{{else}}입력 확인을 마쳤습니다. 미리보기에서는 신청 정보가 전송되지 않습니다.{{/if}}</p>
         <p class="form-more" hidden>기다리시는 동안 직접 확인해 보실 수 있는 <a href="blog/local-conversion-checklist.html">점검표</a>도 있습니다.</p>
       </form>

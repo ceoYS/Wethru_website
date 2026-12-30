@@ -1,0 +1,156 @@
+/* 상담·진단 달력은 홈과 일정 페이지에서 같은 버튼과 상태 표시를 쓴다. */
+.schedule-page { background: var(--bg-alt); }
+.schedule-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(410px, 47%);
+  gap: clamp(44px, 7vw, 104px);
+  align-items: start;
+  padding-block: clamp(42px, 4.8vw, 68px) var(--section-y);
+}
+.schedule-intro { padding-top: 32px; }
+.schedule-intro h1 {
+  color: var(--ink);
+  margin: 22px 0 28px;
+  font-size: clamp(42px, 4.6vw, 68px);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -.052em;
+}
+.schedule-intro p:not(.kicker) {
+  max-width: 22em;
+  text-wrap: balance;
+  font-size: var(--fs-lead);
+  color: var(--ink-2);
+  line-height: 1.7;
+}
+.schedule-intro .link-arrow { margin-top: 28px; }
+.schedule-card {
+  min-width: 0;
+  background: var(--surface);
+  padding: 25px 32px 28px;
+  border: 1px solid var(--line-strong);
+  border-radius: 22px;
+  box-shadow: 0 30px 80px rgb(0 0 0 / 40%);
+}
+.schedule-card .btn { width: 100%; white-space: normal; }
+.schedule-card .btn:disabled { opacity: 1; color: var(--ink-3); background: var(--line); border-color: var(--line); transform: none; }
+.schedule-card [hidden], .slot-field [hidden] { display: none; }
+#diag-form, #schedule-choice, #slot-warning { scroll-margin-top: 100px; }
+.slot-field { margin: 0 0 18px; }
+#schedule-choice { border-radius: var(--radius); border: 1px solid var(--line-strong); background: var(--bg-alt); }
+#schedule-choice[open] { border-color: var(--accent-line); }
+#schedule-choice summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 17px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+#schedule-choice summary::-webkit-details-marker { display: none; }
+#schedule-choice summary svg { color: var(--accent); flex: none; }
+#schedule-choice summary small { font-size: 13px; font-weight: 400; color: var(--ink-3); }
+#schedule-choice summary strong:not(:empty) { display: block; font-size: 15px; color: var(--accent); margin-top: 3px; }
+#schedule-choice summary::after, .slot-month button::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid;
+  border-bottom: 2px solid;
+  transform: rotate(45deg);
+}
+#schedule-choice summary::after { margin: -5px 2px 0 auto; }
+#schedule-choice[open] summary::after { transform: rotate(-135deg); margin-top: 4px; }
+.slot-help { padding: 0 16px; color: var(--ink-3); font-size: 14px; line-height: 1.56; text-wrap: balance; }
+.slot-field .slot-picker { padding: 14px 16px 18px; }
+.slot-actions, .slot-recap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 5px 10px; }
+.slot-actions a, .slot-clear, .slot-retry {
+  display: inline-flex;
+  align-items: center;
+  color: var(--accent);
+  background: none;
+  border: none;
+  font-size: 14px;
+  padding: 0;
+  min-height: 40px;
+  cursor: pointer;
+  text-underline-offset: .2em;
+}
+.slot-actions a { color: var(--ink-3); text-decoration: none; }
+.slot-actions a:hover, .slot-clear:hover, .slot-retry:hover { text-decoration: underline; }
+#slot-warning, #slot-transfer-error { color: var(--accent); font-size: 15px; padding: 12px 0; }
+.slot-recap { border-top: 1px solid var(--line); margin-top: 24px; padding: 15px 0; color: var(--ink-3); font-size: 15px; min-height: 72px; }
+.slot-recap strong { font-weight: 600; margin-left: 8px; color: var(--ink); }
+.slot-picker { --day-height: 44px; }
+.slot-month, .slot-week, .slot-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: center; text-align: center; }
+.slot-month { grid-template-columns: 42px 1fr 42px; margin-bottom: 12px; }
+.slot-month strong { color: var(--ink); font-size: 21px; letter-spacing: -.025em; }
+.slot-month button, .slot-days button, .slot-times button {
+  color: var(--ink);
+  font: inherit;
+  border: 1px solid transparent;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+  font-variant-numeric: tabular-nums;
+}
+.slot-month button { height: 42px; display: grid; place-items: center; border-radius: 50%; border-color: var(--line-strong); }
+.slot-month button::before { transform: rotate(135deg); margin-left: 4px; }
+.slot-month button:last-child::before { transform: rotate(-45deg); margin-left: -4px; }
+.slot-week { color: var(--ink-3); font-size: 14px; padding-block: 6px 9px; }
+.slot-days { row-gap: 3px; }
+.slot-days button {
+  position: relative;
+  width: 100%;
+  max-width: var(--day-height);
+  height: var(--day-height);
+  justify-self: center;
+  border-radius: var(--radius);
+  color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+.slot-days [aria-current] { text-decoration: underline; text-underline-offset: 4px; }
+.slot-days button:disabled, .slot-month button:disabled { background: none; color: #787878; cursor: default; font-weight: 400; }
+.slot-days button.slot-closed { text-decoration: line-through; color: var(--ink-3); }
+.slot-days button[aria-pressed="true"], .slot-times button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+.slot-picker button:not(:disabled):hover { border-color: var(--accent); }
+.slot-key { display: flex; gap: 14px; color: var(--ink-3); font-size: 13px; align-items: center; margin: 13px 0 17px; }
+.slot-key span:last-child { margin-left: auto; }
+.slot-key span:first-child::before, .slot-key span:nth-child(2)::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 2px;
+  margin-right: 5px;
+}
+.slot-key span:nth-child(2)::before { height: 1px; vertical-align: .3em; background: currentColor; }
+.slot-message { border-top: 1px solid var(--line); padding-top: 18px; font-size: 15px; color: var(--ink-2); }
+.slot-times:not(:empty) { margin-top: 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(108px, 1fr)); gap: 8px; }
+.slot-times button { border: 1px solid var(--line-strong); border-radius: var(--radius-sm); font-size: 15px; min-height: 46px; letter-spacing: -.02em; }
+.slot-times button:disabled { color: var(--ink-4); background: var(--bg-alt); cursor: default; }
+@media (max-width: 900px) {
+  .schedule-layout { grid-template-columns: minmax(0, 1fr); max-width: 600px; gap: 24px; padding-top: 36px; }
+  .schedule-intro { padding-top: 0; }
+  .schedule-intro h1 { margin: 9px 0 12px; font-size: clamp(23px, 7.8vw, 34px); }
+  .schedule-intro h1 br { display: none; }
+  .schedule-intro .link-arrow { margin-top: 12px; }
+}
+@media (max-width: 520px) {
+  .schedule-card { padding: 15px; }
+  .slot-picker { --day-height: 39px; font-size: 15px; }
+  .slot-field .slot-picker { padding: 12px 8px; --day-height: 38px; }
+  .slot-month strong { font-size: 18px; }
+  .slot-month { margin-bottom: 4px; }
+  .slot-key { margin: 11px 0; }
+  .slot-recap { margin-top: 16px; padding: 10px 0; min-height: 62px; }
+  .slot-recap strong { margin-left: 4px; }
+  .slot-days button { border-radius: 9px; }
+  .slot-days { column-gap: 2px; }
+  .slot-message { padding-top: 12px; }
+}

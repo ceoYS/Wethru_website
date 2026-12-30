@@ -317,6 +317,8 @@
       }
       var data = { consent: form.elements.consent.checked };
       if (contactMethod) data.contactMethod = contactMethod.value;
+      const requested = form.elements.preferredSlot?.value;
+      if (requested) data.preferredSlot = requested;
       if (!emailField.disabled) {
         data.promotion = optIns[0].checked;
         data.marketing = optIns[1].checked;
@@ -330,7 +332,7 @@
       controls.forEach(control => { control.disabled = true; });
       form.setAttribute("aria-busy", "true");
       submitButton.textContent = submitButton.getAttribute("data-sending") || idleLabel;
-      let timer, result, error;
+      let timer, result, error, slotFailure;
       try {
         const abort = new AbortController();
         timer = setTimeout(() => abort.abort(), 30000);
@@ -341,22 +343,22 @@
           credentials: "omit",
           signal: abort.signal
         });
-        if (response.status === 429) {
+        result = await response.json().catch(() => null);
+        if (requested && [400, 409, 503].includes(response.status) && result?.field === "preferredSlot") {
+          slotFailure = response.status;
+        } else if (response.status === 429) {
           error = "짧은 시간에 신청이 여러 번 들어왔습니다. 1분 뒤 다시 시도해 주세요.";
         } else if (response.status === 408 || response.status === 504) {
           error = timeoutError;
         } else if (response.status >= 500) {
           error = "서버 오류로 신청을 처리하지 못했습니다. 잠시 뒤 다시 시도해 주세요.";
-        } else {
-          result = await response.json();
-          if (!response.ok || !result || result.ok !== true) {
-            error = "신청을 접수하지 못했습니다. 입력 내용을 확인하고 다시 시도해 주세요.";
-            if (result && result.field === "contact" && data.contact) error = contactError;
-            if (result && result.field === "email") error = emailError;
-            if (result && result.field === "blank") {
-              form.elements.blank.value = "";
-              error = autoFillError;
-            }
+        } else if (!response.ok || result?.ok !== true) {
+          error = "신청을 접수하지 못했습니다. 입력 내용을 확인하고 다시 시도해 주세요.";
+          if (result?.field === "contact" && data.contact) error = contactError;
+          if (result?.field === "email") error = emailError;
+          if (result?.field === "blank") {
+            form.elements.blank.value = "";
+            error = autoFillError;
           }
         }
       } catch (err) {
@@ -369,6 +371,10 @@
         form.removeAttribute("aria-busy");
         submitButton.textContent = idleLabel;
       }
+      if (slotFailure) {
+        form.dispatchEvent(new CustomEvent("slot-rejected", { detail: slotFailure }));
+        return;
+      }
       if (error) {
         showFailure(error);
         return;
@@ -376,7 +382,9 @@
       sent = true;
       form.reset();
       syncContactMethod();
-      success.textContent = success.getAttribute("data-live") + (result.marketing === true
+      success.textContent = success.getAttribute("data-live") +
+        (requested ? " 상담 희망 일시는 확인 후 선택하신 방법으로 안내드립니다." : "") +
+        (result.marketing === true
         ? " 위쓰루의 광고성 정보 수신 동의도 " + new Date().toLocaleDateString("ko-KR", { timeZone: "Asia/Seoul", dateStyle: "long" }) + "에 정상 처리되었습니다." +
           (data.promotion ? "" : " 다만 홍보 목적 개인정보 수집·이용에는 동의하지 않으셔서 안내 메일은 보내 드리지 않습니다.")
         : "");
