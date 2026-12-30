@@ -1,248 +1,215 @@
 ---
 title: 파도낙지 | 부산식 낙곱새 가맹모집 샘플
-description: 가상의 부산식 낙곱새 전문점 파도낙지. 점심과 저녁 메뉴, 매장 운영 방식, 평수별 창업비용을 살펴보고 가맹 상담을 체험하세요.
+description: 가상 업체 파도낙지의 가맹모집 체험 페이지입니다. 홀과 배달, 포장 운영 방식과 상권별 가상 매출, 평수별 개설 비용을 살펴보세요.
 schema: WebPage
 crumb: 가맹모집 샘플
-style: /demo/demo.css
 style: /demo/franchise/franchise.css
-script: /demo/demo.js
 script: /demo/franchise/franchise.js
 ---
-<div class="sample-strip" id="top">
-  <div class="wrap">
-    <a class="back" href="/card/" aria-label="샘플 목록으로 돌아가기">샘플 목록</a>
-    <span class="badge">예시 브랜드 · 가맹모집 샘플</span>
-    <span lang="en">WeThru</span>
-  </div>
-</div>
 <header class="bar">
-  <div class="wrap">
-    <a href="#top" class="wordmark"><span class="seal" aria-hidden="true">釜山</span>파도낙지</a>
-    <a class="quick" href="#consult">가맹 문의</a>
-    <button class="nav-toggle" type="button" aria-controls="sections" aria-expanded="false" aria-label="메뉴 열기" hidden>
-      <span></span><span></span>
-    </button>
+  <div class="reading" aria-hidden="true"></div>
+  <div class="nav-row wrap">
+    <a class="wordmark" href="#top">파도낙지</a>
+    <span class="badge">예시 브랜드 · 가맹모집 샘플</span>
+    <button id="nav-toggle" type="button" aria-controls="sections" aria-expanded="false" hidden>메뉴</button>
     <nav id="sections" aria-label="가맹 안내">
-      <a href="#story">브랜드 소개</a>
-      <a href="#menu">대표 메뉴</a>
-      <a href="#operation">운영 방식</a>
-      <a href="#cost">창업비용</a>
-      <a href="#opening">가맹 절차</a>
-      <a href="#faq">자주 묻는 질문</a>
+      <a href="#channels">운영 방식</a>
+      <a href="#sales">지점 매출</a>
+      <a href="#support">창업 지원</a>
+      <a href="#cost">개설 비용</a>
+      <a href="#consult">가맹 상담</a>
     </nav>
+    <a class="back" href="/card/">샘플 목록 <span aria-hidden="true">↗</span></a>
   </div>
 </header>
 
 <main id="main">
-  <section class="hero">
-    <div class="poster">
-      <div class="sign">
-        <span aria-hidden="true">釜</span>
-        <h1>파도낙지</h1>
-        <span aria-hidden="true">山</span>
-      </div>
-      <p class="motto">“탱글한 낙지, 고소한 곱창, 달큰한 새우”</p>
-      <p class="invitation">부산식 낙곱새 전문점 파도낙지와<br> 함께할 가맹점주를 모십니다.</p>
-      <div class="hotpot">
-        <p><span>부산을</span> <span>끓이다</span></p>
-        <img src="hotpot.svg" width="640" height="460" fetchpriority="high" alt="붉은 양념에 낙지와 곱창, 새우, 대파를 수북이 올린 파도낙지의 낙곱새 한 냄비">
-      </div>
+  <section class="hero" id="top">
+    <div class="depth">
+      <picture>
+        <source media="(max-width: 720px)" srcset="photos/broth-small.webp">
+        <img class="cover" src="photos/simmer.webp" srcset="photos/simmer-small.webp 1100w, photos/simmer.webp 2400w" sizes="100vw" fetchpriority="high" width="2400" height="1600" alt="불 위에서 뜨겁게 끓고 있는 해물전골">
+      </picture>
     </div>
-    <div class="summary">
-      <div class="wrap">
-        <dl class="numbers" aria-label="소형 가맹점 운영 예시">
-          <div><dt>기준 매장</dt><dd>12<span>평</span></dd></div>
-          <div><dt>창업비용 예시</dt><dd>4,400<span>만 원</span></dd></div>
-          <div><dt>운영 인원 예시</dt><dd>2<span>인</span></dd></div>
-        </dl>
-        <div class="actions">
-          <a class="cta" href="#consult">1분 가맹 상담</a>
-          <a class="more" href="#cost">창업비용 보기</a>
-        </div>
-      </div>
+    <div class="wrap hero-copy">
+      <p class="hero-label">부산식 낙곱새 전문점 <span>파도낙지</span></p>
+      <h1>한 냄비로 <br>홀부터 배달까지</h1>
+      <a class="cta" href="#consult">창업 상담 바로가기 <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="wrap hero-bottom">
+      <span>가상 업체(파도낙지) · 사진은 연출 예시입니다.</span>
+      <a href="#channels" aria-label="운영 방식 보기">운영 방식 보기 <span aria-hidden="true">↓</span></a>
     </div>
   </section>
 
-  <section class="story" id="story">
-    <div class="wrap">
-      <p lang="en">BRAND STORY</p>
-      <h2>포구의 작은 밥집에서<br>시작된 파도낙지<span class="seal" aria-hidden="true">釜山</span></h2>
-      <p>배가 들어오면 부두 옆 밥집에 사람들이 모였습니다.<br> 잘게 썬 낙지에 곱창과 새우를 더하고, 얼큰한 양념을 한 술 얹었습니다.<br> 여럿이 둘러앉아 마지막 볶음밥까지 나눈 그 맛을 동네마다 전합니다.</p>
+  <section id="channels" class="wrap section">
+    <div class="split-heading">
+      <div>
+        <p class="kicker" data-reveal>세 가지 판매 방식</p>
+        <h2 data-reveal>한 주방에서 받는<br><em>세 가지 주문</em></h2>
+      </div>
+      <p class="lead" data-reveal>부산 포구의 작은 밥집에서 시작한 파도낙지. 점심에는 자리에 앉은 손님부터 챙기고, 오후에는 배달과 퇴근길 포장을 준비합니다. 시간대별로 주문을 나누면 홀 좌석이 비는 시간에도 주방을 활용할 수 있습니다.</p>
+    </div>
+    <div class="channels">
+      <article data-reveal>
+        <div class="frame"><img src="photos/dining.webp" width="1350" height="930" alt="나무 테이블과 의자가 놓인 서울 식당 홀" loading="lazy"></div>
+        <h3>홀 <small>점심 식사</small></h3>
+        <p>낙지와 양념을 한 끼씩 소분해 둡니다. 점심에는 비빔밥을 바로 내고 저녁에는 여럿이 나눌 전골을 냅니다.</p>
+      </article>
+      <article data-reveal>
+        <div class="frame"><img src="photos/delivery.webp" width="1350" height="900" alt="배달 기사가 손님에게 포장한 음식을 건네는 모습" loading="lazy"></div>
+        <h3>배달 <small>오후 주문</small></h3>
+        <p>홀 주문이 잦아들면 배달 주문을 받습니다. 국물과 건더기를 나누고 이동 시간에 맞춰 조리 순서를 정합니다.</p>
+      </article>
+      <article data-reveal>
+        <div class="frame"><img src="photos/takeaway.webp" width="1350" height="900" alt="음식 상자와 종이봉투를 준비하는 매장 직원의 손" loading="lazy"></div>
+        <h3>포장 <small>퇴근길 픽업</small></h3>
+        <p>받아 갈 시간을 먼저 정합니다. 집에서 끓일 전골은 비조리로 준비해 저녁 홀 주문과 화구가 겹치지 않게 합니다.</p>
+      </article>
+    </div>
+    <p class="note">원가 계산 예시 · 낙곱새 2인분 판매가 30,000원 중 식재료비 10,800원(36%). 포장재, 배달 수수료, 인건비 등은 별도입니다.</p>
+  </section>
+
+  <section class="sales" id="sales">
+    <div class="wrap section">
+      <div class="split-heading">
+        <div>
+          <p class="kicker" data-reveal>가상 예시 데이터</p>
+          <h2 data-reveal>상권이 바뀌면<br>주문 비중도 달라집니다</h2>
+        </div>
+        <div class="sales-tools">
+          <p>같은 한 달, 세 매장의 매출 비교 <small>단위 만 원</small></p>
+          <div class="switch filters" role="group" aria-label="판매 방식별 매출 보기" hidden>
+            <button type="button" aria-pressed="true" value="all">전체</button>
+            <button type="button" aria-pressed="false" value="dining">홀</button>
+            <button type="button" aria-pressed="false" value="delivery">배달</button>
+            <button type="button" aria-pressed="false" value="pickup">포장</button>
+          </div>
+        </div>
+      </div>
+      <div class="dashboard" aria-label="가상 매장의 월매출 비교">
+        <article data-reveal>
+          <h3>A점 <span>오피스 상권</span></h3>
+          <p><strong class="amount">4,280</strong>만 원</p>
+          <div class="track" aria-hidden="true"><span></span></div>
+          <dl><div><dt>홀</dt><dd>2,880</dd></div><div><dt>배달</dt><dd>920</dd></div><div><dt>포장</dt><dd>480</dd></div></dl>
+        </article>
+        <article data-reveal>
+          <h3>B점 <span>주거 상권</span></h3>
+          <p><strong class="amount">3,840</strong>만 원</p>
+          <div class="track" aria-hidden="true"><span></span></div>
+          <dl><div><dt>홀</dt><dd>1,400</dd></div><div><dt>배달</dt><dd>1,720</dd></div><div><dt>포장</dt><dd>720</dd></div></dl>
+        </article>
+        <article data-reveal>
+          <h3>C점 <span>역세권</span></h3>
+          <p><strong class="amount">4,060</strong>만 원</p>
+          <div class="track" aria-hidden="true"><span></span></div>
+          <dl><div><dt>홀</dt><dd>1,990</dd></div><div><dt>배달</dt><dd>760</dd></div><div><dt>포장</dt><dd>1,310</dd></div></dl>
+        </article>
+      </div>
+      <p class="note"><strong>세 지점과 모든 수치는 설명을 위한 가상 예시입니다.</strong> 실제 매장 실적이나 예상 매출이 아닙니다. 비용 차감 전 금액이며 매출과 수익은 상권과 운영 조건에 따라 달라집니다.</p>
+    </div>
+  </section>
+
+  <section class="support wrap section" id="support">
+    <div class="frame" data-reveal><img src="photos/kitchen.webp" width="1440" height="1800" loading="lazy" alt="주방 화구에서 불을 조절하며 팬으로 조리하는 모습"></div>
+    <div>
+      <p class="kicker" data-reveal>업종 변경과 다점포 창업</p>
+      <h2 data-reveal>첫 매장에서 익힌 맛을<br><em>두 번째 주방에서도</em></h2>
       <dl>
-        <div><dt>본사에서 손질한 낙지</dt><dd>매장에선 씻고 다듬는 시간을 덜어냅니다.</dd></div>
-        <div><dt>한 술로 맞추는 양념</dt><dd>전용 양념과 계량 스푼으로 간을 맞춥니다.</dd></div>
-        <div><dt>한 주방에서 두 메뉴</dt><dd>같은 재료로 낮에는 비빔밥, 밤에는 전골을 냅니다.</dd></div>
+        <div data-reveal><dt>업종 변경 <b>설비 3종 점검</b></dt>
+          <dd>화구, 냉장고, 배기 설비부터 실측합니다. 그대로 쓸 수 있는 설비를 골라 교체 비용과 공사 기간을 따로 견적 냅니다.</dd></div>
+        <div data-reveal><dt>추가 출점 <b>조리 3단계</b></dt>
+          <dd>본사가 손질한 낙지와 전용 양념을 정해진 요일에 함께 보냅니다. 각 주방은 계량, 끓이기, 고명 올리기 순서로 조리합니다.</dd></div>
+        <div data-reveal><dt>본사 검증 <b>실습 5일</b></dt>
+          <dd>점주와 매니저가 모의 주문을 처리합니다. 본사 담당자가 양념 무게, 익힘 정도와 포장 누수를 확인한 뒤 개점 준비를 마칩니다.</dd></div>
       </dl>
+      <p class="note">가상 브랜드의 운영 및 교육 과정 예시입니다.</p>
     </div>
   </section>
 
-  <section class="menu wrap block" id="menu">
-    <div class="center">
-      <p class="eyebrow">파도낙지 대표 메뉴</p>
-      <h2>낮에는 한 그릇, <em>밤에는 한 냄비</em></h2>
-    </div>
-    <div class="choices meals" role="group" aria-label="시간대별 대표 메뉴" hidden>
-      <button type="button" aria-pressed="true" aria-controls="lunch">점심 한 그릇</button>
-      <button type="button" aria-pressed="false" aria-controls="dinner">저녁 한 냄비</button>
-    </div>
-    <div class="dishes" aria-live="polite">
-      <article id="lunch" class="dish">
-        <div class="serving"><img src="rice.svg" width="480" height="360" alt="볶은 낙지와 아삭한 콩나물, 김을 밥 위에 올린 낙지비빔밥"></div>
+  <section id="cost" class="cost">
+    <div class="wrap section">
+      <div class="budget">
         <div>
-          <p class="timing">11:30 – 15:00</p>
-          <h3>불향 낙지비빔밥</h3>
-          <p>센 불에 볶아낸 낙지에 콩나물과 부추를 올립니다. 점심에는 주문이 몰려도 바로 낼 수 있도록 재료를 한 그릇씩 미리 나눠 둡니다.</p>
-          <dl class="portions">
-            <div><dt>한 그릇</dt><dd>12,000원</dd></div>
-            <div><dt>식재료 원가</dt><dd>4,200원</dd></div>
-            <div><dt>원가 비중</dt><dd>35%</dd></div>
-          </dl>
+          <p class="kicker" data-reveal>매장 크기별 예시 금액</p>
+          <h2 data-reveal>처음 드는 비용</h2>
+          <div class="switch sizes" role="group" aria-label="매장 면적별 비용 보기" hidden>
+            <button type="button" aria-pressed="true" value="12">12평</button>
+            <button type="button" aria-pressed="false" value="18">18평</button>
+            <button type="button" aria-pressed="false" value="24">24평</button>
+          </div>
+          <p class="estimate" role="status"><span><span data-area>12</span>평 기준 합계</span> <strong data-total>4,400만 원</strong></p>
+          <p class="note">부가세, 임차보증금과 월세, 권리금은 별도입니다. 철거, 전기 증설, 냉난방과 운영자금도 포함하지 않았습니다.</p>
         </div>
-      </article>
-      <article id="dinner" class="dish">
-        <div class="serving"><img src="hotpot.svg" width="640" height="460" alt="둘이 나누는 낙곱새 전골"></div>
-        <div>
-          <p class="timing">17:00 – 22:00</p>
-          <h3>파도 낙곱새</h3>
-          <p>탱글한 낙지와 새우, 고소한 곱창을 한 냄비에 담습니다. 자박하게 끓여 나눠 먹고 남은 양념엔 우동 사리나 볶음밥을 곁들입니다.</p>
-          <dl class="portions">
-            <div><dt>한 냄비 · 2인</dt><dd>30,000원</dd></div>
-            <div><dt>식재료 원가</dt><dd>10,800원</dd></div>
-            <div><dt>원가 비중</dt><dd>36%</dd></div>
-          </dl>
-        </div>
-      </article>
-    </div>
-    <p class="note center">판매가와 원가는 예시입니다. 식재료비 외에 인건비, 임차료, 수수료, 공과금과 세금 등이 듭니다.</p>
-  </section>
-
-  <section id="operation" class="operation">
-    <div class="wrap block">
-      <p class="eyebrow">매장 운영 방식</p>
-      <h2>열두 평 주방의 하루</h2>
-      <ol>
-        <li>
-          <time><svg viewBox="0 0 36 30" aria-hidden="true"><path d="M3 21h30M8 26h20M9 21a9 9 0 0 1 18 0M18 7V2m-9 9L5 7m22 4 4-4M7 16l-5-2m27 2 5-2"/></svg>09:30</time>
-          <h3>손질과 소분</h3>
-          <p>본사에서 받은 손질 낙지와 양념을 확인합니다. 한 끼 분량씩 무게를 재어 두 메뉴에 함께 씁니다.</p>
-        </li>
-        <li>
-          <time><svg viewBox="0 0 36 30" aria-hidden="true"><circle cx="18" cy="15" r="7.5"/><path d="M18 1v3m0 22v3M4 15h3m22 0h3M8 5l2 2m16 16 2 2M8 25l2-2M26 7l2-2"/></svg>11:30</time>
-          <h3>둘이 나눠 맡는 점심</h3>
-          <p>점주는 화구에서 낙지를 볶고 직원 한 명이 밥과 고명을 담습니다. 홀 주문과 포장 주문은 받는 곳을 나눕니다.</p>
-        </li>
-        <li>
-          <time><svg viewBox="0 0 36 30" aria-hidden="true"><path d="M18 3a12 12 0 1 0 11 18C15 26 9 10 18 3Zm8 2v8m-4-4h8"/></svg>17:00</time>
-          <h3>저녁 전골과 배달</h3>
-          <p>홀에서는 냄비째 내고 배달은 육수와 건더기를 따로 포장합니다. 마감 때 남은 재료를 세어 다음 날 발주량을 정합니다.</p>
-        </li>
+        <table>
+          <caption><span data-area>12</span>평 신규 개설 예시 · 부가세 별도</caption>
+          <thead><tr><th scope="col">항목</th><th scope="col">비용</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">가맹비</th><td>500만 원</td></tr>
+            <tr><th scope="row">교육비</th><td>200만 원</td></tr>
+            <tr><th scope="row">인테리어 <small>평당 150만 원</small></th><td data-18="2700" data-24="3600">1,800만 원</td></tr>
+            <tr><th scope="row">주방설비·집기</th><td data-18="1500" data-24="1800">1,200만 원</td></tr>
+            <tr><th scope="row">간판·가구</th><td data-18="650" data-24="800">500만 원</td></tr>
+            <tr><th scope="row">초도 식자재·소모품</th><td data-18="250" data-24="300">200만 원</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row">합계</th><td data-total>4,400만 원</td></tr></tfoot>
+        </table>
+      </div>
+      <h3 class="steps-heading" data-reveal>상담부터 문을 열기까지</h3>
+      <ol class="timeline">
+        <li><span>01</span><h4>상담</h4><p>희망 지역과 예산에 맞는 매장 규모를 정합니다.</p></li>
+        <li><span>02</span><h4>실측</h4><p>좌석과 주방 동선, 전력과 배기 조건을 확인합니다.</p></li>
+        <li><span>03</span><h4>공사</h4><p>정보공개서 검토와 계약 후 합의한 범위만 시공합니다.</p></li>
+        <li><span>04</span><h4>교육</h4><p>손질과 조리부터 발주, 마감까지 실습합니다.</p></li>
+        <li><span>05</span><h4>오픈</h4><p>본사와 함께 첫 주문을 받고 매장별 발주량을 조정합니다.</p></li>
       </ol>
     </div>
   </section>
 
-  <section class="cost wrap block" id="cost">
-    <div>
-      <p class="eyebrow">평수별 예시 견적</p>
-      <h2>초기 <em>창업비용</em></h2>
-      <p class="explain">점포 크기를 고르면 인테리어와 설비 등<br>달라지는 항목을 바로 비교할 수 있습니다.</p>
-      <div class="choices sizes" role="group" aria-label="매장 면적 선택" hidden>
-        <button type="button" aria-pressed="true" value="12">12평</button>
-        <button type="button" aria-pressed="false" value="18">18평</button>
-        <button type="button" aria-pressed="false" value="24">24평</button>
-      </div>
-      <p class="estimate" role="status"><span data-area>12</span>평 기준 예시 금액 <strong data-total>4,400만 원</strong></p>
-      <a class="cta" href="#consult">이 평수로 상담 체험</a>
-    </div>
-    <div>
-      <table>
-        <caption><span data-area>12</span>평 기준 예시 금액 · 부가세 별도</caption>
-        <thead><tr><th scope="col">항목</th><th scope="col">비용</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">가맹비</th><td>500만 원</td></tr>
-          <tr><th scope="row">교육비</th><td>200만 원</td></tr>
-          <tr><th scope="row">인테리어 <small>평당 150만 원</small></th><td data-18="2700" data-24="3600">1,800만 원</td></tr>
-          <tr><th scope="row">주방설비·집기</th><td data-18="1500" data-24="1800">1,200만 원</td></tr>
-          <tr><th scope="row">간판·가구</th><td data-18="650" data-24="800">500만 원</td></tr>
-          <tr><th scope="row">초도 식자재·소모품</th><td data-18="250" data-24="300">200만 원</td></tr>
-        </tbody>
-        <tfoot><tr><th scope="row">합계</th><td data-total>4,400만 원</td></tr></tfoot>
-      </table>
-      <p class="note">임차보증금, 권리금, 철거, 전기 증설, 냉난방 공사와 운영자금은 별도입니다. 실제 비용은 점포 상태와 공사 범위에 따라 달라집니다.</p>
+  <section class="trust">
+    <picture>
+      <source media="(max-width: 720px)" srcset="photos/simmer-small.webp">
+      <img class="cover" src="photos/broth.webp" width="1920" height="1272" loading="lazy" alt="매장에서 끓여 내는 해물전골">
+    </picture>
+    <div class="wrap section">
+      <p class="kicker" data-reveal>파도낙지의 약속</p>
+      <h2 data-reveal>어느 동네에서든,<br>첫 한 술은 한결같게.</h2>
+      <p data-reveal>본사에서 양념을 배합하고 매장에서 매일 첫 냄비의 간을 확인합니다.</p>
+      <a class="number" href="tel:{{phone}}"><span>위쓰루 제작 문의 대표번호</span>{{phone}}</a>
     </div>
   </section>
 
-  <div class="guide">
-    <section class="wrap block" id="opening">
-      <p class="eyebrow">가맹 절차</p>
-      <h2>첫 상담부터 <em>가게를 여는 날까지</em></h2>
-      <ol class="steps">
-        <li><h3>창업 상담</h3><p>희망 지역과 예산을 듣고 신규 창업과 업종 변경 중 알맞은 방향을 함께 정합니다.</p></li>
-        <li><h3>점포 검토</h3><p>점심 유동 인구와 저녁 배달권을 살핍니다. 배기와 전기 용량을 확인해 공사 견적을 냅니다.</p></li>
-        <li><h3>계약과 교육</h3><p>정보공개서와 계약서를 충분히 검토한 뒤 계약을 진행합니다. 본사에서 조리와 발주를 연습합니다.</p></li>
-        <li><h3>시범 운영과 개점</h3><p>담당자와 함께 주문부터 상차림까지 미리 맞춰 봅니다. 문을 연 뒤에는 시간대별 발주량을 조정합니다.</p></li>
-      </ol>
-    </section>
-    <section class="wrap block faq" id="faq">
-      <div>
-        <p class="eyebrow">가맹 상담 전 확인</p>
-        <h2>자주 묻는 <em>질문</em></h2>
-      </div>
-      <div>
-        <details>
-          <summary>기존 식당에서 업종만 바꿀 수 있나요?</summary>
-          <p>기존 화구와 냉장고, 배기 설비 상태를 먼저 확인합니다. 그대로 쓸 수 있는 설비와 교체할 항목을 나눠 견적을 다시 작성합니다.</p>
-        </details>
-        <details>
-          <summary>점포가 없어도 상담할 수 있나요?</summary>
-          <p>희망 동네와 사용할 수 있는 예산만 정해 오셔도 됩니다. 임대차 계약 전에 점포별 배기 조건과 예상 공사비를 함께 살펴보세요.</p>
-        </details>
-        <details>
-          <summary>주방 경험이 없어도 배울 수 있나요?</summary>
-          <p>교육 때 기본 재료 손질부터 분량 맞추기와 불 조절까지 실습합니다. 모의 주문으로 점심과 저녁의 작업 순서를 익힌 뒤 문을 엽니다.</p>
-        </details>
-        <details>
-          <summary>열두 평이면 두 사람으로 충분할까요?</summary>
-          <p>바쁜 시간에 점주가 조리를, 직원 한 명이 상차림과 포장을 맡는 경우를 가정했습니다. 좌석 수와 배달 주문량, 영업시간에 따라 추가 인력이 필요할 수 있습니다.</p>
-        </details>
-      </div>
-    </section>
-  </div>
-  <section id="consult" class="consult">
-    <div class="wrap">
-      <div>
-        <p class="eyebrow">파도낙지 가맹 문의</p>
-        <h2><em>1분</em> 가맹 상담 신청</h2>
-        <p class="intro">지금 어디까지 준비하셨나요? 선택하신 조건에 맞춰 상담 전에 확인할 내용을 알려드립니다.</p>
-        <a class="review" href="#cost">선택한 매장 <strong><span data-area>12</span>평</strong> <span>평수 변경</span></a>
-        <p class="notice">데모 모드 · 실제 상담 신청은 접수되지 않습니다. 선택한 내용은 저장하거나 전송하지 않습니다.</p>
-      </div>
-      <form method="dialog" autocomplete="off">
-        <label>희망 지역
-          <select required>
-            <option value="">지역 선택</option><option>부산·경남</option><option>서울</option><option>경기·인천</option><option>충청·강원</option><option>대구·경북·울산</option><option>호남·제주</option><option>아직 미정</option>
-          </select>
-        </label>
-        <label>개점 시기
-          <select required>
-            <option value="">시기 선택</option><option>3개월 이내</option><option>3~6개월</option><option>6개월 이후</option><option>아직 미정</option>
-          </select>
-        </label>
-        <label>점포 보유 여부
-          <select id="premises" required>
-            <option value="">점포 상태 선택</option><option value="mine">점포 보유</option><option value="search">점포 찾는 중</option><option value="change">업종 변경 예정</option>
-          </select>
-        </label>
-        <label>상담 희망 시간
-          <select required>
-            <option value="">시간 선택</option><option>오전 10~12시</option><option>오후 2~5시</option><option>오후 5~7시</option>
-          </select>
-        </label>
-        <button class="cta" type="submit" disabled>가맹 상담 신청 체험하기</button>
-        <output hidden>
-          <strong>상담 신청 체험을 마쳤습니다. 실제로 전송된 내용은 없습니다.</strong>
-          <span id="advice"></span>
-        </output>
-      </form>
+  <section class="consult wrap section" id="consult">
+    <div>
+      <p class="kicker">가상 업체(파도낙지) · 데모 모드</p>
+      <h2>1분 가맹 상담</h2>
+      <p class="lead">신청 과정을 체험해 보세요. 입력 내용은 저장하거나 전송하지 않으며 실제 상담이 접수되지 않습니다.</p>
     </div>
+    <form method="dialog" autocomplete="off">
+      <label>연락처 <small>예시 번호를 입력하세요</small>
+        <input type="tel" required maxlength="13" inputmode="tel" autocomplete="off" pattern="0[0-9]{1,2}-?[0-9]{3,4}-?[0-9]{4}" placeholder="010-0000-0000" title="지역번호나 휴대전화 앞자리를 포함한 예시 번호를 입력하세요">
+      </label>
+      <label>희망 지역
+        <select id="region" required>
+          <option value="">지역 선택</option><option>부산·경남</option><option>서울</option><option>경기·인천</option><option>충청·강원</option><option>대구·경북·울산</option><option>호남·제주</option><option>아직 미정</option>
+        </select>
+      </label>
+      <label>점포 유무
+        <select id="premises" required>
+          <option value="">점포 선택</option><option>점포 있음</option><option>점포 없음</option><option>기존 식당 업종 변경</option>
+        </select>
+      </label>
+      <button class="cta" type="submit" disabled>가맹 상담 신청 체험 <span aria-hidden="true">↗</span></button>
+      <output hidden>상담 신청 체험을 마쳤습니다. 실제로 전송된 내용은 없습니다.</output>
+      <noscript>자바스크립트를 켜면 상담 폼을 체험할 수 있습니다.</noscript>
+    </form>
   </section>
 </main>
+
+<aside class="dock" aria-label="빠른 문의">
+  <div class="wrap">
+    <a href="tel:{{phone}}" aria-label="위쓰루 제작 문의 전화 {{phone}}"><span>위쓰루 제작 직통 전화</span> <strong>{{phone}}</strong></a>
+    <a class="cta" href="#consult">가맹 상담 체험 <span aria-hidden="true">↗</span></a>
+  </div>
+</aside>

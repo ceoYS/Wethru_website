@@ -63,7 +63,7 @@ ${head({ file, meta, jsonLd }, live, link)}
 </head>
 <body class="${demo ? file.split("/")[1] : "hub"}">
 ${content}
-${offlineFooter(demo)}
+${offlineFooter(demo, file)}
 ${meta.script.map((src) => `<script src="${src}" defer></script>`).join("\n")}
 </body>
 </html>
@@ -317,7 +317,7 @@ function chatButton() {
 </a>`;
 }
 
-function offlineFooter(demo) {
+function offlineFooter(demo, file) {
   const price = site.offers.find(({ name }) => name === "전환형").price;
   const info = `<div class="business" lang="ko">
     <p>${BRAND} · 대표 ${site.owner} · <a href="mailto:${site.email}">${site.email}</a></p>
@@ -333,7 +333,7 @@ function offlineFooter(demo) {
   <a class="inquiry" href="/card/">
     <span data-en="Conversion site · KRW ${price.toLocaleString("en-US")}">이 구조로 제작 시 전환형 ${price / 10000}만 원</span>
     <span aria-hidden="true"> · </span><strong data-en="Ask about your brand">내 브랜드 샘플 문의</strong>
-    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16 16 4M4 4h12v12"/></svg>
+    ${file === "demo/franchise/index.html" ? '<span aria-hidden="true">↗</span>' : '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16 16 4M4 4h12v12"/></svg>'}
   </a>
 </footer>`;
 }

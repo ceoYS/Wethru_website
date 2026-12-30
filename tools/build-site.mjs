@@ -86,6 +86,10 @@ stopIfBroken();
 
 rmSync(DIST, { recursive: true, force: true });
 for (const file of files) if (ASSETS.has(extname(file))) cpSync(join(SRC, file), join(DIST, file));
+const photos = join(SRC, "../src/assets/franchise");
+for (const file of listFiles(photos)) {
+  if (extname(file) === ".webp") cpSync(join(photos, file), join(DIST, "demo/franchise/photos", file));
+}
 for (const [file, text] of output) {
   mkdirSync(dirname(join(DIST, file)), { recursive: true });
   writeFileSync(join(DIST, file), text);

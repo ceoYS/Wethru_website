@@ -55,7 +55,7 @@ em svg { position: absolute; width: 100%; left: 0; bottom: -.11em; }
   overflow: hidden;
 }
 .food { --tone: #efab87; }
-.food .art { background: radial-gradient(ellipse at 48% 45%, #fff0d9, #efcab0); }
+.food .art { background: #231811; }
 .jewelry { --tone: #e1c48c; }
 .jewelry .art { background: linear-gradient(138deg, #f3e6cf, #fffaf1 48%, #e9d6b9); }
 .suit { --tone: #a3bedf; }
@@ -67,7 +67,7 @@ em svg { position: absolute; width: 100%; left: 0; bottom: -.11em; }
   max-width: none;
   transition: transform .35s;
 }
-.food img { height: 97%; }
+.food .art img { width: 100%; height: 100%; object-fit: cover; }
 .jewelry img { height: 77%; }
 .suit img { height: 95%; bottom: 0; }
 .label {
@@ -132,7 +132,6 @@ em svg { position: absolute; width: 100%; left: 0; bottom: -.11em; }
   .sample { grid-template-columns: 30% 1fr auto; border-radius: 12px; min-height: clamp(92px, 12.6svh, 126px); }
   .art { grid-column: auto; aspect-ratio: auto; height: 100%; }
   .art img { width: 96%; height: auto; }
-  .food img { width: 99%; }
   .suit img { height: 90%; width: auto; }
   .label { font-size: clamp(14px, 4.15vw, 19px); padding: 12px 0 12px clamp(10px, 4vw, 22px); }
   .label small { font-size: 10px; }
