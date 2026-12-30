@@ -1,0 +1,31 @@
+.diag-grid > * { min-width: 0; }
+.diag-form [hidden] { display: none; }
+.diag-form h3 { font-size: 22px; letter-spacing: -.03em; }
+.diag-form .form-assurance { margin: 12px 0 0; }
+.diag-delivery, .diag-form .field-note { color: var(--ink-3); font-size: 14px; }
+.diag-delivery { margin: 4px 0 24px; }
+.diag-form input { scroll-margin-top: 110px; }
+.reply-choice { min-width: 0; padding: 0; margin: 0 0 14px; border: 0; }
+.reply-choice legend { padding: 0 0 6px; font-size: 14px; font-weight: 600; }
+.reply-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.reply-options label {
+  min-height: 46px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.reply-options input { margin: 0; width: 16px; height: 16px; accent-color: var(--accent); }
+.reply-options label:has(:checked) { background: var(--accent-soft); border-color: var(--accent); }
+.diag-form .consent label { cursor: pointer; }
+.diag-form .consent-note { color: var(--ink-3); }
+.email-options { margin-top: 14px; border-top: 1px solid var(--line); }
+.email-options summary { padding: 14px 0 8px; cursor: pointer; color: var(--ink-3); font-size: 14px; }
+.email-options .consent { margin-top: 12px; }
+@media (min-width: 901px) {
+  .diag-aside .diagnosis-example { font-size: 16px; padding: 26px; }
+  .diag-aside .diagnosis-example dl div { padding-top: 16px; padding-bottom: 16px; }
+}

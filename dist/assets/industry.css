@@ -1,0 +1,8 @@
+/* Pretendard Variable의 업종 샘플용 부분 글꼴. fonts/OFL-Pretendard.txt */
+@font-face {
+  font-family: "Industry";
+  src: url("fonts/Industry.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+body { font-family: "Industry", Pretendard, "Apple SD Gothic Neo", sans-serif; }
