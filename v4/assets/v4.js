@@ -205,16 +205,17 @@
   const scene = document.getElementById("scene");
   const tabs = Array.from(document.querySelectorAll(".industry-tabs button"));
   if (scene && tabs.length) {
-    const estimate = document.querySelector(".scene-estimate");
+    const demoLink = document.querySelector(".scene-estimate");
     const story = scene.querySelector(".scene-story");
     function showScene(tab) {
-      const { title, range, label, query, photo } = tab.dataset;
+      const { title, line, caption, brand, href, photo } = tab.dataset;
       tabs.forEach(item => item.setAttribute("aria-pressed", String(item === tab)));
-      scene.querySelector("img").src = "assets/concepts/" + photo + ".jpg";
-      story.querySelector("p").replaceChildren(title, document.createElement("br"), range);
+      scene.querySelector("img").src = photo;
+      story.querySelector("p").replaceChildren(title, document.createElement("br"), line);
+      story.querySelector("span").textContent = caption;
       scene.querySelector(".scene-tag span").textContent = "0" + (tabs.indexOf(tab) + 1) + " / 0" + tabs.length;
-      estimate.querySelector("span").textContent = label;
-      estimate.href = "quote/index.html?" + query;
+      demoLink.querySelector("span").textContent = brand;
+      demoLink.href = href;
     }
     tabs.forEach(tab => tab.addEventListener("click", () => {
       showScene(tab);
@@ -370,7 +371,7 @@
     const INTERNATIONAL_PHONE = /^\+(?!82)[1-9](?:[ -]?\d){7,14}$/;
     const contactError = "휴대폰 번호(예: 010-0000-0000) 또는 영문을 포함한 카카오톡 ID 4~20자를 적어 주세요.";
     const autoFillError = "자동 입력된 항목을 비웠습니다. 아직 접수되지 않았습니다. 입력 내용을 확인하고 다시 신청해 주세요.";
-    const timeoutError = "응답 시간이 지나 접수 여부를 확인하지 못했습니다. 중복 신청을 피하려면 카카오톡으로 먼저 확인해 주세요.";
+    const timeoutError = "답변이 늦어 접수 여부를 확인하지 못했습니다. 다시 신청하기 전에 카카오톡으로 문의해 주세요.";
     var emailField = form.elements.email;
     var optIns = [form.elements.promotion, form.elements.marketing];
     var more = form.querySelector(".form-more");
@@ -385,7 +386,7 @@
       if (input === emailField) {
         var address = input.value.trim();
         if (address) return emailShape.test(address) ? "" : "이메일 주소를 다시 확인해 주세요. 예) name@naver.com";
-        return optIns.some(function (box) { return box.checked; }) ? "안내 메일을 받으실 이메일을 적어 주세요. 받지 않으시려면 아래 (선택) 칸의 체크를 풀어 주세요." : "";
+        return optIns.some(function (box) { return box.checked; }) ? "소식을 받으실 이메일 주소를 적어 주세요. 소식을 원하지 않으시면 아래 선택 항목의 체크를 풀어 주세요." : "";
       }
       return (input.type === "checkbox" ? input.checked : input.value.trim()) ? "" : messages[input.name];
     }

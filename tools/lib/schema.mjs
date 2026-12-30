@@ -97,8 +97,8 @@ export function homeGraph(faq) {
     faqPage(faq, `${SITE}#faq`),
     {
       "@type": "Service",
-      name: "인테리어·리모델링 업체 예상 견적 범위 페이지",
-      serviceType: "전환 페이지 제작·검색·AI 진단",
+      name: "업종 맞춤 홈페이지 제작과 견적 안내",
+      serviceType: "홈페이지 제작·검색·문의 경로 진단",
       provider: ORG,
       areaServed: "KR",
       offers: site.offers.map(({ name, price }) => ({
@@ -110,7 +110,7 @@ export function homeGraph(faq) {
         description: {
           기본형: `${BASIC_OFFER} · 1회 제작 · 부가세 별도. ${HOSTING}.`,
           전환형: `1회 제작 · 부가세 별도. ${HOSTING}. ${REVIEW}`,
-          "월간 운영": "선택 상품 · 첫 달은 기초 공사비, 둘째 달부터 월 단위로 결제합니다. 부가세 별도.",
+          "월간 운영": "선택 상품 · 첫 달은 운영 준비비, 둘째 달부터 월 단위로 결제합니다. 부가세 별도.",
         }[name],
       })),
     },

@@ -1,6 +1,6 @@
 ---
 title: 홈페이지 제작 예상 견적 확인기 | 위쓰루(WeThru)
-description: 인테리어 업체 홈페이지 제작비를 조건별로 확인하세요. {{basicOffer}}, 전환형 199만 원에 기초 공사와 월간 운영을 더해 계산해 보세요. 부가세 별도. {{hosting}}.
+description: 우리 업체의 홈페이지 제작비를 확인하세요. {{basicOffer}}, 전환형 199만 원에 첫 달 준비비와 월간 운영비를 더해 계산해 보세요. 부가세 별도. {{hosting}}.
 schema: WebPage
 crumb: 예상 견적 확인기
 style: ../assets/quote.css
@@ -10,8 +10,8 @@ script: estimate.js
 <main id="main" class="quote-page">
   <header class="quote-head wrap">
     <p class="kicker">예상 견적 확인기</p>
-    <h1>고르는 대로 바로 바뀌는,<br>홈페이지 제작 예상 견적</h1>
-    <p>인테리어·리모델링 업체 홈페이지에 드는 비용을 처음 한 번 내는 돈과 매달 내는 돈으로 나눠 보여 드립니다.</p>
+    <h1>우리 업체 홈페이지,<br>얼마에 만들 수 있을까요?</h1>
+    <p>필요한 항목을 고르면 처음 한 번 내는 제작비와 매달 나갈 운영비를 바로 확인할 수 있습니다.</p>
   </header>
   <div class="wrap">
     <noscript>
@@ -31,22 +31,22 @@ script: estimate.js
             <input type="radio" name="build" value="daangn" data-price="{{basicAmount}}" data-option="190000" data-limit="{{basicLimit}}">
             <span class="pick-name">기본형 + 당근</span>
             <span class="pick-price">98만 원</span>
-            <span class="pick-note">{{basicOffer}}에 당근 비즈프로필 연결비 19만 원을 더합니다.</span>
+            <span class="pick-note">{{basicOffer}}에 당근 매장 페이지 연결비 19만 원을 더합니다.</span>
           </label>
           <label class="pick">
             <input type="radio" name="build" value="conversion" data-price="1990000">
             <span class="pick-name">전환형</span>
             <span class="pick-price">199만 원</span>
-            <span class="pick-note">견적만 묻고 끊는 전화가 많을 때 추천합니다. 예상 견적 범위 시뮬레이터와 당근 비즈프로필 연결을 포함합니다.</span>
+            <span class="pick-note">견적만 묻고 끊는 전화가 많을 때 추천합니다. 조건을 고르는 예상 견적기와 당근 매장 페이지 연결을 포함합니다.</span>
           </label>
         </fieldset>
         <fieldset>
-          <legend><span>02</span> 기초 공사 <small>선택</small></legend>
+          <legend><span>02</span> 운영 준비 <small>선택</small></legend>
           <label class="pick">
             <input type="checkbox" name="setup" data-price="590000">
-            <span class="pick-name">기초 공사</span>
+            <span class="pick-name">운영 준비</span>
             <span class="pick-price">59만 원</span>
-            <span class="pick-note" id="setup-note">핵심 3페이지를 글로 옮기는 1회 작업입니다. 당근 연결 세팅도 포함입니다. 착수 시 전액 선불입니다.</span>
+            <span class="pick-note" id="setup-note">주요 페이지 3곳의 내용을 글로 정리하는 첫 작업입니다. 당근 매장 페이지도 연결합니다. 착수 시 전액 선불입니다.</span>
           </label>
         </fieldset>
         <fieldset>
@@ -60,7 +60,7 @@ script: estimate.js
             <input type="radio" name="monthly" value="monthly" data-price="590000">
             <span class="pick-name">월간 운영</span>
             <span class="pick-price">월 59만 원</span>
-            <span class="pick-note">첫 달은 기초 공사 59만 원, 둘째 달부터 월 요금을 냅니다. 약정은 없습니다.</span>
+            <span class="pick-note">첫 달은 운영 준비비 59만 원, 둘째 달부터 월 요금을 냅니다. 약정은 없습니다.</span>
           </label>
           <label class="pick">
             <input type="radio" name="monthly" value="reels" data-price="990000">
@@ -82,27 +82,27 @@ script: estimate.js
         </dl>
         <ul class="build-rows">
           <li><span><span id="build-name">기본형</span> <small data-for="basic daangn">({{basicLimit}})</small></span><b id="build-price">{{basicPrice}}</b></li>
-          <li data-for="daangn" hidden><span>당근 비즈프로필 연결 세팅</span><b id="build-option">19만 원</b></li>
-          <li data-for="setup" hidden><span>기초 공사 <small><span data-for="monthly reels" hidden>첫 달 · </span>착수 시 전액 선불</small></span><b id="build-setup">59만 원</b></li>
+          <li data-for="daangn" hidden><span>당근 매장 페이지 연결</span><b id="build-option">19만 원</b></li>
+          <li data-for="setup" hidden><span>운영 준비 <small><span data-for="monthly reels" hidden>첫 달 · </span>착수 시 전액 선불</small></span><b id="build-setup">59만 원</b></li>
           <li><span id="build-hosting">{{hosting}}</span></li>
-          <li><span>제작비 착수금 50% <small data-for="setup" hidden>기초 공사 제외</small></span><b data-half>39만 5,000원</b></li>
-          <li><span>제작비 잔금 50% <small>최종 인도 전<span data-for="setup" hidden> · 기초 공사 제외</span></small></span><b data-half>39만 5,000원</b></li>
+          <li><span>제작비 착수금 50% <small data-for="setup" hidden>운영 준비 제외</small></span><b data-half>39만 5,000원</b></li>
+          <li><span>제작비 잔금 50% <small>최종 인도 전<span data-for="setup" hidden> · 운영 준비 제외</span></small></span><b data-half>39만 5,000원</b></li>
           <li><span>부가세 포함</span><b id="build-vat">86만 9,000원</b></li>
         </ul>
         <div class="build-lists">
           <div>
             <h3>포함</h3>
             <ul>
-              <li data-for="conversion" hidden>예상 견적 범위 시뮬레이터</li>
-              <li data-for="conversion" hidden>조건별 시공 사례 카드</li>
+              <li data-for="conversion" hidden>조건을 고르는 예상 견적기</li>
+              <li data-for="conversion" hidden>조건별 작업 사례</li>
               <li data-for="conversion" hidden>초기 글 4편</li>
               <li>휴대폰·PC 화면에 맞춰 보이는 페이지</li>
               <li>네이버 예약·톡톡 연결</li>
-              <li>검색엔진용 메타태그·사이트맵 설정</li>
+              <li>검색엔진용 검색에 뜰 페이지 제목과 목록 정리</li>
               <li>시안 확정 후 수정 2회</li>
-              <li data-for="daangn conversion setup" hidden>당근 비즈프로필 연결 세팅</li>
+              <li data-for="daangn conversion setup" hidden>당근 매장 페이지 연결</li>
               <li data-for="setup" hidden>핵심 3페이지를 글로 옮김</li>
-              <li data-for="monthly reels" hidden>매달 시공 사례 2건, 질문 답변글 2편</li>
+              <li data-for="monthly reels" hidden>매달 작업 사례 2건, 질문 답변글 2편</li>
               <li data-for="monthly reels" hidden>사례마다 당근 소식용 문구·사진 세트</li>
               <li data-for="monthly reels" hidden>지도 3곳 월 1회 점검</li>
               <li data-for="monthly reels" hidden>월말 핵심 10문항 캡처 1장</li>
@@ -119,7 +119,7 @@ script: estimate.js
           </div>
         </div>
         <div class="build-actions">
-          <a class="btn btn-primary" href="../index.html#diagnosis">무료 진단 1장 신청</a>
+          <a class="btn btn-primary" href="../index.html#diagnosis">무료 진단받기</a>
           <button type="button" class="btn btn-secondary" id="build-copy" hidden>견적 요약 복사</button>
         </div>
         <p role="status" id="estimate-status"></p>
@@ -129,7 +129,7 @@ script: estimate.js
     </form>
     <div class="estimate-terms">
       <p>손님에게 보여 줄 공사 견적기를 찾으신다면 데모를 먼저 보세요.</p>
-      <a class="link-arrow" href="../quote/index.html">견적 범위 시뮬레이터 데모 →</a>
+      <a class="link-arrow" href="../quote/index.html">인테리어 견적기 예시 →</a>
     </div>
   </div>
   <section class="website-prices" aria-labelledby="terms-title">
@@ -151,7 +151,7 @@ script: estimate.js
         </div>
       </dl>
       <div class="quote-foot">
-        <p>정적 HTML로 만들어 대표님 명의의 Cloudflare Pages 무료 요금제에 올립니다. {{review}}</p>
+        <p>대표님 명의의 Cloudflare Pages 무료 요금제에 홈페이지를 올립니다. {{review}}</p>
         <a class="link-arrow" href="../index.html#pricing">요금표 보기 →</a>
       </div>
     </div>

@@ -12,7 +12,7 @@
   const status = byId("estimate-status");
   const summary = byId("estimate-summary");
   const copy = byId("build-copy");
-  // 월간 운영을 고르면 기초 공사가 함께 켜진다. 되돌릴 때 쓰려고 직접 고른 값을 따로 기억한다.
+  // 월간 운영을 고르면 운영 준비가 함께 켜진다. 되돌릴 때 쓰려고 직접 고른 값을 따로 기억한다.
   let ownSetup = setup.checked && monthly.value === "none";
 
   // 395000 → "39만 5,000원"
@@ -30,7 +30,7 @@
     const plan = chosen("build");
     const run = chosen("monthly");
     const price = Number(plan.dataset.price);
-    // 기초 공사에 당근 연결 세팅이 들어 있으므로 두 번 받지 않는다.
+    // 운영 준비에 당근 연결이 들어 있으므로 두 번 받지 않는다.
     const option = setup.checked ? 0 : Number(plan.dataset.option || 0);
     const setupPrice = setup.checked ? Number(setup.dataset.price) : 0;
     return {
@@ -43,7 +43,7 @@
   }
 
   // 세팅비를 따로 보여 주므로 이름은 "기본형"만 쓴다.
-  const optionText = c => c.option ? won(c.option) : "기초 공사에 포함";
+  const optionText = c => c.option ? won(c.option) : "운영 준비비에 포함";
   const planName = plan => plan.dataset.option ? "기본형" : nameOf(plan);
 
   function render() {
@@ -54,7 +54,7 @@
     const c = calculate();
     const saved = setup.checked && c.plan.dataset.option;
     note.textContent = (running ? "월간 운영의 첫 달 작업이라 함께 계산합니다. " : "") +
-      (saved ? noteText.replace("당근 연결 세팅도 포함입니다.", "당근 연결 세팅이 들어 있어 " + won(Number(saved)) + "은 따로 더하지 않습니다.") : noteText);
+      (saved ? noteText.replace("당근 매장 페이지도 연결합니다.", "당근 연결이 포함돼 " + won(Number(saved)) + "은 따로 더하지 않습니다.") : noteText);
     const on = new Set([c.plan.value, c.run.value, setup.checked && "setup"]);
     form.querySelectorAll("[data-for]").forEach(item => {
       item.hidden = !item.dataset.for.split(" ").some(key => on.has(key));
@@ -77,12 +77,12 @@
   function summaryText() {
     const c = calculate();
     const lines = ["[WeThru 홈페이지 제작 예상 견적 · 부가세 별도]", planName(c.plan) + " · " + won(c.price) + (c.plan.dataset.limit ? " (" + c.plan.dataset.limit + ")" : "")];
-    if (c.plan.dataset.option) lines.push("당근 비즈프로필 연결 세팅 · " + optionText(c));
-    if (c.setupPrice) lines.push("기초 공사 · " + won(c.setupPrice) + " (착수 시 전액 선불)");
+    if (c.plan.dataset.option) lines.push("당근 매장 페이지 연결 · " + optionText(c));
+    if (c.setupPrice) lines.push("운영 준비 · " + won(c.setupPrice) + " (착수 시 전액 선불)");
     if (c.perMonth) lines.push(nameOf(c.run) + " · 둘째 달부터 월 " + won(c.perMonth));
     lines.push(
       "처음 한 번 내는 돈 · " + won(c.once) + " (부가세 포함 " + withVat(c.once) + ")",
-      "제작비 결제" + (c.setupPrice ? "(기초 공사 제외)" : "") + " · 착수금 " + won(c.make / 2) + ", 인도 전 잔금 " + won(c.make / 2),
+      "제작비 결제" + (c.setupPrice ? "(운영 준비 제외)" : "") + " · 착수금 " + won(c.make / 2) + ", 인도 전 잔금 " + won(c.make / 2),
       byId("build-hosting").textContent,
       "공개한 요금표로 계산한 예상 금액입니다. 최종 금액과 작업 범위는 상담 후 확정합니다."
     );

@@ -27,9 +27,9 @@ const FOOTER_MENU = [
 const DIAGNOSIS = "index.html#diagnosis";
 
 const SHARE_IMAGE = {
-  site: { file: "og-wethru.jpg", alt: `시공 사례와 예상 견적 범위를 홈페이지 한곳에 — ${BRAND}` },
+  site: { file: "og-wethru.jpg", alt: `가격과 작업 사례를 보고 상담하는 홈페이지 — ${BRAND}` },
   en: { file: "og-en.jpg", alt: "WeThru — Korean and English websites for brands entering South Korea" },
-  blog: { file: "og-blog.jpg", alt: `인테리어 업체 홈페이지·검색 실무 가이드 — ${BRAND}` },
+  blog: { file: "og-blog.jpg", alt: `홈페이지 제작비·검색·문의 안내 — ${BRAND}` },
 };
 
 /** 페이지에서 사이트 안의 다른 파일로 가는 상대 주소를 만듭니다. 404는 어느 주소에서나 뜨므로 /로 시작합니다. */
@@ -267,7 +267,7 @@ ${menuItems(MENU, file, link, "      ")}
 function footer(file, link, live) {
   const description = file === GLOBAL_SEO
     ? "국내 매장을 찾는 외국인 손님을 위한<br>영문 홈페이지 제작과 검색 설정."
-    : "인테리어·리모델링 업체의<br>예상 견적 범위 페이지와 검색·AI 진단.";
+    : "손님이 궁금해하는 가격과 사례를 담아<br>상담까지 이어지는 홈페이지를 만듭니다.";
   return `<footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
@@ -301,10 +301,10 @@ ${menuItems(FOOTER_MENU, file, link, "          ")}
         </ul>
       </div>
     </div>
-    <p class="other-industry"><a href="${link(DIAGNOSIS)}">다른 업종으로 소개받으셨나요? 필수 항목과 함께 업종도 적어 주세요.</a></p>
+    <p class="other-industry"><a href="${link(DIAGNOSIS)}">우리 업체 홈페이지 무료로 진단받기 →</a></p>
     <div class="footer-bottom">
       <span>© 2026 ${site.alternateName}</span>
-      <span>${live ? "인테리어·리모델링 업체 전용" : "v5 미리보기 · 인테리어 전용 · 비공개 검토용"}</span>
+      <span>${live ? "업종 맞춤 홈페이지 제작" : "홈페이지 미리보기"}</span>
     </div>
   </div>
 </footer>`;

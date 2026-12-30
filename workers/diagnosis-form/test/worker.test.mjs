@@ -445,8 +445,8 @@ test("신청자에게 접수 확인 메일을 한 통 보낸다", async () => {
   assert.equal(body.reply_to, "ceo@wethru.com");
   assert.equal(body.subject, "[위쓰루] 무료 진단 1장 접수 확인 (○○인테리어)");
   assert.deepEqual(body.text.split("\n").filter(Boolean), [
-    "○○인테리어 무료 진단 1장 신청이 정상 접수되었습니다.",
-    "영업일 기준 24시간 안에 ceo@wethru.com에서 보내드립니다. 이번 주 3곳이 이미 찼거나 인테리어가 아닌 업종이면, 보내 드릴 날짜나 가능 여부를 먼저 알려 드립니다.",
+    "○○인테리어 무료 진단 신청을 받았습니다.",
+    "영업일 기준 24시간 안에 ceo@wethru.com에서 진단 결과를 보내 드립니다. 이번 주 세 자리가 모두 찼다면 받으실 날짜를 먼저 알려 드립니다.",
     "영업 전화는 드리지 않습니다. 신청 내용 수정이 필요하면 이 메일에 바로 답장해 주세요.",
     "보내는 곳: 위쓰루 / ceo@wethru.com",
   ]);
@@ -606,7 +606,7 @@ test("상호만 꺼내고, 링크나 전화번호가 섞였으면 상호 없이 
   const env = makeEnv();
   await send(env, { ...VALID, org: "http://spam.example", email: "guest@example.com" });
   assert.equal(env.replies[0].body.subject, "[위쓰루] 무료 진단 1장 접수 확인");
-  assert.match(env.replies[0].body.text, /^무료 진단 1장 신청이 정상 접수되었습니다\.\n/);
+  assert.match(env.replies[0].body.text, /^무료 진단 신청을 받았습니다\.\n/);
   assert.doesNotMatch(env.replies[0].body.text, /spam/);
 });
 

@@ -1668,8 +1668,6 @@ main > .sec { border-top: 1px solid var(--line-soft); }
   .diag-meta { margin: 0; }
   .diag-step h3 { margin-bottom: 4px; font-size: 18px; }
   .diag-foot { text-wrap: balance; margin-top: 16px; padding-top: 12px; font-size: 15px; }
-  #before-after .lead, #change .lead, #service .lead, #compare .lead { display: none; }
-  #before-after .kicker::after { content: "· 가상 업체 예시"; }
   .ba-col { padding: 12px; border-radius: 14px; }
   .ba-note { display: none; }
   .mock { padding: 12px; margin-bottom: 0; }
@@ -1708,7 +1706,7 @@ main > .sec { border-top: 1px solid var(--line-soft); }
   .step5-when { grid-area: 2 / 1; margin: 0; font-size: 13px; }
   .step5 h3 { margin: 0 0 2px; font-size: 16px; }
   .step5 p:last-child { grid-column: 2; font-size: 14px; line-height: 1.4; }
-  #timeline .lead, #timeline .end-cta { display: none; }
+  #timeline .end-cta { display: none; }
   .qmarquee { margin-top: 18px; }
   .diag-grid { gap: 18px; }
   .diag-form { padding: 16px; }
