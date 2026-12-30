@@ -1,10 +1,10 @@
 ---
 title: 파도낙지 | 부산식 낙곱새 가맹모집 샘플
-description: 가상 업체 파도낙지의 가맹모집 체험 페이지입니다. 홀과 배달, 포장 운영 방식과 상권별 가상 매출, 평수별 개설 비용을 살펴보세요.
+description: 가상 업체 파도낙지의 가맹모집 체험 페이지입니다. 홀과 배달, 포장 운영 방식과 상권별 준비 사항, 평수별 개설 비용을 살펴보세요.
 schema: WebPage
 crumb: 가맹모집 샘플
-style: /demo/franchise/franchise.css
-script: /demo/franchise/franchise.js
+style: /demo/franchise/franchise.css?v=2
+script: /demo/franchise/franchise.js?v=2
 ---
 <header class="bar">
   <div class="reading" aria-hidden="true"></div>
@@ -14,7 +14,7 @@ script: /demo/franchise/franchise.js
     <button id="nav-toggle" type="button" aria-controls="sections" aria-expanded="false" hidden>메뉴</button>
     <nav id="sections" aria-label="가맹 안내">
       <a href="#channels">운영 방식</a>
-      <a href="#sales">지점 매출</a>
+      <a href="#sales">상권별 준비</a>
       <a href="#support">창업 지원</a>
       <a href="#cost">개설 비용</a>
       <a href="#consult">가맹 상담</a>
@@ -45,9 +45,9 @@ script: /demo/franchise/franchise.js
     <div class="split-heading">
       <div>
         <p class="kicker" data-reveal>매장 운영</p>
-        <h2 data-reveal>홀부터 배달·포장까지, <em>안정적인 매출 구조</em></h2>
+        <h2 data-reveal>홀부터 배달·포장까지, <em>세 가지 운영 방식</em></h2>
       </div>
-      <p class="lead" data-reveal>파도낙지는 홀부터 배달·포장까지 다양하게 수익을 낼 수 있어, 점심과 저녁 외에도 안정적으로 매출을 유지할 수 있습니다.</p>
+      <p class="lead" data-reveal>점심·저녁·퇴근길 주문에 맞춰 홀과 배달, 포장 동선을 나눌 수 있습니다.</p>
     </div>
     <div class="channels">
       <article data-reveal>
@@ -66,46 +66,35 @@ script: /demo/franchise/franchise.js
         <p>집에서 바로 끓여 드실 수 있도록 손질한 재료와 양념을 포장합니다. 미리 주문하면 퇴근길에 찾아갈 수 있습니다.</p>
       </article>
     </div>
-    <p class="note"><strong>원가 예시</strong> 낙곱새 2인분을 30,000원에 판매하고 식재료비로 10,800원을 쓰면 원가율은 36%입니다. 포장비, 배달 수수료, 인건비는 별도입니다.</p>
+    <p class="note"><strong>운영비 확인</strong> 판매가와 식재료비, 배달 수수료는 점포와 시기에 따라 달라집니다. 실제 가맹 상담 때는 최신 정보공개서와 점포별 견적을 함께 확인하세요.</p>
   </section>
 
-  <section class="sales section">
+  <section class="locations section">
     <div class="wrap" id="sales">
-      <div class="split-heading">
-        <div>
-          <p class="kicker" data-reveal>가상 예시 데이터 · 단위: 만 원</p>
-          <h2 data-reveal>한 지점이 아닌, 여러 상권의 <span>매출 예시를 공개합니다</span></h2>
-        </div>
-        <div class="sales-tools">
-          <div class="switch filters" role="group" aria-label="판매 방식별 매출 보기" hidden>
-            <button type="button" aria-pressed="true" value="all">전체</button>
-            <button type="button" aria-pressed="false" value="dining">홀</button>
-            <button type="button" aria-pressed="false" value="delivery">배달</button>
-            <button type="button" aria-pressed="false" value="pickup">포장</button>
-          </div>
-        </div>
-      </div>
-      <div class="dashboard" aria-label="가상 매장의 월매출 비교">
+      <h2 data-reveal>상권별 운영 준비</h2>
+      <div class="checklists">
         <article data-reveal>
-          <h3>A점 <span>오피스 상권</span></h3>
-          <p><strong class="amount">4,280</strong><span>만 원</span></p>
-          <div class="track" aria-hidden="true"><span></span></div>
-          <dl><div><dt>홀</dt><dd>2,880</dd></div><div><dt>배달</dt><dd>920</dd></div><div><dt>포장</dt><dd>480</dd></div></dl>
+          <h3>오피스 상권</h3>
+          <ul>
+            <li>점심 홀 주문에 맞춰 1인 메뉴와 좌석을 준비합니다.</li>
+            <li>주문받는 곳과 음식을 내는 곳을 나눕니다.</li>
+          </ul>
         </article>
         <article data-reveal>
-          <h3>B점 <span>주거 상권</span></h3>
-          <p><strong class="amount">3,840</strong><span>만 원</span></p>
-          <div class="track" aria-hidden="true"><span></span></div>
-          <dl><div><dt>홀</dt><dd>1,400</dd></div><div><dt>배달</dt><dd>1,720</dd></div><div><dt>포장</dt><dd>720</dd></div></dl>
+          <h3>주거 상권</h3>
+          <ul>
+            <li>저녁 배달용 낙곱새는 국물과 재료를 따로 포장합니다.</li>
+            <li>배달 기사가 주문을 찾아가는 자리를 정합니다.</li>
+          </ul>
         </article>
         <article data-reveal>
-          <h3>C점 <span>역세권</span></h3>
-          <p><strong class="amount">4,060</strong><span>만 원</span></p>
-          <div class="track" aria-hidden="true"><span></span></div>
-          <dl><div><dt>홀</dt><dd>1,990</dd></div><div><dt>배달</dt><dd>760</dd></div><div><dt>포장</dt><dd>1,310</dd></div></dl>
+          <h3>역세권</h3>
+          <ul>
+            <li>퇴근길 포장 예약은 손님이 방문할 시간에 맞춰 준비합니다.</li>
+            <li>포장 손님이 찾아갈 곳을 입구에 표시합니다.</li>
+          </ul>
         </article>
       </div>
-      <p class="note"><strong>세 지점의 월매출은 모두 가상 예시입니다.</strong> 운영비를 빼기 전 금액이며 실제 수익은 매장마다 다릅니다.</p>
     </div>
   </section>
 
@@ -213,6 +202,7 @@ script: /demo/franchise/franchise.js
 <aside class="dock" aria-label="빠른 문의">
   <div class="wrap">
     <p class="example-phone"><span>가맹 상담 문의 (예시)</span> <strong>02-0000-0000</strong></p>
+    <a class="production-inquiry" href="/#diagnosis"><small>위쓰루 무료 진단</small><span>이런 홈페이지 제작 문의 →</span></a>
     <a class="cta" href="#consult">가맹 상담 체험 <span aria-hidden="true">↗</span></a>
   </div>
 </aside>

@@ -50,7 +50,10 @@ for (const file of OFFLINE_PAGES) {
     }
     if (/<svg\b|[.]svg["']/i.test(text)) fail("업종 샘플에는 사진을 사용하세요.");
     if (!text.includes("가상 업체") || !text.includes("02-0000-0000")) fail("가상 업체와 예시 번호를 확인하세요.");
-    if (file === FRANCHISE && (!text.includes("가상 업체(파도낙지)") || !text.includes("가상 예시 데이터"))) fail("가상 브랜드와 매출 예시 표시를 확인하세요.");
+    if (file === FRANCHISE) {
+      if (!text.includes("가상 업체(파도낙지)") || !text.includes("상권별 운영 준비")) fail("가상 업체 표시와 상권별 운영 안내를 확인하세요.");
+      if (/안정적인 매출|안정적으로 매출|4,280|3,840|4,060/.test(text)) fail("가맹 샘플에 매출 보장 표현이나 가상 월매출 금액이 있습니다.");
+    }
   }
   if (file === CARD) {
     for (const path of [...OFFLINE_PAGES].filter(page => page !== CARD)) {

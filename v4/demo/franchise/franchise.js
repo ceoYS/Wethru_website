@@ -42,9 +42,9 @@
   function options(selector, update) {
     const group = find(selector);
     const buttons = [...group.querySelectorAll("button")];
-    buttons.forEach((button, index) => button.addEventListener("click", () => {
+    buttons.forEach(button => button.addEventListener("click", () => {
       for (const item of buttons) item.setAttribute("aria-pressed", String(item === button));
-      update(button.value, index);
+      update(button.value);
     }));
     group.hidden = false;
   }
@@ -63,75 +63,6 @@
     for (const el of document.querySelectorAll("[data-area]")) el.textContent = area;
   });
 
-  const chart = find(".dashboard");
-  const stores = [...chart.querySelectorAll("article")].map(card => {
-    const parts = [...card.querySelectorAll("dd")].map(fromCell);
-    const sum = parts.reduce((a, b) => a + b, 0);
-    return {
-      card, values: [sum, ...parts], amount: card.querySelector(".amount"),
-      bar: card.querySelector(".track span"), labels: card.querySelectorAll("dl div"),
-    };
-  });
-  // 모든 지점과 판매 방식에 같은 원점과 축을 적용한다.
-  const ceiling = Math.ceil(Math.max(...stores.map(store => store.values[0])) / 500) * 500;
-  // 숫자 프레임을 한 번에 만들고 한 줄 높이의 창 안에서 이동한다.
-  // 매 프레임 텍스트를 바꾸지 않으며 보조기기에는 최종값만 읽힌다.
-  function countUp(store, from, to) {
-    const mask = document.createElement("span");
-    mask.className = "counter";
-    mask.setAttribute("aria-hidden", "true");
-    const reel = document.createElement("span");
-    const steps = 54;
-    reel.dataset.frames = Array.from({ length: steps }, (_, i) => {
-      const progress = 1 - (1 - i / (steps - 1)) ** 3;
-      return format.format(Math.round(from + (to - from) * progress));
-    }).join("\n");
-    mask.append(reel);
-    store.amount.append(mask);
-    const effect = reel.animate([
-      { transform: "translateY(0)" },
-      { transform: "translateY(-100%)" },
-    ], { duration: 900, easing: "steps(" + steps + ", end)" });
-    store.effect = effect;
-    effect.onfinish = effect.oncancel = () => mask.remove();
-  }
-  function showSales(store, index, animate) {
-    const { amount, bar, values, labels } = store;
-    const target = values[index];
-    labels.forEach((label, i) => label.classList.toggle("chosen", index === i + 1));
-    store.effect?.cancel();
-    bar.style.transform = 'scaleX(' + target / ceiling + ')';
-    const initial = store.started ? fromCell(amount) : 0;
-    amount.textContent = format.format(target);
-    store.started = true;
-    if (animate && !motion.matches && amount.animate && initial !== target) {
-      // 자릿수가 줄면 새 금액의 좁은 칸에 이전 숫자가 잘리지 않도록 0부터 센다.
-      const start = format.format(initial).length > amount.textContent.length ? 0 : initial;
-      countUp(store, start, target);
-    }
-  }
-  let metric = 0;
-  const canObserve = "IntersectionObserver" in window;
-  const charts = canObserve && new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      const store = stores.find(item => item.card === entry.target);
-      if (!store.started) showSales(store, metric, true);
-      charts.unobserve(entry.target);
-    }
-  }, { threshold: .08 });
-  for (const store of stores) {
-    if (charts && !motion.matches) {
-      store.bar.style.transform = "scaleX(0)";
-      charts.observe(store.card);
-    } else showSales(store, 0, false);
-  }
-  chart.classList.add("chart-ready");
-  options(".filters", (_, index) => {
-    metric = index;
-    for (const store of stores) showSales(store, index, true);
-  });
-
   // 기본 스타일은 항상 보인다. 진입한 요소에만 일시적으로 효과를 적용한다.
   const animations = new Set();
   function reveal(node, keyframes, delay) {
@@ -141,7 +72,7 @@
     animations.add(effect);
     effect.onfinish = effect.oncancel = () => animations.delete(effect);
   }
-  if (canObserve && Element.prototype.animate) {
+  if ("IntersectionObserver" in window && Element.prototype.animate) {
     const observer = new IntersectionObserver(entries => {
       let order = 0;
       for (const { target, isIntersecting } of entries) {
@@ -222,7 +153,6 @@
   motion.addEventListener("change", () => {
     if (motion.matches) {
       for (const effect of animations) effect.cancel();
-      for (const store of stores) showSales(store, metric, false);
     }
     measure();
   });
