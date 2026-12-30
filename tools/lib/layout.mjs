@@ -159,7 +159,7 @@ function menuItems(items, file, link, indent) {
 }
 
 function logo(link, extra = "") {
-  return `<img src="${link("assets/brand/wethru-wordmark.png")}" width="998" height="454" alt="${site.alternateName}"${extra}>`;
+  return `<img src="${link("assets/brand/wethru-wordmark-white.png")}" width="998" height="454" alt="${site.alternateName}"${extra}>`;
 }
 
 function englishHeader(file, link) {

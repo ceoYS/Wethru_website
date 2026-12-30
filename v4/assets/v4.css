@@ -149,7 +149,7 @@ p { text-wrap: pretty; }
 }
 .wordmark img {
   display: block; width: auto; max-width: none; height: 50px; flex: none;
-  filter: brightness(0) invert(1);
+  filter: none;
 }
 /* The file has a little transparent padding; pull the ink back to the content edge. */
 .site-header .wordmark, .mobile-sheet .wordmark, .footer-brand .wordmark { margin-left: -2px; }
