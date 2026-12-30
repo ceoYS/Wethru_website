@@ -15,6 +15,8 @@ chars.update(map(ord, "₩−×·℃㎡•↗→↓"))
 
 font = TTFont("v4/assets/fonts/PretendardVariable.woff2", recalcTimestamp=False)
 options = subset.Options()
+# 매출 카운트업 도중 자릿수별 너비가 바뀌지 않도록 고정폭 숫자도 보존합니다.
+options.layout_features.append("tnum")
 options.name_IDs = ["*"]
 options.name_languages = ["*"]
 subsetter = subset.Subsetter(options)

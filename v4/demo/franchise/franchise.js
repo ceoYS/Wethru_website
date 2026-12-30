@@ -104,7 +104,11 @@
     const initial = store.started ? fromCell(amount) : 0;
     amount.textContent = format.format(target);
     store.started = true;
-    if (animate && !motion.matches && amount.animate && initial !== target) countUp(store, initial, target);
+    if (animate && !motion.matches && amount.animate && initial !== target) {
+      // 자릿수가 줄면 새 금액의 좁은 칸에 이전 숫자가 잘리지 않도록 0부터 센다.
+      const start = format.format(initial).length > amount.textContent.length ? 0 : initial;
+      countUp(store, start, target);
+    }
   }
   let metric = 0;
   const canObserve = "IntersectionObserver" in window;

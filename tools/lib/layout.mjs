@@ -1,5 +1,5 @@
 // 모든 페이지의 공통 틀. <head>, 상단 메뉴, 모바일 메뉴, 푸터, 채팅 버튼을 여기서만 고칩니다.
-import { ADDRESS, BLANKS, BRAND, CARD, ENGLISH, GLOBAL_SEO, GLOBAL_WEB, KAKAO_CHAT, NOT_FOUND, OFFLINE_PAGES, ROBOTS, SITE, config, escapeHtml, pageUrl, site } from "./site.mjs";
+import { ADDRESS, BLANKS, BRAND, CARD, ENGLISH, FRANCHISE, GLOBAL_SEO, GLOBAL_WEB, KAKAO_CHAT, NOT_FOUND, OFFLINE_PAGES, ROBOTS, SITE, config, escapeHtml, pageUrl, site } from "./site.mjs";
 import { EN_MENU, INSIGHTS, alternates, isEnglish, isGuide } from "./english.mjs";
 
 const MENU = [
@@ -101,6 +101,7 @@ function head({ file, meta, jsonLd }, live, link) {
     '<meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1">',
     `<meta name="robots" content="${isPage ? robots : "noindex"}">`,
+    file === FRANCHISE && '<meta name="format-detection" content="telephone=no">',
     isHome && `<meta name="business-profile-verification" content="${site.businessProfileVerification}">`,
     `<title>${title}</title>`,
     ...Object.entries(alternates(file)).map(([lang, href]) =>
@@ -325,15 +326,18 @@ function offlineFooter(demo, file) {
     <p>${escapeHtml(ADDRESS)}</p>
   </div>`;
   if (!demo) return `<footer class="site-footer">${info}</footer>`;
+  const inquiry = file === FRANCHISE
+    ? '<a class="inquiry" href="/card/">위쓰루 제작 문의 <span aria-hidden="true">↗</span></a>'
+    : `<a class="inquiry" href="/card/">
+    <span data-en="Conversion site · KRW ${price.toLocaleString("en-US")}">이 구조로 제작 시 전환형 ${price / 10000}만 원</span>
+    <span aria-hidden="true"> · </span><strong data-en="Ask about your brand">내 브랜드 샘플 문의</strong>
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16 16 4M4 4h12v12"/></svg>
+  </a>`;
   return `<footer class="site-footer">
   <details>
     <summary data-en="WeThru business details">위쓰루 사업자 정보</summary>
     ${info}
   </details>
-  <a class="inquiry" href="/card/">
-    <span data-en="Conversion site · KRW ${price.toLocaleString("en-US")}">이 구조로 제작 시 전환형 ${price / 10000}만 원</span>
-    <span aria-hidden="true"> · </span><strong data-en="Ask about your brand">내 브랜드 샘플 문의</strong>
-    ${file === "demo/franchise/index.html" ? '<span aria-hidden="true">↗</span>' : '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16 16 4M4 4h12v12"/></svg>'}
-  </a>
+  ${inquiry}
 </footer>`;
 }

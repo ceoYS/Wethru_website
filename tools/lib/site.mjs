@@ -30,7 +30,8 @@ export const ADDRESS = [config.postalCode && `(${config.postalCode})`, config.ad
 
 // 명함으로만 안내하는 페이지. 미리보기와 실배포 모두 색인과 사이트맵에서 제외합니다.
 export const CARD = "card/index.html";
-export const OFFLINE_PAGES = new Set([CARD, "demo/franchise/index.html", "demo/jewelry/index.html", "demo/tailor/index.html"]);
+export const FRANCHISE = "demo/franchise/index.html";
+export const OFFLINE_PAGES = new Set([CARD, FRANCHISE, "demo/jewelry/index.html", "demo/tailor/index.html"]);
 export const ROBOTS = { live: "index, follow", preview: "noindex, nofollow", offline: "noindex, follow" };
 
 // 값이 비어 있으면 화면에 이렇게 보입니다.

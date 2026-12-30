@@ -5,7 +5,7 @@
 | 파일 | 사진과 용도 | 촬영자와 원본 페이지 | 카메라 |
 | --- | --- | --- | --- |
 | simmer.webp, simmer-small.webp, sample.webp | 김이 오르는 해물전골, 첫 화면과 명함 썸네일 | [studio sol](https://www.pexels.com/photo/steaming-seafood-stew-in-black-pot-33484279/) | Canon EOS 6D |
-| dining.webp | 서울 식당 홀, 간판을 제외하고 좌석 부분만 사용 | [Theodore Nguyen](https://www.pexels.com/photo/cozy-korean-restaurant-interior-in-seoul-31735995/) | Sony ILCE-7CM2 |
+| dining-table.webp | 손님들과 함께 차린 해물 요리 한 상 | [makafood](https://www.pexels.com/photo/dish-with-rice-noodles-on-a-restaurant-table-8954072/) | Nikon COOLPIX A |
 | delivery.webp | 배달 음식 전달 | [ROMAN ODINTSOV](https://www.pexels.com/photo/a-a-customer-receiving-a-food-delivery-12725452/) | Canon EOS R5 |
 | takeaway.webp | 포장 상자와 종이봉투 | [Mikhail Nilov](https://www.pexels.com/photo/man-in-a-white-shirt-holding-a-box-with-food-6969973/) · 원본 EXIF Ludmila Nilava | Sony ILCE-7M3 |
 | kitchen.webp | 화구에서 조리하는 모습 | [Max Griss](https://www.pexels.com/photo/during-service-in-a-restaurant-27846925/) | Canon EOS R6 |
