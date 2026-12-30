@@ -248,6 +248,12 @@
       <p class="hero-lead"><span>사진은 인스타에, 가격은 블로그에, 예약은 또 다른 링크에. <br>손님이 여기저기 찾던 내용을 한곳에 모으고, 마음에 들었을 때 바로 문의할 수 있게 만듭니다.</span></p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#diagnosis">우리 업체 무료 진단받기</a>
+        <a class="btn btn-secondary" href="/schedule/">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/>
+          </svg>
+          상담 일정
+        </a>
         <a class="hero-case" href="#work">실제 제작 사례 보기 <span aria-hidden="true">↘</span></a>
       </div>
       <p class="hero-assure">비용 0원 · 메일이나 카톡으로 결과만 보내 드립니다.</p>
@@ -790,12 +796,12 @@
         <p class="diag-delivery">영업일 기준 24시간 안에 링크나 PDF로 보내 드립니다.</p>
         <div class="slot-field">
           <input type="hidden" name="preferredSlot" value="">
-          <details id="schedule-choice">
+          <details id="schedule-choice" open>
             <summary>
               <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round">
                 <rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/>
               </svg>
-              <span>상담 희망 일시 <small>선택</small><strong data-selection role="status"></strong></span>
+              <span>원하는 상담 일시 고르기 <small>(선택)</small><strong data-selection role="status"></strong></span>
             </summary>
             <p class="slot-help">원하시는 날짜·시간을 골라 남겨 주시면 확인 후 메일/카톡으로 확정 안내드립니다.</p>
             <div class="slot-picker" data-schedule="">

@@ -133,7 +133,9 @@
     retry.hidden = true;
     renderDays();
     if (!api) {
-      status.textContent = "미리보기에서는 상담 가능 시간을 불러오지 않습니다.";
+      status.textContent = form
+        ? "일정 확인은 운영 연결 후 표시됩니다 (날짜 없이 바로 신청 가능)"
+        : "미리보기에서는 상담 가능 시간을 불러오지 않습니다.";
       return;
     }
     status.textContent = "가능한 시간을 확인하고 있습니다.";
@@ -199,7 +201,12 @@
       disclosure.open = false;
       warning.hidden = true;
     });
-    disclosure.addEventListener("toggle", () => { if (disclosure.open) load(); });
+    // 처음부터 열린 경우에도 한 번만 조회하고, 다시 펼치면 최신 일정을 받는다.
+    let wasOpen = disclosure.open;
+    disclosure.addEventListener("toggle", () => {
+      if (disclosure.open && !wasOpen) load();
+      wasOpen = disclosure.open;
+    });
     disclosure.querySelector("summary").addEventListener("click", event => {
       if (form.getAttribute("aria-busy") === "true") event.preventDefault();
     });
@@ -213,13 +220,13 @@
         if (validSlot(slot) && age >= 0 && age < 300000 && slot > now() && monthOf(slot) <= nextMonth(month, 11)) {
           select(slot, false);
           month = monthOf(slot);
-          load();
         } else {
           warning.textContent = "선택한 시간이 지났습니다. 상담 시간을 다시 선택해 주세요.";
           warning.hidden = false;
         }
       }
     } catch { /* 브라우저 저장이 꺼져도 폼에서 바로 선택할 수 있다. */ }
+    if (disclosure.open || selected) load();
   } else {
     load();
     proceed.addEventListener("click", () => {
