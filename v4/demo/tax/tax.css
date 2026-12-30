@@ -4,10 +4,12 @@
   --blue: #135adb;
   --accent: #2771ff;
   --line: #dbe2ed;
+  --strip-bg: #eaf1fb;
+  --strip-ink: #25446b;
   --nav-height: 79px;
 }
 .shell { width: min(1180px, 90%); margin-inline: auto; }
-.tax header { position: sticky; top: 0; background: #fff; z-index: 5; }
+.tax header { position: sticky; top: var(--strip-height); background: #fff; z-index: 5; }
 .tax header.is-scrolled { box-shadow: 0 1px 0 #1723351f; }
 .nav, .brand, .nav nav, .actions, .figures .shell { display: flex; align-items: center; }
 .nav { min-height: var(--nav-height); justify-content: space-between; gap: 26px; }
@@ -16,8 +18,6 @@
 .nav nav { gap: clamp(20px, 3vw, 50px); font-weight: 500; }
 .nav nav a { padding-block: 12px; }
 .nav nav a:hover { color: var(--blue); }
-.demo-notice { text-align: center; background: #112648; color: white; font-size: 13px; padding: 8px 12px; }
-.demo-notice span { color: #d2e4ff; margin-left: 9px; }
 .primary, .actions a { display: inline-flex; justify-content: center; align-items: center; padding: 0 24px; min-height: 54px; font-weight: 500; border-radius: 8px; }
 .nav .primary { min-height: 44px; padding-inline: 22px; }
 .primary, .call { color: white; background: var(--blue); }
@@ -113,8 +113,6 @@ output { color: var(--blue); }
   .brand { gap: 6px; font-size: 16px; }
   .brand b { font-size: 24px; }
   .nav .primary { min-height: 40px; padding-inline: 15px; font-size: 15px; }
-  .demo-notice { font-size: 12px; padding-inline: 5px; }
-  .demo-notice span { margin-left: 5px; }
   .hero, .split, .tasks { grid-template-columns: minmax(0, 1fr); gap: 30px; }
   .hero { padding-block: 44px 36px; gap: 25px; }
   .hero h1 { font-size: clamp(30px, 9.4vw, 44px); }

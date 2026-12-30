@@ -8,14 +8,16 @@ style: /demo/tailor/tailor.css
 script: /demo/demo.js
 ---
 <header class="bar" data-header>
-  <div class="mast">
-    <a class="back" href="/card/" aria-label="샘플 목록으로 돌아가기" data-en-label="Back to samples"></a>
-    <span class="badge" data-en="Fictional brand · Tailoring demo">예시 브랜드 · 맞춤예복 샘플</span>
+  <nav aria-label="서문 테일러" data-en-label="Seomun Tailor">
+    <span lang="en">SEOMUN TAILOR</span>
+    <a href="#collection" data-en="Collection">예복 화보</a>
+    <a href="#cloth" data-en="Prices">원단과 가격</a>
+    <a href="#consult" data-en="Visit us">방문 예약</a>
     <div class="languages" hidden>
       <button type="button" lang="ko" aria-pressed="true">KO</button>
       <button type="button" lang="en" aria-pressed="false">EN</button>
     </div>
-  </div>
+  </nav>
 </header>
 <main id="main">
   <section class="hero">
@@ -23,18 +25,12 @@ script: /demo/demo.js
     <div class="hero-photo groom">
       <img src="photos/tuxedo.webp" srcset="photos/tuxedo-sm.webp 800w, photos/tuxedo.webp 1440w" sizes="(max-width: 760px) 100vw, 50vw" width="1440" height="2160" alt="검은 턱시도의 단추를 잠그는 신랑" data-en-alt="A groom fastening his black dinner jacket" fetchpriority="high" data-parallax="5">
     </div>
-    <nav aria-label="서문 테일러" data-en-label="Seomun Tailor">
-      <span lang="en">SEOMUN TAILOR</span>
-      <a href="#collection" data-en="Collection">예복 화보</a>
-      <a href="#cloth" data-en="Prices">원단과 가격</a>
-      <a href="#consult" data-en="Visit us">방문 예약</a>
-    </nav>
     <div class="cover">
       <p class="eyebrow" lang="en">Wedding collection</p>
       <h1 data-en="Seomun Tailor">서문 테일러</h1>
       <p class="lead" data-en="We tailor wedding suits in Seoul, cut for the ceremony and made to be worn for years.">결혼식 날 처음 입고, 두고두고 꺼내 입을 한 벌을 짓습니다.</p>
       <a href="#cloth" class="cta" data-en="Fabrics and prices">원단별 가격 보기</a>
-      <span class="sample" data-en="Seoul · Fictional studio">서울 맞춤예복 · 가상 업체</span>
+      <span class="sample" data-en="Seoul">서울 맞춤예복</span>
     </div>
   </section>
 

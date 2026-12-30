@@ -1,4 +1,6 @@
 :root {
+  --strip-bg: #f4ece7;
+  --strip-ink: #764433;
   --nav-height: 82px;
   --ink: #252522;
   --accent: #a53721;
@@ -13,7 +15,7 @@
   background: var(--paper);
   position: sticky;
   z-index: 5;
-  top: 0;
+  top: var(--strip-height);
   transition: box-shadow .3s;
 }
 .mast.is-scrolled { box-shadow: 0 1px 0 #15151520; }
@@ -68,10 +70,8 @@
   justify-content: center;
   padding-block: 58px 102px;
 }
-.notice { display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 500; }
-.notice::before { content: ""; width: 32px; height: 1px; background: currentColor; }
 h1 { font-size: clamp(46px, 4.7vw, 76px); line-height: 1.17; letter-spacing: -.048em; margin: 24px 0 18px; }
-.notice, .lead, .caption { text-shadow: 0 1px 5px #1a0a075c; }
+.lead, .caption { text-shadow: 0 1px 5px #1a0a075c; }
 .lead { font-weight: 400; font-size: clamp(17px, 1.35vw, 22px); line-height: 1.6; }
 .hero .action { margin-top: 34px; background: white; color: var(--ink); }
 .hero .action:hover { background: #f5e2d4; }
@@ -171,8 +171,6 @@ form output { display: block; margin-top: 20px; }
   .mast nav a { border-top: 1px solid var(--line); }
   .hero .container { min-height: clamp(450px, 62svh, 620px); padding-block: 52px 100px; }
   .scene::after { background: linear-gradient(90deg, #100a05ad,#28130779), linear-gradient(0deg, #150d06a1, transparent 34%); }
-  .notice { font-size: 13px; gap: 9px; }
-  .notice::before { width: 20px; }
   h1 { font-size: clamp(38px, 9.5vw, 50px); margin-block: 20px 16px; }
   .lead { font-size: clamp(15px, 4.1vw, 18px); }
   .hero .action { margin-top: 25px; }

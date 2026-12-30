@@ -5,25 +5,26 @@
   --accent: #9c8359;
   --paper: #faf9f6;
   --rule: #cececa;
-  --nav-height: 46px;
+  --strip-bg: #10171f;
+  --strip-ink: #e9edf2;
+  --nav-height: clamp(68px, 7vw, 100px);
   --edge: clamp(24px, 6vw, 112px);
   --space: clamp(76px, 9vw, 160px);
 }
 .bar {
-  position: sticky;
-  inset-block-start: 0;
+  position: fixed;
+  inset: var(--strip-height) 0 auto;
   z-index: 5;
   color: #f9f9f9;
-  background: #10171f;
-  font-size: 13px;
 }
-.mast, .languages, .hero nav { display: flex; align-items: center; }
-.mast { height: var(--nav-height); padding-inline: var(--edge); }
-.back, .languages button { display: grid; place-items: center; width: 44px; height: 44px; }
-.back { margin-left: -14px; }
-.back::before { content: ""; width: 9px; height: 9px; border: solid currentColor; border-width: 0 0 1px 1px; transform: rotate(45deg); }
-.languages { margin-left: auto; margin-right: -12px; }
-.languages button { color: #b1b9c1; font-weight: 500; letter-spacing: .06em; }
+.bar.is-scrolled { background: var(--strip-bg); }
+.bar nav, .languages { display: flex; align-items: center; }
+.bar nav { min-height: var(--nav-height); padding-inline: var(--edge); gap: clamp(20px, 3vw, 56px); font-size: 15px; }
+.bar nav span { margin-right: auto; font-size: 19px; font-weight: 500; letter-spacing: .17em; }
+.bar nav a { display: flex; align-items: center; min-height: 44px; text-shadow: 0 1px 8px #000b; }
+.bar nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+.languages { margin-right: -10px; }
+.languages button { width: 42px; height: 44px; font-size: 13px; color: #d7dde4; font-weight: 500; letter-spacing: .06em; }
 .languages button[aria-pressed=true] { color: white; text-decoration: underline; text-underline-offset: 5px; }
 
 .hero {
@@ -31,12 +32,11 @@
   position: relative;
   flex-direction: column;
   isolation: isolate;
-  justify-content: space-between;
-  min-height: clamp(580px, calc(100svh - var(--nav-height)), 70vw);
+  justify-content: flex-end;
+  min-height: clamp(580px, calc(100svh - var(--strip-height)), 70vw);
   background: #131b26;
   color: white;
-  padding: 2vw var(--edge) clamp(60px, 9vh, 130px);
-  gap: 120px;
+  padding: var(--nav-height) var(--edge) clamp(60px, 9vh, 130px);
 }
 .hero-photo { position: absolute; inset: 0 50% 0 0; overflow: hidden; z-index: -2; }
 .groom { inset: 0 0 0 50%; }
@@ -49,10 +49,6 @@
   z-index: -1;
   background: linear-gradient(#000b, transparent 24%), linear-gradient(90deg, rgba(4,14,26,.64), transparent 60%);
 }
-.hero nav { gap: clamp(20px, 3vw, 56px); font-size: 15px; }
-.hero nav span { margin-right: auto; font-size: 19px; font-weight: 500; letter-spacing: .17em; }
-.hero nav a { display: flex; align-items: center; min-height: 44px; text-shadow: 0 1px 8px #000b; }
-.hero nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
 .cover { width: 43%; }
 .eyebrow { margin-bottom: 14px; font-size: 12px; line-height: 1.5; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; }
 .cover .eyebrow { letter-spacing: .26em; }
@@ -132,14 +128,14 @@ form .cta:enabled:hover { background: #e1e6ea; }
 }
 @media (max-width: 760px) {
   :root { --edge: 6vw; }
-  .bar { font-size: 12px; }
-  .hero { min-height: clamp(580px, calc(100svh - var(--nav-height)), 1050px); padding-block: 12px 44px; }
+  .languages button { width: 34px; font-size: 12px; }
+  .hero { min-height: clamp(580px, calc(100svh - var(--strip-height)), 1050px); padding-bottom: 44px; }
   .sleeve { display: none; }
   .groom { inset: 0; }
   .hero::before { background: linear-gradient(#000b,transparent 22%,transparent 36%,rgba(4,12,23,.54) 60%,rgba(4,12,23,.94)); }
-  .hero nav { font-size: 13px; gap: 16px; }
-  .hero nav span { font-size: 14px; letter-spacing: .12em; }
-  .hero nav a:first-of-type { display: none; }
+  .bar nav { font-size: 13px; gap: 16px; }
+  .bar nav span { font-size: 14px; letter-spacing: .12em; }
+  .bar nav a:first-of-type { display: none; }
   .cover, .column, .split, .pair { display: block; width: 100%; }
   .eyebrow { font-size: 11px; margin-bottom: 10px; }
   .lead { font-size: 16px; margin-top: 12px; max-width: 18em; }
@@ -166,11 +162,12 @@ form .cta:enabled:hover { background: #e1e6ea; }
   form { gap: 16px 12px; }
 }
 @media (max-width: 400px) {
-  .hero nav { gap: 12px; }
+  .bar nav { gap: 9px; font-size: 12px; padding-inline: 4.5vw; }
   form { gap: 16px 8px; }
-  .hero nav span { font-size: 13px; letter-spacing: .09em; }
+  .bar nav span { font-size: 13px; letter-spacing: .09em; }
   form select, form input { padding-inline: 5px; }
 }
 @media (max-width: 349px) {
+  .bar nav span { font-size: 11px; }
   form { grid-template-columns: 100%; }
 }

@@ -5,24 +5,14 @@
   --muted: #645e57;
   --mist: #f5f1eb;
   --rule: #d6cec2;
+  --strip-bg: #eee7dc;
+  --strip-ink: #665032;
   --nav-height: 80px;
   --gutter: clamp(24px, 5vw, 90px);
   --space: clamp(80px, 7.5vw, 132px);
 }
 
-.sample {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  padding: 0 var(--gutter);
-  color: #665032;
-  background: #eee7dc;
-  font-size: 13px;
-}
-.sample a { justify-self: start; display: flex; align-items: center; gap: 9px; min-height: 34px; }
-.sample a::before { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 0 1px 1px; rotate: 45deg; }
-.sample span:last-child { justify-self: end; }
-header { position: sticky; top: 0; background: var(--paper); z-index: 4; }
+header { position: sticky; top: var(--strip-height); background: var(--paper); z-index: 4; }
 .masthead {
   display: flex;
   align-items: center;
@@ -49,7 +39,7 @@ header.is-scrolled { box-shadow: 0 1px #261b1017; }
 .menu { display: none; }
 nav { display: flex; gap: clamp(25px, 3.3vw, 64px); }
 nav a { display: grid; min-height: 44px; align-items: center; }
-nav a:hover, .sample a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 6px; }
+nav a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 6px; }
 .quick { border: 1px solid var(--rule); padding: 8px 20px; }
 .quick:hover { color: white; background: var(--ink); border-color: var(--ink); }
 .hero {
@@ -195,7 +185,7 @@ output { color: var(--accent); }
     background: var(--paper);
     padding: 4px var(--gutter) 26px;
     box-shadow: 0 20px 22px #2e241515;
-    max-height: calc(90svh - var(--nav-height));
+    max-height: calc(90svh - var(--nav-height) - var(--strip-height));
     overflow-y: auto;
   }
   .menu[aria-expanded=true] ~ nav { display: block; }
@@ -218,7 +208,6 @@ output { color: var(--accent); }
   form { gap: 16px; }
 }
 @media (max-width: 680px) {
-  .sample { font-size: 12px; }
   .signature { font-size: 25px; }
   .signature span { font-size: 9px; margin-top: 3px; }
   .quick { font-size: 14px; }

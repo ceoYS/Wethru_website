@@ -8,11 +8,6 @@ style: /demo/jewelry/jewelry.css
 script: /demo/demo.js
 script: /demo/jewelry/jewelry.js
 ---
-<div class="sample" id="top">
-  <a href="/card/" aria-label="위쓰루 샘플 목록으로 돌아가기">위쓰루</a>
-  <span class="badge">예시 브랜드 · 웨딩밴드 샘플</span>
-  <span>가상 업체</span>
-</div>
 <header data-header>
   <div class="masthead">
     <button class="menu" type="button" aria-expanded="false" aria-controls="navigation" aria-label="메뉴 열기" hidden></button>
@@ -28,7 +23,7 @@ script: /demo/jewelry/jewelry.js
   </div>
 </header>
 <main id="main">
-  <section class="hero">
+  <section class="hero" id="top">
     <picture>
       <source media="(max-width: 680px)" srcset="photos/vow-small.webp">
       <img src="photos/vow.webp" alt="웨딩밴드를 낀 두 사람이 맞잡은 손" width="2300" height="1530" fetchpriority="high" data-parallax="4">

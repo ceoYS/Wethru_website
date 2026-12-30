@@ -8,7 +8,7 @@
 | wood.webp | [Max Vakhtbovych](https://www.pexels.com/photo/stylish-kitchen-with-wooden-table-7195739/) | NIKON D810 |
 | island.webp | [Max Vakhtbovych](https://www.pexels.com/photo/modern-kitchen-with-built-in-appliances-in-spacious-apartment-7511695/) | NIKON D800 |
 | sofa.webp | [Max Vakhtbovych](https://www.pexels.com/photo/throw-pillows-on-a-gray-sofa-7614612/) | NIKON Z 7_2 |
-| oak.webp | [Max Vakhtbovych](https://www.pexels.com/photo/an-interior-of-a-living-room-8089172/) | NIKON D800 |
+| oak.webp | [Lisa Anna](https://www.pexels.com/photo/modern-living-room-with-windows-to-a-terrace-19899070/) | X-H2S |
 | materials.webp | [cottonbro studio](https://www.pexels.com/photo/hand-of-a-person-holding-wooden-plank-samples-6583355/) | X-T4 |
 | store.webp | [Rachel Claire](https://www.pexels.com/photo/modern-style-restaurant-interior-5865422/) | 원본 페이지 참고 |
 | coffee.webp | [Gül Işık](https://www.pexels.com/photo/interior-design-of-cafe-15860802/) | 원본 페이지 참고 |
