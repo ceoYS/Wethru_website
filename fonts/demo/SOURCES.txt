@@ -1,0 +1,8 @@
+WeThru 가상 브랜드 시연(쇼룸)의 제목 글꼴. 모두 SIL Open Font License 1.1 이며 google/fonts 저장소의 원본에서
+시연 화면에 쓰인 글자만 남긴 서브셋입니다(scripts/subset-demo-fonts.py, 2026-11-11). 라이선스 전문은 같은 폴더의 OFL-*.txt.
+
+noto-serif-kr.woff2          Noto Serif KR (가변 굵기)   https://github.com/google/fonts/tree/main/ofl/notoserifkr      온실
+ibm-plex-sans-kr-300/500     IBM Plex Sans KR            https://github.com/google/fonts/tree/main/ofl/ibmplexsanskr    무드 공간
+gowun-batang-400/700         Gowun Batang                https://github.com/google/fonts/tree/main/ofl/gowunbatang      오후의 잔
+gowun-dodum-400              Gowun Dodum                 https://github.com/google/fonts/tree/main/ofl/gowundodum       사이 사진실
+barlow-condensed-600         Barlow Condensed            https://github.com/google/fonts/tree/main/ofl/barlowcondensed  LINE (숫자·상호)
