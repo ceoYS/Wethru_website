@@ -1,0 +1,11 @@
+/*
+  X-Robots-Tag: noindex, nofollow
+/card/*
+  ! X-Robots-Tag
+/demo/*
+  ! X-Robots-Tag
+/admin/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+  Content-Security-Policy: frame-ancestors 'none'
