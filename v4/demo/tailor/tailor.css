@@ -5,19 +5,17 @@
   --accent: #9c8359;
   --paper: #faf9f6;
   --rule: #cececa;
-  --strip-bg: #10171f;
-  --strip-ink: #e9edf2;
   --nav-height: clamp(68px, 7vw, 100px);
   --edge: clamp(24px, 6vw, 112px);
   --space: clamp(76px, 9vw, 160px);
 }
 .bar {
   position: fixed;
-  inset: var(--strip-height) 0 auto;
+  inset: 0 0 auto;
   z-index: 5;
   color: #f9f9f9;
 }
-.bar.is-scrolled { background: var(--strip-bg); }
+.bar.is-scrolled { background: #10171f; }
 .bar nav, .languages { display: flex; align-items: center; }
 .bar nav { min-height: var(--nav-height); padding-inline: var(--edge); gap: clamp(20px, 3vw, 56px); font-size: 15px; }
 .bar nav span { margin-right: auto; font-size: 19px; font-weight: 500; letter-spacing: .17em; }
@@ -33,7 +31,7 @@
   flex-direction: column;
   isolation: isolate;
   justify-content: flex-end;
-  min-height: clamp(580px, calc(100svh - var(--strip-height)), 70vw);
+  min-height: clamp(580px, 100svh, 70vw);
   background: #131b26;
   color: white;
   padding: var(--nav-height) var(--edge) clamp(60px, 9vh, 130px);
@@ -129,7 +127,7 @@ form .cta:enabled:hover { background: #e1e6ea; }
 @media (max-width: 760px) {
   :root { --edge: 6vw; }
   .languages button { width: 34px; font-size: 12px; }
-  .hero { min-height: clamp(580px, calc(100svh - var(--strip-height)), 1050px); padding-bottom: 44px; }
+  .hero { min-height: clamp(580px, 100svh, 1050px); padding-bottom: 44px; }
   .sleeve { display: none; }
   .groom { inset: 0; }
   .hero::before { background: linear-gradient(#000b,transparent 22%,transparent 36%,rgba(4,12,23,.54) 60%,rgba(4,12,23,.94)); }

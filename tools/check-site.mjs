@@ -57,7 +57,11 @@ for (const file of OFFLINE_PAGES) {
       if (!text.includes(`href="${new URL(pageUrl(path)).pathname}"`)) fail(`샘플 연결 누락: ${path}`);
     }
   } else {
-    if (!text.includes("예시 브랜드 · ") || !text.includes('href="/card/"')) fail("샘플 표시와 명함 링크를 확인하세요.");
+    const labeled = file === FRANCHISE
+      ? text.includes("예시 브랜드 · ")
+      : /<footer\b[^>]*>[\s\S]*위쓰루 제작 예시 · 가상 업체 화면[\s\S]*<\/footer>/.test(text)
+        && !text.includes('class="demo-strip"');
+    if (!labeled || !text.includes('href="/card/"')) fail("샘플 표시와 명함 링크를 확인하세요.");
     if (!text.includes('<form method="dialog"') || /data-endpoint=|\s(?:form)?action=/.test(text)) fail("샘플 폼은 실제로 전송하면 안 됩니다.");
   }
 }

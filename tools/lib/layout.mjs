@@ -62,7 +62,7 @@ export function renderLayout({ file, meta, content, jsonLd }, live) {
 ${head({ file, meta, jsonLd }, live, link)}
 </head>
 <body class="${demo ? file.split("/")[1] : "hub"}">
-${demo && file !== FRANCHISE ? demoStrip(file, meta.crumb) : ""}${content}
+${content}
 ${offlineFooter(demo, file)}
 ${meta.script.map((src) => `<script src="${src}" defer></script>`).join("\n")}
 </body>
@@ -320,16 +320,6 @@ function chatButton() {
 </a>`;
 }
 
-function demoStrip(file, label) {
-  const translation = file === "demo/tailor/index.html" ? ' data-en="Tailoring demo"' : "";
-  return `<div class="demo-strip">
-  <a href="/card/" data-en="← WeThru">← 위쓰루</a>
-  <span${translation}>예시 브랜드 · ${escapeHtml(label)}</span>
-  <span data-en="Fictional brand">가상 업체</span>
-</div>
-`;
-}
-
 function offlineFooter(demo, file) {
   const info = `<div class="business" lang="ko">
     <p>${BRAND} · 대표 ${site.owner} · <a href="mailto:${site.email}">${site.email}</a></p>
@@ -345,6 +335,6 @@ function offlineFooter(demo, file) {
     <summary data-en="WeThru business details">위쓰루 사업자 정보</summary>
     ${info}
   </details>
-  ${inquiry}
+  ${inquiry}${file === FRANCHISE ? "" : '\n  <p class="demo-credit" data-en="A WeThru demo · Fictional business">위쓰루 제작 예시 · 가상 업체 화면</p>'}
 </footer>`;
 }

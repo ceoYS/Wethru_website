@@ -1,33 +1,6 @@
 /* 다섯 업종 공통. 브랜드별 화면 구성과 서체 크기는 각 페이지에서 지정한다. */
-html {
-  --strip-height: 34px;
-  scroll-padding-top: calc(var(--strip-height) + var(--nav-height));
-}
-.demo-strip {
-  position: fixed;
-  inset: 0 0 auto;
-  z-index: 6;
-  height: var(--strip-height);
-  padding-inline: clamp(14px, 5vw, 80px);
-  display: grid;
-  grid-template-columns: 1fr min(44vw, 226px) 1fr;
-  align-items: center;
-  background: var(--strip-bg);
-  color: var(--strip-ink);
-  font-size: 12px;
-  line-height: 1;
-  font-weight: 400;
-  white-space: nowrap;
-}
-.demo-strip a { justify-self: start; display: flex; align-items: center; height: 100%; }
-.demo-strip a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.demo-strip a:focus-visible { outline: 1px solid; outline-offset: -1px; }
-.demo-strip span:first-of-type {
-  text-align: center;
-  border-inline: 1px solid color-mix(in srgb, currentColor 28%, transparent);
-}
-.demo-strip span:last-child { justify-self: end; }
-body { padding-top: var(--strip-height); background: var(--paper, #fff); color: var(--ink, #222); line-height: 1.7; letter-spacing: -.02em; }
+html { scroll-padding-top: var(--nav-height); }
+body { background: var(--paper, #fff); color: var(--ink, #222); line-height: 1.7; letter-spacing: -.02em; }
 main { overflow-x: clip; }
 [hidden] { display: none !important; }
 h1, h2, h3, h4, p, dl, dt, dd, figure, ul, ol, blockquote { padding: 0; margin: 0; }
@@ -65,3 +38,4 @@ output { scroll-margin-block: 24px; }
 .site-footer details[open] summary::before { content: "−"; }
 .site-footer .business { color: inherit; padding-block: 0 12px; }
 .site-footer .inquiry { text-decoration: underline; text-underline-offset: 4px; }
+.site-footer .demo-credit { font-size: 12px; font-weight: 400; color: #6a6a67; }

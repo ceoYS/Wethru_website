@@ -5,14 +5,12 @@
   --muted: #645e57;
   --mist: #f5f1eb;
   --rule: #d6cec2;
-  --strip-bg: #eee7dc;
-  --strip-ink: #665032;
   --nav-height: 80px;
   --gutter: clamp(24px, 5vw, 90px);
   --space: clamp(80px, 7.5vw, 132px);
 }
 
-header { position: sticky; top: var(--strip-height); background: var(--paper); z-index: 4; }
+header { position: sticky; top: 0; background: var(--paper); z-index: 4; }
 .masthead {
   display: flex;
   align-items: center;
@@ -185,7 +183,7 @@ output { color: var(--accent); }
     background: var(--paper);
     padding: 4px var(--gutter) 26px;
     box-shadow: 0 20px 22px #2e241515;
-    max-height: calc(90svh - var(--nav-height) - var(--strip-height));
+    max-height: calc(90svh - var(--nav-height));
     overflow-y: auto;
   }
   .menu[aria-expanded=true] ~ nav { display: block; }

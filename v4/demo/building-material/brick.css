@@ -1,6 +1,4 @@
 :root {
-  --strip-bg: #f4ece7;
-  --strip-ink: #764433;
   --nav-height: 82px;
   --ink: #252522;
   --accent: #a53721;
@@ -15,7 +13,7 @@
   background: var(--paper);
   position: sticky;
   z-index: 5;
-  top: var(--strip-height);
+  top: 0;
   transition: box-shadow .3s;
 }
 .mast.is-scrolled { box-shadow: 0 1px 0 #15151520; }

@@ -4,12 +4,10 @@
   --blue: #135adb;
   --accent: #2771ff;
   --line: #dbe2ed;
-  --strip-bg: #eaf1fb;
-  --strip-ink: #25446b;
   --nav-height: 79px;
 }
 .shell { width: min(1180px, 90%); margin-inline: auto; }
-.tax header { position: sticky; top: var(--strip-height); background: #fff; z-index: 5; }
+.tax header { position: sticky; top: 0; background: #fff; z-index: 5; }
 .tax header.is-scrolled { box-shadow: 0 1px 0 #1723351f; }
 .nav, .brand, .nav nav, .actions, .figures .shell { display: flex; align-items: center; }
 .nav { min-height: var(--nav-height); justify-content: space-between; gap: 26px; }
@@ -35,7 +33,6 @@ h1 + p, .split h2 + p, .profile + p { font-size: clamp(17px, 1.35vw, 21px); colo
 .hero figure { overflow: hidden; position: relative; border-radius: 22px; aspect-ratio: 1.22; background: #e3ebf6; }
 .hero img, .tasks img, .team img { width: 100%; height: 100%; object-fit: cover; }
 .hero img { object-position: 55% 48%; }
-.hero figcaption { position: absolute; bottom: 14px; right: 16px; color: #fff; padding: 3px 8px; font-size: 12px; border-radius: 4px; background: #101c31aa; }
 .figures { background: #eff5ff; }
 .figures .shell { padding-block: 52px; justify-content: space-between; gap: 36px; }
 .figures h2 { font-size: clamp(22px, 2vw, 30px); font-weight: 600; }
@@ -123,7 +120,6 @@ output { color: var(--blue); }
   .actions a { min-height: 52px; padding-inline: 8px; }
   .tax small { font-size: 13px; }
   .hero figure { aspect-ratio: 1.32; border-radius: 14px; }
-  .hero figcaption { right: 10px; bottom: 10px; font-size: 11px; }
   .figures .shell { display: block; padding-block: 34px; }
   .figures h2 { font-size: 22px; }
   .figures p { font-size: 13px; }
