@@ -1,0 +1,133 @@
+---
+title: 리오담 스테이 | 풀빌라·글램핑·펜션 샘플
+description: 가상 숙소 리오담 스테이의 독채 풀빌라, 숲속 펜션, 글램핑을 비교해 보세요. 객실별 요금 예시와 바비큐, 미온수, 픽업, 취소일별 환불 안내를 확인할 수 있습니다.
+schema: WebPage
+crumb: 풀빌라·글램핑 샘플
+style: /demo/demo.css
+style: /demo/visit.css
+style: /demo/poolvilla/poolvilla.css
+script: /demo/demo.js
+script: /demo/poolvilla/gallery.js
+---
+<header class="bar" data-header>
+  <div class="bar-inner">
+    <a class="wordmark" href="#main" aria-label="리오담 스테이 첫 화면"><span lang="en">RIODAM</span><small lang="en">STAY</small></a>
+    <nav aria-label="숙소 안내">
+      <a href="#rooms">객실·요금</a><a href="#extras">추가 옵션</a><a href="#guide">이용·환불</a><a href="#location">오시는 길</a>
+    </nav>
+    <a class="request" href="#consult">예약 문의 <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-label="리오담 스테이 숙소 사진">
+    <img src="photos/pool.webp" alt="해 질 무렵 조명이 켜진 독채와 전용 수영장" fetchpriority="high">
+    <div class="shell">
+      <p class="eyebrow">가평 &nbsp; / &nbsp; 리오담 스테이 <small class="fiction">가상 시안</small></p>
+      <h1>독채 풀빌라와<br>숲속 글램핑</h1>
+      <a class="button" href="#rooms">객실과 요금 비교 <span aria-hidden="true">↓</span></a>
+      <div class="gallery" hidden>
+        <span aria-live="polite">01 / 04</span>
+        <button type="button" aria-label="이전 숙소 사진">←</button>
+        <button type="button" aria-label="다음 숙소 사진">→</button>
+      </div>
+    </div>
+  </section>
+  <section class="shell block" id="rooms">
+    <div class="heading">
+      <div><p class="eyebrow" lang="en">Stay collection</p><h2>객실과 캠프</h2></div>
+      <p>객실별 인원과 평일 1박 요금은 예시입니다. 부가세 포함 가격입니다.<br>기준 인원을 초과하면 1인당 2만 원이 추가됩니다. (예시)</p>
+    </div>
+    <div class="grid">
+      <article>
+        <figure data-zoom><img src="photos/villa.webp" alt="하얀 아치형 벽과 수영장이 있는 독채 풀빌라" loading="lazy"></figure>
+        <h3>물빛채 <small>독채 풀빌라</small></h3>
+        <p>기준 4인 · 최대 6인<br>전용 수영장 · 스파 없음</p>
+        <strong>1박 32만 원 <small>(예시)</small></strong>
+        <a class="pick" data-pick="villa" href="#consult">물빛채 문의 <span aria-hidden="true">↗</span></a>
+      </article>
+      <article>
+        <figure data-zoom><img src="photos/cabin.webp" alt="창가에 안락의자가 놓인 숲속 펜션 거실" loading="lazy"></figure>
+        <h3>솔담채 <small>숲속 펜션</small></h3>
+        <p>기준 2인 · 최대 4인<br>실내 스파 · 수영장 없음</p>
+        <strong>1박 18만 원 <small>(예시)</small></strong>
+        <a class="pick" data-pick="cabin" href="#consult">솔담채 문의 <span aria-hidden="true">↗</span></a>
+      </article>
+      <article>
+        <figure data-zoom><img src="photos/tent.webp" alt="숲을 향해 입구가 열린 글램핑 텐트의 침대" loading="lazy"></figure>
+        <h3>별뜰 캠프 <small>글램핑</small></h3>
+        <p>기준 2인 · 최대 3인<br>개별 화로 · 수영장과 스파 없음</p>
+        <strong>1박 13만 원 <small>(예시)</small></strong>
+        <a class="pick" data-pick="tent" href="#consult">캠프 문의 <span aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </section>
+  <section id="extras" class="tinted">
+    <div class="shell pair block">
+      <div><p class="eyebrow" lang="en">Extras</p><h2>필요한 옵션만 골라 보세요</h2><p class="intro">숙소에 직접 문의하실 때 이용 날짜와 원하는 옵션을 알려 주세요. 가능한 객실과 추가 비용을 포함한 금액을 안내합니다.</p></div>
+      <table>
+        <caption>추가 요금 (예시 · 부가세 포함)</caption>
+        <thead><tr><th scope="col">옵션</th><th scope="col">요금</th><th scope="col">이용 조건</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">바베큐</th><td>3만 원</td><td>객실당 그릴·숯 1세트, 식재료는 직접 준비해 주세요.</td></tr>
+          <tr><th scope="row">장작</th><td>1만 원</td><td>별뜰 캠프 화로용 1묶음</td></tr>
+          <tr><th scope="row">미온수</th><td>5만 원</td><td>물빛채 1박 기준, 입실 전날까지 신청해 주세요.</td></tr>
+          <tr><th scope="row">얼리 체크인</th><td>2만 원</td><td>오후 2시 입실 기준, 전날 이용 가능 여부를 안내합니다.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="shell block" id="guide">
+    <div class="heading"><p class="eyebrow" lang="en">Stay guide</p><h2>이용과 환불 안내</h2></div>
+    <div class="pair">
+      <table>
+        <caption>입실 전 확인 사항 (예시)</caption>
+        <tbody>
+          <tr><th scope="row">입실·퇴실</th><td>오후 3시 입실 · 오전 11시 퇴실<br>오후 9시 이후 도착하면 미리 연락해 주세요.</td></tr>
+          <tr><th scope="row">픽업</th><td>가평역 1번 출구에서 오후 3시 30분에 출발합니다. 전날까지 인원을 알려 주세요.</td></tr>
+          <tr><th scope="row">반려견</th><td>별뜰 캠프에만 한 마리까지 동반할 수 있습니다. 공용 공간에서는 목줄을 채워 주세요.</td></tr>
+          <tr><th scope="row">소음</th><td>밤 10시부터 아침 8시까지 야외 스피커 사용과 단체 모임은 삼가 주세요.</td></tr>
+        </tbody>
+      </table>
+      <div>
+        <table>
+          <caption>취소일별 환불 기준 (예시)</caption>
+          <thead><tr><th scope="col">입실일 기준 취소 시점</th><th scope="col">숙박비 환불 비율</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">10일 전까지</th><td>전액 환불</td></tr>
+            <tr><th scope="row">9일~7일 전</th><td>90%</td></tr>
+            <tr><th scope="row">6일~4일 전</th><td>70%</td></tr>
+            <tr><th scope="row">3일~1일 전</th><td>50%</td></tr>
+            <tr><th scope="row">당일·미방문</th><td>환불 없음</td></tr>
+          </tbody>
+        </table>
+        <p class="note">숙소에 직접 예약한 경우의 기준입니다. 이용 전 취소한 옵션은 전액 환불합니다. 외부 예약은 접수한 사이트에서 취소 조건을 확인해 주세요.</p>
+      </div>
+    </div>
+  </section>
+  <section class="tinted" id="location">
+    <div class="shell block pair">
+      <div>
+        <p class="eyebrow" lang="en">Getting here</p><h2>오시는 길과 주차</h2>
+        <dl class="address">
+          <div><dt>주소</dt><dd>경기 가평군 가평읍 예시숲길 38 (예시)</dd></div>
+          <div><dt>자가용</dt><dd>가평역에서 차로 15분 거리입니다. 숲길 입구에서 오른쪽으로 들어오세요.</dd></div>
+          <div><dt>주차</dt><dd>객실 앞 1대 무료 · 추가 차량은 관리동 옆 공용 주차장을 이용해 주세요. (예시)</dd></div>
+          <div><dt>예약 문의</dt><dd>02-0000-0000 (예시) · 매일 09:00 – 20:00</dd></div>
+        </dl>
+      </div>
+      <div id="consult">
+        <h2>숙소에 직접 문의하기</h2>
+        <p class="intro">예약 사이트를 거치지 않고 숙소에 빈 방과 이용 요금을 물어보세요. 담당자가 일정을 확인한 뒤 답변드립니다.</p>
+        <form method="dialog" autocomplete="off">
+          <label>객실<select id="choice" required><option value="">객실 선택</option><option value="villa">물빛채 · 풀빌라</option><option value="cabin">솔담채 · 펜션</option><option value="tent">별뜰 캠프 · 글램핑</option></select></label>
+          <label>희망 입실일<input type="date" required></label>
+          <label>숙박 인원<input type="number" required min="1" max="6" placeholder="어린이 포함" inputmode="numeric"></label>
+          <p class="note">가상 숙소의 예약 문의 체험입니다. 입력한 내용은 저장하거나 전송하지 않습니다.</p>
+          <button class="button" type="submit" disabled>예약 문의 체험하기 <span aria-hidden="true">↗</span></button>
+          <output hidden>체험을 마쳤습니다. 실제 문의나 예약은 접수되지 않습니다.</output>
+          <noscript>문의 체험을 하려면 자바스크립트를 켜 주세요.</noscript>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>

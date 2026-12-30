@@ -1,0 +1,155 @@
+/* 방문 전 안내와 모의 상담을 제공하는 네 업종 */
+@font-face {
+  font-family: "Visit Serif";
+  src: url("../assets/fonts/VisitSerif.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+:root {
+  --nav-height: 82px;
+  --edge: clamp(24px, 6.25vw, 116px);
+  --space: clamp(68px, 8vw, 132px);
+  --serif: "Visit Serif", "Noto Serif KR", serif;
+  --line: color-mix(in srgb, var(--ink) 18%, transparent);
+  --curve: 0;
+}
+.shell { width: min(1240px, 100% - 2 * var(--edge)); margin-inline: auto; }
+.block { padding-block: var(--space); }
+.tinted { background: var(--tint); }
+.bar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 4;
+  color: var(--ink);
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  transition: color .2s, background .2s;
+}
+.bar-inner, .bar nav, .wordmark, .button, .request, .pick {
+  display: flex;
+  align-items: center;
+}
+.bar-inner {
+  max-width: 1720px;
+  margin: auto;
+  padding-inline: var(--edge);
+  height: var(--nav-height);
+  justify-content: space-between;
+  gap: 20px;
+}
+.wordmark { gap: 12px; white-space: nowrap; line-height: 1; }
+.bar nav { gap: clamp(22px, 3.2vw, 60px); }
+.bar nav a { padding-block: 12px; font-size: 16px; font-weight: 550; }
+.bar nav a:hover, .pick:hover { text-decoration: underline; text-underline-offset: 6px; }
+.button, .request {
+  width: fit-content;
+  justify-content: space-between;
+  background: var(--accent);
+  color: white;
+  gap: 28px;
+  min-height: 54px;
+  padding: 10px 24px;
+  border-radius: var(--curve);
+  font-weight: 600;
+  transition: filter .2s;
+}
+.request { min-height: 44px; font-size: 15px; padding: 8px 20px; gap: 20px; }
+.button:hover, .request:hover { filter: brightness(.88); }
+.button span, .request span, .pick span { font: 400 1.23em/1 sans-serif; }
+.hero { position: relative; display: grid; align-items: center; isolation: isolate; }
+.hero > img, .hero::before { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.hero::before { content: ""; z-index: -1; }
+.hero h1 { letter-spacing: -.052em; font-size: clamp(46px, 4.6vw, 84px); }
+.hero .button { margin-top: 34px; }
+.eyebrow { font: 600 13px/1.4 Industry, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+h2 { font-size: clamp(32px, 3vw, 50px); line-height: 1.35; letter-spacing: -.045em; }
+h3, caption { font-size: clamp(22px, 1.7vw, 30px); letter-spacing: -.035em; }
+.heading { margin-bottom: clamp(28px, 3vw, 52px); }
+.intro, .heading p:last-child:not(.eyebrow) { margin-top: 14px; color: var(--muted); }
+.grid, .pair { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0,1fr)); gap: clamp(20px, 2vw, 36px); }
+.pair { grid-template-columns: 1fr 1fr; gap: clamp(48px, 7vw, 128px); }
+.pair > * { min-width: 0; }
+.grid img, .pair img { width: 100%; aspect-ratio: 1.4; object-fit: cover; }
+.grid figure { margin-bottom: 24px; }
+.grid h3 + p, .grid dd, .steps p { color: var(--muted); margin-top: 8px; }
+.pick { width: fit-content; color: var(--accent); font-weight: 600; margin-top: 14px; gap: 16px; min-height: 44px; }
+table { border-collapse: collapse; width: 100%; text-align: left; line-height: 1.55; }
+caption { padding-bottom: 20px; text-align: left; font-weight: 600; color: var(--ink); }
+th, td { padding: 17px 12px; border-bottom: 1px solid var(--line); }
+th { font-weight: 600; }
+thead, tbody:first-child { border-top: 1px solid currentColor; }
+thead th { color: var(--accent); background: color-mix(in srgb, var(--accent) 5%, transparent); }
+.note { color: var(--muted); font-size: 14px; margin-top: 14px; }
+.steps { counter-reset: steps; }
+.steps li { position: relative; counter-increment: steps; padding: 24px 0 24px 60px; border-top: 1px solid var(--line); }
+.steps li::before { content: "0" counter(steps); position: absolute; left: 0; top: 21px; font: 400 24px/1.4 var(--serif); color: var(--accent); }
+.steps h3 { font-size: 20px; font-weight: 600; }
+.steps p { margin-top: 5px; }
+.address { margin-top: 24px; }
+.address > div { display: grid; grid-template-columns: 94px 1fr; border-top: 1px solid var(--line); padding-block: 14px; }
+.address dt { font-weight: 600; }
+.address dd { color: var(--muted); }
+#consult form { display: grid; align-content: start; gap: 18px; }
+#consult label { display: grid; gap: 7px; min-width: 0; font-weight: 600; }
+#consult input, #consult select {
+  width: 100%;
+  height: 54px;
+  border: 1px solid var(--line);
+  border-radius: min(var(--curve), 8px);
+  background-color: var(--paper);
+  padding-inline: 14px;
+  font-weight: 400;
+  font-size: 16px;
+}
+#consult .button { width: 100%; }
+#consult .note { margin: 0; }
+#consult output { border-left: 3px solid var(--accent); padding-left: 12px; }
+#consult button:disabled { opacity: .55; }
+@media (max-width: 1023px) {
+  :root { --edge: 4vw; }
+  .bar nav { gap: 18px; }
+  .bar nav a { font-size: 14px; }
+  .pair { gap: 32px; }
+  th, td { padding: 14px 8px; }
+}
+@media (max-width: 860px) {
+  :root { --nav-height: 104px; --edge: clamp(18px, 5.6vw, 36px); }
+  .bar-inner { display: grid; grid-template-columns: 1fr auto; grid-template-rows: 60px 44px; gap: 0; }
+  .bar nav { grid-area: 2 / 1 / 3 / -1; justify-content: space-between; gap: 6px; }
+  .bar nav a { padding: 10px 0; line-height: 24px; }
+  .request { padding: 8px 14px; gap: 10px; font-size: 14px; min-height: 40px; }
+  .wordmark { gap: 8px; }
+  .hero h1 { font-size: clamp(31px, 8.6vw, 48px); line-height: 1.42; }
+  .hero .button { margin-top: 26px; }
+  .button { font-size: 15px; min-height: 50px; padding-inline: 20px; }
+  .pair { grid-template-columns: minmax(0,1fr); gap: 38px; }
+  .eyebrow { font-size: 11px; margin-bottom: 10px; }
+  .grid figure { margin-bottom: 18px; }
+}
+@media (max-width: 700px) {
+  .grid { grid-template-columns: minmax(0,1fr); gap: 38px; }
+  h2 { font-size: 29px; }
+  .pick { margin-top: 6px; }
+  table { font-size: 15px; }
+  th, td { padding: 13px 6px; }
+  .address > div { grid-template-columns: 78px 1fr; }
+  .steps li { padding: 18px 0 18px 46px; }
+  .steps li::before { top: 18px; font-size: 20px; }
+}
+@media (max-width: 360px) {
+  .bar nav a { font-size: 13px; }
+  .request { padding-inline: 10px; gap: 5px; }
+  table { font-size: 14px; }
+}
+.hero .fiction {
+  display: inline-block;
+  vertical-align: middle;
+  padding-left: 12px;
+  margin-left: 6px;
+  border-left: 1px solid currentColor;
+  font: 500 13px/1 Industry, sans-serif;
+  letter-spacing: 0;
+}
+@media (max-width: 420px) {
+  .hero .fiction { font-size: 11px; padding-left: 8px; margin-left: 3px; }
+}

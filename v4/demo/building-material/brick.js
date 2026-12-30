@@ -77,7 +77,7 @@
     document.querySelector('#net').textContent = valid ? Math.ceil(surface / face).toLocaleString('ko-KR') + '장' : '—';
     area.setAttribute('aria-invalid', String(!valid));
     total.classList.toggle('invalid', !valid);
-    total.textContent = valid ? count.toLocaleString('ko-KR') + '장' : '0.01~1,000,000㎡ 범위에서 소수 둘째 자리까지 입력하십시오.';
+    total.textContent = valid ? count.toLocaleString('ko-KR') + '장' : '면적은 0.01~1,000,000㎡ 사이로 소수 둘째 자리까지 입력해 주세요.';
     copy.hidden = !valid;
     return count;
   }
