@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, follow">
+<meta name="format-detection" content="telephone=no">
 <title>서문 테일러 | 위쓰루 국·영문 맞춤예복 샘플</title>
 <meta name="description" content="가상 서울 예복점 서문 테일러의 맞춤 정장 원단과 가격, 대여와의 차이, 가봉 과정 및 방문 예약을 한국어와 영어로 살펴보세요.">
 <link rel="canonical" href="https://wethru.com/demo/tailor/">
@@ -22,8 +23,9 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../../assets/brand/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="../../assets/brand/favicon-64.png">
 <link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
-<link rel="preload" href="../../assets/fonts/WeThruQR.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/Industry.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/offline.css">
+<link rel="stylesheet" href="../../assets/industry.css">
 <link rel="stylesheet" href="/demo/demo.css">
 <link rel="stylesheet" href="/demo/tailor/tailor.css">
 <script type="application/ld+json">
@@ -72,106 +74,141 @@
 <script>window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag("js", new Date()); gtag("config", "G-PG2NWXPG5K");</script>
 </head>
 <body class="tailor">
-<header class="bar">
-  <div class="wrap">
-    <a class="back" href="/card/" aria-label="샘플 목록으로 돌아가기" data-en-label="Back to samples"></a>
-    <span class="badge" data-en="Fictional brand · Tailoring demo">예시 브랜드 · 맞춤예복 샘플</span>
+<header class="bar" data-header>
+  <nav aria-label="서문 테일러" data-en-label="Seomun Tailor">
+    <span lang="en">SEOMUN TAILOR</span>
+    <a href="#collection" data-en="Collection">예복 화보</a>
+    <a href="#cloth" data-en="Prices">원단과 가격</a>
+    <a href="#consult" data-en="Visit us">방문 예약</a>
     <div class="languages" hidden>
       <button type="button" lang="ko" aria-pressed="true">KO</button>
       <button type="button" lang="en" aria-pressed="false">EN</button>
     </div>
-  </div>
+  </nav>
 </header>
 <main id="main">
   <section class="hero">
-    <div class="wrap">
-      <div class="brand" lang="en">
-        <svg width="33" height="42" viewBox="0 0 33 42" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-          <path d="M16.5 1 32 21 16.5 41 1 21Z M8 16h17m-8.5 0v18M20 12c-7-4-14 6-2 9s3 13-5 8"/>
-        </svg>
-        SEOMUN TAILOR
-      </div>
-      <h1><span data-en="For the vows,">예식 날의 한 벌을</span><br><span data-en="and the years after.">그날 이후에도.</span></h1>
-      <div class="portrait">
-        <img src="suit.svg" width="420" height="300" alt="네이비 헤링본 재킷에 도트 타이와 흰 포켓스퀘어를 갖춘 예복" data-en-alt="Navy herringbone suit with a dotted tie and a white pocket square">
-      </div>
-      <p class="lead" data-en="At Seomun Tailor in Seoul, we cut wedding suits for the way you stand, sit and move. Choose a cloth and cut you’ll reach for long after the ceremony.">서울의 맞춤예복실 서문 테일러입니다. 예식장에서 걸을 때도, 일터에서 앉아 있을 때도 편하도록 어깨선과 바지 길이를 잡습니다.</p>
-      <div class="actions">
-        <a class="cta" href="#consult" data-en="Book a visit">방문 예약</a>
-        <a class="more" href="#cloth" data-en="Explore fabrics">원단·가격 보기</a>
-      </div>
+    <div class="hero-photo sleeve"><img src="photos/sleeve.webp" alt="" width="1280" height="1920" data-parallax="3"></div>
+    <div class="hero-photo groom">
+      <img src="photos/tuxedo.webp" srcset="photos/tuxedo-sm.webp 800w, photos/tuxedo.webp 1440w" sizes="(max-width: 760px) 100vw, 50vw" width="1440" height="2160" alt="검은 턱시도의 단추를 잠그는 신랑" data-en-alt="A groom fastening his black dinner jacket" fetchpriority="high" data-parallax="5">
+    </div>
+    <div class="cover">
+      <p class="eyebrow" lang="en">Wedding collection</p>
+      <h1 data-en="Seomun Tailor">서문 테일러</h1>
+      <p class="lead" data-en="We tailor wedding suits in Seoul, cut for the ceremony and made to be worn for years.">결혼식 날 처음 입고, 두고두고 꺼내 입을 한 벌을 짓습니다.</p>
+      <a href="#cloth" class="cta" data-en="Fabrics and prices">원단별 가격 보기</a>
+      <span class="sample" data-en="Seoul">서울 맞춤예복</span>
     </div>
   </section>
-  <div class="wrap">
-    <section class="block" id="cloth">
-      <p class="overline" lang="en">The cloth library</p>
-      <h2 data-en="Styles and fabrics">스타일과 원단</h2>
-      <p class="intro" data-en="Sample prices in KRW for a two-piece suit. Waistcoats, shirts and accessories are extra.">재킷과 바지 한 벌 기준 예시 가격입니다. 조끼와 셔츠, 액세서리는 별도입니다.</p>
-      <ul class="products">
-        <li>
-          <div class="swatch navy"></div>
-          <h3 data-en="Classic navy">클래식 네이비</h3>
-          <p data-en="Pure wool twill · Single-breasted">울 100% 트윌 · 싱글 브레스티드</p>
-          <p data-en="A soft shoulder and a narrow notch lapel for the ceremony and the office.">어깨 패드를 얇게 넣고 라펠 폭을 좁혀 일상에서도 편하게 입는 정장.</p>
-          <strong data-en="KRW 890,000–1,200,000">89만~120만 원</strong>
-          <a href="#consult" data-pick="navy" data-en="Try classic navy">네이비 시착 예약</a>
-        </li>
-        <li>
-          <div class="swatch charcoal"></div>
-          <h3 data-en="Charcoal herringbone">차콜 헤링본</h3>
-          <p data-en="Wool and silk · Double-breasted">울·실크 혼방 · 더블 브레스티드</p>
-          <p data-en="A broad peak lapel and a subtle chevron weave catch the light in photographs.">넓은 피크드 라펠과 은은한 사선 결이 사진에서 또렷하게 드러나는 예복.</p>
-          <strong data-en="KRW 1,300,000–1,700,000">130만~170만 원</strong>
-          <a href="#consult" data-pick="charcoal" data-en="Try charcoal">차콜 시착 예약</a>
-        </li>
-        <li>
-          <div class="swatch black"></div>
-          <h3 data-en="Black tuxedo">블랙 턱시도</h3>
-          <p data-en="Wool and mohair · Shawl collar">울·모헤어 혼방 · 숄 칼라</p>
-          <p data-en="Crisp cloth with a curved satin collar, cut for an evening reception.">탄탄한 원단과 곡선으로 이어지는 새틴 칼라를 조합한 저녁 예식용 턱시도.</p>
-          <strong data-en="KRW 1,500,000–1,950,000">150만~195만 원</strong>
-          <a href="#consult" data-pick="black" data-en="Try a tuxedo">턱시도 시착 예약</a>
-        </li>
-      </ul>
-    </section>
-    <section class="block comparison">
-      <div>
-        <p class="overline" lang="en">The right fit</p>
-        <h2 data-en="Custom or rental?">맞춤과 대여 비교</h2>
-      </div>
-      <table>
-        <thead><tr><th scope="col" data-en="Feature">기준</th><th scope="col" data-en="Custom">맞춤</th><th scope="col" data-en="Rental">대여</th></tr></thead>
+
+  <section class="collection" id="collection">
+    <div class="title" data-reveal>
+      <p class="eyebrow" lang="en">The collection</p>
+      <h2 data-en="Dressing for the ceremony">예식에 어울리는 한 벌</h2>
+    </div>
+    <div class="pair">
+      <figure data-reveal>
+        <div data-zoom><img loading="lazy" src="photos/navy.webp" srcset="photos/navy-sm.webp 800w, photos/navy.webp 1440w" sizes="(max-width: 760px) 100vw, 50vw" width="1440" height="960" alt="흰 셔츠와 짙은 넥타이를 맞춘 네이비 정장" data-en-alt="Navy suit with a white shirt and dark tie"></div>
+        <figcaption>
+          <h3 lang="en">01 &nbsp; Classic Navy</h3>
+          <p data-en="A lightly padded shoulder and a soft roll to the lapel. Wear it with a knit polo after the wedding.">어깨에는 얇은 패드를 넣고 옷깃은 부드럽게 굴렸습니다. 예식 후에는 얇은 니트와도 잘 어울립니다.</p>
+        </figcaption>
+      </figure>
+      <figure data-reveal>
+        <div data-zoom><img loading="lazy" src="photos/grey.webp" srcset="photos/grey-sm.webp 800w, photos/grey.webp 1440w" sizes="(max-width: 760px) 100vw, 50vw" width="1440" height="960" alt="차콜 그레이 재킷에 꽂은 작은 들꽃 부토니에" data-en-alt="A wildflower boutonniere on a charcoal grey jacket"></div>
+        <figcaption>
+          <h3 lang="en">02 &nbsp; Charcoal Grey</h3>
+          <p data-en="In daylight, a fine weave emerges in the grey. A natural choice for a garden wedding.">햇빛 아래에서 원단의 고운 결이 드러납니다. 야외 예식을 준비하는 신랑께 권합니다.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="cloth" class="split">
+    <div class="picture" data-zoom><img loading="lazy" src="photos/cloth.webp" srcset="photos/cloth-sm.webp 800w, photos/cloth.webp 1440w" sizes="(max-width: 760px) 100vw, 45vw" width="1440" height="960" alt="손으로 직접 원단 견본을 살피는 모습" data-en-alt="Examining the weave of a fabric sample"></div>
+    <div class="copy" data-reveal>
+      <p class="eyebrow" lang="en">Cloth &amp; prices</p>
+      <h2 data-en="Prices by fabric origin">원단별 참고 가격</h2>
+      <p data-en="Sample prices for a jacket and trousers. Waistcoats, shirts and accessories are priced separately.">재킷과 바지 한 벌 기준 예시 가격입니다. 조끼와 셔츠, 액세서리는 별도로 준비하실 수 있습니다.</p>
+      <table class="prices" aria-label="맞춤예복 원단별 가격표" data-en-label="Sample prices for tailored suits">
+        <thead><tr><th scope="col" data-en="Origin">원산지</th><th scope="col" data-en="Fabric and style">원단과 스타일</th><th scope="col" data-en="Price (KRW)">가격 예시</th></tr></thead>
         <tbody>
-          <tr><th scope="row" data-en="Fit">핏</th><td data-en="Cut to fit you">체형에 맞춰 패턴 제작</td><td data-en="Stock sizes, minor alterations">기성 치수로 일부 조정</td></tr>
-          <tr><th scope="row" data-en="Timing">기간</th><td data-en="4–6 weeks with fittings">가봉 포함 4~6주</td><td data-en="Reserve 1–2 weeks ahead">1~2주 전 재고 확인</td></tr>
-          <tr><th scope="row" data-en="After use">예식 후</th><td data-en="Keep and alter as needed">소장 후 수선 가능</td><td data-en="Return on the agreed date">정해진 날짜에 반납</td></tr>
+          <tr><th scope="row" data-en="Korea">국내</th><td><span data-en="Pure wool twill">울 100% 트윌</span><a href="#consult" data-pick="navy" data-en="Classic navy">클래식 네이비</a></td><td data-en="890,000–1,200,000">89만~120만 원</td></tr>
+          <tr><th scope="row" data-en="Italy">이태리</th><td><span data-en="Wool and silk">울·실크 혼방</span><a href="#consult" data-pick="charcoal" data-en="Charcoal grey">차콜 그레이</a></td><td data-en="1,300,000–1,700,000">130만~170만 원</td></tr>
+          <tr><th scope="row" data-en="England">영국</th><td><span data-en="Wool and mohair">울·모헤어 혼방</span><a href="#consult" data-pick="black" data-en="Black tuxedo">블랙 턱시도</a></td><td data-en="1,500,000–1,950,000">150만~195만 원</td></tr>
         </tbody>
       </table>
-    </section>
-    <section class="block">
-      <p class="overline" lang="en">At the fitting room</p>
-      <h2 data-en="Making your suit">제작과 가봉, 세 번의 만남</h2>
+      <a class="cta" href="#consult" data-en="Book a fitting">방문 상담 예약</a>
+    </div>
+  </section>
+
+  <section class="column comparison" data-reveal>
+    <div>
+      <p class="eyebrow" lang="en">The right fit</p>
+      <h2 data-en="Custom or rental?">맞춤과 대여 비교</h2>
+    </div>
+    <table>
+      <thead><tr><th scope="col" data-en="Feature">기준</th><th scope="col" data-en="Custom">맞춤</th><th scope="col" data-en="Rental">대여</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" data-en="Fit">핏</th><td data-en="Cut to fit you">체형에 맞춰 패턴 제작</td><td data-en="Stock sizes, minor alterations">기성 치수에서 조정</td></tr>
+        <tr><th scope="row" data-en="Timing">기간</th><td data-en="4–6 weeks with fittings">가봉 포함 4~6주</td><td data-en="Reserve 1–2 weeks ahead">1~2주 전 재고 확인</td></tr>
+        <tr><th scope="row" data-en="After use">예식 후</th><td data-en="Keep and alter as needed">소장 및 수선</td><td data-en="Return on the agreed date">정해진 날짜에 반납</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="split making">
+    <div class="picture" data-zoom><img loading="lazy" src="photos/lapel.webp" srcset="photos/lapel-sm.webp 800w, photos/lapel.webp 1920w" sizes="(max-width: 760px) 100vw, 55vw" width="1920" height="1280" alt="시침질을 한 재킷의 옷깃 길이를 재는 모습" data-en-alt="Measuring the lapel of a basted jacket"></div>
+    <div class="copy" data-reveal>
+      <p class="eyebrow" lang="en">In the fitting room</p>
+      <h2 data-en="Three visits over 4–6 weeks">세 번의 방문, 4~6주의 제작 기간</h2>
       <ol class="steps">
         <li><h3 data-en="Consultation and measurements">상담과 채촌</h3><p data-en="We discuss your venue and schedule, choose a fabric, and measure your posture and proportions.">예식 장소와 일정을 듣고 원단을 고릅니다. 어깨 기울기와 평소 자세까지 살펴 치수를 잽니다.</p></li>
         <li><h3 data-en="Basted fitting">중간 가봉</h3><p data-en="Try the loosely stitched suit. We check the collar, sleeve pitch and room at the waist as you move.">시침질한 옷을 입고 팔을 움직이며 목둘레와 소매 각도, 허리 여유를 조정합니다.</p></li>
         <li><h3 data-en="Final fitting and pickup">최종 피팅과 수령</h3><p data-en="Bring your wedding shoes. We check the trouser break, refine the final details and explain suit care.">예식 당일 신을 구두에 맞춰 바짓단을 확인하고 보관과 관리 방법을 안내합니다.</p></li>
       </ol>
-    </section>
-  </div>
-  <section class="consult" id="consult">
-    <div class="wrap">
-      <div>
-        <p class="overline" lang="en">Private appointment</p>
-        <h2 data-en="Book a studio visit">방문 상담 예약</h2>
-        <p class="intro" data-en="Allow one hour for your first visit to our Seoul studio. Consultations are available in Korean and English.">서울 작업실에서 약 한 시간 동안 원단을 비교하고 시착합니다. 한국어와 영어로 상담할 수 있습니다.</p>
-        <p class="notice" data-en="Demo only. Nothing is stored or sent. No appointment will be made.">데모 모드 · 입력값은 저장하거나 전송하지 않으며 실제 방문 예약은 이루어지지 않습니다.</p>
-      </div>
+    </div>
+  </section>
+
+  <section class="column questions" data-reveal>
+    <div>
+      <p class="eyebrow" lang="en">Frequently asked questions</p>
+      <h2 data-en="Before your visit">자주 묻는 질문</h2>
+    </div>
+    <div>
+      <details name="faq">
+        <summary data-en="When should I book my first visit?">예식 몇 주 전부터 준비하면 될까요?</summary>
+        <div data-en="Allow 4–6 weeks for tailoring. We suggest coming in eight weeks before your wedding or photo shoot, whichever is earlier, to leave time for final adjustments.">제작 기간은 보통 4~6주입니다. 촬영과 본식 중 먼저 예복을 입으실 날을 기준으로 8주 전에 오시면 마지막 수선까지 여유가 있습니다.</div>
+      </details>
+      <details name="faq">
+        <summary data-en="Do I need to come in three times?">방문은 꼭 3회 해야 하나요?</summary>
+        <div data-en="We set aside separate visits for measuring, the basted fitting and collection. If you live outside Seoul, let us know your travel dates when you book.">처음 치수를 재는 날과 중간 가봉, 완성된 옷을 찾는 날까지 총 세 번 뵙습니다. 먼 곳에서 오신다면 서울에 머무실 일정을 예약하실 때 알려 주세요.</div>
+      </details>
+      <details name="faq">
+        <summary data-en="Can you restyle my wedding suit for everyday wear?">예식 후 일상복으로 리폼할 수 있나요?</summary>
+        <div data-en="We can replace dress buttons and adjust trouser hems. If you want to switch a satin tuxedo lapel to wool, please discuss it with us before cutting.">단추를 바꾸거나 바지 길이를 조정할 수 있습니다. 턱시도의 새틴 옷깃을 같은 색 울로 바꾸고 싶으시면 재단 전에 말씀해 주세요. 교체할 원단을 남겨 둡니다.</div>
+      </details>
+      <details name="faq">
+        <summary data-en="What alterations and aftercare do you offer?">수선과 A/S는 어떻게 받나요?</summary>
+        <div data-en="Bring your suit to the studio. We take care of loose stitches and buttons at no charge. For changes in fit, we check the seam allowance and quote the cost and timing before we start.">옷을 가지고 작업실에 들러 주세요. 풀린 봉제선과 단추는 무상으로 손봅니다. 체형 변화에 따른 수선은 시접을 확인하고 비용과 소요 기간을 먼저 안내합니다.</div>
+      </details>
+    </div>
+  </section>
+
+  <section class="split consult" id="consult">
+    <div class="picture" data-zoom><img loading="lazy" src="photos/studio.webp" srcset="photos/studio-sm.webp 800w, photos/studio.webp 1440w" sizes="(max-width: 760px) 100vw, 45vw" width="1440" height="2160" alt="작업실 마네킹에 입혀 둔 정장 재킷" data-en-alt="A tailored jacket on a dress form in the studio"></div>
+    <div class="copy" data-reveal>
+      <p class="eyebrow" lang="en">Private appointment</p>
+      <h2 data-en="Book a studio visit">방문 상담 예약</h2>
+      <p data-en="Allow one hour for a fitting at our Seoul studio. We offer appointments in Korean and English.">서울 작업실에서 한 시간가량 원단을 비교하고 시착합니다. 한국어와 영어로 상담하실 수 있습니다.</p>
+      <p class="phone" data-en="Example 02-0000-0000">예시 02-0000-0000</p>
+      <p class="notice" data-en="Demo only. Nothing is stored or sent. No appointment will be made.">데모 모드입니다. 입력값은 저장하거나 전송하지 않으며 실제 방문 예약은 이루어지지 않습니다.</p>
       <form method="dialog" autocomplete="off">
         <label><span data-en="Preferred style">관심 스타일</span>
           <select id="choice" required>
             <option value="all" data-en="Help me choose">상담 후 선택</option>
             <option value="navy" data-en="Classic navy">클래식 네이비</option>
-            <option value="charcoal" data-en="Charcoal herringbone">차콜 헤링본</option>
+            <option value="charcoal" data-en="Charcoal grey">차콜 그레이</option>
             <option value="black" data-en="Black tuxedo">블랙 턱시도</option>
           </select>
         </label>
@@ -204,11 +241,8 @@
     <p>(11350) 경기도 동두천시 지행로 60, 7층 에이43호(지행동, 효원월드타워)</p>
   </div>
   </details>
-  <a class="inquiry" href="/card/">
-    <span data-en="Conversion site · KRW 1,990,000">이 구조로 제작 시 전환형 199만 원</span>
-    <span aria-hidden="true"> · </span><strong data-en="Ask about your brand">내 브랜드 샘플 문의</strong>
-    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16 16 4M4 4h12v12"/></svg>
-  </a>
+  <a class="inquiry" href="/card/"><span data-en="Website inquiries · WeThru">위쓰루 제작 문의</span> <span aria-hidden="true">↗</span></a>
+  <p class="demo-credit" data-en="A WeThru demo · Fictional business">위쓰루 제작 예시 · 가상 업체 화면</p>
 </footer>
 <script src="/demo/demo.js" defer></script>
 </body>
