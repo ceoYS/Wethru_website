@@ -31,9 +31,13 @@ export const ADDRESS = [config.postalCode && `(${config.postalCode})`, config.ad
 // 명함으로만 안내하는 페이지. 미리보기와 실배포 모두 색인과 사이트맵에서 제외합니다.
 export const CARD = "card/index.html";
 export const FRANCHISE = "demo/franchise/index.html";
+export const DIAGNOSIS_DEMOS = new Set([
+  "demo/building-material/index.html", "demo/tailor/index.html",
+  "demo/poolvilla/index.html", "demo/wellness/index.html", "demo/clinic/index.html", "demo/cafe/index.html",
+]);
 export const OFFLINE_PAGES = new Set([
-  CARD, FRANCHISE, "demo/building-material/index.html", "demo/tax/index.html",
-  "demo/interior/index.html", "demo/jewelry/index.html", "demo/tailor/index.html",
+  CARD, FRANCHISE, "demo/tax/index.html", "demo/interior/index.html", "demo/jewelry/index.html",
+  ...DIAGNOSIS_DEMOS,
 ]);
 export const ROBOTS = { live: "index, follow", preview: "noindex, nofollow", offline: "noindex, follow" };
 

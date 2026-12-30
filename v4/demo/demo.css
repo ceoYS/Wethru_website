@@ -1,4 +1,4 @@
-/* 다섯 업종 공통. 브랜드별 화면 구성과 서체 크기는 각 페이지에서 지정한다. */
+/* 업종 공통. 브랜드별 화면 구성과 서체 크기는 각 페이지에서 지정한다. */
 html { scroll-padding-top: var(--nav-height); }
 body { background: var(--paper, #fff); color: var(--ink, #222); line-height: 1.7; letter-spacing: -.02em; }
 main { overflow-x: clip; }
@@ -39,3 +39,15 @@ output { scroll-margin-block: 24px; }
 .site-footer .business { color: inherit; padding-block: 0 12px; }
 .site-footer .inquiry { text-decoration: underline; text-underline-offset: 4px; }
 .site-footer .demo-credit { font-size: 12px; font-weight: 400; color: #6a6a67; }
+.site-footer .production {
+  display: block;
+  width: fit-content;
+  margin: 8px auto 14px;
+  padding: 13px 24px;
+  color: white;
+  background: #172131;
+  font-weight: 600;
+  font-size: 16px;
+  border-radius: 6px;
+}
+.site-footer .production:hover { background: #29466a; }

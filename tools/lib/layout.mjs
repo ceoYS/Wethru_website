@@ -1,5 +1,5 @@
 // 모든 페이지의 공통 틀. <head>, 상단 메뉴, 모바일 메뉴, 푸터, 채팅 버튼을 여기서만 고칩니다.
-import { ADDRESS, BLANKS, BRAND, CARD, ENGLISH, FRANCHISE, GLOBAL_SEO, GLOBAL_WEB, KAKAO_CHAT, NOT_FOUND, OFFLINE_PAGES, ROBOTS, SITE, config, escapeHtml, pageUrl, site } from "./site.mjs";
+import { ADDRESS, BLANKS, BRAND, CARD, DIAGNOSIS_DEMOS, ENGLISH, FRANCHISE, GLOBAL_SEO, GLOBAL_WEB, KAKAO_CHAT, NOT_FOUND, OFFLINE_PAGES, ROBOTS, SITE, config, escapeHtml, pageUrl, site } from "./site.mjs";
 import { EN_MENU, INSIGHTS, alternates, isEnglish, isGuide } from "./english.mjs";
 
 const MENU = [
@@ -328,9 +328,12 @@ function offlineFooter(demo, file) {
     <p>${escapeHtml(ADDRESS)}</p>
   </div>`;
   if (!demo) return `<footer class="site-footer">${info}</footer>`;
-  const inquiry = file === FRANCHISE
-    ? '<a class="inquiry" href="/card/">위쓰루 제작 문의 <span aria-hidden="true">↗</span></a>'
-    : '<a class="inquiry" href="/card/"><span data-en="Website inquiries · WeThru">위쓰루 제작 문의</span> <span aria-hidden="true">↗</span></a>';
+  const inquiry = DIAGNOSIS_DEMOS.has(file)
+    ? `<a class="inquiry" href="/card/" data-en="Explore other demos">다른 업종 샘플 보기</a>
+  <a class="production" href="/#diagnosis" data-en="Ask WeThru about a site like this →">이런 홈페이지 제작 문의 →</a>`
+    : file === FRANCHISE
+      ? '<a class="inquiry" href="/card/">위쓰루 제작 문의 <span aria-hidden="true">↗</span></a>'
+      : '<a class="inquiry" href="/card/"><span data-en="Website inquiries · WeThru">위쓰루 제작 문의</span> <span aria-hidden="true">↗</span></a>';
   return `<footer class="site-footer">
   <details>
     <summary data-en="WeThru business details">위쓰루 사업자 정보</summary>

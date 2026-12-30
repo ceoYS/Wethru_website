@@ -7,6 +7,12 @@
     for (const date of form.querySelectorAll('input[type="date"]')) {
       date.min = [today.getFullYear(), today.getMonth() + 1, today.getDate()]
         .map(part => String(part).padStart(2, '0')).join('-');
+      if (date.dataset.closedDay) {
+        date.addEventListener('input', () => {
+          const closed = date.valueAsDate?.getUTCDay() === Number(date.dataset.closedDay);
+          date.setCustomValidity(closed ? date.dataset.error : '');
+        });
+      }
     }
     form.addEventListener('submit', event => {
       event.preventDefault();

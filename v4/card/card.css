@@ -60,6 +60,10 @@ em svg { position: absolute; width: 100%; left: 0; bottom: -.11em; }
 .brick { --tone: #eea58e; }
 .tax { --tone: #93caf9; }
 .interior { --tone: #d6ccad; }
+.poolvilla { --tone: #9edbd8; }
+.wellness { --tone: #edc1ad; }
+.clinic { --tone: #a4d5ff; }
+.cafe { --tone: #b4d2a0; }
 .art img {
   position: absolute;
   width: 100%;
@@ -69,6 +73,13 @@ em svg { position: absolute; width: 100%; left: 0; bottom: -.11em; }
   transition: transform .35s;
 }
 .interior .art img { object-position: left bottom; }
+@media (min-width: 921px) {
+  .samples { grid-template-columns: repeat(6, 1fr); }
+  .sample { grid-column: span 2; }
+  .featured { grid-column: span 3; }
+  .featured .art { height: auto; aspect-ratio: 2.25; }
+  .featured .art img { object-position: center top; }
+}
 .label {
   padding: 14px 0 16px clamp(14px, 1.6vw, 24px);
   font-weight: 590;
@@ -115,7 +126,7 @@ em svg { position: absolute; width: 100%; left: 0; bottom: -.11em; }
 @media (hover: hover) {
   .sample:hover { background: #202125; }
   .sample:hover img { transform: scale(1.045); }
-  .sample:hover > svg { background: var(--ink); color: var(--paper); }
+  .sample:hover > .arrow { background: var(--ink); color: var(--paper); }
   .contact a:first-child:hover { background: #cfe4ff; }
   .contact a:last-child:hover { background: #202125; }
 }
@@ -146,4 +157,17 @@ em svg { position: absolute; width: 100%; left: 0; bottom: -.11em; }
   .sample > .arrow { margin-right: 8px; width: 17px; }
   .label { padding-left: 9px; }
   .contact { gap: 6px; }
+}
+.benefit {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  color: #c6c9cf;
+  line-height: 1.55;
+  margin-top: 8px;
+  letter-spacing: -.015em;
+}
+@media (max-width: 920px) {
+  .benefit { font-size: 12px; margin-top: 4px; }
+  .cafe .art img { object-position: center; }
 }

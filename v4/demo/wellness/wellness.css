@@ -1,0 +1,48 @@
+:root {
+  --paper: #fcfaf6;
+  --tint: #f2ece3;
+  --ink: #403128;
+  --muted: #6a5c52;
+  --accent: #924d37;
+  --curve: 40px;
+}
+.wordmark { font: 500 32px/1 var(--serif); letter-spacing: -.06em; color: var(--accent); }
+.wordmark i, .wordmark i::before, .wordmark i::after {
+  width: 19px;
+  height: 34px;
+  border: 1.5px solid;
+  border-radius: 100%;
+}
+.wordmark i { position: relative; margin: 0 9px; }
+.wordmark i::before, .wordmark i::after { content: ""; position: absolute; inset: -1px; transform: rotate(60deg); }
+.wordmark i::after { transform: rotate(-60deg); }
+main { padding-top: var(--nav-height); }
+.hero { color: #fffaf1; min-height: clamp(540px, 67svh, 800px); background: #574130; padding-block: 70px; }
+.hero::before { background: linear-gradient(90deg, #24170cd4, #35241089 38%, #30221105 80%); }
+.hero .eyebrow { display: flex; align-items: center; gap: 16px; color: inherit; margin-bottom: 22px; }
+.hero .eyebrow::before { content: ""; width: 40px; height: 1px; background: currentColor; }
+.hero h1 { font: 420 clamp(42px,4vw,74px)/1.42 var(--serif); }
+.hero h1 + p { margin-top: 20px; font-size: clamp(16px,1.27vw,22px); }
+.hero .button { color: var(--ink); background: var(--paper); }
+.heading { display: flex; align-items: end; justify-content: space-between; }
+h2 { font-family: var(--serif); }
+.grid figure { border-radius: 22px 22px 0 0; }
+.grid article { display: flex; flex-direction: column; }
+.grid .pick { margin-top: auto; padding-top: 20px; }
+#team img { height: 100%; object-position: center; border-radius: 52% 52% 0 0; }
+#team article { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 24px; }
+#team small { color: var(--accent); font-size: 16px; margin-left: 10px; }
+#team h3 + p { color: var(--muted); margin-block: 10px 4px; font-size: 15px; }
+@media (max-width: 860px) {
+  .wordmark { font-size: 25px; gap: 5px; }
+  .wordmark i { transform: scale(.8); }
+  .hero { min-height: 61svh; align-items: end; padding-block: 54px; }
+  .hero::before { background: linear-gradient(0deg,#24170ce6, #2a170e94 58%, #28170811); }
+  .hero h1 { font-size: clamp(26px,7.6vw,46px); }
+  .hero h1 + p { font-size: 15px; }
+  .heading { display: block; }
+  #team img { height: auto; aspect-ratio: 1.25; }
+}
+@media (max-width: 420px) {
+  #schedule th, #schedule td { padding-inline: 3px; font-size: 14px; }
+}
