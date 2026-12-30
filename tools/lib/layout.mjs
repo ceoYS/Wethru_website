@@ -91,7 +91,8 @@ function head({ file, meta, jsonLd }, live, link) {
   const isPage = file !== NOT_FOUND;
   const offline = OFFLINE_PAGES.has(file);
   const industry = offline && file !== FRANCHISE;
-  const font = industry ? "Industry" : offline ? "WeThruQR" : "PretendardVariable";
+  const fullFont = meta.style.includes("/demo/pretendard.css");
+  const font = !offline || fullFont ? "PretendardVariable" : industry ? "Industry" : "WeThruQR";
   const robots = offline ? ROBOTS.offline : ROBOTS[live ? "live" : "preview"];
   const isHome = file === "index.html";
   const english = isEnglish(file);
@@ -127,7 +128,7 @@ function head({ file, meta, jsonLd }, live, link) {
 <link rel="icon" type="image/png" sizes="64x64" href="${link("assets/brand/favicon-64.png")}">
 <link rel="apple-touch-icon" href="${link("assets/brand/apple-touch-icon.png")}">
 <link rel="preload" href="${link(`assets/fonts/${font}.woff2`)}" as="font" type="font/woff2" crossorigin>`,
-    ...[offline ? "assets/offline.css" : "assets/v4.css", ...(industry ? ["assets/industry.css"] : []), ...(english ? ["en/en.css"] : [])].map(link).concat(meta.style).map((href) => `<link rel="stylesheet" href="${href}">`),
+    ...[offline ? "assets/offline.css" : "assets/v4.css", ...(industry && !fullFont ? ["assets/industry.css"] : []), ...(english ? ["en/en.css"] : [])].map(link).concat(meta.style).map((href) => `<link rel="stylesheet" href="${href}">`),
     ...(isGuide(file) ? [
       `<meta property="article:published_time" content="${meta.date}">`,
       `<meta property="article:modified_time" content="${meta.updated || meta.date}">`,

@@ -1,0 +1,12 @@
+/* 진료·수업 안내는 제목, 숫자, 양식 모두 같은 가변 글꼴로 표시한다. */
+@font-face {
+  font-family: "Pretendard Variable";
+  src: url("/assets/fonts/PretendardVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root { --sans: "Pretendard Variable", sans-serif; --serif: var(--sans); }
+body, .eyebrow, .hero .fiction, .button span, .request span, .pick span {
+  font-family: var(--sans);
+}
+.steps li::before { font-weight: 650; }
