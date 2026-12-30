@@ -9,7 +9,7 @@ pages = [Path("dist/card/index.html"), *Path("dist/demo").glob("*/index.html")]
 if len(pages) != 4:
     raise SystemExit("먼저 명함과 샘플 3쪽을 빌드하세요.")
 chars = set(range(32, 127))
-for page in pages:
+for page in [*pages, *Path("dist/demo").rglob("*.js")]:
     chars.update(map(ord, unescape(page.read_text(encoding="utf-8"))))
 chars.update(map(ord, "₩−×·℃㎡•↗→↓"))
 
