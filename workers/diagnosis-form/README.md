@@ -5,7 +5,7 @@
 - **접수 알림** — 신청 내용을 인증해 둔 받는 주소 한 곳으로 보냅니다(Cloudflare 메일). 선택 동의 두 가지(홍보 목적 개인정보 이용, 광고성 정보 수신)의 여부(true/false)와 시각도 여기에 적힙니다. **둘 다 true인 분께만** 안내 메일을 보낼 수 있습니다.
 - **접수 확인(자동 회신)** — 이메일로 신청한 경우 신청자에게 한 통 보냅니다(Resend). 문안은 `src/auto-reply.js`에 있습니다. 카카오톡을 고르면 운영자에게만 알립니다. 운영자가 해당 ID로 직접 진단서를 전달합니다.
 
-Worker는 신청 내용을 저장하지 않습니다. 월 고정비는 0원입니다(Workers·Resend 무료 요금제).
+한국어 진단 신청은 접수 ID, 시각, UTM만 D1에 저장합니다. 연락처와 신청 내용은 메일로만 전달합니다. 월 고정비는 0원입니다(Workers·Resend 무료 요금제).
 
 한국어 홈의 미리보기에서는 전송 주소를 비워 두고 입력만 확인합니다. 운영 주소를 쓰는 화면에서 시험할 때는 전송 요청을 모의 응답으로 대체하세요.
 
@@ -20,6 +20,12 @@ Worker는 신청 내용을 저장하지 않습니다. 월 고정비는 0원입�
 
 선택을 바꿔도 이전 칸의 값은 전송하지 않습니다. 두 연락처를 동시에 보내거나 선택한 수단과 다른 값을 보내면 접수하지 않습니다. 수단 구분이 없는 이전 요청은 기존 휴대폰 번호·카카오톡 ID와 추가 이메일을 지원하며 이메일만 있어도 접수합니다.
 운영자 알림 수신 주소는 `MAIL_TO`, 신청자 확인 메일의 수신 주소는 `email`, 신청자가 답장할 곳은 `REPLY_TO`입니다.
+
+### 진단 유입 기록
+
+같은 탭에서 처음으로 값이 있는 UTM 묶음을 `sessionStorage`에 보관합니다. `utm_source`, `utm_medium`, `utm_content`, `utm_campaign`은 각각 한 줄 최대 160자이고, 빠진 값은 빈 문자열입니다. 운영자 메일의 접수 ID로 `diagnosis_submissions.id`를 조회할 수 있습니다. GA4의 `generate_lead`에는 접수 성공 후 네 UTM만 전달합니다. UTM에 고객 정보를 넣지 마세요.
+
+일정용 `SCHEDULE_DB`와 별도로 `DIAGNOSIS_DB`를 사용합니다. 로컬에서는 Worker 폴더에서 `npx wrangler@4 d1 migrations apply wethru-diagnosis --local`로 초기화합니다. 운영 연결 전에 해당 DB의 `database_id` 설정과 `diagnosis-migrations/0001_diagnosis_submissions.sql` 적용이 필요합니다.
 
 ## 영문 상담
 
@@ -102,6 +108,7 @@ Cloudflare 무료 요금제는 인증한 주소로만 메일을 보낼 수 있�
 | `400 invalid` · `field: contact` | 연락처 형식 오류 | 카카오톡 ID를 확인합니다. 이메일로 신청할 때는 이 칸을 비웁니다 |
 | `400 invalid` · `field: email` | 이메일 형식 오류 | 이메일 주소를 확인합니다. 카카오톡으로 신청할 때는 이 칸을 비웁니다 |
 | `500 config` | 받는 주소나 보내는 주소가 없음 | "연결 순서" 4번(받는 주소 넣기)을 실행합니다. `wrangler.jsonc`의 `MAIL_FROM`도 확인합니다 |
+| `503 storage` | 진단 유입 기록 저장 실패로 메일을 보내지 않음 | `DIAGNOSIS_DB` 연결과 마이그레이션 적용 여부를 확인합니다 |
 | `502 mail` | 메일 전송 실패 | `npx wrangler tail`을 켜고 "연결 순서" 5번(시험 전송)을 다시 실행해 오류 이름을 봅니다. `E_RECIPIENT_PLAN_RESTRICTED`·`E_RECIPIENT_NOT_ALLOWED`면 "연결 순서" 2번(받는 주소 인증), `E_SENDER_DOMAIN_NOT_AVAILABLE`이면 위 "메일 도메인 설정"을 따릅니다. `TypeError`면 `MAIL_TO`·`MAIL_FROM`이 메일 주소 모양인지 확인합니다 |
 | `403 origin` | 허용하지 않은 사이트 | `wrangler.jsonc`의 `ALLOWED_ORIGINS`에 사이트 주소를 추가하고 다시 배포합니다. 주소 끝에 `/`나 경로를 붙이지 않습니다(예: `https://wethru.com`) |
 | `429 rate_limit` | 1분에 5번 넘게 보냄 | 잠시 뒤 다시 시도합니다 |

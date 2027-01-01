@@ -3,11 +3,12 @@
  *
  * 신청 내용을 검증한 뒤, 미리 인증해 둔 받는 주소 한 곳(MAIL_TO)으로 접수 알림 메일을 보냅니다.
  * 신청자가 이메일을 적었으면 접수 확인 메일도 한 통 보냅니다(auto-reply.js).
- * 이 Worker는 신청 내용을 저장하지 않고 로그에도 남기지 않습니다. 메일 제목에도 넣지 않습니다.
+ * 한국어 진단은 접수 ID, 시각, UTM만 D1에 저장합니다. 신청 내용은 로그나 제목에 넣지 않습니다.
  * (메일을 전달하는 Cloudflare와 받는 메일함에는 각자의 기준대로 남습니다.)
  *
  * 필요한 설정 (wrangler.jsonc / secret)
  *   EMAIL            send_email 바인딩
+ *   DIAGNOSIS_DB     한국어 무료 진단 유입 기록 D1
  *   MAIL_TO          받는 주소. Cloudflare에서 인증한 주소여야 합니다 (secret)
  *   MAIL_FROM        보내는 주소. wethru.com 주소여야 합니다
  *   ALLOWED_ORIGINS  폼을 둔 사이트 주소 목록 (쉼표로 구분)
@@ -23,6 +24,7 @@ export { ReplyGuard } from "./auto-reply.js";
 const MAX_BODY_BYTES = 4096;
 const LIMITS = { org: 80, contact: 60, concern: 180, email: 100, industry: 60 };
 const REQUIRED = ["org", "concern"];
+const UTM_FIELDS = ["utm_source", "utm_medium", "utm_content", "utm_campaign"];
 const CONSULTATION = { org: 80, email: 100, service: 16, concern: 600 };
 const SERVICES = new Map([
   ["explore", "Help choosing a service"], ["website", "Website"],
@@ -141,6 +143,23 @@ export default {
       }
     }
 
+    const id = consultation ? null : crypto.randomUUID();
+    if (!consultation) {
+      for (const name of UTM_FIELDS) {
+        fields[name] = Array.from(oneLine(data[name])).slice(0, 160).join("").trimEnd();
+      }
+      try {
+        const result = await env.DIAGNOSIS_DB.prepare(`INSERT INTO diagnosis_submissions
+          (id, created_at, utm_source, utm_medium, utm_content, utm_campaign)
+          VALUES (?, ?, ?, ?, ?, ?)`)
+          .bind(id, now.toISOString(), fields.utm_source, fields.utm_medium, fields.utm_content, fields.utm_campaign)
+          .run();
+        if (!result.success) return reply(503, "storage", cors);
+      } catch {
+        return reply(503, "storage", cors);
+      }
+    }
+
     try {
       await env.EMAIL.send({
         to: env.MAIL_TO,
@@ -176,9 +195,19 @@ export default {
           `안내 메일 발송: ${promotion && marketing ? "가능" : "불가"} (두 선택 동의가 모두 true일 때만)`,
           `신청 일시: ${receivedAt} (한국 시간)`,
           `신청 화면: ${origin}`,
+          `접수 ID: ${id}`,
+          ...UTM_FIELDS.map(name => `${name}: ${fields[name]}`),
         ].join("\n"),
       });
     } catch (error) {
+      // 운영자 메일에 실패한 신청은 전환 건수에 포함하지 않습니다.
+      if (id) {
+        try {
+          await env.DIAGNOSIS_DB.prepare("DELETE FROM diagnosis_submissions WHERE id = ?").bind(id).run();
+        } catch {
+          console.error("diagnosis-form: 미접수 유입 기록 삭제 실패");
+        }
+      }
       // 신청 내용이 로그에 남지 않도록 오류 종류만 적습니다.
       const code = error && typeof error === "object" && "code" in error ? error.code : "";
       console.error("diagnosis-form: 메일 전송 실패", code || (error && error.name) || "unknown");

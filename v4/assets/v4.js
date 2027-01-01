@@ -315,7 +315,8 @@
         (invalid[0] || success).focus();
         return;
       }
-      var data = { consent: form.elements.consent.checked };
+      const utm = window.diagnosisUtm?.() ?? {};
+      var data = { consent: form.elements.consent.checked, ...utm };
       if (contactMethod) data.contactMethod = contactMethod.value;
       const requested = form.elements.preferredSlot?.value;
       if (requested) data.preferredSlot = requested;
@@ -391,7 +392,7 @@
       success.hidden = false;
       more.hidden = false;
       success.focus();
-      if (typeof window.gtag === "function") window.gtag("event", "generate_lead");
+      if (typeof window.gtag === "function") window.gtag("event", "generate_lead", utm);
     });
     submitButton.disabled = false;
 

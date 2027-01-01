@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import worker from "../src/index.js";
-import { createScheduleDb } from "./d1.mjs";
+import { createDiagnosisDb, createScheduleDb } from "./d1.mjs";
 
 const origin = "https://site.example";
 const month = "2026-12";
@@ -21,6 +21,7 @@ function setup(t) {
   const sent = [];
   const token = crypto.randomUUID();
   const env = {
+    DIAGNOSIS_DB: createDiagnosisDb(),
     SCHEDULE_DB: db, SCHEDULE_ADMIN_TOKEN: token, SCHEDULE_ADMIN_ORIGINS: origin,
     ALLOWED_ORIGINS: origin + ",https://*.preview.example",
     EMAIL: { send: async mail => sent.push(mail) }, MAIL_TO: "owner@example.org", MAIL_FROM: "sender@example.org",

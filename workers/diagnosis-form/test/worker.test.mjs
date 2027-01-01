@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import worker, { ReplyGuard } from "../src/index.js";
 import { displayName } from "../src/auto-reply.js";
+import { createDiagnosisDb } from "./d1.mjs";
 
 const URL_ = "https://wethru-diagnosis-form.example.workers.dev/";
 const SITE = "https://wethru-v5-preview.pages.dev";
@@ -48,6 +49,7 @@ function makeEnv({ resend = () => Response.json({ id: "test" }), ...overrides } 
     replies: [],
     resend,
     ...makeGuards(),
+    DIAGNOSIS_DB: createDiagnosisDb(),
     RESEND_API_KEY: "re_test",
     REPLY_TO: "ceo@wethru.com",
     EMAIL: { send: async (message) => { sent.push(message); return { messageId: "test" }; } },
@@ -223,6 +225,45 @@ const KAKAO_ONLY = {
   contactMethod: "kakao", contact: "my_shop",
 };
 
+test("진단 접수 ID와 UTM은 운영자 메일과 D1에 똑같이 기록하고 누락값은 비워 둔다", async () => {
+  const empty = { utm_source: "", utm_medium: "", utm_content: "", utm_campaign: "" };
+  for (const [form, params] of [
+    [EMAIL_ONLY, { utm_source: "naver", utm_medium: "cpc", utm_content: "배너 'A'", utm_campaign: "winter" }],
+    [KAKAO_ONLY, { utm_source: "instagram", utm_content: "reel" }],
+    [VALID, {}],
+  ]) {
+    const env = makeEnv();
+    const { response } = await send(env, { ...form, ...params });
+    assert.equal(response.status, 200);
+    const rows = env.DIAGNOSIS_DB.submissions();
+    assert.equal(rows.length, 1);
+    const { id, created_at, ...stored } = rows[0];
+    assert.ok(Number.isFinite(Date.parse(created_at)));
+    assert.deepEqual(stored, { ...empty, ...params });
+    const lines = env.sent[0].text.split("\n");
+    assert.ok(id && lines.includes(`접수 ID: ${id}`));
+    for (const [key, value] of Object.entries(stored)) {
+      assert.ok(lines.includes(`${key}: ${value}`), key);
+    }
+    assert.doesNotMatch(env.sent[0].subject, /utm_|naver|instagram/);
+    if (form.email) assert.doesNotMatch(env.replies[0].body.text, /utm_|naver|winter/);
+  }
+});
+
+test("진단 D1 저장에 실패하면 메일을 보내거나 신청을 성공 처리하지 않는다", async () => {
+  for (const DIAGNOSIS_DB of [
+    undefined,
+    { prepare() { throw new Error("private data"); } },
+    { prepare: () => ({ bind: () => ({ run: async () => ({ success: false }) }) }) },
+  ]) {
+    const env = makeEnv({ DIAGNOSIS_DB });
+    const { response } = await quiet(() => send(env, EMAIL_ONLY));
+    assert.equal(response.status, 503);
+    assert.doesNotMatch(await response.text(), /private data/);
+    assert.equal(env.sent.length + env.replies.length, 0);
+  }
+});
+
 test("이메일만으로 신청하면 운영자 알림과 신청자 접수 확인을 구분한다", async () => {
   for (const contactMethod of ["email", undefined]) {
     const env = makeEnv();
@@ -308,14 +349,15 @@ test("이메일 단독 신청도 두 선택 동의를 각각 기록하고 모두
 test("줄바꿈을 넣어도 메일 제목과 본문 줄이 깨지지 않는다", async () => {
   const env = makeEnv();
   const response = await worker.fetch(
-    post({ ...VALID, org: "가게\r\nBcc: someone@example.com\u2028끝", concern: "a\tb\u0000c" }),
+    post({ ...VALID, org: "가게\r\nBcc: someone@example.com\u2028끝", concern: "a\tb\u0000c", utm_content: "배너\r\nBcc: fake" }),
     env,
   );
   assert.equal(response.status, 200);
   const mail = env.sent[0];
   assert.doesNotMatch(mail.subject, /[\r\n\u2028]|Bcc/);
   assert.match(mail.text, /업체명·지역: 가게 Bcc: someone@example.com 끝\n/);
-  assert.equal(mail.text.split("\n").length, 15);
+  assert.equal(mail.text.split("\n").length, 20);
+  assert.match(mail.text, /^utm_content: 배너 Bcc: fake$/m);
   assert.match(mail.text, /가장 답답한 점: a b c/);
   assert.deepEqual(Object.keys(mail).sort(), ["from", "subject", "text", "to"]);
 });
@@ -328,6 +370,7 @@ test("숨긴 칸이 자동 입력되면 접수를 거절하고 값을 지워 다
   assert.deepEqual(await response.json(), { ok: false, error: "invalid", field: "blank" });
   assert.equal(response.headers.get("Access-Control-Allow-Origin"), SITE);
   assert.equal(env.sent.length, 0);
+  assert.equal(env.DIAGNOSIS_DB.submissions().length, 0);
   assert.deepEqual(logged, []);
 
   const retry = await worker.fetch(post(VALID), env);
@@ -645,6 +688,7 @@ test("접수 알림이 실패하면 자동 회신도 보내지 않는다", async
   const env = makeEnv({ EMAIL: { send: async () => { throw new Error("down"); } } });
   const { response } = await quiet(() => send(env, { ...VALID, email: "guest@example.com" }));
   assert.equal(response.status, 502);
+  assert.equal(env.DIAGNOSIS_DB.submissions().length, 0);
   assert.equal(env.replies.length, 0);
 });
 
@@ -713,6 +757,7 @@ test("영문 문의는 국내 연락처 없이 접수하고 운영자에게만 �
     const { response } = await send(env, { ...INQUIRY, service });
     assert.deepEqual(await response.json(), { ok: true });
     assert.equal(env.replies.length, 0);
+    assert.equal(env.DIAGNOSIS_DB.submissions().length, 0);
     assert.equal(env.sent.length, 1);
     const [mail] = env.sent;
     assert.equal(mail.to, env.MAIL_TO);

@@ -151,6 +151,7 @@ function head({ file, meta, jsonLd }, live, link) {
       `<meta property="article:modified_time" content="${meta.updated || meta.date}">`,
     ] : []),
     jsonLd,
+    !admin && `<script src="${link("assets/utm.js")}" defer></script>`,
     ...(live && isPage && !admin ? liveTags(isHome) : []),
   ];
   return lines.filter(Boolean).join("\n");

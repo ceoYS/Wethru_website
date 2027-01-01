@@ -46,6 +46,7 @@ export function redirectPages() {
 <head>
 <meta charset="utf-8">
 <title>옮긴 페이지 | 위쓰루(WeThru)</title>
+<script src="/assets/utm.js"></script>
 <meta http-equiv="refresh" content="0; url=${url}">
 <link rel="canonical" href="${url.split("#")[0]}">
 </head>

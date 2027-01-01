@@ -238,6 +238,11 @@ function checkPage(file, text) {
 
 /** 미리보기와 실배포에 각각 있어야 할 것과 없어야 할 것 */
 function checkBuildKind() {
+  for (const [file, text] of html) {
+    if (text.includes("assets/utm.js") !== (file !== SCHEDULE_ADMIN)) {
+      problems.add(file, "일정 관리 화면을 제외한 모든 진입 페이지에 UTM 스크립트가 필요합니다.");
+    }
+  }
   for (const [name, pattern] of [["title", /<title>([^<]*)</], ["description", /<meta name="description" content="([^"]*)"/]]) {
     const seen = new Map();
     for (const [file, text] of pages) {

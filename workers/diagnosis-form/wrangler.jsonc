@@ -12,9 +12,10 @@
   // 신청자에게 가는 접수 확인 메일은 그래서 Resend로 보냅니다(src/auto-reply.js).
   "send_email": [{ "name": "EMAIL" }],
 
-  // 공개할 상담 시간만 담습니다. 운영 연결 전 docs/schedule-setup-kr.md에 따라 database_id를 확인합니다.
+  // 공개 상담 일정과 진단 유입 기록은 별도 DB입니다. 운영 연결 전에 각각 database_id를 지정합니다.
   "d1_databases": [
-    { "binding": "SCHEDULE_DB", "database_name": "wethru-schedule", "migrations_dir": "migrations" }
+    { "binding": "SCHEDULE_DB", "database_name": "wethru-schedule", "migrations_dir": "migrations" },
+    { "binding": "DIAGNOSIS_DB", "database_name": "wethru-diagnosis", "migrations_dir": "diagnosis-migrations" }
   ],
 
   // 같은 곳에서 1분에 5번 넘게 보내면 잠시 막습니다.
