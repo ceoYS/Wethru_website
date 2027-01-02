@@ -124,7 +124,13 @@ function checkBusinessInfo() {
 }
 
 function checkPlans(text, fail) {
-  const choices = [...text.matchAll(/<input\b[^>]*name="(?:build|monthly|setup)"[^>]*>/g)].map(match => match[0]);
+  const inputs = [...text.matchAll(/<input\b[^>]*name="(?:build|monthly|setup)"[^>]*>/g)].map(match => match[0]);
+  // 맞춤형은 상담 후 견적이라 요금 대조에서 빼고, 금액이나 기본 선택이 붙지 않았는지만 본다.
+  const custom = inputs.filter(input => input.includes('value="custom"'));
+  const choices = inputs.filter(input => !custom.includes(input));
+  if (custom.length > 1 || custom.some(input => !input.includes('name="build"') || input.includes("data-price") || input.includes(" checked"))) {
+    fail("맞춤형 선택 항목은 금액과 기본 선택 없이 하나만 두세요.");
+  }
   const groups = { basic: "build", conversion: "build", none: "monthly", monthly: "monthly", reels: "monthly" };
   if (choices.length !== 5 || site.offers.length !== 5) fail("제작 2종과 선택 관리 3종을 확인하세요.");
   for (const [id, group] of Object.entries(groups)) {

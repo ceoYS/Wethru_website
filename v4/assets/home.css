@@ -191,6 +191,7 @@
 .home-plans fieldset + fieldset { margin-top: 48px; }
 .home-plans legend { padding: 0; font-size: clamp(21px,2.1vw,28px); font-weight: 600; color: var(--ink); }
 .home-plans legend span { display: inline-block; margin-right: 10px; color: var(--accent); font-size: 15px; vertical-align: 3px; letter-spacing: .02em; }
+.home-plans legend b { display: inline-block; font-weight: inherit; vertical-align: top; }
 .plan-note { margin: 6px 0 18px; color: var(--ink-3); font-size: 16px; }
 .plan-options { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: 16px; }
 .plan-options label {
@@ -255,6 +256,7 @@
   .home-total { gap: 18px; }
   .home-plans fieldset + fieldset { margin-top: 32px; }
   .home-plans legend span { display: block; margin-bottom: 4px; font-size: 13px; }
+  .home-plans legend br { display: none; }
 }
 @media (max-width: 620px) {
   .sec, #pricing, #work { padding-block: 48px; }

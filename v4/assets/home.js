@@ -32,13 +32,20 @@
   const plans = document.getElementById("home-plans");
   const readPrice = name => Number(plans.querySelector('[name="' + name + '"]:checked').dataset.price);
   const won = value => value ? (value / 10000).toLocaleString("ko-KR") + "만 원" : "0원";
+  // 맞춤형은 금액이 없어 합계 대신 안내 문구를 보여 주고, 버튼은 무료 진단으로 보낸다.
+  const isCustom = () => plans.elements.build.value === "custom";
   function total() {
     const monthly = readPrice("monthly");
-    document.getElementById("plan-first").textContent = won(readPrice("build") + monthly);
+    document.getElementById("plan-first").textContent = isCustom() ? "상담 후 견적" : won(readPrice("build") + monthly);
     document.getElementById("plan-next").textContent = won(monthly);
     plans.querySelector("dl").hidden = false;
   }
   plans.addEventListener("change", total);
+  plans.addEventListener("submit", event => {
+    if (!isCustom()) return;
+    event.preventDefault();
+    location.assign("#diagnosis");
+  });
   window.addEventListener("pageshow", total);
   total();
 })();
